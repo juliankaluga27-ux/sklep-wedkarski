@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# Wdrożenie zmian sklepu z repozytorium (strony, menu, wygląd, poprawki).
+# Użycie na serwerze:  cd /opt/sklep && git pull && bash server/apply.sh
+set -eu
+cd "$(dirname "$0")"
+WP="docker compose run --rm -T cli wp"
+
+echo "== Kontenery (nowe katalogi: mu-plugins, setup)"
+docker compose up -d
+
+echo "== Wygląd, strony, menu, stopka"
+$WP eval-file /setup/design.php
+
+echo "== Miniatury bez przycinania (przeliczanie zdjęć, kilka minut)"
+$WP media regenerate --yes 2>&1 | tail -n 2
+
+$WP cache flush >/dev/null 2>&1 || true
+echo "GOTOWE: https://pbfish.pl"

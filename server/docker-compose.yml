@@ -39,6 +39,7 @@ services:
     volumes:
       - wpdata:/var/www/html
       - ./php-uploads.ini:/usr/local/etc/php/conf.d/uploads.ini:ro
+      - ./mu-plugins:/var/www/html/wp-content/mu-plugins:ro
     networks: [default, proxy]
 
   cli:
@@ -54,6 +55,8 @@ services:
       WP_CLI_CACHE_DIR: /tmp/wp-cli-cache
     volumes:
       - wpdata:/var/www/html
+      - ./mu-plugins:/var/www/html/wp-content/mu-plugins:ro
+      - ./setup:/setup:ro
       - ../feed:/feed:ro
 
 volumes:

@@ -1,7 +1,14 @@
 # -*- coding: utf-8 -*-
-"""Buduje CSV do importu produktów WooCommerce z faktury Straideris STR 20262163."""
+"""Buduje CSV do importu produktów WooCommerce z faktury Straideris STR 20262163.
+
+Użycie: python3 build_feed.py faktura.xlsx wynik.csv   albo   python3 build_feed.py poprzedni.csv wynik.csv
+"""
 import csv, math, sys
-import openpyxl, os
+import os
+try:
+    import openpyxl
+except ImportError:
+    openpyxl = None
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from seo import enrich
 
@@ -31,26 +38,26 @@ def ul(items):
 BRAND = "Iron Wolf"
 
 def deep_luster(gr, mm, kolor):
-    intro = (f"<p><strong>Iron Wolf Deep Luster</strong> to balanser podlodowy z ciężkim korpusem ze stopu metalu, "
-             f"zaprojektowany do łowienia drapieżników spod lodu. Wersja <strong>{gr} g / {mm} mm</strong> w kolorze <strong>{kolor}</strong>. "
+    intro = (f"<p><strong>Iron Wolf Deep Luster</strong> to balansówka podlodowa z ciężkim korpusem ze stopu metalu, "
+             f"zaprojektowana do łowienia drapieżników spod lodu. Wersja <strong>{gr} g / {mm} mm</strong> w kolorze <strong>{kolor}</strong>. "
              "Dzięki zwartej, ciężkiej sylwetce szybko schodzi na zadaną głębokość i pracuje stabilnie nawet na głębszej wodzie.</p>")
     feats = ul([
         "Szlifowany kryształ na ogonku oraz kryształowe oczka – dodatkowe błyski wabiące ryby",
         "Unikalne wykończenie łączące powłokę UV, luminofor (świeci w ciemności) i brokat",
         "Wytrzymałe, jednolite haki z przodu i z tyłu",
-        "Wysokiej jakości plastikowa płetwa ogonowa – stabilna, charakterystyczna praca balansera po podbiciu",
+        "Wysokiej jakości plastikowa płetwa ogonowa – stabilna, charakterystyczna praca balansówki po podbiciu",
         "Korpus ze stopu metalu z nadrukiem imitującym rybkę",
     ])
     use = ("<h3>Zastosowanie</h3><p>Okoń, sandacz i szczupak spod lodu. Mniejsze rozmiary sprawdzają się przy aktywnym okoniu "
            "i na płytszej wodzie, większe – na głębokich spadach i przy polowaniu na sandacza. Prowadzenie: podbicie szczytówką "
-           "na 20–40 cm, opad i pauza – balanser zatacza charakterystyczne ósemki.</p>")
+           "na 20–40 cm, opad i pauza – balansówka zatacza charakterystyczne ósemki.</p>")
     spec = tab([("Marka", BRAND), ("Model", "Deep Luster"), ("Kolor", kolor), ("Waga", f"{gr} g"), ("Długość", f"{mm} mm"),
                 ("Korpus", "stop metalu"), ("Wykończenie", "UV + luminofor + brokat"), ("Opakowanie", "1 szt.")])
-    short = f"Balanser podlodowy Iron Wolf Deep Luster {gr} g / {mm} mm, kolor {kolor}. Kryształowy ogonek i oczka, wykończenie UV + luminofor + brokat."
+    short = f"Balansówka podlodowa Iron Wolf Deep Luster {gr} g / {mm} mm, kolor {kolor}. Kryształowy ogonek i oczka, wykończenie UV + luminofor + brokat."
     return intro + feats + use + spec, short
 
 def ice_loke(gr, mm, kolor):
-    intro = (f"<p>Klasyczny <strong>balanser podlodowy Iron Wolf</strong> z serii Ice Loke – sprawdzona przynęta na zimowe drapieżniki. "
+    intro = (f"<p>Klasyczna <strong>balansówka podlodowa Iron Wolf</strong> z serii Ice Loke – sprawdzona przynęta na zimowe drapieżniki. "
              f"Wersja <strong>{gr} g / {mm} mm</strong>, kolor <strong>{kolor}</strong>.</p>")
     feats = ul([
         "Ciężki korpus ze stopu metalu z oryginalnym nadrukiem imitującym rybkę",
@@ -62,7 +69,7 @@ def ice_loke(gr, mm, kolor):
            "12 g / 59,3 mm – na większą głębokość, mocniejszy uciąg i większe drapieżniki.</p>")
     spec = tab([("Marka", BRAND), ("Seria", "Ice Loke"), ("Kolor", kolor), ("Waga", f"{gr} g"), ("Długość", f"{mm} mm"),
                 ("Korpus", "stop metalu"), ("Opakowanie", "1 szt.")])
-    short = f"Balanser podlodowy Iron Wolf Ice Loke {gr} g / {mm} mm, kolor {kolor}. Brokatowy grzbiet, plastikowa płetwa ogonowa."
+    short = f"Balansówka podlodowa Iron Wolf Ice Loke {gr} g / {mm} mm, kolor {kolor}. Brokatowy grzbiet, plastikowa płetwa ogonowa."
     return intro + feats + use + spec, short
 
 def blacha(model, gr, mm, kolor, extra=""):
@@ -95,7 +102,7 @@ def add(sku, name, cat, desc_short, images, weight=None, src=""):
     d, s = desc_short
     P[sku] = dict(name=name, cat=cat, desc=d, short=s, images=images, weight=weight, src=src)
 
-CAT_BAL = "Wędkarstwo podlodowe > Balansery"
+CAT_BAL = "Wędkarstwo podlodowe > Balansówki"
 CAT_BL = "Wędkarstwo podlodowe > Blachy podlodowe"
 CAT_ROD = "Wędkarstwo podlodowe > Wędki podlodowe"
 CAT_VIB = "Wędkarstwo podlodowe > Przynęty VIB"
@@ -103,12 +110,12 @@ CAT_REEL = "Wędkarstwo podlodowe > Kołowrotki podlodowe"
 CAT_BOX = "Akcesoria wędkarskie > Pudełka wędkarskie"
 
 TG = imgs((115963, "blizge-iron-wolf-deep-luster-tg"), (115964, "blizge-iron-wolf-deep-luster-tg"), (115965, "blizge-iron-wolf-deep-luster-tg"))
-add("BL-DL04TG", "Balanser podlodowy Iron Wolf Deep Luster 4 g 33 mm – kolor TG", CAT_BAL, deep_luster(4, 33, "TG"), TG)
-add("BL-DL07TG", "Balanser podlodowy Iron Wolf Deep Luster 7 g 42 mm – kolor TG", CAT_BAL, deep_luster(7, 42, "TG"), TG)
-add("BL-DL11TG", "Balanser podlodowy Iron Wolf Deep Luster 11 g 50 mm – kolor TG", CAT_BAL, deep_luster(11, 50, "TG"), TG)
-add("BL-DL11PMY", "Balanser podlodowy Iron Wolf Deep Luster 11 g 50 mm – kolor PMY", CAT_BAL, deep_luster(11, 50, "PMY"),
+add("BL-DL04TG", "Balansówka podlodowa Iron Wolf Deep Luster 4 g 33 mm – kolor TG", CAT_BAL, deep_luster(4, 33, "TG"), TG)
+add("BL-DL07TG", "Balansówka podlodowa Iron Wolf Deep Luster 7 g 42 mm – kolor TG", CAT_BAL, deep_luster(7, 42, "TG"), TG)
+add("BL-DL11TG", "Balansówka podlodowa Iron Wolf Deep Luster 11 g 50 mm – kolor TG", CAT_BAL, deep_luster(11, 50, "TG"), TG)
+add("BL-DL11PMY", "Balansówka podlodowa Iron Wolf Deep Luster 11 g 50 mm – kolor PMY", CAT_BAL, deep_luster(11, 50, "PMY"),
     imgs((117811, "svytuokle-balansyras-iron-wolf-deep-luster-pm"), (204265, "svytuokle-balansyras-iron-wolf-deep-luster-pm"), (204264, "svytuokle-balansyras-iron-wolf-deep-luster-pm")))
-add("BL-DL11TGX", "Balanser podlodowy Iron Wolf Deep Luster 11 g 50 mm – kolor TGX", CAT_BAL, deep_luster(11, 50, "TGX"),
+add("BL-DL11TGX", "Balansówka podlodowa Iron Wolf Deep Luster 11 g 50 mm – kolor TGX", CAT_BAL, deep_luster(11, 50, "TGX"),
     imgs((117803, "svytuokle-balansyras-iron-wolf-deep-luster-tgx"), (204267, "svytuokle-balansyras-iron-wolf-deep-luster-tgx"), (204266, "svytuokle-balansyras-iron-wolf-deep-luster-tgx")))
 
 add("BL-RC04CS", "Blacha podlodowa Iron Wolf Rock 4 g 38 mm – kolor CS", CAT_BL, rock(4, 38, "CS", "miedź/srebro"),
@@ -148,9 +155,9 @@ TN = imgs((118087, "svytuokle-balansyras-iron-wolf-tn"))
 TX = imgs((118073, "svytuokle-balansyras-iron-wolf-tx"))
 NK = imgs((118041, "svytuokle-balansyras-iron-wolf-nk"))
 for sku, col, im in [("BZ-4492NA", "NA", NA), ("BZ-4492TB", "TB", TB), ("BZ-4492TN", "TN", TN), ("BZ-4492TX", "TX", TX)]:
-    add(sku, f"Balanser podlodowy Iron Wolf Ice Loke 7 g 49,2 mm – kolor {col}", CAT_BAL, ice_loke(7, "49,2", col), im)
+    add(sku, f"Balansówka podlodowa Iron Wolf Ice Loke 7 g 49,2 mm – kolor {col}", CAT_BAL, ice_loke(7, "49,2", col), im)
 for sku, col, im in [("BZ-4593NA", "NA", NA), ("BZ-4593NK", "NK", NK), ("BZ-4593TN", "TN", TN), ("BZ-4593TX", "TX", TX)]:
-    add(sku, f"Balanser podlodowy Iron Wolf Ice Loke 12 g 59,3 mm – kolor {col}", CAT_BAL, ice_loke(12, "59,3", col), im)
+    add(sku, f"Balansówka podlodowa Iron Wolf Ice Loke 12 g 59,3 mm – kolor {col}", CAT_BAL, ice_loke(12, "59,3", col), im)
 
 def box(nazwa, wym, opis, typ):
     d = (f"<p><strong>{nazwa}</strong> o wymiarach <strong>{wym} cm</strong>. {opis}</p>"
@@ -162,17 +169,17 @@ def box(nazwa, wym, opis, typ):
 
 add("DEZ-041-C", "Pudełko wędkarskie dwustronne na woblery 27,5 x 18,5 x 5 cm", CAT_BOX,
     box("Dwustronne pudełko na woblery", "27,5 x 18,5 x 5,0",
-        "Pojemne pudełko otwierane z dwóch stron – pozwala trzymać sporo woblerów, VIB-ów i balanserów w osobnych przegródkach, bez plątania się kotwiczek.",
+        "Pojemne pudełko otwierane z dwóch stron – pozwala trzymać sporo woblerów, VIB-ów i balansówek w osobnych przegródkach, bez plątania się kotwiczek.",
         "dwustronne, z przegródkami"),
     imgs((180386, "dvipuse-dezute-vobleriams-275x185x50cm-2")))
 add("DEZ-045-C", "Pudełko wędkarskie na przynęty i drobne akcesoria 19,5 x 11,5 x 3,7 cm", CAT_BOX,
     box("Pudełko na przynęty i drobne akcesoria", "19,5 x 11,5 x 3,7",
-        "Poręczne pudełko na blachy, balansery, mormyszki, haczyki, krętliki i inne drobiazgi wędkarskie.",
+        "Poręczne pudełko na blachy, balansówki, mormyszki, haczyki, krętliki i inne drobiazgi wędkarskie.",
         "jednostronne, z przegródkami"),
     imgs((185918, "dezute-masalams-zukles-smulkmenoms-195x115x370cm")))
-add("DEZ-067-C", "Pudełko wędkarskie dwustronne na VIB-y, woblery i balansery 19,7 x 13,5 x 3,5 cm", CAT_BOX,
-    box("Dwustronne pudełko na VIB-y, woblery i balansery", "19,7 x 13,5 x 3,5",
-        "Kompaktowe pudełko otwierane z obu stron, dopasowane do zimowych przynęt: VIB-ów, balanserów i małych woblerów.",
+add("DEZ-067-C", "Pudełko wędkarskie dwustronne na VIB-y, woblery i balansówki 19,7 x 13,5 x 3,5 cm", CAT_BOX,
+    box("Dwustronne pudełko na VIB-y, woblery i balansówki", "19,7 x 13,5 x 3,5",
+        "Kompaktowe pudełko otwierane z obu stron, dopasowane do zimowych przynęt: VIB-ów, balansówek i małych woblerów.",
         "dwustronne, z przegródkami"),
     imgs((180325, "dvipuse-dezute-vibams-vobleriams-balansyrams-197x135x350cm-3")))
 
@@ -213,7 +220,7 @@ add("MEZ-IWC2460ML", "Wędka podlodowa Iron Wolf Ice Compact ML 60 cm (24\")", C
          "Rezonujący uchwyt kołowrotka – lepsze przenoszenie sygnałów brań",
          "Rękojeść z pianki EVA i gumokorka"],
         [("Marka", BRAND), ("Długość", "60 cm (24\")"), ("Moc", "ML (medium-light)"), ("Blank", "carbon high-modulus"),
-         ("Rękojeść", "EVA + gumokorek"), ("Przeznaczenie", "okoń, mniejszy szczupak, blachy, balansery")],
+         ("Rękojeść", "EVA + gumokorek"), ("Przeznaczenie", "okoń, mniejszy szczupak, blachy, balansówki")],
         "Wędka podlodowa Iron Wolf Ice Compact ML 60 cm – carbon, rozkładana, rezonujący uchwyt kołowrotka."),
     "")
 add("MEZ-IWM3075UL", "Wędka Iron Wolf Muikko UL 75 cm (30\") na sielawę i sieję", CAT_ROD,
@@ -254,7 +261,7 @@ add("MEZ-S2SPOT28", "Wędka Iron Wolf S2-Spot 71 cm (28\") na sieję i sielawę"
     "")
 add("MEZ-SSPOT24C-MF", "Wędka podlodowa Iron Wolf S-Spot-C 60 cm Hi-Carbon", CAT_ROD,
     rod("S-Spot-C",
-        "<strong>Iron Wolf S-Spot-C</strong> to sportowa wędka podlodowa na okonia, do lekkich i średnich blach oraz balanserów. "
+        "<strong>Iron Wolf S-Spot-C</strong> to sportowa wędka podlodowa na okonia, do lekkich i średnich blach oraz balansówek. "
         "Monolit z włókna węglowego zapewnia lekkość, sztywność i świetne przenoszenie sygnałów.",
         ["Blank: monolit 100% włókna węglowego (Hi-Carbon)",
          "Waga tylko 35 g",
@@ -262,7 +269,7 @@ add("MEZ-SSPOT24C-MF", "Wędka podlodowa Iron Wolf S-Spot-C 60 cm Hi-Carbon", CA
          "Rękojeść wyprofilowana tak, by palec wskazujący dotykał blanku – czujesz pracę przynęty i najdelikatniejsze brania",
          "Bardzo czuła szczytówka"],
         [("Marka", BRAND), ("Długość", "60 cm (24\")"), ("Waga", "35 g"), ("Akcja", "szybka (fast)"),
-         ("Blank", "monolit 100% carbon"), ("Zalecane przynęty", "balansery i blachy 2–5 cm, VIB 5–10 g")],
+         ("Blank", "monolit 100% carbon"), ("Zalecane przynęty", "balansówki i blachy 2–5 cm, VIB 5–10 g")],
         "Wędka podlodowa Iron Wolf S-Spot-C 60 cm – monolit carbon, 35 g, szybka akcja, bezpośredni kontakt palca z blankiem."),
     "")
 add("MEZ-SSPOT24MF", "Wędka podlodowa Iron Wolf S-Spot 61 cm (24\") Hi-Carbon Extremely Sensitive", CAT_ROD,
@@ -273,7 +280,7 @@ add("MEZ-SSPOT24MF", "Wędka podlodowa Iron Wolf S-Spot 61 cm (24\") Hi-Carbon E
          "Szybka akcja i bardzo wysoka czułość",
          "Lekka rękojeść bez neoprenu – nie obciąża wędki i nie tłumi sygnałów brań"],
         [("Marka", BRAND), ("Długość", "61 cm (24\")"), ("Waga", "37 g"), ("Akcja", "szybka (fast)"),
-         ("Blank", "carbon 40T"), ("Przeznaczenie", "małe blachy, balansery, okoń")],
+         ("Blank", "carbon 40T"), ("Przeznaczenie", "małe blachy, balansówki, okoń")],
         "Ultralekka wędka podlodowa Iron Wolf S-Spot 24\" – carbon 40T, 37 g, szybka akcja, ekstremalnie czuła."),
     "")
 add("SWD-2627551", "Wędka podlodowa Siweida Ice Doctor Light 45 cm", CAT_ROD,
@@ -344,17 +351,21 @@ ROD_IMG = {
 for k, v in ROD_IMG.items():
     P[k]["images"] = v
 
-# ---------- czytanie faktury ----------
-wb = openpyxl.load_workbook(INV, data_only=False)
-ws = wb.active
+# ---------- czytanie faktury (xlsx) albo poprzedniego CSV (ceny z kolumny Meta: _cena_zakupu_netto_eur) ----------
 rows = []
-for r in ws.iter_rows(min_row=19, max_col=8, values_only=True):
-    no, sku, nm, unit, qty, _, price, _ = r
-    if isinstance(no, str) and no.startswith("Viso"):
-        break
-    if not sku or not isinstance(qty, (int, float)) or qty <= 0 or str(sku) == "ZX-SIUNTA":
-        continue
-    rows.append((str(sku), nm, qty, float(price)))
+if INV.lower().endswith(".csv"):
+    for r in csv.DictReader(open(INV, encoding="utf-8-sig")):
+        rows.append((r["SKU"], r["Name"], 1, float(r["Meta: _cena_zakupu_netto_eur"])))
+else:
+    wb = openpyxl.load_workbook(INV, data_only=False)
+    ws = wb.active
+    for r in ws.iter_rows(min_row=19, max_col=8, values_only=True):
+        no, sku, nm, unit, qty, _, price, _ = r
+        if isinstance(no, str) and no.startswith("Viso"):
+            break
+        if not sku or not isinstance(qty, (int, float)) or qty <= 0 or str(sku) == "ZX-SIUNTA":
+            continue
+        rows.append((str(sku), nm, qty, float(price)))
 
 missing = [s for s, *_ in rows if s not in P]
 assert not missing, missing
@@ -371,9 +382,8 @@ for sku, nm, qty, eur in rows:
     p = P[sku]
     zak, sprz = cena_sprzedazy(eur)
     e = enrich(sku, p)
-    tags = e["tags"]
-    if "Iron Wolf" in p["name"] and "Iron Wolf" not in tags:
-        tags = "Iron Wolf, " + tags
+    tags = ""   # znaczniki wyłączone (decyzja 2026-11-30): nie pomagają w SEO, tworzą puste strony /tag/
+    iw = "Iron Wolf" in p["name"]
     out.append({
         "Type": "simple", "SKU": sku, "Name": e["name"], "Published": 1, "Is featured?": 0,
         "Visibility in catalog": "visible", "Short description": p["short"], "Description": e["desc"],
@@ -382,8 +392,8 @@ for sku, nm, qty, eur in rows:
         "Images": p["images"],
         "Meta: _yoast_wpseo_title": e["seo_title"], "Meta: _yoast_wpseo_metadesc": e["meta"], "Meta: _yoast_wpseo_focuskw": e["focus"],
         "Meta: rank_math_title": e["seo_title"], "Meta: rank_math_description": e["meta"], "Meta: rank_math_focus_keyword": e["focus"],
-        "Attribute 1 name": "Marka" if "Iron Wolf" in tags else "", "Attribute 1 value(s)": "Iron Wolf" if "Iron Wolf" in tags else "",
-        "Attribute 1 visible": 1 if "Iron Wolf" in tags else "", "Attribute 1 global": 1 if "Iron Wolf" in tags else "",
+        "Attribute 1 name": "Marka" if iw else "", "Attribute 1 value(s)": "Iron Wolf" if iw else "",
+        "Attribute 1 visible": 1 if iw else "", "Attribute 1 global": 1 if iw else "",
         "Meta: _cena_zakupu_netto_eur": f"{eur:.2f}", "Meta: _cena_zakupu_brutto_pln": f"{zak:.2f}",
     })
 

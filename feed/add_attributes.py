@@ -15,7 +15,7 @@ BRANDS = {"Iron Wolf": "Iron Wolf", "Siweida": "Siweida"}
 NUM = r"(\d+(?:,\d+)?)"
 
 # Metoda połowu dla wędek (filtr w kategorii Wędki podlodowe) - przypisane wg opisów producenta; wartości po przecinku.
-BL, BAL, MOR, BEZ = "Na blaszki", "Na balansery", "Na mormyszkę", "Na żuczki / beznasadki"
+BL, BAL, MOR, BEZ = "Na blaszki", "Na balansówki", "Na mormyszkę", "Na żuczki / beznasadki"
 METODA = {
     "MEZ-2627075-L": [BL, BAL],        # Nanocristal L: blaszki i balansery (potwierdził właściciel)
     "MEZ-BAL-M": [MOR, BEZ],           # bałałajka do mormyszki bez przynęty
@@ -35,7 +35,7 @@ def attrs(row):
     a["Marka"] = next((v for k, v in BRANDS.items() if k in name), "")
     a["Model"] = next((m for m in MODELS if m in name), "")
     sub = cat.split(" > ")[-1]
-    if sub in ("Balansery", "Blachy podlodowe", "Przynęty VIB"):
+    if sub in ("Balansówki", "Blachy podlodowe", "Przynęty VIB"):
         g = re.search(NUM + r" g\b", name)
         mm = re.search(NUM + r" mm\b", name)
         a["Waga"] = f"{g.group(1)} g" if g else ""

@@ -23,10 +23,22 @@ Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w p
 - Kod sklepu: github.com/juliankaluga27-ux/sklep-wedkarski. Repozytorium molly-allegro (konto syna) służy TYLKO do Allegro.
 - Hosting Grand Media (94.152.148.35) porzucony; pokiju.molly.pl przekierowana na VPS Allegro.
 
+## Wdrażanie zmian na serwerze
+- `cd /opt/sklep && git pull && bash server/apply.sh` – uruchamia server/setup/design.php (wp eval-file): kategorie, strony
+  (server/setup/pages/*.html z polami {{...}}), menu, nagłówek/stopka Flatsome (theme_mods), widżety, banery (Unsplash), porządki.
+  Dane firmy i e-mail: tablica $C na górze design.php. Idempotentne.
+- server/mu-plugins/pbfish.php – poprawki PHP/CSS (montowane do wp-content/mu-plugins): bez zakładek Informacje dodatkowe/Opinie,
+  bez znaczników (/tag/ → sklep), miniatury bez ucinania.
+- Firma (z molly.pl): Online Trade Services Kamil Kaluga, Rybical 139, 11-520 Ryn, NIP 8451866705, REGON 280544036;
+  zwroty: ul. K. Wallenroda 10 lok. 01/24, 11-520 Ryn; tel. +48 516 622 766. E-mail tymczasowo hello@molly.pl (TODO: adres @pbfish.pl).
+- Decyzje 2026-11-30: „balansówki” zamiast „balansery” wszędzie; bez znaczników (tagów); bez opinii i zakładki Informacje dodatkowe;
+  kategorie w menu pod nagłówkiem; tryb „Już wkrótce” WooCommerce włączony do startu (podgląd: link woo-share).
+
 ## Feed produktowy
 - CSV (z cenami zakupu) NIE jest w repozytorium (.gitignore), dopóki repo jest publiczne.
 - feed/build_feed.py + feed/seo.py → CSV do importera WooCommerce (41 produktów, faktura Straideris STR 20262163).
-  Uruchomienie: `python3 feed/build_feed.py faktura.xlsx wynik.csv` (wymaga openpyxl i pliku faktury).
+  Uruchomienie: `python3 feed/build_feed.py faktura.xlsx wynik.csv` (openpyxl) albo z poprzedniego CSV: `python3 feed/build_feed.py stary.csv wynik.csv`,
+  potem `python3 feed/add_attributes.py wynik.csv feed/pbfish_import_produktow.csv`.
 - Ceny: EUR × 4,5 × 1,23 = zakup brutto PLN; sprzedaż = × 2, zaokrąglone do x4,90 / x9,90.
 - Zdjęcia jako linki do straideris.lt – do zrobienia: dodatkowe zdjęcia z azukle.lt.
 - feed/add_attributes.py: dopisuje atrybuty globalne pod filtry (Marka, Model, Waga, Długość, Kolor, Metoda → pa_marka, pa_model, pa_metoda,

@@ -9,16 +9,16 @@ def _faq(items):
     return h
 
 FAQ = {
-    "Balansery": [
-        ("Jaki rozmiar balansera wybrać?",
-         "Lżejsze balansery (4–7 g) sprawdzają się na płytszej wodzie do ok. 4–5 m i przy aktywnym okoniu. "
+    "Balansówki": [
+        ("Jaki rozmiar balansówki wybrać?",
+         "Lżejsze balansówki (4–7 g) sprawdzają się na płytszej wodzie do ok. 4–5 m i przy aktywnym okoniu. "
          "Cięższe (11–12 g) szybciej docierają na głębokie spady, lepiej trzymają pion przy uciągu i chętniej biorą je sandacz oraz szczupak."),
-        ("Na jaką wędkę i żyłkę łowić balanserem?",
+        ("Na jaką wędkę i żyłkę łowić balansówką?",
          "Najlepiej na sztywniejszą wędkę podlodową 50–75 cm o szybkiej akcji, z żyłką 0,14–0,20 mm albo cienką plecionką z przyponem z fluorocarbonu. "
          "Tam, gdzie żeruje szczupak, warto dodać przypon wolframowy."),
-        ("Jak prowadzić balanser spod lodu?",
+        ("Jak prowadzić balansówkę spod lodu?",
          "Podbij przynętę szczytówką o 20–40 cm, opuść ją na napiętej żyłce i odczekaj kilka sekund w bezruchu. "
-         "Balanser zatoczy łuk i wróci pod przerębel – najwięcej brań jest w pauzie po opadzie."),
+         "Balansówka zatoczy łuk i wróci pod przerębel – najwięcej brań jest w pauzie po opadzie."),
     ],
     "Blachy podlodowe": [
         ("Jak łowić na blachę podlodową?",
@@ -56,18 +56,18 @@ FAQ = {
     ],
     "Pudełka wędkarskie": [
         ("Co zmieszczę w pudełku?",
-         "Blachy, balansery, VIB-y, małe woblery, mormyszki, haczyki, krętliki i agrafki – przegródki pozwalają trzymać przynęty osobno."),
+         "Blachy, balansówki, VIB-y, małe woblery, mormyszki, haczyki, krętliki i agrafki – przegródki pozwalają trzymać przynęty osobno."),
     ],
 }
 
 SUFFIX = {
-    "Balansery": " – na okonia, sandacza i szczupaka",
+    "Balansówki": " – na okonia, sandacza i szczupaka",
     "Blachy podlodowe": " – błystka pionowa na okonia i sandacza",
     "Przynęty VIB": " – na sandacza i okonia",
 }
 
 TAGS = {
-    "Balansery": "Iron Wolf, balanser, balanser podlodowy, przynęty podlodowe, wędkarstwo podlodowe, okoń, sandacz, szczupak",
+    "Balansówki": "Iron Wolf, balansówka, balansówka podlodowa, przynęty podlodowe, wędkarstwo podlodowe, okoń, sandacz, szczupak",
     "Blachy podlodowe": "Iron Wolf, blacha podlodowa, błystka pionowa, przynęty podlodowe, wędkarstwo podlodowe, okoń, sandacz",
     "Przynęty VIB": "Iron Wolf, VIB, cykada, przynęty podlodowe, wędkarstwo podlodowe, sandacz, okoń",
     "Wędki podlodowe": "wędka podlodowa, wędkarstwo podlodowe, sprzęt podlodowy",
@@ -76,7 +76,7 @@ TAGS = {
 }
 
 FOCUS = {
-    "Balansery": "balanser podlodowy",
+    "Balansówki": "balansówka podlodowa",
     "Blachy podlodowe": "blacha podlodowa",
     "Przynęty VIB": "VIB podlodowy",
     "Wędki podlodowe": "wędka podlodowa",
@@ -85,7 +85,7 @@ FOCUS = {
 }
 
 INTRO_KW = {
-    "Balansery": "Szukasz skutecznego balansera na zimowe drapieżniki? ",
+    "Balansówki": "Szukasz skutecznej balansówki na zimowe drapieżniki? ",
     "Blachy podlodowe": "Sprawdzona przynęta na okonia i sandacza spod lodu – obowiązkowy punkt w pudełku każdego podlodowca. ",
     "Przynęty VIB": "VIB (cykada) to jedna z najskuteczniejszych przynęt na sandacza i dużego okonia spod lodu. ",
 }
