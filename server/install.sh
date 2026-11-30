@@ -29,7 +29,10 @@ if ! $WP core is-installed 2>/dev/null; then
   umask 077; echo "admin / $ADMIN_PASS" > ~/sklep_admin_haslo.txt
   echo "Hasło administratora zapisane w ~/sklep_admin_haslo.txt (zmień je po pierwszym logowaniu)."
 fi
+$WP core update                          # obraz Dockera może mieć starszego WordPressa
+$WP core update-db
 $WP language core install pl_PL --activate
+$WP language core update || true
 $WP plugin install woocommerce --activate
 $WP language plugin install woocommerce pl_PL || true
 $WP option update blog_public 0          # noindex na czas prac

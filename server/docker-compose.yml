@@ -19,7 +19,7 @@ services:
       retries: 20
 
   wp:
-    image: wordpress:6-php8.3-apache
+    image: wordpress:php8.3-apache
     container_name: sklep-wp
     restart: unless-stopped
     depends_on:
@@ -51,6 +51,7 @@ services:
       WORDPRESS_DB_NAME: sklep
       WORDPRESS_DB_USER: sklep
       WORDPRESS_DB_PASSWORD: ${DB_PASSWORD}
+      WP_CLI_CACHE_DIR: /tmp/wp-cli-cache
     volumes:
       - wpdata:/var/www/html
       - ../feed:/feed:ro
