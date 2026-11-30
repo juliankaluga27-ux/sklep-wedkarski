@@ -34,7 +34,7 @@ Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w p
 - server/mu-plugins/pbfish.php – poprawki PHP/CSS (montowane do wp-content/mu-plugins): bez zakładek Informacje dodatkowe/Opinie,
   bez znaczników (/tag/ → sklep), miniatury bez ucinania.
 - Firma (z molly.pl): Online Trade Services Kamil Kaluga, Rybical 139, 11-520 Ryn, NIP 8451866705, REGON 280544036;
-  zwroty: ul. K. Wallenroda 10 lok. 01/24, 11-520 Ryn; tel. +48 516 622 766. E-mail tymczasowo hello@molly.pl (TODO: adres @pbfish.pl).
+  zwroty: ul. K. Wallenroda 10 lok. 01/24, 11-520 Ryn; tel. +48 516 622 766. E-mail tymczasowo kamilkaluga@gmail.com (decyzja właściciela; TODO: sklep@pbfish.pl).
 - Decyzje 2026-11-30: „balansówki” zamiast „balansery” wszędzie; bez znaczników (tagów); bez opinii i zakładki Informacje dodatkowe;
   kategorie w menu pod nagłówkiem; tryb „Już wkrótce” WooCommerce włączony do startu (podgląd: link woo-share).
 
