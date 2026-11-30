@@ -63,6 +63,7 @@ echo "== Odświeżenie linków i liczników"
 $WP rewrite flush
 $WP wc tool run regenerate_product_lookup_tables --user=admin >/dev/null 2>&1 || true
 $WP transient delete --all >/dev/null
+$WP option update woocommerce_private_link yes >/dev/null   # link podglądu działa dla niezalogowanych
 echo "Tryb 'Już wkrótce' (sklep widoczny tylko dla zalogowanych): $($WP option get woocommerce_coming_soon 2>/dev/null || echo brak)"
 echo "Link podglądu dla niezalogowanych: https://pbfish.pl/?woo-share=$($WP option get woocommerce_share_key 2>/dev/null || echo BRAK)"
 echo "GOTOWE: https://pbfish.pl"
