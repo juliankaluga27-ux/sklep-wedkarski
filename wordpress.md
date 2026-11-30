@@ -31,6 +31,6 @@ Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w p
 
 ## Do zrobienia
 1. Domena pbfish.pl – DNS ustawiony, Caddy skonfigurowany (2026-11-30).
-2. Adres WP zmieniony na https://pbfish.pl (DOMAIN w /opt/sklep/server/.env + wp search-replace).
+2. Sklep działa pod https://pbfish.pl (2026-11-30): HTTPS, przekierowania www/pokiju, noindex włączony na czas prac.
 3. WordPress + WooCommerce zainstalowane na serwerze 2026-11-30 (install.sh).
 4. Szablon (Flatsome lub Woodmart), import CSV, płatności, wysyłka, regulamin, RODO.
