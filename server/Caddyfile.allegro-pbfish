@@ -1,4 +1,4 @@
-# Gotowy Caddyfile repozytorium molly-allegro po przejściu na pbfish.pl (NIE wdrożony - czeka na rekord A dla pbfish.pl).
+# Kopia Caddyfile repozytorium molly-allegro (wdrożony 2026-11-30, commit 7d12977).
 allegro.molly.pl {
 	encode gzip
 	reverse_proxy app:8000

@@ -3,8 +3,11 @@
 Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w plikach .env na serwerze.
 
 ## Domena
-- Na start: pokiju.molly.pl (A → 217.154.223.138, działa od 2026-11-30).
-- Docelowo: pbfish.pl (kupiona 2026-11-30, czeka na rejestrację); po przejściu zmienić Caddyfile i adres WP (wp search-replace).
+- pbfish.pl – domena sklepu (DNS w home.pl: A @ i www → 217.154.223.138). W panelu home.pl pole Host zostawiamy PUSTE dla domeny głównej
+  (wpisanie 'pbfish.pl' tworzy pbfish.pl.pbfish.pl).
+- www.pbfish.pl i pokiju.molly.pl przekierowują (301) na https://pbfish.pl (Caddyfile Allegro, 2026-11-30).
+- Po zmianie samego Caddyfile trzeba zrestartować Caddy: `cd /opt/allegro/app && docker compose restart caddy`
+  (update.sh podmienia plik, a kontener widzi stary plik do restartu).
 
 ## Szablon
 - Kandydat: Flatsome (ThemeForest). Alternatywy: Woodmart, Kadence, Blocksy.
@@ -27,7 +30,7 @@ Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w p
 - Uwagi do danych: patrz PODSUMOWANIE_z_chatu.md (BL-RC07SGR, VIB-042C, MEZ-S2SPOT28, SWD-2627551 45/55 cm).
 
 ## Do zrobienia
-1. Domena pbfish.pl kupiona (rejestracja w toku) – rekordy A (@ i www) → 217.154.223.138.
-2. Blok pokiju.molly.pl w Caddyfile Allegro (2026-11-30). Przy przejściu na pbfish.pl: zmienić blok w molly-allegro.
+1. Domena pbfish.pl – DNS ustawiony, Caddy skonfigurowany (2026-11-30).
+2. Adres WP zmieniony na https://pbfish.pl (DOMAIN w /opt/sklep/server/.env + wp search-replace).
 3. WordPress + WooCommerce zainstalowane na serwerze 2026-11-30 (install.sh).
-4. Szablon (szukany: Woodmart / Kadence / Blocksy), import CSV, płatności, wysyłka, regulamin, RODO.
+4. Szablon (Flatsome lub Woodmart), import CSV, płatności, wysyłka, regulamin, RODO.
