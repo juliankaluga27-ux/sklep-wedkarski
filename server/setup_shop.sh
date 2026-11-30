@@ -45,7 +45,7 @@ echo "== Filtry w panelu bocznym sklepu"
 SIDEBAR=$($WP sidebar list --fields=id --format=csv | grep -x "shop-sidebar" || true)
 [ -n "$SIDEBAR" ] || { echo "Brak panelu shop-sidebar (czy Flatsome jest aktywny?)"; exit 1; }
 $WP widget reset shop-sidebar
-$WP widget add woocommerce_product_categories shop-sidebar --title="Kategorie" --count=1 --hierarchical=1
+$WP widget add woocommerce_product_categories shop-sidebar --title="Kategorie" --count=1 --hierarchical=1 --hide_empty=1
 $WP widget add woocommerce_price_filter shop-sidebar --title="Cena"
 for A in metoda model waga dlugosc kolor marka; do
   if $WP wc product_attribute list --user=admin --format=csv --fields=slug 2>/dev/null | grep -qx "pa_$A"; then
@@ -54,6 +54,15 @@ for A in metoda model waga dlugosc kolor marka; do
   else
     echo "UWAGA: brak atrybutu pa_$A - najpierw zaimportuj produkty"
   fi
+done
+
+echo "== Stopka bez widżetów bloga"
+for SB in sidebar-footer-1 sidebar-footer-2; do $WP widget reset "$SB" 2>/dev/null || true; done
+
+echo "== Usunięcie pustych wartości atrybutów (np. po błędnym imporcie)"
+for TX in $($WP wc product_attribute list --user=admin --format=csv --fields=slug 2>/dev/null | grep '^pa_'); do
+  IDS=$($WP term list "$TX" --hide_empty=0 --field=term_id --count=0 2>/dev/null | tr '\n' ' ')
+  [ -n "${IDS// /}" ] && $WP term delete "$TX" $IDS >/dev/null && echo "usunięto puste wartości z $TX: $IDS"
 done
 
 echo "== Polskie adresy produktów i kategorii"

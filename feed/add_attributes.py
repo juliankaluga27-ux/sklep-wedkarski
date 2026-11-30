@@ -68,6 +68,8 @@ for r in rows:
     o = {h: r[h] for h in base}
     for i, key in enumerate(ORDER, 1):
         v = a.get(key, "")
+        # przecinek dziesiętny trzeba poprzedzić "\\", bo importer WooCommerce dzieli wartości po przecinku ("49\\,2 mm")
+        v = re.sub(r"(\d),(\d)", r"\1\\,\2", v)
         o[f"Attribute {i} name"] = key if v else ""
         o[f"Attribute {i} value(s)"] = v
         o[f"Attribute {i} visible"] = 1 if v else ""
