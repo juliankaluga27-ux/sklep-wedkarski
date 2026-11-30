@@ -26,7 +26,7 @@ services:
       db:
         condition: service_healthy
     environment:
-      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_HOST: sklep-db
       WORDPRESS_DB_NAME: sklep
       WORDPRESS_DB_USER: sklep
       WORDPRESS_DB_PASSWORD: ${DB_PASSWORD}
@@ -47,7 +47,7 @@ services:
     user: "33:33"
     depends_on: [db]
     environment:
-      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_HOST: sklep-db
       WORDPRESS_DB_NAME: sklep
       WORDPRESS_DB_USER: sklep
       WORDPRESS_DB_PASSWORD: ${DB_PASSWORD}
