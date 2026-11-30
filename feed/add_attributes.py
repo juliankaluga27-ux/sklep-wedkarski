@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Dopisuje do CSV WooCommerce atrybuty globalne pod filtry sklepu: Marka, Model, Waga, Długość, Kolor.
+"""Dopisuje do CSV WooCommerce atrybuty globalne pod filtry sklepu: Marka, Model, Waga, Długość, Kolor, Metoda (wędki).
 
 Użycie: python3 feed/add_attributes.py wejscie.csv wyjscie.csv
 Atrybuty są globalne (pa_marka, pa_model, pa_waga, pa_dlugosc, pa_kolor) - importer WooCommerce sam je utworzy.
@@ -13,6 +13,20 @@ MODELS = ["Deep Luster", "Ice Loke", "Rock", "Rumba", "Salsa", "Swing", "Tango",
           "Ice Doctor Light", "Nanocristal", "Bałałajka"]
 BRANDS = {"Iron Wolf": "Iron Wolf", "Siweida": "Siweida"}
 NUM = r"(\d+(?:,\d+)?)"
+
+# Metoda połowu dla wędek (filtr w kategorii Wędki podlodowe) - przypisane wg opisów producenta; wartości po przecinku.
+BL, BAL, MOR, BEZ = "Na blaszki", "Na balansery", "Na mormyszkę", "Na żuczki / beznasadki"
+METODA = {
+    "MEZ-2627075-L": [MOR],            # Nanocristal L: lekka, spłaszczona szczytówka jako kiwok
+    "MEZ-BAL-M": [MOR, BEZ],           # bałałajka do mormyszki bez przynęty
+    "MEZ-IWC2460ML": [BL, BAL],        # Ice Compact ML: blachy, balansery
+    "MEZ-IWM3075UL": [MOR],            # Muikko UL: sielawa, sieja - drobne przynęty
+    "MEZ-MUL75H": [BL, BAL],           # Multi Ice Hard: uniwersalna, twarda
+    "MEZ-S2SPOT28": [MOR],             # S2-Spot: sieja/sielawa, test do 3 g
+    "MEZ-SSPOT24C-MF": [BL, BAL],      # S-Spot-C: blachy i balansery 2-5 cm, VIB
+    "MEZ-SSPOT24MF": [BL, BAL],        # S-Spot: małe blachy, balansery
+    "SWD-2627551": [MOR, BEZ],         # Ice Doctor Light: przynęty od 0,7 g, czuła szczytówka
+}
 
 
 def attrs(row):
@@ -34,6 +48,7 @@ def attrs(row):
         a["Długość"] = f"{cm.group(1)} cm" if cm else ""
         g = re.search(NUM + r" g\b", name)
         a["Waga"] = f"{g.group(1)} g" if g else ""
+        a["Metoda"] = ", ".join(METODA.get(sku, []))
     elif sub == "Kołowrotki podlodowe":
         g = re.search(NUM + r" g\b", name)
         a["Waga"] = f"{g.group(1)} g" if g else ""
@@ -41,7 +56,7 @@ def attrs(row):
 
 
 rows = list(csv.DictReader(open(IN, encoding="utf-8-sig")))
-ORDER = ["Marka", "Model", "Waga", "Długość", "Kolor"]
+ORDER = ["Marka", "Model", "Waga", "Długość", "Kolor", "Metoda"]
 base = [h for h in rows[0].keys() if not h.startswith("Attribute ")]
 attr_cols = []
 for i in range(1, len(ORDER) + 1):
@@ -65,5 +80,5 @@ with open(OUT, "w", newline="", encoding="utf-8-sig") as f:
     w.writerows(out)
 
 for r, o in zip(rows, out):
-    vals = [f'{o[f"Attribute {i} name"]}={o[f"Attribute {i} value(s)"]}' for i in range(1, 6) if o[f"Attribute {i} name"]]
+    vals = [f'{o[f"Attribute {i} name"]}={o[f"Attribute {i} value(s)"]}' for i in range(1, len(ORDER) + 1) if o[f"Attribute {i} name"]]
     print(f'{r["SKU"]:16} ' + " | ".join(vals))

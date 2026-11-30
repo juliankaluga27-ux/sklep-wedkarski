@@ -43,9 +43,9 @@ SIDEBAR=$($WP sidebar list --fields=id --format=csv | grep -x "shop-sidebar" || 
 $WP widget reset shop-sidebar
 $WP widget add woocommerce_product_categories shop-sidebar --title="Kategorie" --count=1 --hierarchical=1
 $WP widget add woocommerce_price_filter shop-sidebar --title="Cena"
-for A in model waga dlugosc kolor marka; do
+for A in metoda model waga dlugosc kolor marka; do
   if $WP wc product_attribute list --user=admin --format=csv --fields=slug 2>/dev/null | grep -qx "pa_$A"; then
-    case $A in model) T="Model";; waga) T="Waga";; dlugosc) T="Długość";; kolor) T="Kolor";; marka) T="Marka";; esac
+    case $A in metoda) T="Na co łowisz";; model) T="Model";; waga) T="Waga";; dlugosc) T="Długość";; kolor) T="Kolor";; marka) T="Marka";; esac
     $WP widget add woocommerce_layered_nav shop-sidebar --title="$T" --attribute="$A" --display_type=list --query_type=or
   else
     echo "UWAGA: brak atrybutu pa_$A - najpierw zaimportuj produkty"
