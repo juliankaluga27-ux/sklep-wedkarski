@@ -17,7 +17,9 @@ if [ ! -f .env ]; then
     "$DOMAIN" "$(openssl rand -hex 24)" "$(openssl rand -hex 24)" "$NET" > .env
 fi
 docker compose up -d
-echo "Czekam na WordPressa..."; sleep 20
+echo "Czekam na WordPressa..."
+for i in $(seq 1 30); do docker compose exec -T wp test -f /var/www/html/wp-config.php && break; sleep 3; done
+docker compose exec -T wp test -f /var/www/html/wp-config.php || { echo "WordPress nie wystartował: docker compose logs wp"; exit 1; }
 
 WP="docker compose run --rm cli wp"
 if ! $WP core is-installed 2>/dev/null; then
