@@ -9,6 +9,10 @@ echo "== Nazwa sklepu"
 $WP option update blogname "PB Fish"
 $WP option update blogdescription "Sklep wędkarski – sprzęt i przynęty podlodowe"
 
+echo "== Pominięcie kreatora WooCommerce"
+$WP option update woocommerce_onboarding_profile '{"skipped":true}' --format=json
+$WP option update woocommerce_task_list_hidden yes
+
 echo "== Ceny brutto z VAT 23%"
 $WP option update woocommerce_calc_taxes yes
 $WP option update woocommerce_prices_include_tax yes

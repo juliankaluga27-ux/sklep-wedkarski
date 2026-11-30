@@ -17,7 +17,7 @@ NUM = r"(\d+(?:,\d+)?)"
 # Metoda połowu dla wędek (filtr w kategorii Wędki podlodowe) - przypisane wg opisów producenta; wartości po przecinku.
 BL, BAL, MOR, BEZ = "Na blaszki", "Na balansery", "Na mormyszkę", "Na żuczki / beznasadki"
 METODA = {
-    "MEZ-2627075-L": [MOR],            # Nanocristal L: lekka, spłaszczona szczytówka jako kiwok
+    "MEZ-2627075-L": [BL, BAL],        # Nanocristal L: blaszki i balansery (potwierdził właściciel)
     "MEZ-BAL-M": [MOR, BEZ],           # bałałajka do mormyszki bez przynęty
     "MEZ-IWC2460ML": [BL, BAL],        # Ice Compact ML: blachy, balansery
     "MEZ-IWM3075UL": [MOR],            # Muikko UL: sielawa, sieja - drobne przynęty
