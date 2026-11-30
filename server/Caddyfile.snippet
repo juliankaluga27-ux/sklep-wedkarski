@@ -1,7 +1,6 @@
-# Dopisać do Caddyfile projektu Allegro (po kupnie domeny i ustawieniu rekordów A na 217.154.223.138).
-pbfish.pl, www.pbfish.pl {
+# Blok dopisywany do Caddyfile projektu Allegro (repozytorium molly-allegro).
+# Teraz: pokiju.molly.pl (tymczasowo). Docelowo: pbfish.pl + www – wtedy zmienić nazwę i WP_HOME.
+pokiju.molly.pl {
 	encode gzip
-	@www host www.pbfish.pl
-	redir @www https://pbfish.pl{uri} permanent
 	reverse_proxy sklep-wp:80
 }

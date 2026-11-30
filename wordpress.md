@@ -3,7 +3,8 @@
 Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w plikach .env na serwerze.
 
 ## Domena
-- pbfish.pl (kupiona 2026-11-30 w panelu dostawcy VPS).
+- Na start: pokiju.molly.pl (A → 217.154.223.138, działa od 2026-11-30).
+- Docelowo: pbfish.pl (kupiona 2026-11-30, czeka na rejestrację); po przejściu zmienić Caddyfile i adres WP (wp search-replace).
 
 ## Szablon
 - Kandydat: Flatsome (ThemeForest). Alternatywy: Woodmart, Kadence, Blocksy.
@@ -14,7 +15,7 @@ Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w p
 - Sklep = osobny projekt Dockera w /opt/sklep (server/docker-compose.yml): MariaDB 11 + WordPress (PHP 8.3).
   Kontener `sklep-wp` dołączony do sieci Caddy; domenę dopisuje się do Caddyfile Allegro (server/Caddyfile.snippet).
 - Kod sklepu: github.com/juliankaluga27-ux/sklep-wedkarski. Repozytorium molly-allegro (konto syna) służy TYLKO do Allegro.
-- Stary plan (hosting Grand Media 94.152.148.35, pokiju.molly.pl) – porzucony na rzecz VPS Allegro.
+- Hosting Grand Media (94.152.148.35) porzucony; pokiju.molly.pl przekierowana na VPS Allegro.
 
 ## Feed produktowy
 - CSV (z cenami zakupu) NIE jest w repozytorium (.gitignore), dopóki repo jest publiczne.
