@@ -5,11 +5,9 @@ set -eu
 DOMAIN="${1:?Podaj domenę, np. sklep.pl}"; EMAIL="${2:?Podaj e-mail administratora}"
 cd "$(dirname "$0")"
 
-# sieć Dockera, w której działa Caddy z projektu Allegro
-CADDY=$(docker ps --format '{{.Names}}' | grep -i caddy | head -1)
-[ -n "$CADDY" ] || { echo "Nie znaleziono kontenera Caddy"; exit 1; }
-NET=$(docker inspect "$CADDY" -f '{{range $k,$v := .NetworkSettings.Networks}}{{$k}} {{end}}' | awk '{print $1}')
-echo "Caddy: $CADDY, sieć: $NET"
+# osobna sieć Caddy <-> sklep, tworzona przez docker-compose projektu Allegro (sieć "sklep_proxy")
+NET=sklep_proxy
+docker network inspect "$NET" >/dev/null 2>&1 || { echo "Brak sieci $NET - najpierw wdrożyć zmianę Caddy w projekcie Allegro"; exit 1; }
 
 if [ ! -f .env ]; then
   umask 077
