@@ -1,0 +1,3 @@
+# CSV z cenami zakupu – nie trzymamy w publicznym repozytorium
+feed/*.csv
+.env
