@@ -56,8 +56,13 @@ for A in metoda model waga dlugosc kolor marka; do
   fi
 done
 
+echo "== Polskie adresy produktów i kategorii"
+$WP option update woocommerce_permalinks '{"product_base":"/produkt","category_base":"kategoria","tag_base":"tag","attribute_base":"","use_verbose_page_rules":false}' --format=json
+
 echo "== Odświeżenie linków i liczników"
 $WP rewrite flush
 $WP wc tool run regenerate_product_lookup_tables --user=admin >/dev/null 2>&1 || true
 $WP transient delete --all >/dev/null
+echo "Tryb 'Już wkrótce' (sklep widoczny tylko dla zalogowanych): $($WP option get woocommerce_coming_soon 2>/dev/null || echo brak)"
+echo "Link podglądu dla niezalogowanych: https://pbfish.pl/?woo-share=$($WP option get woocommerce_share_key 2>/dev/null || echo BRAK)"
 echo "GOTOWE: https://pbfish.pl"
