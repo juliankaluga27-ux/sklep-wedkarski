@@ -5,9 +5,13 @@ Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w p
 ## Domena
 - pbfish.pl – domena sklepu (DNS w home.pl: A @ i www → 217.154.223.138). W panelu home.pl pole Host zostawiamy PUSTE dla domeny głównej
   (wpisanie 'pbfish.pl' tworzy pbfish.pl.pbfish.pl).
-- www.pbfish.pl i pokiju.molly.pl przekierowują (301) na https://pbfish.pl (Caddyfile Allegro, 2026-11-30).
-- Po zmianie samego Caddyfile trzeba zrestartować Caddy: `cd /opt/allegro/app && docker compose restart caddy`
-  (update.sh podmienia plik, a kontener widzi stary plik do restartu).
+- www.pbfish.pl i pokiju.molly.pl przekierowują (301) na https://pbfish.pl.
+- Adresy sklepu w Caddy: plik caddy/sklep.caddy W TYM repozytorium (/opt/sklep/caddy/*.caddy, tylko rozszerzenie .caddy).
+  Caddyfile Allegro dołącza je (montowane w kontenerze Caddy jako /etc/caddy/sites). NIE zmieniamy Caddyfile ani docker-compose.yml
+  w molly-allegro (ani w /opt/allegro/app) – to należy do rozmowy o narzędziu Allegro (ustalenie 2026-11-30).
+- Po zmianie pliku .caddy: `cd /opt/sklep && git pull` i przeładowanie (zły plik jest odrzucany, Caddy działa dalej na starym):
+  `docker exec $(docker ps -q --filter label=com.docker.compose.service=caddy) caddy reload --config /etc/caddy/Caddyfile`
+- Sieć sklep_proxy bez zmian (sklep-wp w niej).
 
 ## Szablon
 - Flatsome 3.20.13 (druga licencja, kupiona 2026-11-30; pierwsza jest na zielonelawki.pl) + motyw potomny flatsome-child (aktywny).
@@ -19,7 +23,7 @@ Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w p
   Tam działa Docker: Postgres + aplikacja Allegro + Caddy (porty 80/443, certyfikaty HTTPS).
 - Sklep = osobny projekt Dockera w /opt/sklep (server/docker-compose.yml): MariaDB 11 + WordPress (PHP 8.3).
   Kontener `sklep-wp` jest tylko w sieci `sklep_proxy` (Caddy + sklep; tworzy ją docker-compose Allegro) – nie widzi aplikacji ani bazy Allegro.
-  Blok domeny jest w Caddyfile repozytorium molly-allegro (zgoda właściciela 2026-11-30, tylko Caddy/sieć, bez zmian w aplikacji).
+  Adresy sklepu: caddy/sklep.caddy (patrz sekcja Domena).
 - Kod sklepu: github.com/juliankaluga27-ux/sklep-wedkarski. Repozytorium molly-allegro (konto syna) służy TYLKO do Allegro.
 - Hosting Grand Media (94.152.148.35) porzucony; pokiju.molly.pl przekierowana na VPS Allegro.
 

@@ -1,0 +1,8 @@
+pbfish.pl {
+	encode gzip
+	reverse_proxy sklep-wp:80
+}
+
+www.pbfish.pl, pokiju.molly.pl {
+	redir https://pbfish.pl{uri} permanent
+}
