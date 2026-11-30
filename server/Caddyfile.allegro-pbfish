@@ -1,0 +1,15 @@
+# Gotowy Caddyfile repozytorium molly-allegro po przejściu na pbfish.pl (NIE wdrożony - czeka na rekord A dla pbfish.pl).
+allegro.molly.pl {
+	encode gzip
+	reverse_proxy app:8000
+}
+
+# Sklep WordPress (repozytorium sklep-wedkarski, /opt/sklep)
+pbfish.pl {
+	encode gzip
+	reverse_proxy sklep-wp:80
+}
+
+www.pbfish.pl, pokiju.molly.pl {
+	redir https://pbfish.pl{uri} permanent
+}
