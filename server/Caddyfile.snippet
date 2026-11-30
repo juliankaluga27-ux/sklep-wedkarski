@@ -1,0 +1,7 @@
+# Dopisać do Caddyfile projektu Allegro (po kupnie domeny i ustawieniu rekordów A na 217.154.223.138).
+sklep.example.pl, www.sklep.example.pl {
+	encode gzip
+	@www host www.sklep.example.pl
+	redir @www https://sklep.example.pl{uri} permanent
+	reverse_proxy sklep-wp:80
+}

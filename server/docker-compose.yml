@@ -1,0 +1,65 @@
+# Sklep wędkarski (WordPress + WooCommerce) na VPS projektu Allegro.
+# Działa obok aplikacji Allegro; ruch HTTPS obsługuje istniejący Caddy z projektu Allegro
+# (kontener sklep-wp jest dołączony do jego sieci Dockera).
+services:
+  db:
+    image: mariadb:11
+    container_name: sklep-db
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: sklep
+      MARIADB_USER: sklep
+      MARIADB_PASSWORD: ${DB_PASSWORD}
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+    volumes:
+      - dbdata:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      retries: 20
+
+  wp:
+    image: wordpress:6-php8.3-apache
+    container_name: sklep-wp
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_NAME: sklep
+      WORDPRESS_DB_USER: sklep
+      WORDPRESS_DB_PASSWORD: ${DB_PASSWORD}
+      WORDPRESS_CONFIG_EXTRA: |
+        define('WP_HOME', 'https://${DOMAIN}');
+        define('WP_SITEURL', 'https://${DOMAIN}');
+        if (isset($$_SERVER['HTTP_X_FORWARDED_PROTO']) && $$_SERVER['HTTP_X_FORWARDED_PROTO'] === 'https') { $$_SERVER['HTTPS'] = 'on'; }
+        define('WP_MEMORY_LIMIT', '256M');
+        define('DISALLOW_FILE_EDIT', true);
+    volumes:
+      - wpdata:/var/www/html
+      - ./php-uploads.ini:/usr/local/etc/php/conf.d/uploads.ini:ro
+    networks: [default, proxy]
+
+  cli:
+    image: wordpress:cli-php8.3
+    profiles: [tools]
+    user: "33:33"
+    depends_on: [db]
+    environment:
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_NAME: sklep
+      WORDPRESS_DB_USER: sklep
+      WORDPRESS_DB_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - wpdata:/var/www/html
+      - ../feed:/feed:ro
+
+volumes:
+  dbdata:
+  wpdata:
+
+networks:
+  proxy:
+    external: true
+    name: ${PROXY_NETWORK}
