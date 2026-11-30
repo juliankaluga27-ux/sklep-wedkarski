@@ -53,4 +53,13 @@ Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w p
 1. Domena pbfish.pl – DNS ustawiony, Caddy skonfigurowany (2026-11-30).
 2. Sklep działa pod https://pbfish.pl (2026-11-30): HTTPS, przekierowania www/pokiju, noindex włączony na czas prac.
 3. WordPress + WooCommerce zainstalowane na serwerze 2026-11-30 (install.sh).
-4. Flatsome wgrany (2026-11-30). Dalej: import CSV, setup_shop.sh, strona główna, płatności, wysyłka, regulamin, RODO, kopie zapasowe.
+4. Zrobione 2026-11-30: Flatsome, import 41 produktów (atrybuty/filtry), apply.sh (strona główna z banerami, menu kategorii,
+   stopka z danymi firmy, regulamin/polityka/zwroty/dostawa/kontakt, balansówki, bez znaczników/opinii, miniatury bez ucinania).
+5. Następne kroki:
+   - Remote Control na serwerze: Claude Code zainstalowany (~/.local/bin/claude, PATH!), sesja tmux "claude" w /opt/sklep.
+     Nie udało się `claude auth login` (właściciel wkleił kod CLI w pole weryfikacji e-maila na stronie logowania). Ponowić:
+     ssh → tmux attach -t claude → export PATH="$HOME/.local/bin:$PATH" → claude auth login → claude remote-control → Ctrl+B D.
+   - E-mail: skrzynka sklep@pbfish.pl (home.pl, płatna) albo Gmail SMTP; sklep NIE wysyła jeszcze maili (brak SMTP) → FluentSMTP.
+   - Przegląd UX od góry do dołu: kafelki kategorii (słabo czytelne napisy), ikony płatności w stopce (przykładowe), logo,
+     wtyczka SEO (Rank Math – meta są w CSV), płatności (Przelewy24/PayU/BLIK), wysyłka (InPost), baner cookies (gdy analityka),
+     GPSR na kartach produktów, kopie zapasowe sklepu (baza + wp-content), wyłączenie trybu „Już wkrótce” i noindex przy starcie.
