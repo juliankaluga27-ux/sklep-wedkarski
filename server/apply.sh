@@ -11,6 +11,9 @@ docker compose up -d
 echo "== Wygląd, strony, menu, stopka"
 $WP eval-file /setup/design.php
 
+echo "== Warianty wagi (łączenie przynęt)"
+$WP eval-file /setup/warianty.php
+
 echo "== Wysyłka i płatności"
 $WP eval-file /setup/shipping.php
 

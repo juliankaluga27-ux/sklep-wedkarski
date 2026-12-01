@@ -122,6 +122,16 @@ add_action( 'wp_head', function () {
 			.woocommerce-ordering, .woocommerce-ordering select { width:100%; margin:0; }
 		}
 		@media (max-width:549px){ .products .product-small .name { font-size:14px; } .products .product-small .price { font-size:16px; } .pb-chips { flex-wrap:nowrap; overflow-x:auto; padding-bottom:4px; } .pb-chips a { white-space:nowrap; } }
+		/* Warianty: przyciski wagi, bez powtórzonej ceny pod przyciskami */
+		.pb-od { font-size:.75em; font-weight:400; color:#6b7c85; }
+		.product-info .variations { margin-bottom:10px; }
+		.product-info .variations th.label { font-size:14px; font-weight:600; color:#13303d; padding-bottom:6px; }
+		.product-info .woocommerce-variation-price { display:none; }
+		.product-info .reset_variations { font-size:13px; }
+		.product-info .ux-swatch--label { min-width:56px; height:40px; border-radius:6px; font-size:15px; font-weight:600; }
+		.product-info .ux-swatch.selected { box-shadow:0 0 0 2px #0b4f6c; }
+		.product-info form.variations_form.cart { display:block; }
+		.product-info form.variations_form .woocommerce-variation-add-to-cart { display:flex; gap:10px; }
 		/* ===== Strona produktu ===== */
 		.pb-crumbs { padding:14px 0 0; }
 		.pb-crumbs .breadcrumbs { font-size:13px; text-transform:none; letter-spacing:0; font-weight:400; color:#6b7c85; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin:0; }
@@ -276,7 +286,7 @@ function pbfish_product_specs() {
 	$rows = array();
 	foreach ( array( 'pa_model' => 'Model', 'pa_waga' => 'Waga', 'pa_dlugosc' => 'Długość', 'pa_kolor' => 'Kolor', 'pa_metoda' => 'Metoda' ) as $tax => $label ) {
 		$v = pbfish_attr( $product, $tax );
-		if ( $v ) $rows[] = '<li><span>' . $label . '</span><strong>' . esc_html( $v ) . '</strong></li>';
+		if ( $v ) $rows[] = '<li><span>' . $label . '</span><strong data-pb="' . $tax . '" data-pb-all="' . esc_attr( $v ) . '">' . esc_html( $v ) . '</strong></li>';
 	}
 	$stock = $product->is_in_stock()
 		? '<p class="pb-stock in">● Dostępny – wysyłka w 24 h</p>'
@@ -308,3 +318,32 @@ add_action( 'woocommerce_product_options_general_product_data', function () {
 add_action( 'woocommerce_admin_process_product_object', function ( $product ) {
 	if ( isset( $_POST['_pb_podtytul'] ) ) $product->update_meta_data( '_pb_podtytul', sanitize_text_field( wp_unslash( $_POST['_pb_podtytul'] ) ) );
 } );
+
+// ===== Produkty z wariantem wagi =====
+// Lista produktów: „od 14,90 zł” zamiast „14,90 zł – 19,90 zł”.
+add_filter( 'woocommerce_variable_price_html', function ( $html, $product ) {
+	$min = $product->get_variation_price( 'min', true );
+	$max = $product->get_variation_price( 'max', true );
+	if ( $min == $max ) return wc_price( $min );
+	return '<span class="pb-od">od</span> ' . wc_price( $min );
+}, 10, 2 );
+// Dane wariantu dla parametrów na karcie produktu.
+add_filter( 'woocommerce_available_variation', function ( $data, $product, $variation ) {
+	$data['pb_waga']    = $variation->get_meta( '_pb_waga' );
+	$data['pb_dlugosc'] = $variation->get_meta( '_pb_dlugosc' );
+	return $data;
+}, 10, 3 );
+// Po wyborze wagi: cena u góry i parametry (waga, długość) pokazują wybrany wariant.
+add_action( 'wp_footer', function () {
+	if ( ! function_exists( 'is_product' ) || ! is_product() ) return; ?>
+<script>
+jQuery(function($){
+	var $price = $('.product-info .price-wrapper .price').first(), orig = $price.html();
+	function set(k, v){ var $c = $('[data-pb="'+k+'"]'); if ($c.length) $c.text(v || $c.data('pb-all')); }
+	$('form.variations_form').on('found_variation', function(e, v){
+		if (v.price_html) $price.html($(v.price_html).html() || v.price_html);
+		set('pa_waga', v.pb_waga); set('pa_dlugosc', v.pb_dlugosc);
+	}).on('reset_data', function(){ $price.html(orig); set('pa_waga'); set('pa_dlugosc'); });
+});
+</script>
+<?php } );

@@ -43,6 +43,11 @@ Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w p
   tekst #2b3a42 zamiast szarego #777 Flatsome.
 - Strona kategorii (2026-12-01): H1 + liczba produktów, chipsy podkategorii (lub siostrzanych), bez drzewa kategorii w panelu,
   filtry jako pola wyboru, karty: jasny kafelek pod zdjęciem, marka zamiast kategorii, krótka nazwa (do „ – ”) w 2 liniach.
+- Warianty wagi (decyzja 2026-12-01): kolor = osobny produkt, waga = wariant (przyciski). server/setup/warianty.php łączy proste
+  produkty z kategorii przynęt o tym samym pa_model + pa_kolor i różnych wagach (Ice Loke NA/TN/TX 7+12 g, Deep Luster TG
+  4/7/11 g → 36 produktów zamiast 41). Blachy: każdy kolor w jednej wadze (sprawdzone w fakturze) – bez wariantów.
+  Warianty mają SKU z faktury; stare adresy → 301 (_wp_old_slug); lista: cena „od”. UWAGA przy ponownym imporcie CSV:
+  importer dopasowuje po SKU (teraz SKU wariantów) – importować tylko nowe produkty, potem apply.sh dołączy je jako warianty.
 - Strona produktu (2026-12-01, mu-plugin + theme_mods w design.php): okruszki małe nad całą stroną; marka (pa_marka) nad nazwą;
   H1 = nazwa do „ – ”, podtytuł = pole „Podtytuł na karcie produktu” (_pb_podtytul) albo reszta nazwy, „-” = brak; bez krótkiego opisu; cena → dostępność → parametry
   (model/waga/długość/kolor/metoda) → koszyk → dostawa/zwroty → kod produktu; udostępnianie tylko Facebook; układ bez paska
