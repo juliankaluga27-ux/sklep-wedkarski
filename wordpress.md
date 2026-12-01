@@ -64,6 +64,8 @@ Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w p
   Przy ponownym imporcie CSV sprawdzić markę tych dwóch (feed może mieć Siweida/brak).
 - Ręczne zmiany w panelu: ceny nigdy nie są nadpisywane przez skrypty (tylko ponowny import CSV z „aktualizuj”); opisy $NOWE i
   podtytuły ustawiane raz. Treść STRON (regulamin, dostawa, strona główna…) pochodzi z server/setup/pages – zmiany w repo.
+- Baner 1 (2026-12-01): Jezioro Pamiątkowskie zimą (Wikimedia Commons, CC0) – IMG_BANER5 w design.php. Unsplash blokuje serwer
+  („Checking your browser”) – nowe zdjęcia szukać w Wikimedia Commons (tylko CC0 / domena publiczna).
 - Kafelki produktów (wszędzie): nazwa zawsze w 2 liniach (ucięta „…”), cena w jednej linii. Karta produktu bez liczby sztuk
   (woocommerce_stock_format = no_amount + ukryty komunikat „W magazynie”). Podobne produkty: siatka 4, bez karuzeli.
 - Przyklejony pasek koszyka tylko na telefonie/tablecie. Kalkulator rat P24 wyłączany przełącznikiem 'P24' razem z bramką.

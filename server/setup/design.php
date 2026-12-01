@@ -29,11 +29,13 @@ $C['PLATNOSC_Z_GORY'] = $p24 ? 'z góry (Przelewy24, przelew tradycyjny)' : 'z g
 $C['P24_POZYCJA']     = $p24 ? '<li><strong>Przelewy24</strong> – BLIK, szybki przelew, karta płatnicza. Wysyłamy od razu po opłaceniu.</li>' : '';
 $C['P24']             = $p24 ? '1' : '';
 
-// Zdjęcia na banery (licencja Unsplash - użycie komercyjne bez opłat).
+// Zdjęcia na banery (Unsplash / CC0 - użycie komercyjne bez opłat).
 $BANERY = array(
 	'IMG_BANER1' => array( 'https://images.unsplash.com/photo-1742451866569-5bfb25d2e16c?w=2000&q=80&fm=jpg', 'wedkarz-podlodowy-pbfish.jpg', 'Wędkarz łowiący spod lodu' ),
 	'IMG_BANER2' => array( 'https://images.unsplash.com/photo-1702086465743-a7d4b6502067?w=2000&q=80&fm=jpg', 'lowienie-na-zamarznietym-jeziorze.jpg', 'Wędkarz na zamarzniętym jeziorze' ),
 	'IMG_BANER3' => array( 'https://images.unsplash.com/photo-1771596703839-f0cbdb32d65a?w=2000&q=80&fm=jpg', 'zamarzniete-jezioro-o-wschodzie.jpg', 'Zamarznięte jezioro o wschodzie słońca' ),
+	// Licencja CC0 (Wikimedia Commons: File:Jezioro_Pamiątkowskie_zima.jpg) - wybór właściciela 2026-12-01, 1. slajd
+	'IMG_BANER5' => array( 'https://upload.wikimedia.org/wikipedia/commons/8/8c/Jezioro_Pami%C4%85tkowskie_zima.jpg', 'jezioro-zima-szron-las.jpg', 'Zamarznięte jezioro w oszronionym lesie' ),
 	'IMG_BANER4' => array( 'https://images.unsplash.com/photo-1767450327248-004c05608993?w=2000&q=80&fm=jpg', 'jezioro-zima-mgla.jpg', 'Zimowe jezioro we mgle' ),
 );
 
