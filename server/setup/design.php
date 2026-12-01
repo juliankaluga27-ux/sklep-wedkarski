@@ -81,6 +81,33 @@ foreach ( get_terms( array( 'taxonomy' => 'product_cat', 'hide_empty' => false )
 	if ( $p ) { update_term_meta( $t->term_id, 'thumbnail_id', get_post_thumbnail_id( $p[0] ) ); pb( 'miniatura kategorii: ' . $t->name ); }
 }
 
+// Wędki: najważniejsza kategoria (pierwsza w menu i na stronie głównej) z podkategoriami marek.
+// Wędka trafia do podkategorii marki na podstawie atrybutu Marka (pa_marka). Larus - gdy pojawią się produkty.
+$wedki = pb_cat( 'wedki-podlodowe' );
+$MARKI_WEDEK = array( 'Iron Wolf' => 'wedki-iron-wolf', 'Larus' => 'wedki-larus' );
+if ( $wedki ) {
+	foreach ( $MARKI_WEDEK as $marka => $slug ) {
+		if ( ! pb_cat( $slug ) ) { wp_insert_term( $marka, 'product_cat', array( 'slug' => $slug, 'parent' => $wedki->term_id, 'description' => "Wędki podlodowe $marka." ) ); pb( "podkategoria Wędki → $marka" ); }
+	}
+	foreach ( wc_get_products( array( 'limit' => -1, 'category' => array( 'wedki-podlodowe' ), 'status' => array( 'publish', 'draft' ) ) ) as $p ) {
+		$m = $p->get_attribute( 'pa_marka' );
+		if ( isset( $MARKI_WEDEK[ $m ] ) ) {
+			$t = pb_cat( $MARKI_WEDEK[ $m ] );
+			if ( ! in_array( $t->term_id, $p->get_category_ids() ) ) { $p->set_category_ids( array_merge( $p->get_category_ids(), array( $t->term_id ) ) ); $p->save(); }
+		}
+	}
+}
+// Kafelki kategorii: brakujące / usunięte zdjęcie → zdjęcie pierwszego produktu z kategorii
+foreach ( get_terms( array( 'taxonomy' => 'product_cat', 'hide_empty' => true ) ) as $t ) {
+	$th = (int) get_term_meta( $t->term_id, 'thumbnail_id', true );
+	if ( $th && get_post( $th ) ) continue;
+	$pr = wc_get_products( array( 'limit' => 1, 'category' => array( $t->slug ), 'orderby' => 'date', 'order' => 'ASC' ) );
+	if ( $pr && $pr[0]->get_image_id() ) { update_term_meta( $t->term_id, 'thumbnail_id', $pr[0]->get_image_id() ); pb( "zdjęcie kategorii: {$t->name}" ); }
+}
+foreach ( array( 'wedki-podlodowe', 'balansowki', 'blachy-podlodowe', 'przynety-vib', 'kolowrotki-podlodowe' ) as $i => $slug ) {
+	$t = pb_cat( $slug ); if ( $t ) update_term_meta( $t->term_id, 'order', $i + 1 );
+}
+
 // ---------- 2. Atrybut "Na balansery" -> "Na balansówki" ----------
 $o = get_term_by( 'slug', 'na-balansery', 'pa_metoda' );
 $n = get_term_by( 'slug', 'na-balansowki', 'pa_metoda' );
@@ -185,15 +212,22 @@ function pb_menu( $name, $items ) {
 	$pos = 1;
 	foreach ( $items as $it ) {
 		$args = array( 'menu-item-status' => 'publish', 'menu-item-position' => $pos++ );
-		if ( $it[0] === 'cat' ) { $t = pb_cat( $it[1] ); if ( ! $t ) continue; $args += array( 'menu-item-type' => 'taxonomy', 'menu-item-object' => 'product_cat', 'menu-item-object-id' => $t->term_id, 'menu-item-title' => $it[2] ?? $t->name ); }
+		if ( $it[0] === 'cat' ) { $t = pb_cat( $it[1] ); if ( ! $t ) continue; $args += array( 'menu-item-type' => 'taxonomy', 'menu-item-object' => 'product_cat', 'menu-item-object-id' => $t->term_id, 'menu-item-title' => ( $it[2] ?? null ) ?: $t->name ); }
 		else { $args += array( 'menu-item-type' => 'post_type', 'menu-item-object' => 'page', 'menu-item-object-id' => $it[1] ); }
-		wp_update_nav_menu_item( $mid, 0, $args );
+		$item_id = wp_update_nav_menu_item( $mid, 0, $args );
+		// podmenu: array( 'cat', slug, tytuł, array( dzieci ) ) - dziecko pomijane, gdy kategoria pusta
+		foreach ( $it[3] ?? array() as $ch ) {
+			$ct = pb_cat( $ch[1] ); if ( ! $ct || ! $ct->count ) continue;
+			wp_update_nav_menu_item( $mid, 0, array( 'menu-item-status' => 'publish', 'menu-item-position' => $pos++, 'menu-item-parent-id' => $item_id,
+				'menu-item-type' => 'taxonomy', 'menu-item-object' => 'product_cat', 'menu-item-object-id' => $ct->term_id, 'menu-item-title' => $ch[2] ?? $ct->name ) );
+		}
 	}
 	return $mid;
 }
 $m_kat = pb_menu( 'Kategorie', array(
+	array( 'cat', 'wedki-podlodowe', null, array( array( 'cat', 'wedki-iron-wolf' ), array( 'cat', 'wedki-larus' ) ) ),
 	array( 'cat', 'balansowki' ), array( 'cat', 'blachy-podlodowe' ), array( 'cat', 'przynety-vib', 'Cykady VIB' ),
-	array( 'cat', 'wedki-podlodowe' ), array( 'cat', 'kolowrotki-podlodowe' ), array( 'cat', 'pudelka-wedkarskie' ),
+	array( 'cat', 'kolowrotki-podlodowe' ), array( 'cat', 'pudelka-wedkarskie' ),
 ) );
 $m_info = pb_menu( 'Informacje', array(
 	array( 'page', $page_ids['dostawa-i-platnosci'] ), array( 'page', $page_ids['zwroty-i-reklamacje'] ),

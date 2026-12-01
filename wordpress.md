@@ -56,6 +56,13 @@ Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w p
   S2-Spot: przynęty do 4 g wg właściciela (dane dostawcy mówiły „test do 3 g”).
 - Zdjęcia (2026-12-01): z 8 zdjęć wędek/kołowrotka/VIB zamalowane logo Iron Wolf, nazwy modeli i plakietki VENDACE/WHITEFISH
   (PERCH, UNIVERSAL, opisy cech zostają). Oryginały: /home/deploy/sklep-backup/zdjecia-oryginaly-2026-12-01.
+- Zdjęcia oczyszczone wgrane jako nowe pliki z polskimi nazwami (stare z pamięci przeglądarek usunięte):
+  server/setup/jednorazowe/zdjecia-nowe-nazwy-2026-12-01.php (jednorazowy).
+- Wędki = najważniejsza kategoria (2026-12-01): pierwsza w menu, w kafelkach (term meta order) i jako pierwsza sekcja na stronie
+  głównej; podkategorie marek wedki-iron-wolf, wedki-larus (z pa_marka; w menu tylko niepuste). Nanocristal = Iron Wolf (faktura).
+  Do decyzji: Ice Doctor Light (Siweida/SWD) i Bałałajka (bez marki) – poza podkategoriami marek.
+- Ręczne zmiany w panelu: ceny nigdy nie są nadpisywane przez skrypty (tylko ponowny import CSV z „aktualizuj”); opisy $NOWE i
+  podtytuły ustawiane raz. Treść STRON (regulamin, dostawa, strona główna…) pochodzi z server/setup/pages – zmiany w repo.
 - Przyklejony pasek koszyka tylko na telefonie/tablecie. Kalkulator rat P24 wyłączany przełącznikiem 'P24' razem z bramką.
   Podtytuł wszystkich balansówek: „Do połowu okoni. Warstwa UV.”. Lista: bez chipsów kategorii; przynęty bez filtra ceny.
 - Strona produktu (2026-12-01, mu-plugin + theme_mods w design.php): okruszki małe nad całą stroną; marka (pa_marka) nad nazwą;

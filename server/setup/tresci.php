@@ -5,7 +5,8 @@
  * 1. Tylko okoń (decyzja właściciela 2026-12-01): spod lodu nie wolno tu łowić sandacza ani szczupaka,
  *    więc nazwy, opisy i SEO nie wspominają innych ryb. Te same zmiany są w feed/ (przyszłe importy).
  * 2. Podtytuł balansówek na karcie produktu.
- * Idempotentne: zamienia tylko stare sformułowania.
+ * Idempotentne: zamienia tylko stare sformułowania; opisy $NOWE i podtytuły ustawia tylko raz
+ * (ręczne poprawki w panelu nie są nadpisywane). Ceny nie są tu nigdy zmieniane.
  */
 
 $ZAMIANY = array(
@@ -67,7 +68,8 @@ foreach ( $NOWE as $sku => $d ) {
 	$id = wc_get_product_id_by_sku( $sku );
 	if ( ! $id ) continue;
 	$p = wc_get_product( $id );
-	if ( $p->get_name() === $d['nazwa'] && $p->get_description() === $d['opis'] ) continue;
+	if ( $p->get_meta( '_pb_nowy_opis' ) ) continue; // tylko raz - ręczne poprawki w panelu nie są nadpisywane
+	$p->update_meta_data( '_pb_nowy_opis', '2026-12-01' );
 	$p->set_name( $d['nazwa'] );
 	$p->set_short_description( $d['krotki'] );
 	$p->set_description( $d['opis'] );
@@ -94,7 +96,8 @@ foreach ( wc_get_products( array( 'limit' => -1, 'status' => array( 'publish', '
 		$nt = strtr( $t, $ZAMIANY );
 		if ( $nt !== $t ) { $p->update_meta_data( $m, $nt ); $zmiana = true; }
 	}
-	if ( has_term( 'balansowki', 'product_cat', $p->get_id() ) && $p->get_meta( '_pb_podtytul' ) !== $PODTYTUL_BALANSOWKI ) {
+	// podtytuł ustawiany tylko, gdy pole jest puste (ręczna zmiana w panelu zostaje)
+	if ( has_term( 'balansowki', 'product_cat', $p->get_id() ) && (string) $p->get_meta( '_pb_podtytul' ) === '' ) {
 		$p->update_meta_data( '_pb_podtytul', $PODTYTUL_BALANSOWKI );
 		$zmiana = true;
 	}
