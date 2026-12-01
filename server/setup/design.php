@@ -302,6 +302,14 @@ $sb['sidebar-footer-1'] = $ids_w;
 $sb['sidebar-footer-2'] = array();
 // panel boczny strony/bloga - pusty (sklep ma własny panel z filtrami)
 $sb['sidebar-main'] = array();
+// Bez filtra Kolor (mała oferta, kolor widać na zdjęciach - decyzja 2026-12-01)
+$lnav = get_option( 'widget_woocommerce_layered_nav', array() );
+if ( ! empty( $sb['shop-sidebar'] ) ) {
+	$sb['shop-sidebar'] = array_values( array_filter( $sb['shop-sidebar'], function ( $w ) use ( $lnav ) {
+		if ( preg_match( '/^woocommerce_layered_nav-(\d+)$/', $w, $m ) && ( $lnav[ $m[1] ]['attribute'] ?? '' ) === 'kolor' ) return false;
+		return true;
+	} ) );
+}
 if ( ! empty( $sb['shop-sidebar'] ) ) {
 	$sb['shop-sidebar'] = array_values( array_filter( $sb['shop-sidebar'], function ( $w ) { return strpos( $w, 'woocommerce_product_categories' ) !== 0; } ) );
 }

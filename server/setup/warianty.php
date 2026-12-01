@@ -48,19 +48,24 @@ foreach ( array( 'waga', 'dlugosc' ) as $slug ) {
 
 // Istniejące produkty z wariantami (klucz model|kolor).
 $istniejace = array();
+// Klucz z kodów (slugów) atrybutów - nie zmienia się po nadaniu kolorom czytelnych nazw (kolory.php).
+function pbw_klucz( $id ) {
+	$m = wc_get_product_terms( $id, 'pa_model' );
+	$k = wc_get_product_terms( $id, 'pa_kolor' );
+	return ( $m && $k ) ? $m[0]->slug . '|' . $k[0]->slug : '';
+}
 foreach ( wc_get_products( array( 'type' => 'variable', 'limit' => -1, 'status' => array( 'publish', 'draft' ) ) ) as $v ) {
-	$k = $v->get_meta( '_pb_wariant_klucz' );
+	if ( ! $v->get_meta( '_pb_wariant_klucz' ) ) continue;
+	$k = pbw_klucz( $v->get_id() );
 	if ( $k ) $istniejace[ $k ] = $v;
 }
 
 // Grupowanie prostych produktów.
 $grupy = array();
 foreach ( wc_get_products( array( 'type' => 'simple', 'limit' => -1, 'status' => 'publish', 'category' => $KATEGORIE ) ) as $p ) {
-	$model = $p->get_attribute( 'pa_model' );
-	$kolor = $p->get_attribute( 'pa_kolor' );
-	$waga  = $p->get_attribute( 'pa_waga' );
-	if ( $model === '' || $kolor === '' || $waga === '' ) continue;
-	$grupy[ $model . '|' . $kolor ][] = $p;
+	$klucz = pbw_klucz( $p->get_id() );
+	if ( $klucz === '' || $p->get_attribute( 'pa_waga' ) === '' ) continue;
+	$grupy[ $klucz ][] = $p;
 }
 
 foreach ( $grupy as $klucz => $produkty ) {

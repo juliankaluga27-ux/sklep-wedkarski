@@ -12,10 +12,10 @@ FAQ = {
     "Balansówki": [
         ("Jaki rozmiar balansówki wybrać?",
          "Lżejsze balansówki (4–7 g) sprawdzają się na płytszej wodzie do ok. 4–5 m i przy aktywnym okoniu. "
-         "Cięższe (11–12 g) szybciej docierają na głębokie spady, lepiej trzymają pion przy uciągu i chętniej biorą je sandacz oraz szczupak."),
+         "Cięższe (11–12 g) szybciej docierają na głębokie spady, lepiej trzymają pion przy uciągu i chętniej biorą je duże okonie."),
         ("Na jaką wędkę i żyłkę łowić balansówką?",
          "Najlepiej na sztywniejszą wędkę podlodową 50–75 cm o szybkiej akcji, z żyłką 0,14–0,20 mm albo cienką plecionką z przyponem z fluorocarbonu. "
-         "Tam, gdzie żeruje szczupak, warto dodać przypon wolframowy."),
+         ""),
         ("Jak prowadzić balansówkę spod lodu?",
          "Podbij przynętę szczytówką o 20–40 cm, opuść ją na napiętej żyłce i odczekaj kilka sekund w bezruchu. "
          "Balansówka zatoczy łuk i wróci pod przerębel – najwięcej brań jest w pauzie po opadzie."),
@@ -26,7 +26,7 @@ FAQ = {
          "Uderzanie blachą o dno i podbijanie tuż nad nim dodatkowo wzbija zmętnienie, które przyciąga okonie."),
         ("Jaką żyłkę stosować do blach?",
          "Na okonia wystarczy żyłka 0,12–0,16 mm lub cienka plecionka z przyponem z fluorocarbonu. "
-         "Na sandacza i szczupaka lepiej sięgnąć po 0,18–0,22 mm."),
+         "Na duże okonie i przy zaczepach lepiej sięgnąć po 0,18–0,22 mm."),
         ("Który kolor wybrać?",
          "W czystej wodzie i w słoneczne dni lepiej sprawdzają się kolory srebrne i naturalne, w mętnej wodzie i przy słabym świetle – złoto, miedź i kolory z UV. "
          "Warto mieć kilka kolorów i zmieniać je, gdy ryby przestają brać."),
@@ -36,7 +36,7 @@ FAQ = {
          "Na sztywną, krótką wędkę podlodową o szybkiej akcji, przystosowaną do cięższych przynęt, np. Iron Wolf S-Spot-C. "
          "Miękka wędka gasi pracę cykady i utrudnia zacięcie."),
         ("Czy VIB sprawdzi się latem?",
-         "Tak. VIB to świetna przynęta do łowienia w pionie z łodzi na sandacza i okonia oraz do rzutów na dalekie odległości."),
+         "Tak. VIB to świetna przynęta do łowienia w pionie z łodzi na okonia oraz do rzutów na dalekie odległości."),
         ("Jak prowadzić VIB?",
          "Energiczne podbicie na 30–60 cm, żeby przynęta zawibrowała, potem kontrolowany opad i pauza. "
          "Brania najczęściej zdarzają się na opadzie – obserwuj żyłkę i szczytówkę."),
@@ -61,15 +61,15 @@ FAQ = {
 }
 
 SUFFIX = {
-    "Balansówki": " – na okonia, sandacza i szczupaka",
-    "Blachy podlodowe": " – błystka pionowa na okonia i sandacza",
-    "Przynęty VIB": " – na sandacza i okonia",
+    "Balansówki": " – na okonia",
+    "Blachy podlodowe": " – błystka pionowa na okonia",
+    "Przynęty VIB": " – na okonia",
 }
 
 TAGS = {
-    "Balansówki": "Iron Wolf, balansówka, balansówka podlodowa, przynęty podlodowe, wędkarstwo podlodowe, okoń, sandacz, szczupak",
-    "Blachy podlodowe": "Iron Wolf, blacha podlodowa, błystka pionowa, przynęty podlodowe, wędkarstwo podlodowe, okoń, sandacz",
-    "Przynęty VIB": "Iron Wolf, VIB, cykada, przynęty podlodowe, wędkarstwo podlodowe, sandacz, okoń",
+    "Balansówki": "Iron Wolf, balansówka, balansówka podlodowa, przynęty podlodowe, wędkarstwo podlodowe, okoń",
+    "Blachy podlodowe": "Iron Wolf, blacha podlodowa, błystka pionowa, przynęty podlodowe, wędkarstwo podlodowe, okoń",
+    "Przynęty VIB": "Iron Wolf, VIB, cykada, przynęty podlodowe, wędkarstwo podlodowe, okoń",
     "Wędki podlodowe": "wędka podlodowa, wędkarstwo podlodowe, sprzęt podlodowy",
     "Kołowrotki podlodowe": "Iron Wolf, kołowrotek, kołowrotek podlodowy, ultralight, wędkarstwo podlodowe",
     "Pudełka wędkarskie": "pudełko wędkarskie, pudełko na przynęty, akcesoria wędkarskie",
@@ -85,9 +85,9 @@ FOCUS = {
 }
 
 INTRO_KW = {
-    "Balansówki": "Szukasz skutecznej balansówki na zimowe drapieżniki? ",
-    "Blachy podlodowe": "Sprawdzona przynęta na okonia i sandacza spod lodu – obowiązkowy punkt w pudełku każdego podlodowca. ",
-    "Przynęty VIB": "VIB (cykada) to jedna z najskuteczniejszych przynęt na sandacza i dużego okonia spod lodu. ",
+    "Balansówki": "Szukasz skutecznej balansówki na zimowego okonia? ",
+    "Blachy podlodowe": "Sprawdzona przynęta na okonia spod lodu – obowiązkowy punkt w pudełku każdego podlodowca. ",
+    "Przynęty VIB": "VIB (cykada) to jedna z najskuteczniejszych przynęt na dużego okonia spod lodu. ",
 }
 
 def _trim(s, n):

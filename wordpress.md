@@ -48,6 +48,11 @@ Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w p
   4/7/11 g → 36 produktów zamiast 41). Blachy: każdy kolor w jednej wadze (sprawdzone w fakturze) – bez wariantów.
   Warianty mają SKU z faktury; stare adresy → 301 (_wp_old_slug); lista: cena „od”. UWAGA przy ponownym imporcie CSV:
   importer dopasowuje po SKU (teraz SKU wariantów) – importować tylko nowe produkty, potem apply.sh dołączy je jako warianty.
+- Kolory (2026-12-01, server/setup/kolory.php): opisy odczytane ze zdjęć zamiast kodów (NA → srebrno-niebieski (NA)); w nazwie
+  produktu forma żeńska bez kodu, w parametrach „opis (KOD)”; kod zostaje w SKU. Bez filtra Kolor; warianty grupowane po slugach.
+- Tylko okoń (2026-12-01, server/setup/tresci.php + feed/): spod lodu nie wolno łowić sandacza ani szczupaka – bez wzmianek
+  o innych rybach w nazwach/opisach/SEO. Wyjątek do decyzji: wędki Muikko i S2-Spot oraz kołowrotek Ultra 800 (sielawa/sieja).
+  Podtytuł wszystkich balansówek: „Do połowu okoni. Warstwa UV.”. Lista: bez chipsów kategorii; przynęty bez filtra ceny.
 - Strona produktu (2026-12-01, mu-plugin + theme_mods w design.php): okruszki małe nad całą stroną; marka (pa_marka) nad nazwą;
   H1 = nazwa do „ – ”, podtytuł = pole „Podtytuł na karcie produktu” (_pb_podtytul) albo reszta nazwy, „-” = brak; bez krótkiego opisu; cena → dostępność → parametry
   (model/waga/długość/kolor/metoda) → koszyk → dostawa/zwroty → kod produktu; udostępnianie tylko Facebook; układ bez paska

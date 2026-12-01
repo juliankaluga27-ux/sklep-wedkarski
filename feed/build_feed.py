@@ -39,7 +39,7 @@ BRAND = "Iron Wolf"
 
 def deep_luster(gr, mm, kolor):
     intro = (f"<p><strong>Iron Wolf Deep Luster</strong> to balansówka podlodowa z ciężkim korpusem ze stopu metalu, "
-             f"zaprojektowana do łowienia drapieżników spod lodu. Wersja <strong>{gr} g / {mm} mm</strong> w kolorze <strong>{kolor}</strong>. "
+             f"zaprojektowana do łowienia okoni spod lodu. Wersja <strong>{gr} g / {mm} mm</strong> w kolorze <strong>{kolor}</strong>. "
              "Dzięki zwartej, ciężkiej sylwetce szybko schodzi na zadaną głębokość i pracuje stabilnie nawet na głębszej wodzie.</p>")
     feats = ul([
         "Szlifowany kryształ na ogonku oraz kryształowe oczka – dodatkowe błyski wabiące ryby",
@@ -48,8 +48,8 @@ def deep_luster(gr, mm, kolor):
         "Wysokiej jakości plastikowa płetwa ogonowa – stabilna, charakterystyczna praca balansówki po podbiciu",
         "Korpus ze stopu metalu z nadrukiem imitującym rybkę",
     ])
-    use = ("<h3>Zastosowanie</h3><p>Okoń, sandacz i szczupak spod lodu. Mniejsze rozmiary sprawdzają się przy aktywnym okoniu "
-           "i na płytszej wodzie, większe – na głębokich spadach i przy polowaniu na sandacza. Prowadzenie: podbicie szczytówką "
+    use = ("<h3>Zastosowanie</h3><p>Okoń spod lodu. Mniejsze rozmiary sprawdzają się przy aktywnym okoniu "
+           "i na płytszej wodzie, większe – na głębokich spadach i przy polowaniu na duże okonie. Prowadzenie: podbicie szczytówką "
            "na 20–40 cm, opad i pauza – balansówka zatacza charakterystyczne ósemki.</p>")
     spec = tab([("Marka", BRAND), ("Model", "Deep Luster"), ("Kolor", kolor), ("Waga", f"{gr} g"), ("Długość", f"{mm} mm"),
                 ("Korpus", "stop metalu"), ("Wykończenie", "UV + luminofor + brokat"), ("Opakowanie", "1 szt.")])
@@ -57,7 +57,7 @@ def deep_luster(gr, mm, kolor):
     return intro + feats + use + spec, short
 
 def ice_loke(gr, mm, kolor):
-    intro = (f"<p>Klasyczna <strong>balansówka podlodowa Iron Wolf</strong> z serii Ice Loke – sprawdzona przynęta na zimowe drapieżniki. "
+    intro = (f"<p>Klasyczna <strong>balansówka podlodowa Iron Wolf</strong> z serii Ice Loke – sprawdzona przynęta na zimowego okonia. "
              f"Wersja <strong>{gr} g / {mm} mm</strong>, kolor <strong>{kolor}</strong>.</p>")
     feats = ul([
         "Ciężki korpus ze stopu metalu z oryginalnym nadrukiem imitującym rybkę",
@@ -65,8 +65,8 @@ def ice_loke(gr, mm, kolor):
         "Wysokiej jakości plastikowa płetwa ogonowa zapewnia stabilność i charakterystyczną pracę",
         "Haki z przodu i z tyłu",
     ])
-    use = ("<h3>Zastosowanie</h3><p>Okoń, sandacz, szczupak. Rozmiar 7 g / 49,2 mm to uniwersalny wybór na okonia i płytszą wodę, "
-           "12 g / 59,3 mm – na większą głębokość, mocniejszy uciąg i większe drapieżniki.</p>")
+    use = ("<h3>Zastosowanie</h3><p>Okoń. Rozmiar 7 g / 49,2 mm to uniwersalny wybór na okonia i płytszą wodę, "
+           "12 g / 59,3 mm – na większą głębokość, mocniejszy uciąg i większe okonie.</p>")
     spec = tab([("Marka", BRAND), ("Seria", "Ice Loke"), ("Kolor", kolor), ("Waga", f"{gr} g"), ("Długość", f"{mm} mm"),
                 ("Korpus", "stop metalu"), ("Opakowanie", "1 szt.")])
     short = f"Balansówka podlodowa Iron Wolf Ice Loke {gr} g / {mm} mm, kolor {kolor}. Brokatowy grzbiet, plastikowa płetwa ogonowa."
@@ -81,7 +81,7 @@ def blacha(model, gr, mm, kolor, extra=""):
         "Mocne kółka łącznikowe i ostra, wytrzymała stalowa kotwiczka",
         "Charakterystyczna, wabiąca praca na opadzie",
     ])
-    use = ("<h3>Zastosowanie</h3><p>Okoń, sandacz i szczupak spod lodu. Prowadzenie: krótkie podbicie, swobodny opad na luźnej "
+    use = ("<h3>Zastosowanie</h3><p>Okoń spod lodu. Prowadzenie: krótkie podbicie, swobodny opad na luźnej "
            "żyłce i pauza – większość brań następuje na opadzie lub tuż po zatrzymaniu przynęty.</p>")
     spec = tab([("Marka", BRAND), ("Model", model), ("Kolor", kolor), ("Waga", f"{gr} g"), ("Długość", f"{mm} mm"),
                 ("Powłoka", "UV"), ("Opakowanie", "1 szt.")])
@@ -91,7 +91,7 @@ def blacha(model, gr, mm, kolor, extra=""):
 def rock(gr, mm, kolor, kolor_opis=""):
     extra = ("Klasyczna, unowocześniona sylwetka i solidne wykonanie. "
              + ("Rozmiar 4 g / 38 mm sprawdza się na płytszej wodzie (do ok. 3–4 m) i przy okoniu." if gr == 4
-                else "Rozmiar 7 g / 48 mm przeznaczony jest na głębsze miejsca, większe okonie oraz sandacza i szczupaka."))
+                else "Rozmiar 7 g / 48 mm przeznaczony jest na głębsze miejsca, i większe okonie."))
     if kolor_opis:
         kolor = f"{kolor} ({kolor_opis})"
     return blacha("Rock", gr, mm, kolor, extra)
@@ -143,7 +143,7 @@ add("BL-SW07MIX", "Blacha podlodowa Iron Wolf Swing 6 g 54 mm – kolor MIX", CA
     imgs((152205, "blizge-iron-wolf-swing-6g-54mm-mix")))
 add("BL-SW07SB", "Blacha podlodowa Iron Wolf Swing 6 g 54 mm – kolor SB", CAT_BL, blacha("Swing", 6, 54, "SB", SW),
     imgs((115952, "blizge-iron-wolf-swing-6g-54mm-sb"), (115953, "blizge-iron-wolf-swing-6g-54mm-sb")))
-TA = "Ręcznie wykańczana blacha o średniej długości – uniwersalna na okonia i sandacza, dobrze pracuje także przy mocniejszym podbiciu."
+TA = "Ręcznie wykańczana blacha o średniej długości – uniwersalna na okonia, dobrze pracuje także przy mocniejszym podbiciu."
 add("BL-TA07RY", "Blacha podlodowa Iron Wolf Tango 7 g 52 mm – kolor RY", CAT_BL, blacha("Tango", 7, 52, "RY", TA),
     imgs((152217, "ziemine-blizge-iron-wolf-tango-7-g-52-mm-ry")))
 add("BL-TA07SR", "Blacha podlodowa Iron Wolf Tango 7 g 52 mm – kolor SR", CAT_BL, blacha("Tango", 7, 52, "SR", TA),
@@ -213,14 +213,14 @@ add("MEZ-BAL-M", "Wędka podlodowa Bałałajka Medium 36 cm 17 g do mormyszki be
     "")
 add("MEZ-IWC2460ML", "Wędka podlodowa Iron Wolf Ice Compact ML 60 cm (24\")", CAT_ROD,
     rod("Ice Compact",
-        "<strong>Iron Wolf Ice Compact</strong> to wędka podlodowa o mocy medium-light (ML) i długości 60 cm, przeznaczona do łowienia okoni i mniejszych szczupaków spod lodu. "
+        "<strong>Iron Wolf Ice Compact</strong> to wędka podlodowa o mocy medium-light (ML) i długości 60 cm, przeznaczona do łowienia okoni spod lodu. "
         "Kompaktowa, rozkładana konstrukcja ułatwia transport.",
         ["Blank z wysokomodułowego włókna węglowego",
          "Kompaktowa, rozkładana konstrukcja",
          "Rezonujący uchwyt kołowrotka – lepsze przenoszenie sygnałów brań",
          "Rękojeść z pianki EVA i gumokorka"],
         [("Marka", BRAND), ("Długość", "60 cm (24\")"), ("Moc", "ML (medium-light)"), ("Blank", "carbon high-modulus"),
-         ("Rękojeść", "EVA + gumokorek"), ("Przeznaczenie", "okoń, mniejszy szczupak, blachy, balansówki")],
+         ("Rękojeść", "EVA + gumokorek"), ("Przeznaczenie", "okoń, blachy, balansówki")],
         "Wędka podlodowa Iron Wolf Ice Compact ML 60 cm – carbon, rozkładana, rezonujący uchwyt kołowrotka."),
     "")
 add("MEZ-IWM3075UL", "Wędka Iron Wolf Muikko UL 75 cm (30\") na sielawę i sieję", CAT_ROD,
@@ -319,20 +319,20 @@ def vib(model, mm, gr, kolor, intro, feats, rows_extra, short):
 
 add("VIB-042C", "Przynęta VIB Iron Wolf Zander Master 63 mm 9,5 g – kolor C", CAT_VIB,
     vib("Zander Master", 63, "9,5", "C",
-        "<strong>Iron Wolf Zander Master</strong> to tonący VIB (cykada) przeznaczony głównie do łowienia sandacza, skuteczny także na okonia i szczupaka.",
+        "<strong>Iron Wolf Zander Master</strong> to tonący VIB (cykada) przeznaczony do łowienia dużych okoni.",
         ["Korpus z wysokiej jakości tworzywa z wabiącym, rybim malowaniem",
          "Dobrze pracuje zarówno przy podbiciu, jak i na opadzie",
          "Zasięg łuku na opadzie zależy od siły i szybkości podbicia",
          "Mocne kółka łącznikowe i stalowe kotwiczki"],
         [("Typ", "tonący"), ("Opakowanie", "1 szt.")],
-        "Tonący VIB Iron Wolf Zander Master 63 mm / 9,5 g, kolor C – na sandacza, okonia i szczupaka."),
+        "Tonący VIB Iron Wolf Zander Master 63 mm / 9,5 g, kolor C – na okonia."),
     imgs((187017, "vib-iron-wolf-zander-master-63mm-95g-c")))
 add("VIB-063H", "Przynęta VIB Iron Wolf Deep Master 63 mm 13 g – kolor H", CAT_VIB,
     vib("Deep Master", 63, 13, "H",
         "<strong>Iron Wolf Deep Master</strong> to stosunkowo ciężki VIB do łowienia na większych głębokościach – zarówno zimą, jak i latem.",
         ["Ciężki korpus – szybko schodzi na dno nawet na głębokiej wodzie",
          "Wyraźna wibracja przyciągająca ryby z większej odległości",
-         "Skuteczny na jazgarza, okonia i sandacza"],
+         "Skuteczny na okonia"],
         [("Typ", "tonący"), ("Opakowanie", "1 szt.")],
         "Ciężki VIB Iron Wolf Deep Master 63 mm / 13 g, kolor H – do łowienia na dużych głębokościach."),
     imgs((180676, "vib-iron-wolf-deep-master-63mm83mm-h")))

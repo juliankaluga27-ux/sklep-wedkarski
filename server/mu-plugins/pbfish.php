@@ -85,12 +85,6 @@ add_action( 'wp_head', function () {
 		/* ===== Lista produktów (kategorie, sklep) ===== */
 		.pb-cat-head { display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; }
 		.pb-cat-count { font-size:14px; color:#6b7c85; font-weight:400; }
-		.pb-chips { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 4px; padding:0; list-style:none; }
-		.pb-chips li { margin:0 !important; }
-		.pb-chips a { display:inline-block; padding:7px 14px; border:1px solid #d5dee4; border-radius:999px; font-size:14px; color:#13303d; background:#fff; line-height:1.2; }
-		.pb-chips a:hover { border-color:#0b4f6c; color:#0b4f6c; }
-		.pb-chips a.on { background:#0b4f6c; border-color:#0b4f6c; color:#fff; }
-		.pb-chips small { opacity:.6; margin-left:4px; }
 		.woocommerce-result-count { display:none !important; }
 		/* Karty produktów: jasny kafelek pod zdjęciem (białe tło zdjęć znika), 2 linie nazwy, wyraźna cena */
 		.products .product-small .box-image { background:#f3f6f8; border-radius:10px; overflow:hidden; }
@@ -99,7 +93,7 @@ add_action( 'wp_head', function () {
 		.products .product-small .box-text { padding-top:12px; }
 		.products .product-small .category { font-size:11px; letter-spacing:.8px; color:#e07a1f; opacity:1; margin-bottom:4px; }
 		.products .product-small .name { font-size:15px; line-height:1.4; margin-bottom:6px; }
-		.products .product-small .name a { color:#13303d; -webkit-line-clamp:2; }
+		.products .product-small .name a { color:#13303d; -webkit-line-clamp:3; }
 		.products .product-small .name a:hover { color:#0b4f6c; }
 		.products .product-small .price { font-size:17px; font-weight:700; color:#13303d; }
 		/* Filtry jako pola wyboru */
@@ -121,7 +115,6 @@ add_action( 'wp_head', function () {
 			.shop-page-title .filter-button { display:inline-flex; align-items:center; gap:6px; border:1px solid #d5dee4; border-radius:6px; padding:8px 14px; font-size:14px; text-transform:none; letter-spacing:0; }
 			.woocommerce-ordering, .woocommerce-ordering select { width:100%; margin:0; }
 		}
-		@media (max-width:549px){ .products .product-small .name { font-size:14px; } .products .product-small .price { font-size:16px; } .pb-chips { flex-wrap:nowrap; overflow-x:auto; padding-bottom:4px; } .pb-chips a { white-space:nowrap; } }
 		/* Warianty: przyciski wagi, bez powtórzonej ceny pod przyciskami */
 		.pb-od { font-size:.75em; font-weight:400; color:#6b7c85; }
 		.product-info .variations { margin-bottom:10px; }
@@ -211,25 +204,13 @@ add_action( 'flatsome_category_title', function () {
 	echo '<div class="pb-cat-head"><h1 class="pb-cat-title">' . esc_html( woocommerce_page_title( false ) ) . '</h1>';
 	if ( $total ) echo '<span class="pb-cat-count">' . $total . ' ' . $label . '</span>';
 	echo '</div>';
-	// Chipsy: podkategorie bieżącej kategorii, a w kategorii bez podkategorii - kategorie siostrzane
-	$term = get_queried_object();
-	if ( ! $term || empty( $term->term_id ) ) return;
-	$kids   = get_terms( array( 'taxonomy' => 'product_cat', 'parent' => $term->term_id, 'hide_empty' => true, 'orderby' => 'menu_order' ) );
-	$parent = $term->parent;
-	if ( empty( $kids ) && $parent ) $kids = get_terms( array( 'taxonomy' => 'product_cat', 'parent' => $parent, 'hide_empty' => true, 'orderby' => 'menu_order' ) );
-	if ( empty( $kids ) || is_wp_error( $kids ) ) return;
-	echo '<ul class="pb-chips">';
-	foreach ( $kids as $k ) {
-		$on = $k->term_id === $term->term_id ? ' class="on" aria-current="page"' : '';
-		echo '<li><a' . $on . ' href="' . esc_url( get_term_link( $k ) ) . '">' . esc_html( $k->name ) . '<small>' . (int) $k->count . '</small></a></li>';
-	}
-	echo '</ul>';
 }, 15 );
 
 // Karty produktów: krótka nazwa (do „ – ”), pełna w atrybucie title i w adresie/SEO.
 function woocommerce_template_loop_product_title() {
 	$full  = get_the_title();
 	$short = preg_split( '/\s+[–-]\s+/u', $full, 2 )[0];
+	$short = preg_replace( '/\s(podlodowa|podlodowy|podlodowe)\b/u', '', $short ); // kontekst daje kategoria
 	echo '<p class="name product-title woocommerce-loop-product__title">';
 	woocommerce_template_loop_product_link_open();
 	echo esc_html( $short );
@@ -347,3 +328,12 @@ jQuery(function($){
 });
 </script>
 <?php } );
+
+// Przynęty (balansówki, blachy, VIB): bez filtra ceny - ceny 15-25 zł, filtr nic nie wnosi.
+add_filter( 'sidebars_widgets', function ( $sb ) {
+	if ( is_admin() || empty( $sb['shop-sidebar'] ) || ! function_exists( 'is_product_category' ) ) return $sb;
+	if ( is_product_category( array( 'balansowki', 'blachy-podlodowe', 'przynety-vib' ) ) ) {
+		$sb['shop-sidebar'] = array_values( array_filter( $sb['shop-sidebar'], function ( $w ) { return strpos( $w, 'woocommerce_price_filter' ) !== 0; } ) );
+	}
+	return $sb;
+} );
