@@ -89,7 +89,7 @@ add_action( 'wp_head', function () {
 		.pb-crumbs .breadcrumbs a:hover { color:#0b4f6c; }
 		.pb-crumbs .sep { margin:0 .45em; opacity:.6; }
 		.product-main { padding-top:16px; }
-		.product-info { max-width:520px; }
+		.product-info { max-width:none; padding-left:clamp(16px,3vw,48px); }
 		.pb-brand { font-size:12px; font-weight:700; letter-spacing:1.2px; text-transform:uppercase; color:#e07a1f; margin-bottom:4px; }
 		.product-info .product-title { font-size:26px; line-height:1.25; font-weight:700; color:#13303d; margin-bottom:4px; }
 		.pb-subtitle { font-size:15px; color:#6b7c85; margin:0 0 14px; }
@@ -193,7 +193,10 @@ function pbfish_product_title() {
 	$brand = pbfish_attr( $product, 'pa_marka' );
 	if ( $brand ) echo '<div class="pb-brand">' . esc_html( $brand ) . '</div>';
 	echo '<h1 class="product-title product_title entry-title">' . esc_html( $parts[0] ) . '</h1>';
-	if ( ! empty( $parts[1] ) ) echo '<p class="pb-subtitle">' . esc_html( ucfirst( $parts[1] ) ) . '</p>';
+	// Podtytuł: pole „Podtytuł” w edycji produktu; puste = część nazwy po „ – ”; „-” = bez podtytułu.
+	$sub = trim( (string) get_post_meta( $product->get_id(), '_pb_podtytul', true ) );
+	if ( $sub === '' && ! empty( $parts[1] ) ) $sub = mb_strtoupper( mb_substr( $parts[1], 0, 1 ) ) . mb_substr( $parts[1], 1 );
+	if ( $sub !== '' && $sub !== '-' ) echo '<p class="pb-subtitle">' . esc_html( $sub ) . '</p>';
 }
 
 function pbfish_product_specs() {
@@ -219,3 +222,17 @@ function pbfish_product_trust() {
 		. '</ul>';
 	if ( $product->get_sku() ) echo '<p class="pb-sku">Kod produktu: ' . esc_html( $product->get_sku() ) . '</p>';
 }
+
+// Pole „Podtytuł na karcie produktu” w Produkty → Edytuj → Dane produktu → Ogólne.
+add_action( 'woocommerce_product_options_general_product_data', function () {
+	woocommerce_wp_text_input( array(
+		'id'          => '_pb_podtytul',
+		'label'       => 'Podtytuł na karcie produktu',
+		'placeholder' => 'puste = tekst z nazwy po „ – ”',
+		'desc_tip'    => true,
+		'description' => 'Szary tekst pod nazwą produktu. Puste: część nazwy po myślniku. Wpisz „-”, aby nie pokazywać podtytułu.',
+	) );
+} );
+add_action( 'woocommerce_admin_process_product_object', function ( $product ) {
+	if ( isset( $_POST['_pb_podtytul'] ) ) $product->update_meta_data( '_pb_podtytul', sanitize_text_field( wp_unslash( $_POST['_pb_podtytul'] ) ) );
+} );

@@ -40,7 +40,7 @@ Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w p
   stopka bez menu w dolnym pasku, bez ikon Stripe/PayPal (własne oznaczenia: BLIK, Przelewy24, Karta, Przelew, Pobranie, InPost),
   © bez nazwy firmy; kategoria: małe okruszki + tytuł H1, 3 kolumny, filtry z 1 opcją ukryte.
 - Strona produktu (2026-12-01, mu-plugin + theme_mods w design.php): okruszki małe nad całą stroną; marka (pa_marka) nad nazwą;
-  H1 = nazwa do „ – ”, reszta jako podtytuł (tytuł SEO bez zmian); bez krótkiego opisu; cena → dostępność → parametry
+  H1 = nazwa do „ – ”, podtytuł = pole „Podtytuł na karcie produktu” (_pb_podtytul) albo reszta nazwy, „-” = brak; bez krótkiego opisu; cena → dostępność → parametry
   (model/waga/długość/kolor/metoda) → koszyk → dostawa/zwroty → kod produktu; udostępnianie tylko Facebook; układ bez paska
   bocznego; przyklejony przycisk koszyka; w opisie ukryty powtórzony H2.
 - Decyzje 2026-11-30: „balansówki” zamiast „balansery” wszędzie; bez znaczników (tagów); bez opinii i zakładki Informacje dodatkowe;
