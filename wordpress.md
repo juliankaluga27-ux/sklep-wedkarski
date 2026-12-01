@@ -71,7 +71,11 @@ Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w p
      apaczka-pl-mapa-punktow (mapa paczkomatów). Klucze App ID/Secret z panelu apaczka (Integracje API) wpisuje właściciel w WP.
      Klucze wpisane 2026-12-01. shipping.php przypisuje usługi: paczkomat = 41 InPost Paczkomat + mapa INPOST, kurier i pobranie
      = 42 InPost Kurier (kwota pobrania = suma zamówienia). Mapa działa w blokowym checkoucie (sprawdzone).
-   - Przelewy24: wtyczka „Przelewy24 Payment Gateway” (zip z przelewy24.pl/do-pobrania, nie da się pobrać automatycznie).
+   - Przelewy24: wtyczka woo-przelewy24 1.2.1 wgrana, ale test połączenia = 401 „Incorrect authentication” (serwer i IP OK).
+     Konta P24: 167407, 169238, 169239 (june.pl, molly.pl, wolne – kolejność do potwierdzenia!). Właściciel użył 169238 i
+     wygenerował tam nowe klucze – sprawdzić, czy to nie konto molly.pl. Właściciel pisze do P24 (2026-12-01).
+     Do czasu odpowiedzi: 'P24' => false w $C (design.php) wyłącza bramki P24 (online + karta), stopkę i opis na stronie
+     Dostawa i płatności. Po naprawie: ustawić true i `bash server/apply.sh`. W koszyku: przelew tradycyjny + pobranie.
      W panelu P24: Moje konto → Konfiguracja API → adres IP serwera 217.154.223.138; Merchant ID, klucz CRC i API wpisuje właściciel.
    - E-mail: Google One (100 GB) NIE daje adresu we własnej domenie. Opcje: Google Workspace (płatny) albo darmowo:
      przekierowanie sklep@pbfish.pl → Gmail (np. ImprovMX, rekordy MX w home.pl) + wysyłka przez SMTP (np. Brevo) dla sklepu i Gmaila.

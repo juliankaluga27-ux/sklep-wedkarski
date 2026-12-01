@@ -21,7 +21,13 @@ $C = array(
 	'GODZINY'              => '9:00–17:00',
 	'CZAS_WYSYLKI'         => '24 h',
 	'DATA'                 => '1 grudnia 2026 r.',
+	// Przelewy24: true dopiero gdy płatność działa (czekamy na odpowiedź P24 w sprawie konta, 2026-12-01)
+	'P24'                  => false,
 );
+$p24 = ! empty( $C['P24'] );
+$C['PLATNOSC_Z_GORY'] = $p24 ? 'z góry (Przelewy24, przelew tradycyjny)' : 'z góry (przelew tradycyjny)';
+$C['P24_POZYCJA']     = $p24 ? '<li><strong>Przelewy24</strong> – BLIK, szybki przelew, karta płatnicza. Wysyłamy od razu po opłaceniu.</li>' : '';
+$C['P24']             = $p24 ? '1' : '';
 
 // Zdjęcia na banery (licencja Unsplash - użycie komercyjne bez opłat).
 $BANERY = array(
@@ -230,7 +236,7 @@ $mods = array(
 	'footer_bottom_color'           => '#08242f',
 	'footer_left_text'              => '© [ux_current_year] ' . $C['SKLEP'],
 	// Własne oznaczenia płatności zamiast przykładowych ikon Flatsome (Stripe/PayPal - nie mamy)
-	'footer_right_text'             => '<ul class="pb-pay" aria-label="Metody płatności i dostawy"><li>BLIK</li><li>Przelewy24</li><li>Karta</li><li>Przelew</li><li>Pobranie</li><li>InPost</li></ul>',
+	'footer_right_text'             => '<ul class="pb-pay" aria-label="Metody płatności i dostawy">' . ( $p24 ? '<li>BLIK</li><li>Przelewy24</li><li>Karta</li>' : '' ) . '<li>Przelew</li><li>Pobranie</li><li>InPost</li></ul>',
 	'payment_icons_placement'       => array( 'cart' ),
 	'category_sidebar'              => 'left-sidebar',
 	'products_pr_page'              => 24,
@@ -240,6 +246,13 @@ $mods = array(
 	'color_secondary'               => '#e07a1f',
 );
 foreach ( $mods as $k => $v ) set_theme_mod( $k, $v );
+foreach ( array( 'woocommerce_p24-online-payments_settings', 'woocommerce_p24-card_settings' ) as $opt ) {
+	$g = get_option( $opt );
+	if ( ! is_array( $g ) ) continue;
+	$g['enabled'] = $p24 ? 'yes' : 'no';
+	update_option( $opt, $g );
+	pb( "$opt: " . ( $p24 ? 'włączone' : 'wyłączone (przełącznik P24 w $C)' ) );
+}
 pb( 'ustawiono ' . count( $mods ) . ' opcji' );
 
 // ---------- 10. Widżety stopki ----------
