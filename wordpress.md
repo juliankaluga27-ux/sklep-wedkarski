@@ -59,7 +59,15 @@ Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w p
 5. Następne kroki:
    - Zrobione 2026-12-01: Claude Code działa na serwerze; kopie zapasowe (server/backup.sh, cron 3:45 → /home/deploy/sklep-backup,
      14 dni); kafelki kategorii czytelne (podpis pod zdjęciem). TODO: kopia poza serwerem (np. Google Drive) – teraz tylko na VPS.
-   - E-mail: skrzynka sklep@pbfish.pl (home.pl, płatna) albo Gmail SMTP; sklep NIE wysyła jeszcze maili (brak SMTP) → FluentSMTP.
+   - Zrobione 2026-12-01: wysyłka (server/setup/shipping.php, strefa Polska): InPost Paczkomat 15 zł, Kurier InPost 17 zł,
+     Kurier za pobraniem 20 zł (koszty netto w WooCommerce, klient widzi brutto); pobranie tylko z tym kurierem i wtedy tylko COD
+     (mu-plugin). Sprzedaż tylko PL. Przelew tradycyjny czeka na numer konta ($KONTO w shipping.php).
+   - Czeka na właściciela: wtyczka Przelewy24 (z panelu P24, nie ma jej w katalogu WP; klucze tylko w .env/panelu, nie w czacie),
+     konto InPost ShipX → wtyczka „InPost PL” (inpost-for-woocommerce, mapa paczkomatów w blokowym checkoucie), numer konta,
+     wybór logo (szkice A/B/C pokazane 2026-12-01).
+   - E-mail: Google One (100 GB) NIE daje adresu we własnej domenie. Opcje: Google Workspace (płatny) albo darmowo:
+     przekierowanie sklep@pbfish.pl → Gmail (np. ImprovMX, rekordy MX w home.pl) + wysyłka przez SMTP (np. Brevo) dla sklepu i Gmaila.
+     Sklep NIE wysyła jeszcze maili (brak SMTP).
    - Przegląd UX od góry do dołu: ikony płatności w stopce (przykładowe), logo,
-     wtyczka SEO (Rank Math – meta są w CSV), płatności (Przelewy24/PayU/BLIK), wysyłka (InPost), baner cookies (gdy analityka),
+     wtyczka SEO (Rank Math – meta są w CSV), baner cookies (gdy analityka),
      GPSR na kartach produktów, wyłączenie trybu „Już wkrótce” i noindex przy starcie.
