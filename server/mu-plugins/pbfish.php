@@ -82,6 +82,46 @@ add_action( 'wp_head', function () {
 		#apaczka_mp_geowidget_show_map:hover { background:#c9670f !important; }
 		.wc-block-components-checkout-place-order-button { background:#e07a1f !important; color:#fff !important; font-size:16px; font-weight:700; min-height:52px; border-radius:6px; }
 		.wc-block-components-checkout-place-order-button:hover { background:#c9670f !important; }
+		/* ===== Lista produktów (kategorie, sklep) ===== */
+		.pb-cat-head { display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; }
+		.pb-cat-count { font-size:14px; color:#6b7c85; font-weight:400; }
+		.pb-chips { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 4px; padding:0; list-style:none; }
+		.pb-chips li { margin:0 !important; }
+		.pb-chips a { display:inline-block; padding:7px 14px; border:1px solid #d5dee4; border-radius:999px; font-size:14px; color:#13303d; background:#fff; line-height:1.2; }
+		.pb-chips a:hover { border-color:#0b4f6c; color:#0b4f6c; }
+		.pb-chips a.on { background:#0b4f6c; border-color:#0b4f6c; color:#fff; }
+		.pb-chips small { opacity:.6; margin-left:4px; }
+		.woocommerce-result-count { display:none !important; }
+		/* Karty produktów: jasny kafelek pod zdjęciem (białe tło zdjęć znika), 2 linie nazwy, wyraźna cena */
+		.products .product-small .box-image { background:#f3f6f8; border-radius:10px; overflow:hidden; }
+		.products .product-small .box-image img { mix-blend-mode:multiply; background:transparent; padding:6%; transition:transform .25s; }
+		.products .product-small:hover .box-image img { transform:scale(1.04); }
+		.products .product-small .box-text { padding-top:12px; }
+		.products .product-small .category { font-size:11px; letter-spacing:.8px; color:#e07a1f; opacity:1; margin-bottom:4px; }
+		.products .product-small .name { font-size:15px; line-height:1.4; margin-bottom:6px; }
+		.products .product-small .name a { color:#13303d; -webkit-line-clamp:2; }
+		.products .product-small .name a:hover { color:#0b4f6c; }
+		.products .product-small .price { font-size:17px; font-weight:700; color:#13303d; }
+		/* Filtry jako pola wyboru */
+		#shop-sidebar .widget_layered_nav ul li { border:0; padding:0; }
+		#shop-sidebar .widget_layered_nav ul li a { display:flex; align-items:center; gap:10px; padding:6px 0; font-size:14px; }
+		#shop-sidebar .widget_layered_nav ul li a::before { content:""; width:18px; height:18px; flex:0 0 18px; border:1.5px solid #b8c5cc; border-radius:4px; background:#fff; }
+		#shop-sidebar .widget_layered_nav ul li.chosen a::before { background:#0b4f6c url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8l3 3 7-7' stroke='%23fff' stroke-width='2' fill='none'/%3E%3C/svg%3E") center/12px no-repeat; border-color:#0b4f6c; }
+		#shop-sidebar .widget_layered_nav .count { margin-left:auto; }
+		#shop-sidebar .widget { padding-bottom:18px; margin-bottom:18px; border-bottom:1px solid #e3e9ee; }
+		@media (max-width:849px){
+			.shop-page-title .page-title-inner { flex-direction:column; align-items:stretch; text-align:left; gap:10px; }
+			.shop-page-title .page-title-inner > .flex-col { text-align:left; width:100%; }
+			.shop-page-title .breadcrumbs { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+			.shop-page-title .page-title-inner, .shop-page-title .page-title-inner .flex-col, .shop-page-title .category-filtering, .pb-cat-title { text-align:left !important; }
+			.shop-page-title .page-title-inner { padding-bottom:0; }
+			.pb-cat-head { justify-content:flex-start; }
+			.pb-cat-title { font-size:24px; }
+			.shop-page-title .category-filtering { display:block; margin-top:8px; }
+			.shop-page-title .filter-button { display:inline-flex; align-items:center; gap:6px; border:1px solid #d5dee4; border-radius:6px; padding:8px 14px; font-size:14px; text-transform:none; letter-spacing:0; }
+			.woocommerce-ordering, .woocommerce-ordering select { width:100%; margin:0; }
+		}
+		@media (max-width:549px){ .products .product-small .name { font-size:14px; } .products .product-small .price { font-size:16px; } .pb-chips { flex-wrap:nowrap; overflow-x:auto; padding-bottom:4px; } .pb-chips a { white-space:nowrap; } }
 		/* ===== Strona produktu ===== */
 		.pb-crumbs { padding:14px 0 0; }
 		.pb-crumbs .breadcrumbs { font-size:13px; text-transform:none; letter-spacing:0; font-weight:400; color:#6b7c85; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin:0; }
@@ -155,10 +195,42 @@ add_filter( 'woocommerce_available_payment_gateways', function ( $gateways ) {
 
 // Strona kategorii: wyraźny tytuł (H1) pod okruszkami zamiast samych dużych okruszków.
 add_action( 'flatsome_category_title', function () {
-	if ( is_product_category() || is_shop() ) {
-		echo '<h1 class="pb-cat-title">' . esc_html( woocommerce_page_title( false ) ) . '</h1>';
+	if ( ! ( is_product_category() || is_shop() ) ) return;
+	$total = (int) wc_get_loop_prop( 'total' );
+	$label = $total === 1 ? 'produkt' : ( ( $total % 10 >= 2 && $total % 10 <= 4 && ( $total % 100 < 10 || $total % 100 >= 20 ) ) ? 'produkty' : 'produktów' );
+	echo '<div class="pb-cat-head"><h1 class="pb-cat-title">' . esc_html( woocommerce_page_title( false ) ) . '</h1>';
+	if ( $total ) echo '<span class="pb-cat-count">' . $total . ' ' . $label . '</span>';
+	echo '</div>';
+	// Chipsy: podkategorie bieżącej kategorii, a w kategorii bez podkategorii - kategorie siostrzane
+	$term = get_queried_object();
+	if ( ! $term || empty( $term->term_id ) ) return;
+	$kids   = get_terms( array( 'taxonomy' => 'product_cat', 'parent' => $term->term_id, 'hide_empty' => true, 'orderby' => 'menu_order' ) );
+	$parent = $term->parent;
+	if ( empty( $kids ) && $parent ) $kids = get_terms( array( 'taxonomy' => 'product_cat', 'parent' => $parent, 'hide_empty' => true, 'orderby' => 'menu_order' ) );
+	if ( empty( $kids ) || is_wp_error( $kids ) ) return;
+	echo '<ul class="pb-chips">';
+	foreach ( $kids as $k ) {
+		$on = $k->term_id === $term->term_id ? ' class="on" aria-current="page"' : '';
+		echo '<li><a' . $on . ' href="' . esc_url( get_term_link( $k ) ) . '">' . esc_html( $k->name ) . '<small>' . (int) $k->count . '</small></a></li>';
 	}
+	echo '</ul>';
 }, 15 );
+
+// Karty produktów: krótka nazwa (do „ – ”), pełna w atrybucie title i w adresie/SEO.
+function woocommerce_template_loop_product_title() {
+	$full  = get_the_title();
+	$short = preg_split( '/\s+[–-]\s+/u', $full, 2 )[0];
+	echo '<p class="name product-title woocommerce-loop-product__title">';
+	woocommerce_template_loop_product_link_open();
+	echo esc_html( $short );
+	woocommerce_template_loop_product_link_close();
+	echo '</p>';
+}
+// Zamiast nazwy kategorii nad nazwą (powtarza nagłówek) - marka.
+add_filter( 'flatsome_woocommerce_shop_loop_category', function ( $cat, $product ) {
+	$b = $product ? $product->get_attribute( 'pa_marka' ) : '';
+	return $b !== '' ? $b : $cat;
+}, 10, 2 );
 
 // ===== Strona produktu (układ wg dobrych praktyk e-commerce, 2026-12-01) =====
 // Kolejność w prawej kolumnie: marka → krótka nazwa (H1) + podtytuł → cena → parametry → koszyk → dostawa/zwroty → kod.

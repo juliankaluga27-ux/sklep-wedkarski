@@ -39,6 +39,10 @@ Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w p
 - Decyzje 2026-12-01: wysyłka w 24 h (CZAS_WYSYLKI); belka górna = ceny dostaw + telefon (nie dubluje paska zalet);
   stopka bez menu w dolnym pasku, bez ikon Stripe/PayPal (własne oznaczenia: BLIK, Przelewy24, Karta, Przelew, Pobranie, InPost),
   © bez nazwy firmy; kategoria: małe okruszki + tytuł H1, 3 kolumny, filtry z 1 opcją ukryte.
+- Typografia (2026-12-01): Inter (teksty, nagłówki, menu) zamiast domyślnego Lato, czcionki z własnego serwera (RODO),
+  tekst #2b3a42 zamiast szarego #777 Flatsome.
+- Strona kategorii (2026-12-01): H1 + liczba produktów, chipsy podkategorii (lub siostrzanych), bez drzewa kategorii w panelu,
+  filtry jako pola wyboru, karty: jasny kafelek pod zdjęciem, marka zamiast kategorii, krótka nazwa (do „ – ”) w 2 liniach.
 - Strona produktu (2026-12-01, mu-plugin + theme_mods w design.php): okruszki małe nad całą stroną; marka (pa_marka) nad nazwą;
   H1 = nazwa do „ – ”, podtytuł = pole „Podtytuł na karcie produktu” (_pb_podtytul) albo reszta nazwy, „-” = brak; bez krótkiego opisu; cena → dostępność → parametry
   (model/waga/długość/kolor/metoda) → koszyk → dostawa/zwroty → kod produktu; udostępnianie tylko Facebook; układ bez paska

@@ -242,6 +242,20 @@ $mods = array(
 	'products_pr_page'              => 24,
 	'category_row_count'            => 3,
 	'equalize_product_box'          => 1,
+	// Typografia: Inter (bardzo czytelny krój interfejsowy, pełne polskie znaki) zamiast domyślnego Lato;
+	// ciemniejszy tekst zamiast domyślnej szarości Flatsome (#777) - lepszy kontrast (WCAG AA).
+	'type_texts'                    => array( 'font-family' => 'Inter', 'variant' => 'regular' ),
+	'type_headings'                 => array( 'font-family' => 'Inter', 'variant' => '700' ),
+	'type_nav'                      => array( 'font-family' => 'Inter', 'variant' => '600' ),
+	'type_alt'                      => array( 'font-family' => 'Inter', 'variant' => 'regular' ),
+	'google_fonts_cdn'              => 0,       // czcionki z własnego serwera, nie z Google (RODO)
+	'color_texts'                   => '#2b3a42',
+	'type_headings_color'           => '#13303d',
+	'color_links'                   => '#0b4f6c',
+	'color_links_hover'             => '#e07a1f',
+	'color_widget_links'            => '#2b3a42',
+	'color_widget_links_hover'      => '#0b4f6c',
+	'text_transform_breadcrumbs'    => 'none',
 	// Strona produktu
 	'product_layout'                => 'no-sidebar', // bez pustego paska bocznego: zdjęcie | informacje
 	'product_image_width'           => 6,
@@ -284,6 +298,9 @@ $sb['sidebar-footer-1'] = $ids_w;
 $sb['sidebar-footer-2'] = array();
 // panel boczny strony/bloga - pusty (sklep ma własny panel z filtrami)
 $sb['sidebar-main'] = array();
+if ( ! empty( $sb['shop-sidebar'] ) ) {
+	$sb['shop-sidebar'] = array_values( array_filter( $sb['shop-sidebar'], function ( $w ) { return strpos( $w, 'woocommerce_product_categories' ) !== 0; } ) );
+}
 update_option( 'sidebars_widgets', $sb );
 pb( 'stopka: 4 kolumny' );
 
