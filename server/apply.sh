@@ -11,6 +11,9 @@ docker compose up -d
 echo "== Wygląd, strony, menu, stopka"
 $WP eval-file /setup/design.php
 
+echo "== Wysyłka i płatności"
+$WP eval-file /setup/shipping.php
+
 echo "== Miniatury bez przycinania (przeliczanie zdjęć, kilka minut)"
 $WP media regenerate --yes 2>&1 | tail -n 2
 

@@ -52,3 +52,13 @@ add_action( 'wp_head', function () {
 	</style>
 	<?php
 } );
+
+// Kurier za pobraniem = tylko płatność przy odbiorze (inne metody ukryte).
+// Identyfikatory metod zapisuje server/setup/shipping.php w opcji pbfish_shipping_ids.
+add_filter( 'woocommerce_available_payment_gateways', function ( $gateways ) {
+	if ( is_admin() || ! function_exists( 'WC' ) || ! WC()->session ) return $gateways;
+	$ids    = get_option( 'pbfish_shipping_ids', array() );
+	$chosen = (array) WC()->session->get( 'chosen_shipping_methods', array() );
+	if ( empty( $ids['pobranie'] ) || ! in_array( 'flat_rate:' . $ids['pobranie'], $chosen, true ) ) return $gateways;
+	return isset( $gateways['cod'] ) ? array( 'cod' => $gateways['cod'] ) : $gateways;
+} );
