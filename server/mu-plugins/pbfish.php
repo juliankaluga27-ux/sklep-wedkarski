@@ -31,7 +31,14 @@ add_action( 'wp_head', function () {
 		/* Miniatury produktów: całe zdjęcie w kwadracie, bez ucinania */
 		.product-small .box-image img { width:100%; aspect-ratio:1/1; height:auto !important; object-fit:contain; background:#fff; }
 		/* Kafelki kategorii */
-		.box-category .box-image img { object-fit:cover; }
+		.box-category { border:1px solid #e3e9ee; border-radius:8px; overflow:hidden; background:#fff; transition:box-shadow .2s, border-color .2s; }
+		.box-category:hover { border-color:#0b4f6c; box-shadow:0 6px 18px rgba(11,79,108,.15); }
+		.box-category .box-image { background:#fff; }
+		.box-category .box-image img { aspect-ratio:1/1; height:auto !important; object-fit:contain; padding:8px; }
+		.box-category .box-image .overlay, .box-category .box-image .image-overlay { display:none; }
+		.box-category .box-text { background:#f4f7f9; padding:10px 6px !important; min-height:5.2em; display:flex; flex-direction:column; justify-content:center; }
+		.box-category .box-text h5, .box-category .header-title { color:#0b4f6c !important; font-weight:700; letter-spacing:.5px; text-shadow:none; }
+		.box-category .count { color:#e07a1f; opacity:1; font-size:.8em; }
 		/* Nazwy produktów na liście: max 3 linie */
 		.product-small .name a { display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
 		.product-small .price { font-size:1.05em; }

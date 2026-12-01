@@ -24,7 +24,8 @@ Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w p
 - Sklep = osobny projekt Dockera w /opt/sklep (server/docker-compose.yml): MariaDB 11 + WordPress (PHP 8.3).
   Kontener `sklep-wp` jest tylko w sieci `sklep_proxy` (Caddy + sklep; tworzy ją docker-compose Allegro) – nie widzi aplikacji ani bazy Allegro.
   Adresy sklepu: caddy/sklep.caddy (patrz sekcja Domena).
-- Kod sklepu: github.com/juliankaluga27-ux/sklep-wedkarski. Repozytorium molly-allegro (konto syna) służy TYLKO do Allegro.
+- Kod sklepu: github.com/juliankaluga27-ux/sklep-wedkarski. Na serwerze: pull przez HTTPS, push przez SSH (alias `github-sklep`,
+  klucz ~/.ssh/github_sklep = deploy key z zapisem w tym repo). Klucz ~/.ssh/github_deploy (host github.com) należy do molly-allegro – nie ruszać. Repozytorium molly-allegro (konto syna) służy TYLKO do Allegro.
 - Hosting Grand Media (94.152.148.35) porzucony; pokiju.molly.pl przekierowana na VPS Allegro.
 
 ## Wdrażanie zmian na serwerze
@@ -56,10 +57,9 @@ Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w p
 4. Zrobione 2026-11-30: Flatsome, import 41 produktów (atrybuty/filtry), apply.sh (strona główna z banerami, menu kategorii,
    stopka z danymi firmy, regulamin/polityka/zwroty/dostawa/kontakt, balansówki, bez znaczników/opinii, miniatury bez ucinania).
 5. Następne kroki:
-   - Remote Control na serwerze: Claude Code zainstalowany (~/.local/bin/claude, PATH!), sesja tmux "claude" w /opt/sklep.
-     Nie udało się `claude auth login` (właściciel wkleił kod CLI w pole weryfikacji e-maila na stronie logowania). Ponowić:
-     ssh → tmux attach -t claude → export PATH="$HOME/.local/bin:$PATH" → claude auth login → claude remote-control → Ctrl+B D.
+   - Zrobione 2026-12-01: Claude Code działa na serwerze; kopie zapasowe (server/backup.sh, cron 3:45 → /home/deploy/sklep-backup,
+     14 dni); kafelki kategorii czytelne (podpis pod zdjęciem). TODO: kopia poza serwerem (np. Google Drive) – teraz tylko na VPS.
    - E-mail: skrzynka sklep@pbfish.pl (home.pl, płatna) albo Gmail SMTP; sklep NIE wysyła jeszcze maili (brak SMTP) → FluentSMTP.
-   - Przegląd UX od góry do dołu: kafelki kategorii (słabo czytelne napisy), ikony płatności w stopce (przykładowe), logo,
+   - Przegląd UX od góry do dołu: ikony płatności w stopce (przykładowe), logo,
      wtyczka SEO (Rank Math – meta są w CSV), płatności (Przelewy24/PayU/BLIK), wysyłka (InPost), baner cookies (gdy analityka),
-     GPSR na kartach produktów, kopie zapasowe sklepu (baza + wp-content), wyłączenie trybu „Już wkrótce” i noindex przy starcie.
+     GPSR na kartach produktów, wyłączenie trybu „Już wkrótce” i noindex przy starcie.
