@@ -19,7 +19,7 @@ $C = array(
 	'TEL_LINK'             => '+48516622766',
 	'EMAIL'                => 'kamilkaluga@gmail.com', // TODO: docelowo sklep@pbfish.pl
 	'GODZINY'              => '9:00–17:00',
-	'CZAS_WYSYLKI'         => '2',
+	'CZAS_WYSYLKI'         => '24 h',
 	'DATA'                 => '1 grudnia 2026 r.',
 );
 
@@ -194,7 +194,7 @@ $m_info = pb_menu( 'Informacje', array(
 	array( 'page', $page_ids['regulamin'] ), array( 'page', $page_ids['polityka-prywatnosci'] ), array( 'page', $page_ids['kontakt'] ),
 ) );
 $loc = get_theme_mod( 'nav_menu_locations', array() );
-$loc['primary'] = $m_kat; $loc['primary_mobile'] = $m_kat; $loc['footer'] = $m_info;
+$loc['primary'] = $m_kat; $loc['primary_mobile'] = $m_kat; $loc['footer'] = 0; // linki są w kolumnie Informacje
 set_theme_mod( 'nav_menu_locations', $loc );
 pb( 'menu Kategorie (nagłówek) i Informacje (stopka)' );
 
@@ -209,8 +209,9 @@ $mods = array(
 	'topbar_elements_left'          => array( 'html' ),
 	'topbar_elements_center'        => array(),
 	'topbar_elements_right'         => array( 'html-2' ),
-	'topbar_left'                   => '🚚 Wysyłka w ' . $C['CZAS_WYSYLKI'] . ' dni robocze &nbsp;•&nbsp; ↩️ 14 dni na zwrot',
-	'topbar_right'                  => '<a href="tel:' . $C['TEL_LINK'] . '">☎ ' . $C['TEL'] . '</a> &nbsp;•&nbsp; <a href="mailto:' . $C['EMAIL'] . '">' . $C['EMAIL'] . '</a>',
+	// Belka: ceny dostaw (nie powtarza paska zalet pod banerem) + telefon
+	'topbar_left'                   => '<span class="pb-top">InPost Paczkomat <b>15 zł</b><i>·</i>Kurier <b>17 zł</b><i>·</i>Pobranie <b>20 zł</b></span>',
+	'topbar_right'                  => '<span class="pb-top">Pomoc: <a href="tel:' . $C['TEL_LINK'] . '">' . $C['TEL'] . '</a> <span class="pb-hide-sm">(pon.–pt. ' . $C['GODZINY'] . ')</span></span>',
 	'header_elements_left'          => array( 'search-form' ),
 	'header_elements_right'         => array( 'account', 'divider', 'cart' ),
 	'header_elements_bottom_left'   => array( 'nav' ),
@@ -227,11 +228,13 @@ $mods = array(
 	'footer_1_bg_color'             => '#0b2f40',
 	'footer_2'                      => 0,
 	'footer_bottom_color'           => '#08242f',
-	'footer_left_text'              => '© [ux_current_year] ' . $C['SKLEP'] . ' – ' . $C['FIRMA'],
-	'footer_right_text'             => '',
+	'footer_left_text'              => '© [ux_current_year] ' . $C['SKLEP'],
+	// Własne oznaczenia płatności zamiast przykładowych ikon Flatsome (Stripe/PayPal - nie mamy)
+	'footer_right_text'             => '<ul class="pb-pay" aria-label="Metody płatności i dostawy"><li>BLIK</li><li>Przelewy24</li><li>Karta</li><li>Przelew</li><li>Pobranie</li><li>InPost</li></ul>',
+	'payment_icons_placement'       => array( 'cart' ),
 	'category_sidebar'              => 'left-sidebar',
 	'products_pr_page'              => 24,
-	'category_row_count'            => 4,
+	'category_row_count'            => 3,
 	'equalize_product_box'          => 1,
 	'color_primary'                 => '#0b4f6c',
 	'color_secondary'               => '#e07a1f',
@@ -242,10 +245,10 @@ pb( 'ustawiono ' . count( $mods ) . ' opcji' );
 // ---------- 10. Widżety stopki ----------
 WP_CLI::log( '== Stopka' );
 $html = array(
-	array( 'PB Fish', '<p>Sklep z przynętami i sprzętem do wędkarstwa podlodowego. Balansówki, blachy, cykady VIB, wędki i kołowrotki – sprawdzone na okonia, sandacza i szczupaka.</p>' ),
-	array( 'Informacje', '<ul class="links"><li><a href="/dostawa-i-platnosci/">Dostawa i płatności</a></li><li><a href="/zwroty-i-reklamacje/">Zwroty i reklamacje</a></li><li><a href="/regulamin/">Regulamin</a></li><li><a href="/polityka-prywatnosci/">Polityka prywatności</a></li><li><a href="/kontakt/">Kontakt</a></li></ul>' ),
-	array( 'Obsługa klienta', '<p>☎ <a href="tel:' . $C['TEL_LINK'] . '">' . $C['TEL'] . '</a><br>✉ <a href="mailto:' . $C['EMAIL'] . '">' . $C['EMAIL'] . '</a><br><small>pon.–pt. ' . $C['GODZINY'] . '</small></p><p><strong>Zwroty:</strong><br>' . $C['ADRES_KORESPONDENCJI'] . '</p>' ),
-	array( 'Dane firmy', '<p>' . $C['FIRMA'] . '<br>' . $C['ADRES_SIEDZIBY'] . '<br>NIP: ' . $C['NIP'] . '<br>REGON: ' . $C['REGON'] . '</p>' ),
+	array( 'PB Fish', '<p>Sklep z przynętami i sprzętem do wędkarstwa podlodowego: balansówki, blachy, cykady VIB, wędki i kołowrotki.</p><p>Wysyłka w ' . $C['CZAS_WYSYLKI'] . ' w dni robocze.</p>' ),
+	array( 'Informacje', '<ul class="pb-links"><li><a href="/dostawa-i-platnosci/">Dostawa i płatności</a></li><li><a href="/zwroty-i-reklamacje/">Zwroty i reklamacje</a></li><li><a href="/regulamin/">Regulamin</a></li><li><a href="/polityka-prywatnosci/">Polityka prywatności</a></li><li><a href="/kontakt/">Kontakt</a></li></ul>' ),
+	array( 'Kontakt', '<ul class="pb-links"><li><a href="tel:' . $C['TEL_LINK'] . '">' . $C['TEL'] . '</a></li><li><a href="mailto:' . $C['EMAIL'] . '">' . $C['EMAIL'] . '</a></li><li class="pb-muted">pon.–pt. ' . $C['GODZINY'] . '</li></ul>' ),
+	array( 'Dane firmy', '<p>' . $C['FIRMA'] . '<br>' . $C['ADRES_SIEDZIBY'] . '<br>NIP ' . $C['NIP'] . ' · REGON ' . $C['REGON'] . '</p><p><span class="pb-muted">Adres do zwrotów:</span><br>' . $C['ADRES_KORESPONDENCJI'] . '</p>' ),
 );
 $widgets = array( '_multiwidget' => 1 );
 $ids_w   = array();

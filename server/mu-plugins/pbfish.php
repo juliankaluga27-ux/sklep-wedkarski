@@ -28,6 +28,55 @@ add_action( 'template_redirect', function () {
 add_action( 'wp_head', function () {
 	?>
 	<style id="pbfish-css">
+		/* ===== Górna belka ===== */
+		.pb-top { font-size:13px; letter-spacing:.2px; }
+		.pb-top b { font-weight:700; color:#ffb877; }
+		.pb-top i { font-style:normal; opacity:.5; margin:0 .6em; }
+		.pb-top a { color:#fff; font-weight:600; }
+		@media (max-width:849px){ .pb-hide-sm, #top-bar .flex-right { display:none; } .pb-top { font-size:12px; } }
+
+		/* ===== Stopka ===== */
+		.footer-widgets { font-size:15px; line-height:1.6; padding-top:44px; padding-bottom:28px; }
+		.footer-widgets .widget-title { font-size:14px; letter-spacing:1px; margin-bottom:.4em; }
+		.footer-widgets .is-divider { margin:.6em 0 1em; }
+		.footer-widgets p { margin-bottom:.9em; }
+		.footer-widgets a { color:#fff; opacity:.9; }
+		.footer-widgets a:hover { opacity:1; color:#ffb877; }
+		.pb-links { list-style:none; margin:0; padding:0; }
+		.pb-links li { margin:0 0 .45em; padding:0; display:block; }
+		.pb-muted { opacity:.65; font-size:.92em; }
+		.absolute-footer { font-size:13px; padding:14px 0; }
+		.absolute-footer .footer-primary { padding:6px 0; }
+		.pb-pay { list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:6px; justify-content:flex-end; }
+		.pb-pay li { margin:0; padding:3px 10px; border:1px solid rgba(255,255,255,.25); border-radius:4px; font-size:12px; font-weight:700; letter-spacing:.3px; color:#fff; }
+		@media (max-width:849px){ .pb-pay { justify-content:center; } }
+
+		/* ===== Strona kategorii / sklep ===== */
+		.shop-page-title .page-title-inner { padding-top:18px; padding-bottom:6px; align-items:center; }
+		.shop-page-title .breadcrumbs { font-size:13px; text-transform:none; letter-spacing:0; font-weight:400; color:#6b7c85; }
+		.shop-page-title .breadcrumbs a { color:#6b7c85; }
+		.shop-page-title .breadcrumbs a:hover { color:#0b4f6c; }
+		.shop-page-title .breadcrumbs .divider { margin:0 .4em; opacity:.6; }
+		.pb-cat-title { font-size:28px; line-height:1.2; margin:.25em 0 0; color:#13303d; text-transform:none; letter-spacing:0; }
+		.woocommerce-result-count { font-size:14px; color:#6b7c85; margin-right:12px !important; }
+		.woocommerce-ordering select { font-size:14px; height:40px; border-radius:6px; }
+		/* Panel filtrów */
+		#shop-sidebar .widget { margin-bottom:26px; }
+		#shop-sidebar .widget-title { font-size:13px; letter-spacing:1px; color:#13303d; }
+		#shop-sidebar .is-divider { margin:.5em 0 .8em; height:2px; max-width:24px; background:#e07a1f; opacity:1; }
+		#shop-sidebar ul li { font-size:15px; }
+		#shop-sidebar ul li a { padding:5px 0; color:#13303d; }
+		#shop-sidebar ul li.current-cat > a, #shop-sidebar ul li.chosen > a { color:#0b4f6c; font-weight:700; }
+		#shop-sidebar ul.children { margin-left:12px; border-left:1px solid #e3e9ee; }
+		#shop-sidebar .count { font-size:12px; color:#8a9aa2; }
+		#shop-sidebar .price_slider_amount { font-size:14px; }
+		#shop-sidebar .price_slider_amount .button { background:#0b4f6c; border-radius:6px; font-size:12px; padding:0 14px; }
+		/* filtr z jedną opcją niczego nie filtruje - ukryty */
+		#shop-sidebar .widget_layered_nav:has(ul > li:only-child) { display:none; }
+		/* Karty produktów */
+		.product-small .category { font-size:11px; letter-spacing:.6px; color:#8a9aa2; }
+		.product-small .name { font-size:15px; line-height:1.35; }
+		.product-small .price { font-size:16px; font-weight:700; color:#13303d; }
 		/* Miniatury produktów: całe zdjęcie w kwadracie, bez ucinania */
 		.product-small .box-image img { width:100%; aspect-ratio:1/1; height:auto !important; object-fit:contain; background:#fff; }
 		/* Kafelki kategorii */
@@ -41,7 +90,6 @@ add_action( 'wp_head', function () {
 		.box-category .count { color:#e07a1f; opacity:1; font-size:.8em; }
 		/* Nazwy produktów na liście: max 3 linie */
 		.product-small .name a { display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
-		.product-small .price { font-size:1.05em; }
 		/* Ukrycie "Znaczniki:" na karcie produktu */
 		.product_meta .tagged_as { display:none; }
 		/* Pasek z zaletami */
@@ -62,3 +110,10 @@ add_filter( 'woocommerce_available_payment_gateways', function ( $gateways ) {
 	if ( empty( $ids['pobranie'] ) || ! in_array( 'flat_rate:' . $ids['pobranie'], $chosen, true ) ) return $gateways;
 	return isset( $gateways['cod'] ) ? array( 'cod' => $gateways['cod'] ) : $gateways;
 } );
+
+// Strona kategorii: wyraźny tytuł (H1) pod okruszkami zamiast samych dużych okruszków.
+add_action( 'flatsome_category_title', function () {
+	if ( is_product_category() || is_shop() ) {
+		echo '<h1 class="pb-cat-title">' . esc_html( woocommerce_page_title( false ) ) . '</h1>';
+	}
+}, 15 );
