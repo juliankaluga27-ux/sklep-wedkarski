@@ -61,10 +61,14 @@ Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w p
      14 dni); kafelki kategorii czytelne (podpis pod zdjęciem). TODO: kopia poza serwerem (np. Google Drive) – teraz tylko na VPS.
    - Zrobione 2026-12-01: wysyłka (server/setup/shipping.php, strefa Polska): InPost Paczkomat 15 zł, Kurier InPost 17 zł,
      Kurier za pobraniem 20 zł (koszty netto w WooCommerce, klient widzi brutto); pobranie tylko z tym kurierem i wtedy tylko COD
-     (mu-plugin). Sprzedaż tylko PL. Przelew tradycyjny czeka na numer konta ($KONTO w shipping.php).
-   - Czeka na właściciela: wtyczka Przelewy24 (z panelu P24, nie ma jej w katalogu WP; klucze tylko w .env/panelu, nie w czacie),
-     konto InPost ShipX → wtyczka „InPost PL” (inpost-for-woocommerce, mapa paczkomatów w blokowym checkoucie), numer konta,
-     wybór logo (szkice A/B/C pokazane 2026-12-01).
+     (mu-plugin). Sprzedaż tylko PL. Przelew tradycyjny włączony (Alior, $KONTO w shipping.php).
+   - Logo: wariant C „pbfish.pl” z balansówką (wybór właściciela 2026-12-01): server/setup/brand/ (PNG + źródło HTML/SVG),
+     design.php wgrywa logo i ikonę strony (ponownie, gdy plik się zmieni).
+   - Wysyłka przez apaczka.pl (decyzja właściciela): zainstalowane wtyczki alsendo-connect (zamówienia/etykiety) i
+     apaczka-pl-mapa-punktow (mapa paczkomatów). Klucze App ID/Secret z panelu apaczka (Integracje API) wpisuje właściciel w WP.
+     Potem: w metodach wysyłki przypisać usługę Alsendo + mapę InPost dla paczkomatu; sprawdzić działanie w blokowym checkoucie.
+   - Przelewy24: wtyczka „Przelewy24 Payment Gateway” (zip z przelewy24.pl/do-pobrania, nie da się pobrać automatycznie).
+     W panelu P24: Moje konto → Konfiguracja API → adres IP serwera 217.154.223.138; Merchant ID, klucz CRC i API wpisuje właściciel.
    - E-mail: Google One (100 GB) NIE daje adresu we własnej domenie. Opcje: Google Workspace (płatny) albo darmowo:
      przekierowanie sklep@pbfish.pl → Gmail (np. ImprovMX, rekordy MX w home.pl) + wysyłka przez SMTP (np. Brevo) dla sklepu i Gmaila.
      Sklep NIE wysyła jeszcze maili (brak SMTP).

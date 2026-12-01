@@ -13,9 +13,9 @@ $WYSYLKA = array(
 );
 // Przelew tradycyjny: pusty numer konta = metoda wyłączona.
 $KONTO = array(
-	'account_name'   => 'Online Trade Services Kamil Kaluga',
-	'bank_name'      => '',
-	'account_number' => '', // TODO: numer konta firmowego (26 cyfr)
+	'account_name'   => 'Molly.pl, K. Wallenroda 10 lok. 01/24, 11-520 Ryn',
+	'bank_name'      => 'Alior Bank',
+	'account_number' => '74 2490 0005 0000 4500 7946 0961',
 );
 $VAT = 1.23; // WooCommerce: koszty wysyłki wpisuje się netto
 

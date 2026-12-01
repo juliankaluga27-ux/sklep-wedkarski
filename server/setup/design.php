@@ -119,6 +119,24 @@ foreach ( $BANERY as $key => list( $url, $file, $alt ) ) {
 }
 update_option( 'pbfish_banner_ids', $ids );
 
+// ---------- 6b. Logo i ikona strony (server/setup/brand, źródło: zrodlo-logo.html) ----------
+WP_CLI::log( '== Logo' );
+$brand = get_option( 'pbfish_brand', array() );
+foreach ( array( 'logo' => array( 'pbfish-logo.png', 'PB Fish – sklep wędkarski' ), 'ikona' => array( 'pbfish-ikona.png', 'PB Fish' ) ) as $key => list( $file, $alt ) ) {
+	$src = '/setup/brand/' . $file;
+	$md5 = md5_file( $src );
+	if ( ! empty( $brand[ $key ]['id'] ) && get_post( $brand[ $key ]['id'] ) && $brand[ $key ]['md5'] === $md5 ) continue;
+	if ( ! empty( $brand[ $key ]['id'] ) ) wp_delete_attachment( $brand[ $key ]['id'], true );
+	$tmp = wp_tempnam( $file ); copy( $src, $tmp );
+	$id = media_handle_sideload( array( 'name' => $file, 'tmp_name' => $tmp ), 0, $alt );
+	if ( is_wp_error( $id ) ) { WP_CLI::warning( "błąd $file: " . $id->get_error_message() ); continue; }
+	update_post_meta( $id, '_wp_attachment_image_alt', $alt );
+	$brand[ $key ] = array( 'id' => $id, 'md5' => $md5 );
+	pb( "wgrano $file (#$id)" );
+}
+update_option( 'pbfish_brand', $brand );
+if ( ! empty( $brand['ikona']['id'] ) ) update_option( 'site_icon', $brand['ikona']['id'] );
+
 // ---------- 7. Strony ----------
 WP_CLI::log( '== Strony' );
 $vars = $C + $ids + array( 'KAT_PODLODOWE' => $podlodowe ? $podlodowe->term_id : '' );
@@ -183,8 +201,8 @@ pb( 'menu Kategorie (nagłówek) i Informacje (stopka)' );
 // ---------- 9. Nagłówek, stopka, sklep (Flatsome) ----------
 WP_CLI::log( '== Wygląd Flatsome' );
 $mods = array(
-	'site_logo'                     => '',            // logo tekstowe "PB Fish" do czasu wgrania pliku z logo
-	'logo_width'                    => 180,
+	'site_logo'                     => isset( $brand['logo']['id'] ) ? $brand['logo']['id'] : '',
+	'logo_width'                    => 250,
 	'header_height'                 => 80,
 	'topbar_show'                   => 1,
 	'topbar_bg'                     => '#08384d',
