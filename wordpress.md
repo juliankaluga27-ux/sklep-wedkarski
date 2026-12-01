@@ -64,6 +64,8 @@ Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w p
   Przy ponownym imporcie CSV sprawdzić markę tych dwóch (feed może mieć Siweida/brak).
 - Ręczne zmiany w panelu: ceny nigdy nie są nadpisywane przez skrypty (tylko ponowny import CSV z „aktualizuj”); opisy $NOWE i
   podtytuły ustawiane raz. Treść STRON (regulamin, dostawa, strona główna…) pochodzi z server/setup/pages – zmiany w repo.
+- Kafelki produktów (wszędzie): nazwa zawsze w 2 liniach (ucięta „…”), cena w jednej linii. Karta produktu bez liczby sztuk
+  (woocommerce_stock_format = no_amount + ukryty komunikat „W magazynie”). Podobne produkty: siatka 4, bez karuzeli.
 - Przyklejony pasek koszyka tylko na telefonie/tablecie. Kalkulator rat P24 wyłączany przełącznikiem 'P24' razem z bramką.
   Podtytuł wszystkich balansówek: „Do połowu okoni. Warstwa UV.”. Lista: bez chipsów kategorii; przynęty bez filtra ceny.
 - Strona produktu (2026-12-01, mu-plugin + theme_mods w design.php): okruszki małe nad całą stroną; marka (pa_marka) nad nazwą;
@@ -106,7 +108,7 @@ Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w p
    - Zrobione 2026-12-01: wysyłka (server/setup/shipping.php, strefa Polska): InPost Paczkomat 15 zł, Kurier InPost 17 zł,
      Kurier za pobraniem 20 zł (koszty netto w WooCommerce, klient widzi brutto); pobranie tylko z tym kurierem i wtedy tylko COD
      (mu-plugin). Sprzedaż tylko PL. Przelew tradycyjny włączony (Alior, $KONTO w shipping.php).
-   - Logo: wariant C „pbfish.pl” z balansówką (wybór właściciela 2026-12-01): server/setup/brand/ (PNG + źródło HTML/SVG),
+   - Logo: wariant C „pbfish.pl” z balansówką + podpis „PRIVATE BEST” (PB = Private Best, 2026-12-01) (wybór właściciela 2026-12-01): server/setup/brand/ (PNG + źródło HTML/SVG),
      design.php wgrywa logo i ikonę strony (ponownie, gdy plik się zmieni).
    - Wysyłka przez apaczka.pl (decyzja właściciela): zainstalowane wtyczki alsendo-connect (zamówienia/etykiety) i
      apaczka-pl-mapa-punktow (mapa paczkomatów). Klucze App ID/Secret z panelu apaczka (Integracje API) wpisuje właściciel w WP.

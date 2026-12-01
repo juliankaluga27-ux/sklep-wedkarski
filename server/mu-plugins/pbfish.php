@@ -87,15 +87,15 @@ add_action( 'wp_head', function () {
 		.pb-cat-count { font-size:14px; color:#6b7c85; font-weight:400; }
 		.woocommerce-result-count { display:none !important; }
 		/* Karty produktów: jasny kafelek pod zdjęciem (białe tło zdjęć znika), 2 linie nazwy, wyraźna cena */
-		.products .product-small .box-image { background:#f3f6f8; border-radius:10px; overflow:hidden; }
-		.products .product-small .box-image img { mix-blend-mode:multiply; background:transparent; padding:6%; transition:transform .25s; }
-		.products .product-small:hover .box-image img { transform:scale(1.04); }
-		.products .product-small .box-text { padding-top:12px; }
-		.products .product-small .category { font-size:11px; letter-spacing:.8px; color:#e07a1f; opacity:1; margin-bottom:4px; }
-		.products .product-small .name { font-size:15px; line-height:1.4; margin-bottom:6px; }
-		.products .product-small .name a { color:#13303d; -webkit-line-clamp:3; }
-		.products .product-small .name a:hover { color:#0b4f6c; }
-		.products .product-small .price { font-size:17px; font-weight:700; color:#13303d; }
+		.product-small .box-image { background:#f3f6f8; border-radius:10px; overflow:hidden; }
+		.product-small .box-image img { mix-blend-mode:multiply; background:transparent; padding:6%; transition:transform .25s; }
+		.product-small:hover .box-image img { transform:scale(1.04); }
+		.product-small .box-text { padding-top:12px; }
+		.product-small .category { font-size:11px; letter-spacing:.8px; color:#e07a1f; opacity:1; margin-bottom:4px; }
+		.product-small .name { font-size:15px; line-height:1.4; margin-bottom:6px; height:2.8em; overflow:hidden; } /* zawsze 2 linie */
+		.product-small .name a { color:#13303d; -webkit-line-clamp:2; }
+		.product-small .name a:hover { color:#0b4f6c; }
+		.product-small .price { font-size:17px; font-weight:700; color:#13303d; }
 		/* Filtry jako pola wyboru */
 		#shop-sidebar .widget_layered_nav ul li { border:0; padding:0; }
 		#shop-sidebar .widget_layered_nav ul li a { display:flex; align-items:center; gap:10px; padding:6px 0; font-size:14px; }
@@ -159,6 +159,8 @@ add_action( 'wp_head', function () {
 		.pb-trust li::before { content:"✓"; position:absolute; left:0; color:#1e8449; font-weight:700; }
 		.pb-sku { font-size:12px; color:#8a9aa2; margin:0 0 10px; }
 		.product-info .social-icons { margin-top:4px; }
+		/* Bez komunikatu WooCommerce o stanie („W magazynie”) - dostępność pokazuje nasz wiersz pod ceną; „Brak w magazynie” zostaje */
+		.product-info .stock.in-stock, .product-info .stock.available-on-backorder { display:none; }
 		/* Opis: bez powtórzonego tytułu na początku, czytelna szerokość */
 		.woocommerce-Tabs-panel--description > h2:first-child { display:none; }
 		.woocommerce-Tabs-panel--description { max-width:760px; font-size:16px; line-height:1.65; }

@@ -133,6 +133,7 @@ foreach ( get_posts( array( 'post_type' => 'product', 'numberposts' => -1, 'post
 // ---------- 5. Ustawienia WooCommerce ----------
 WP_CLI::log( '== WooCommerce' );
 update_option( 'woocommerce_enable_reviews', 'no' );
+update_option( 'woocommerce_stock_format', 'no_amount' ); // bez liczby sztuk na karcie produktu (decyzja 2026-12-01)
 update_option( 'woocommerce_thumbnail_cropping', 'uncropped' );
 update_option( 'woocommerce_catalog_columns', 4 );
 update_option( 'woocommerce_catalog_rows', 6 );
@@ -243,8 +244,8 @@ pb( 'menu Kategorie (nagłówek) i Informacje (stopka)' );
 WP_CLI::log( '== Wygląd Flatsome' );
 $mods = array(
 	'site_logo'                     => isset( $brand['logo']['id'] ) ? $brand['logo']['id'] : '',
-	'logo_width'                    => 250,
-	'header_height'                 => 80,
+	'logo_width'                    => 280,
+	'header_height'                 => 90,
 	'topbar_show'                   => 1,
 	'topbar_bg'                     => '#08384d',
 	'topbar_elements_left'          => array( 'html' ),
@@ -303,7 +304,13 @@ $mods = array(
 	'product_info_meta'             => 0,       // kod produktu wyświetla mu-plugin, kategoria jest w okruszkach
 	'product_info_share'            => 1,
 	'social_icons'                  => array( 'facebook' ),
-	'product_sticky_cart'           => 1,       // przyklejony przycisk koszyka przy przewijaniu
+	'product_sticky_cart'           => 1,
+	// Podobne produkty: siatka 4 produktów (bez karuzeli - strzałki nachodziły na produkty), na telefonie 2 w rzędzie
+	'related_products'              => 'grid',
+	'related_products_pr_row'       => 4,
+	'related_products_pr_row_tablet'=> 4,
+	'related_products_pr_row_mobile'=> 2,
+	'max_related_products'          => 4,       // przyklejony przycisk koszyka przy przewijaniu
 	'color_primary'                 => '#0b4f6c',
 	'color_secondary'               => '#e07a1f',
 );
