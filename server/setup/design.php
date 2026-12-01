@@ -242,6 +242,10 @@ $mods = array(
 	'products_pr_page'              => 24,
 	'category_row_count'            => 3,
 	'equalize_product_box'          => 1,
+	// Po najechaniu: bez drugiego zdjęcia z galerii (nakładało się na pierwsze) i bez paska „Szybki podgląd”;
+	// zostaje lekkie powiększenie zdjęcia (mu-plugin).
+	'product_hover'                 => 'none',
+	'disable_quick_view'            => 1,
 	// Typografia: Inter (bardzo czytelny krój interfejsowy, pełne polskie znaki) zamiast domyślnego Lato;
 	// ciemniejszy tekst zamiast domyślnej szarości Flatsome (#777) - lepszy kontrast (WCAG AA).
 	'type_texts'                    => array( 'font-family' => 'Inter', 'variant' => 'regular' ),
