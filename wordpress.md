@@ -60,7 +60,8 @@ Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w p
   server/setup/jednorazowe/zdjecia-nowe-nazwy-2026-12-01.php (jednorazowy).
 - Wędki = najważniejsza kategoria (2026-12-01): pierwsza w menu, w kafelkach (term meta order) i jako pierwsza sekcja na stronie
   głównej; podkategorie marek wedki-iron-wolf, wedki-larus (z pa_marka; w menu tylko niepuste). Nanocristal = Iron Wolf (faktura).
-  Do decyzji: Ice Doctor Light (Siweida/SWD) i Bałałajka (bez marki) – poza podkategoriami marek.
+  Ice Doctor Light (w fakturze SWD) i Bałałajka = Iron Wolf (decyzja właściciela 2026-12-01) – wszystkie 9 wędek to Iron Wolf.
+  Przy ponownym imporcie CSV sprawdzić markę tych dwóch (feed może mieć Siweida/brak).
 - Ręczne zmiany w panelu: ceny nigdy nie są nadpisywane przez skrypty (tylko ponowny import CSV z „aktualizuj”); opisy $NOWE i
   podtytuły ustawiane raz. Treść STRON (regulamin, dostawa, strona główna…) pochodzi z server/setup/pages – zmiany w repo.
 - Przyklejony pasek koszyka tylko na telefonie/tablecie. Kalkulator rat P24 wyłączany przełącznikiem 'P24' razem z bramką.
