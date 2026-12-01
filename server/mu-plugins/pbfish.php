@@ -125,6 +125,8 @@ add_action( 'wp_head', function () {
 		.product-info .ux-swatch.selected { box-shadow:0 0 0 2px #0b4f6c; }
 		.product-info form.variations_form.cart { display:block; }
 		.product-info form.variations_form .woocommerce-variation-add-to-cart { display:flex; gap:10px; }
+		/* Przyklejony pasek „Dodaj do koszyka”: tylko na telefonie i tablecie (na komputerze przycisk jest zawsze pod ręką) */
+		@media (min-width:850px){ .sticky-add-to-cart-wrapper .sticky-add-to-cart, .sticky-add-to-cart--active { position:static !important; transform:none !important; box-shadow:none !important; background:transparent !important; padding:0 !important; } .sticky-add-to-cart__product { display:none !important; } }
 		/* ===== Strona produktu ===== */
 		.pb-crumbs { padding:14px 0 0; }
 		.pb-crumbs .breadcrumbs { font-size:13px; text-transform:none; letter-spacing:0; font-weight:400; color:#6b7c85; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin:0; }

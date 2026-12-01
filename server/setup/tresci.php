@@ -35,10 +35,49 @@ $ZAMIANY = array(
 	'okoń, mniejszy szczupak, blachy, balansówki'           => 'okoń, blachy, balansówki',
 	'na głębsze miejsca, większe okonie oraz sandacza i szczupaka.' => 'na głębsze miejsca i większe okonie.',
 );
+
+// Produkty opisane od nowa pod okonia (decyzja właściciela 2026-12-01). Klucz = SKU.
+// Muikko: producent/dostawca nie podaje ciężaru wyrzutu - nie wpisujemy liczby, dopóki jej nie potwierdzimy.
+$NOWE = array(
+	'MEZ-IWM3075UL' => array(
+		'nazwa'  => 'Wędka podlodowa Iron Wolf Muikko UL 75 cm (30") – do mormyszki na okonia',
+		'krotki' => 'Ultralekka wędka podlodowa Iron Wolf Muikko UL 75 cm – monolit carbon, czuła płaska szczytówka zamiast kiwoka. Do mormyszki i najlżejszych przynęt na okonia.',
+		'opis'   => '<h2>Wędka podlodowa Iron Wolf Muikko UL 75 cm (30")</h2><p><strong>Iron Wolf Muikko</strong> to ultralekka wędka podlodowa do łowienia <strong>okoni</strong> na mormyszkę i najlżejsze przynęty. Bardzo czuła, płaska szczytówka zastępuje kiwok i pokazuje nawet delikatne branie.</p><ul><li>Blank z monolitu 100% włókna węglowego</li><li>Czuła, płaska szczytówka – nie potrzebujesz kiwoka</li><li>Progresywna akcja – amortyzuje hol i ogranicza spinki</li><li>Długość 75 cm – dobra kontrola przynęty, także przy łowieniu z łodzi</li><li>Ergonomiczny uchwyt kołowrotka, rękojeść z korka</li></ul><h3>Specyfikacja</h3><table><tr><td><strong>Marka</strong></td><td>Iron Wolf</td></tr><tr><td><strong>Długość</strong></td><td>75 cm (30")</td></tr><tr><td><strong>Moc</strong></td><td>UL (ultra light)</td></tr><tr><td><strong>Blank</strong></td><td>monolit 100% carbon</td></tr><tr><td><strong>Akcja</strong></td><td>progresywna</td></tr><tr><td><strong>Szczytówka</strong></td><td>płaska, czuła (zamiast kiwoka)</td></tr><tr><td><strong>Rękojeść</strong></td><td>korek</td></tr><tr><td><strong>Przeznaczenie</strong></td><td>okoń – mormyszka, najlżejsze przynęty</td></tr></table>' . '<h3>Najczęstsze pytania</h3><p><strong>Jak dobrać wędkę podlodową na okonia?</strong><br>Krótkie, czułe wędki (35–60 cm) sprawdzą się przy lekkich przynętach i łowieniu blisko przerębla, dłuższe (70–75 cm) dają lepszą kontrolę nad przynętą i rybą. Moc dopasuj do wagi przynęt, którymi łowisz najczęściej.</p><p><strong>Jaki kołowrotek pasuje do wędki podlodowej?</strong><br>Najlepiej lekki, mały kołowrotek o płynnej pracy, np. Iron Wolf Ultra 800 (109 g), który dobrze balansuje krótkie zimowe wędki.</p>',
+		'slug'   => 'wedka-podlodowa-iron-wolf-muikko-ul-75-cm-do-mormyszki-na-okonia',
+	),
+	'MEZ-S2SPOT28' => array(
+		'nazwa'  => 'Wędka podlodowa Iron Wolf S2-Spot 71 cm (28") – na okonia, przynęty do 4 g',
+		'krotki' => 'Czuła wędka podlodowa Iron Wolf S2-Spot 71 cm na okonia – do lekkich blaszek i balansówek do 4 g oraz żuczków, wiedźm i innych beznasadek.',
+		'opis'   => '<h2>Wędka podlodowa Iron Wolf S2-Spot 71 cm (28")</h2><p><strong>Iron Wolf S2-Spot</strong> to czuła wędka podlodowa na <strong>okonia</strong>. Sprawdzi się z lekkimi blaszkami i balansówkami do 4 g oraz z beznasadkami: żuczkami, wiedźmami, diabełkami. Jaskrawa szczytówka z kulką ułatwia dostrzeżenie brania.</p><ul><li>Lekkie blaszki i balansówki do 4 g</li><li>Żuczki, wiedźmy i inne beznasadki</li><li>Jaskrawa kulka na szczytówce – łatwiej zauważyć branie</li><li>Nowy typ uchwytu kołowrotka, rękojeść z pianki EVA</li><li>Lekka i czuła – do delikatnych zestawów</li></ul><h3>Specyfikacja</h3><table><tr><td><strong>Marka</strong></td><td>Iron Wolf</td></tr><tr><td><strong>Długość</strong></td><td>71 cm (28")</td></tr><tr><td><strong>Przynęty</strong></td><td>do 4 g</td></tr><tr><td><strong>Rękojeść</strong></td><td>EVA</td></tr><tr><td><strong>Przeznaczenie</strong></td><td>okoń – blaszki, balansówki, beznasadki</td></tr></table>' . '<h3>Najczęstsze pytania</h3><p><strong>Jak dobrać wędkę podlodową na okonia?</strong><br>Krótkie, czułe wędki (35–60 cm) sprawdzą się przy lekkich przynętach i łowieniu blisko przerębla, dłuższe (70–75 cm) dają lepszą kontrolę nad przynętą i rybą. Moc dopasuj do wagi przynęt, którymi łowisz najczęściej.</p><p><strong>Jaki kołowrotek pasuje do wędki podlodowej?</strong><br>Najlepiej lekki, mały kołowrotek o płynnej pracy, np. Iron Wolf Ultra 800 (109 g), który dobrze balansuje krótkie zimowe wędki.</p>',
+		'slug'   => 'wedka-podlodowa-iron-wolf-s2-spot-71-cm-na-okonia',
+	),
+);
+$ZAMIANY += array(
+	'łowienia na mormyszkę i sielawy.' => 'łowienia okoni na mormyszkę.',
+	'łowienia na mormyszkę oraz łowienia sielawy i sieji – wszędzie tam' => 'łowienia okoni na mormyszkę – wszędzie tam',
+	'– w zależności od łowionej ryby i przynęty.' => '– w zależności od przynęty i wielkości okoni.',
+);
+
 $PODTYTUL_BALANSOWKI = 'Do połowu okoni. Warstwa UV.';
 
 function pbt( $m ) { WP_CLI::log( '  ' . $m ); }
 WP_CLI::log( '== Treści (tylko okoń, podtytuły)' );
+
+foreach ( $NOWE as $sku => $d ) {
+	$id = wc_get_product_id_by_sku( $sku );
+	if ( ! $id ) continue;
+	$p = wc_get_product( $id );
+	if ( $p->get_name() === $d['nazwa'] && $p->get_description() === $d['opis'] ) continue;
+	$p->set_name( $d['nazwa'] );
+	$p->set_short_description( $d['krotki'] );
+	$p->set_description( $d['opis'] );
+	$p->set_slug( $d['slug'] ); // stary adres -> 301 (WordPress zapisuje _wp_old_slug)
+	$p->update_meta_data( 'rank_math_title', preg_replace( '/\s+–.*$/u', '', $d['nazwa'] ) );
+	$p->update_meta_data( 'rank_math_description', $d['krotki'] );
+	$p->save();
+	foreach ( array_merge( array( $p->get_image_id() ), $p->get_gallery_image_ids() ) as $img ) if ( $img ) update_post_meta( $img, '_wp_attachment_image_alt', $d['nazwa'] );
+	pbt( 'opis od nowa: ' . $d['nazwa'] );
+}
 
 $zmienione = 0;
 foreach ( wc_get_products( array( 'limit' => -1, 'status' => array( 'publish', 'draft' ) ) ) as $p ) {
@@ -63,11 +102,11 @@ foreach ( wc_get_products( array( 'limit' => -1, 'status' => array( 'publish', '
 }
 pbt( "zmienione produkty: $zmienione" );
 
-// Kontrola: czy zostały sandacz/szczupak? (sielawa i sieja zostają w wędkach Muikko i S2-Spot - sprzęt specjalistyczny)
+// Kontrola: czy zostały inne ryby niż okoń?
 $zostalo = array();
 foreach ( wc_get_products( array( 'limit' => -1, 'status' => array( 'publish', 'draft' ) ) ) as $p ) {
 	$t = $p->get_name() . ' ' . $p->get_description() . ' ' . $p->get_short_description() . ' ' . $p->get_meta( 'rank_math_description' );
-	if ( preg_match( '/sandacz|szczupak|drapieżn|jazgarz|pstrąg/iu', $t ) ) $zostalo[] = $p->get_name();
+	if ( preg_match( '/sandacz|szczupak|drapieżn|jazgarz|pstrąg|siej|sielaw|pali|stynk|vendace|whitefish|pike/iu', $t ) ) $zostalo[] = $p->get_name();
 }
 if ( $zostalo ) WP_CLI::warning( 'Nadal wspominają inne ryby: ' . implode( '; ', $zostalo ) );
 

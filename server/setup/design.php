@@ -273,6 +273,10 @@ $mods = array(
 	'color_secondary'               => '#e07a1f',
 );
 foreach ( $mods as $k => $v ) set_theme_mod( $k, $v );
+// Kalkulator rat Przelewy24 (karta produktu, zamówienie) - razem z przełącznikiem P24
+foreach ( array( 'p24_installments_enabled', 'p24_installments_show_widget_on_product', 'p24_installments_show_widget_on_checkout', 'p24_installments_show_as_payment_method', 'p24_installments_show_simulator' ) as $opt ) {
+	if ( get_option( $opt, null ) !== null ) update_option( $opt, $p24 ? 'yes' : 'no' );
+}
 foreach ( array( 'woocommerce_p24-online-payments_settings', 'woocommerce_p24-card_settings' ) as $opt ) {
 	$g = get_option( $opt );
 	if ( ! is_array( $g ) ) continue;
