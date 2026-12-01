@@ -73,6 +73,16 @@ Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w p
 - Decyzje 2026-11-30: „balansówki” zamiast „balansery” wszędzie; bez znaczników (tagów); bez opinii i zakładki Informacje dodatkowe;
   kategorie w menu pod nagłówkiem; tryb „Już wkrótce” WooCommerce włączony do startu (podgląd: link woo-share).
 
+## Feed dla narzędzia Allegro (2026-12-01)
+- server/mu-plugins/pbfish-feed.php: https://pbfish.pl/feed-allegro-<token>.xml (token w opcji WP pbfish_feed_token – NIE w repo;
+  adres wypisuje `wp eval-file /setup/magazyn.php`). Google Merchant RSS 2.0, 1 item = 1 SKU (prosty lub wariant), także stan 0,
+  generowany w locie (aktualne stany/ceny), działa przy „Już wkrótce”. item_group_id = PBF-<kategoria>-<model>. gtin puste (brak EAN;
+  kolumna EAN w fakturze to kody wewnętrzne). mpn = SKU. Pudełka DEZ bez marki.
+- server/setup/magazyn.php: manage_stock na poziomie SKU, stan początkowy z faktury (tylko raz – potem stany zmienia sklep/panel/
+  Allegro przez REST wc/v3, wyszukiwanie po SKU zwraca wariant), szacunkowe wagi paczek wg kategorii (gdy puste).
+- Klucze API WooCommerce tworzy właściciel (WooCommerce → Ustawienia → Zaawansowane → REST API). Webhook „Product updated”: tamże
+  → Webhooki, gdy narzędzie poda adres. Cron serwera co 5 min uruchamia wp-cron (webhooki, Action Scheduler).
+
 ## Feed produktowy
 - CSV (z cenami zakupu) NIE jest w repozytorium (.gitignore), dopóki repo jest publiczne.
 - feed/build_feed.py + feed/seo.py → CSV do importera WooCommerce (41 produktów, faktura Straideris STR 20262163).
