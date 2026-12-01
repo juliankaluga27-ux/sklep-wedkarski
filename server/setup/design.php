@@ -242,6 +242,15 @@ $mods = array(
 	'products_pr_page'              => 24,
 	'category_row_count'            => 3,
 	'equalize_product_box'          => 1,
+	// Strona produktu
+	'product_layout'                => 'no-sidebar', // bez pustego paska bocznego: zdjęcie | informacje
+	'product_image_width'           => 6,
+	'product_next_prev_nav'         => 0,
+	'product_title_divider'         => 0,
+	'product_info_meta'             => 0,       // kod produktu wyświetla mu-plugin, kategoria jest w okruszkach
+	'product_info_share'            => 1,
+	'social_icons'                  => array( 'facebook' ),
+	'product_sticky_cart'           => 1,       // przyklejony przycisk koszyka przy przewijaniu
 	'color_primary'                 => '#0b4f6c',
 	'color_secondary'               => '#e07a1f',
 );

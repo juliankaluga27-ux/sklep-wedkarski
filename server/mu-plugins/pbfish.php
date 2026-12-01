@@ -82,6 +82,43 @@ add_action( 'wp_head', function () {
 		#apaczka_mp_geowidget_show_map:hover { background:#c9670f !important; }
 		.wc-block-components-checkout-place-order-button { background:#e07a1f !important; color:#fff !important; font-size:16px; font-weight:700; min-height:52px; border-radius:6px; }
 		.wc-block-components-checkout-place-order-button:hover { background:#c9670f !important; }
+		/* ===== Strona produktu ===== */
+		.pb-crumbs { padding:14px 0 0; }
+		.pb-crumbs .breadcrumbs { font-size:13px; text-transform:none; letter-spacing:0; font-weight:400; color:#6b7c85; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin:0; }
+		.pb-crumbs .breadcrumbs a { color:#6b7c85; }
+		.pb-crumbs .breadcrumbs a:hover { color:#0b4f6c; }
+		.pb-crumbs .sep { margin:0 .45em; opacity:.6; }
+		.product-main { padding-top:16px; }
+		.product-info { max-width:520px; }
+		.pb-brand { font-size:12px; font-weight:700; letter-spacing:1.2px; text-transform:uppercase; color:#e07a1f; margin-bottom:4px; }
+		.product-info .product-title { font-size:26px; line-height:1.25; font-weight:700; color:#13303d; margin-bottom:4px; }
+		.pb-subtitle { font-size:15px; color:#6b7c85; margin:0 0 14px; }
+		.product-info .price-wrapper .price { font-size:30px; font-weight:800; color:#13303d; margin:4px 0 2px; }
+		.product-info .price .woocommerce-Price-currencySymbol { font-size:inherit; vertical-align:baseline; top:0; margin-left:0; }
+		.pb-stock { font-size:14px; font-weight:600; margin:6px 0 14px; }
+		.pb-stock.in { color:#1e8449; }
+		.pb-stock.out { color:#b03a2e; }
+		.pb-specs { list-style:none; margin:0 0 20px; padding:0; border-top:1px solid #e3e9ee; }
+		.pb-specs li, .pb-trust li { margin-left:0 !important; }
+		.pb-specs li { display:flex; justify-content:space-between; gap:12px; margin:0; padding:8px 0; border-bottom:1px solid #e3e9ee; font-size:14px; }
+		.pb-specs li span { color:#6b7c85; }
+		.pb-specs li strong { color:#13303d; text-align:right; }
+		.product-info form.cart { display:flex; gap:10px; align-items:stretch; margin-bottom:18px; }
+		.product-info form.cart .quantity { margin:0; }
+		.product-info form.cart .quantity .button { width:40px; }
+		.product-info form.cart .quantity input.qty { width:48px; }
+		.product-info form.cart .quantity input, .product-info form.cart .quantity .button { height:52px; }
+		.product-info .single_add_to_cart_button { flex:1; height:52px; margin:0 !important; border-radius:6px; font-size:16px; letter-spacing:.3px; }
+		.pb-trust { list-style:none; margin:0 0 14px; padding:14px 16px; background:#f4f7f9; border-radius:8px; }
+		.pb-trust li { margin:0; padding:3px 0 3px 22px; font-size:14px; position:relative; color:#13303d; }
+		.pb-trust li::before { content:"✓"; position:absolute; left:0; color:#1e8449; font-weight:700; }
+		.pb-sku { font-size:12px; color:#8a9aa2; margin:0 0 10px; }
+		.product-info .social-icons { margin-top:4px; }
+		/* Opis: bez powtórzonego tytułu na początku, czytelna szerokość */
+		.woocommerce-Tabs-panel--description > h2:first-child { display:none; }
+		.woocommerce-Tabs-panel--description { max-width:760px; font-size:16px; line-height:1.65; }
+		.woocommerce-Tabs-panel--description h2, .woocommerce-Tabs-panel--description h3 { font-size:19px; margin-top:1.4em; }
+		@media (max-width:549px){ .product-info .product-title { font-size:21px; } .product-info .price-wrapper .price { font-size:26px; } .pb-crumbs { padding-top:10px; } }
 		/* Miniatury produktów: całe zdjęcie w kwadracie, bez ucinania */
 		.product-small .box-image img { width:100%; aspect-ratio:1/1; height:auto !important; object-fit:contain; background:#fff; }
 		/* Kafelki kategorii */
@@ -122,3 +159,63 @@ add_action( 'flatsome_category_title', function () {
 		echo '<h1 class="pb-cat-title">' . esc_html( woocommerce_page_title( false ) ) . '</h1>';
 	}
 }, 15 );
+
+// ===== Strona produktu (układ wg dobrych praktyk e-commerce, 2026-12-01) =====
+// Kolejność w prawej kolumnie: marka → krótka nazwa (H1) + podtytuł → cena → parametry → koszyk → dostawa/zwroty → kod.
+add_action( 'wp', function () {
+	if ( ! function_exists( 'is_product' ) || ! is_product() ) return;
+	remove_action( 'woocommerce_single_product_summary', 'flatsome_woocommerce_product_breadcrumb', 0 ); // okruszki nad całą stroną
+	remove_action( 'woocommerce_single_product_summary', 'woocommerce_template_single_title', 5 );
+	remove_action( 'woocommerce_single_product_summary', 'woocommerce_template_single_excerpt', 20 );  // krótki opis zbędny
+	add_action( 'woocommerce_single_product_summary', 'pbfish_product_title', 5 );
+	add_action( 'woocommerce_single_product_summary', 'pbfish_product_specs', 15 );
+	add_action( 'woocommerce_single_product_summary', 'pbfish_product_trust', 35 );
+	add_action( 'woocommerce_before_single_product', 'pbfish_product_breadcrumbs', 5 );
+} );
+
+function pbfish_attr( $product, $tax ) {
+	$v = $product->get_attribute( $tax );
+	return $v !== '' ? $v : null;
+}
+
+function pbfish_product_breadcrumbs() {
+	echo '<div class="pb-crumbs">';
+	woocommerce_breadcrumb( array( 'delimiter' => '<span class="sep">/</span>', 'wrap_before' => '<nav class="woocommerce-breadcrumb breadcrumbs">', 'wrap_after' => '</nav>' ) );
+	echo '</div>';
+}
+
+// Nazwa w sklepie bywa długa (SEO): "Balansówka … NA – na okonia, sandacza i szczupaka".
+// H1 = część przed " – ", reszta jako podtytuł. Tytuł strony (SEO) i listy produktów bez zmian.
+function pbfish_product_title() {
+	global $product;
+	$name  = get_the_title();
+	$parts = preg_split( '/\s+[–-]\s+/u', $name, 2 );
+	$brand = pbfish_attr( $product, 'pa_marka' );
+	if ( $brand ) echo '<div class="pb-brand">' . esc_html( $brand ) . '</div>';
+	echo '<h1 class="product-title product_title entry-title">' . esc_html( $parts[0] ) . '</h1>';
+	if ( ! empty( $parts[1] ) ) echo '<p class="pb-subtitle">' . esc_html( ucfirst( $parts[1] ) ) . '</p>';
+}
+
+function pbfish_product_specs() {
+	global $product;
+	$rows = array();
+	foreach ( array( 'pa_model' => 'Model', 'pa_waga' => 'Waga', 'pa_dlugosc' => 'Długość', 'pa_kolor' => 'Kolor', 'pa_metoda' => 'Metoda' ) as $tax => $label ) {
+		$v = pbfish_attr( $product, $tax );
+		if ( $v ) $rows[] = '<li><span>' . $label . '</span><strong>' . esc_html( $v ) . '</strong></li>';
+	}
+	$stock = $product->is_in_stock()
+		? '<p class="pb-stock in">● Dostępny – wysyłka w 24 h</p>'
+		: '<p class="pb-stock out">● Chwilowo niedostępny</p>';
+	echo $stock;
+	if ( $rows ) echo '<ul class="pb-specs">' . implode( '', $rows ) . '</ul>';
+}
+
+function pbfish_product_trust() {
+	global $product;
+	echo '<ul class="pb-trust">'
+		. '<li><b>InPost Paczkomat 15 zł</b> · Kurier 17 zł · Pobranie 20 zł</li>'
+		. '<li><b>Wysyłka w 24 h</b> w dni robocze</li>'
+		. '<li><b>14 dni na zwrot</b> bez podawania przyczyny</li>'
+		. '</ul>';
+	if ( $product->get_sku() ) echo '<p class="pb-sku">Kod produktu: ' . esc_html( $product->get_sku() ) . '</p>';
+}
