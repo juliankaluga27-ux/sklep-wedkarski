@@ -225,7 +225,8 @@ function pb_menu( $name, $items ) {
 	return $mid;
 }
 $m_kat = pb_menu( 'Kategorie', array(
-	array( 'cat', 'wedki-podlodowe', null, array( array( 'cat', 'wedki-iron-wolf' ), array( 'cat', 'wedki-larus' ) ) ),
+	array( 'cat', 'wedki-podlodowe' ), // bez podmenu marek (decyzja 2026-12-01) - marka w filtrach
+
 	array( 'cat', 'balansowki' ), array( 'cat', 'blachy-podlodowe' ), array( 'cat', 'przynety-vib', 'Cykady VIB' ),
 	array( 'cat', 'kolowrotki-podlodowe' ), array( 'cat', 'pudelka-wedkarskie' ),
 ) );

@@ -59,7 +59,7 @@ Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w p
 - Zdjęcia oczyszczone wgrane jako nowe pliki z polskimi nazwami (stare z pamięci przeglądarek usunięte):
   server/setup/jednorazowe/zdjecia-nowe-nazwy-2026-12-01.php (jednorazowy).
 - Wędki = najważniejsza kategoria (2026-12-01): pierwsza w menu, w kafelkach (term meta order) i jako pierwsza sekcja na stronie
-  głównej; podkategorie marek wedki-iron-wolf, wedki-larus (z pa_marka; w menu tylko niepuste). Nanocristal = Iron Wolf (faktura).
+  głównej; podkategorie marek wedki-iron-wolf, wedki-larus (z pa_marka) – BEZ podmenu w nagłówku (decyzja właściciela), marka w filtrach. Nanocristal = Iron Wolf (faktura).
   Ice Doctor Light (w fakturze SWD) i Bałałajka = Iron Wolf (decyzja właściciela 2026-12-01) – wszystkie 9 wędek to Iron Wolf.
   Przy ponownym imporcie CSV sprawdzić markę tych dwóch (feed może mieć Siweida/brak).
 - Ręczne zmiany w panelu: ceny nigdy nie są nadpisywane przez skrypty (tylko ponowny import CSV z „aktualizuj”); opisy $NOWE i
