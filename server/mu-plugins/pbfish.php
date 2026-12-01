@@ -77,6 +77,11 @@ add_action( 'wp_head', function () {
 		.product-small .category { font-size:11px; letter-spacing:.6px; color:#8a9aa2; }
 		.product-small .name { font-size:15px; line-height:1.35; }
 		.product-small .price { font-size:16px; font-weight:700; color:#13303d; }
+		/* ===== Zamówienie (checkout) ===== */
+		#apaczka_mp_geowidget_show_map { background:#e07a1f !important; color:#fff !important; box-shadow:none !important; border-radius:6px; font-size:15px !important; line-height:1.3 !important; padding:12px 22px !important; width:auto !important; height:auto !important; display:inline-block !important; text-transform:none; letter-spacing:0; margin:12px 0 0; }
+		#apaczka_mp_geowidget_show_map:hover { background:#c9670f !important; }
+		.wc-block-components-checkout-place-order-button { background:#e07a1f !important; color:#fff !important; font-size:16px; font-weight:700; min-height:52px; border-radius:6px; }
+		.wc-block-components-checkout-place-order-button:hover { background:#c9670f !important; }
 		/* Miniatury produktów: całe zdjęcie w kwadracie, bez ucinania */
 		.product-small .box-image img { width:100%; aspect-ratio:1/1; height:auto !important; object-fit:contain; background:#fff; }
 		/* Kafelki kategorii */

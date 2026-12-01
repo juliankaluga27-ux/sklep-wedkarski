@@ -69,7 +69,8 @@ Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w p
      design.php wgrywa logo i ikonę strony (ponownie, gdy plik się zmieni).
    - Wysyłka przez apaczka.pl (decyzja właściciela): zainstalowane wtyczki alsendo-connect (zamówienia/etykiety) i
      apaczka-pl-mapa-punktow (mapa paczkomatów). Klucze App ID/Secret z panelu apaczka (Integracje API) wpisuje właściciel w WP.
-     Potem: w metodach wysyłki przypisać usługę Alsendo + mapę InPost dla paczkomatu; sprawdzić działanie w blokowym checkoucie.
+     Klucze wpisane 2026-12-01. shipping.php przypisuje usługi: paczkomat = 41 InPost Paczkomat + mapa INPOST, kurier i pobranie
+     = 42 InPost Kurier (kwota pobrania = suma zamówienia). Mapa działa w blokowym checkoucie (sprawdzone).
    - Przelewy24: wtyczka „Przelewy24 Payment Gateway” (zip z przelewy24.pl/do-pobrania, nie da się pobrać automatycznie).
      W panelu P24: Moje konto → Konfiguracja API → adres IP serwera 217.154.223.138; Merchant ID, klucz CRC i API wpisuje właściciel.
    - E-mail: Google One (100 GB) NIE daje adresu we własnej domenie. Opcje: Google Workspace (płatny) albo darmowo:

@@ -6,10 +6,11 @@
 
 // ---------- Ustawienia (zmieniaj tutaj) ----------
 // Ceny BRUTTO, tak jak widzi je klient.
+// Trzeci element: usługa apaczka.pl (wtyczka Alsendo Connect): 41 = InPost Paczkomat, 42 = InPost Kurier.
 $WYSYLKA = array(
-	'paczkomat' => array( 'InPost Paczkomat 24/7', 15 ),
-	'kurier'    => array( 'Kurier InPost', 17 ),
-	'pobranie'  => array( 'Kurier InPost – za pobraniem', 20 ),
+	'paczkomat' => array( 'InPost Paczkomat 24/7', 15, '41' ),
+	'kurier'    => array( 'Kurier InPost', 17, '42' ),
+	'pobranie'  => array( 'Kurier InPost – za pobraniem', 20, '42' ),
 );
 // Przelew tradycyjny: pusty numer konta = metoda wyłączona.
 $KONTO = array(
@@ -51,7 +52,7 @@ foreach ( $zone->get_shipping_methods() as $m ) {
 }
 $ids = array();
 $kolejnosc = 1;
-foreach ( $WYSYLKA as $klucz => list( $tytul, $brutto ) ) {
+foreach ( $WYSYLKA as $klucz => list( $tytul, $brutto, $usluga ) ) {
 	if ( isset( $istniejace[ $tytul ] ) ) {
 		$instance_id = $istniejace[ $tytul ]->get_instance_id();
 		unset( $istniejace[ $tytul ] );
@@ -60,11 +61,19 @@ foreach ( $WYSYLKA as $klucz => list( $tytul, $brutto ) ) {
 		pbs( "dodano metodę: $tytul" );
 	}
 	$netto = round( $brutto / $VAT, 4 );
-	update_option( "woocommerce_flat_rate_{$instance_id}_settings", array(
+	$opt = "woocommerce_flat_rate_{$instance_id}_settings";
+	$paczkomat = ( $klucz === 'paczkomat' );
+	// array_merge: zachowujemy inne pola dopisane przez wtyczki (np. szablony paczek Alsendo)
+	update_option( $opt, array_merge( (array) get_option( $opt, array() ), array(
 		'title'      => $tytul,
 		'tax_status' => 'taxable',
 		'cost'       => (string) $netto,
-	) );
+		// apaczka.pl: usługa do etykiety + mapa paczkomatów w koszyku
+		'alsendo_connect_linked_api_shipping_method' => $usluga,
+		'display_apaczka_map'                        => $paczkomat ? 'yes' : 'no',
+		'supplier_apaczka_map'                       => 'INPOST',
+		'only_cod_apaczka_map'                       => 'no',
+	) ) );
 	global $wpdb;
 	$wpdb->update( "{$wpdb->prefix}woocommerce_shipping_zone_methods",
 		array( 'method_order' => $kolejnosc++, 'is_enabled' => 1 ), array( 'instance_id' => $instance_id ) );
