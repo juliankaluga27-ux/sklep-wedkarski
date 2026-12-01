@@ -105,6 +105,15 @@ foreach ( wc_get_products( array( 'limit' => -1, 'status' => array( 'publish', '
 }
 pbt( "zmienione produkty: $zmienione" );
 
+// Adresy (slug) bez innych ryb: nowy adres z aktualnej nazwy, stary przekierowuje (WordPress zapisuje _wp_old_slug).
+foreach ( wc_get_products( array( 'limit' => -1, 'status' => array( 'publish', 'draft' ) ) ) as $p ) {
+	if ( ! preg_match( '/sandacz|szczupak|sielaw|siej/u', $p->get_slug() ) ) continue;
+	$stary = $p->get_slug();
+	$p->set_slug( sanitize_title( $p->get_name() ) );
+	$p->save();
+	pbt( "adres: $stary → " . $p->get_slug() );
+}
+
 // Kontrola: czy zostały inne ryby niż okoń?
 $zostalo = array();
 foreach ( wc_get_products( array( 'limit' => -1, 'status' => array( 'publish', 'draft' ) ) ) as $p ) {

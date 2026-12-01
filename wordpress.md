@@ -76,7 +76,7 @@ Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w p
 ## Feed dla narzędzia Allegro (2026-12-01)
 - server/mu-plugins/pbfish-feed.php: https://pbfish.pl/feed-allegro-<token>.xml (token w opcji WP pbfish_feed_token – NIE w repo;
   adres wypisuje `wp eval-file /setup/magazyn.php`). Google Merchant RSS 2.0, 1 item = 1 SKU (prosty lub wariant), także stan 0,
-  generowany w locie (aktualne stany/ceny), działa przy „Już wkrótce”. item_group_id = PBF-<kategoria>-<model>. gtin puste (brak EAN;
+  generowany w locie (aktualne stany/ceny), działa przy „Już wkrótce”. item_group_id = PBF-<model> (stałe; bez modelu PBF-<ID>). gtin puste (brak EAN;
   kolumna EAN w fakturze to kody wewnętrzne). mpn = SKU. Pudełka DEZ bez marki.
 - server/setup/magazyn.php: manage_stock na poziomie SKU, stan początkowy z faktury (tylko raz – potem stany zmienia sklep/panel/
   Allegro przez REST wc/v3, wyszukiwanie po SKU zwraca wariant), szacunkowe wagi paczek wg kategorii (gdy puste).

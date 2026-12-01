@@ -6,7 +6,8 @@
  *
  * Jeden <item> = jedno SKU (produkt prosty albo wariant). Wszystkie opublikowane produkty, także ze stanem 0.
  * Bez danych klientów i bez cen zakupu.
- * <g:item_group_id>: wspólne dla tego samego modelu (kategoria + model), np. kolory i gramatury balansówki Ice Loke.
+ * <g:item_group_id>: wspólne dla tego samego modelu (PBF-<model>), np. kolory i gramatury balansówki Ice Loke;
+ * produkt bez modelu: PBF-<ID produktu>. Nie zmienia się przy zmianie nazw ani kategorii.
  */
 
 add_action( 'parse_request', function () {
@@ -51,8 +52,7 @@ function pbfish_feed_xml() {
 	foreach ( wc_get_products( array( 'limit' => -1, 'status' => 'publish', 'type' => array( 'simple', 'variable' ), 'orderby' => 'ID', 'order' => 'ASC' ) ) as $p ) {
 		$pozycje = $p->is_type( 'variable' ) ? array_filter( array_map( 'wc_get_product', $p->get_children() ) ) : array( $p );
 		$model   = wc_get_product_terms( $p->get_id(), 'pa_model' );
-		$kat     = wc_get_product_terms( $p->get_id(), 'product_cat' );
-		$grupa   = $model ? 'PBF-' . ( $kat ? $kat[0]->slug : 'x' ) . '-' . $model[0]->slug : 'PBF-' . $p->get_id();
+		$grupa   = $model ? 'PBF-' . $model[0]->slug : 'PBF-' . $p->get_id(); // stałe: model (slug) albo ID produktu
 		$nazwa_r = preg_split( '/\s+[–-]\s+/u', $p->get_name(), 2 ); // nazwa bez dopisku „– na okonia”
 		$typ     = pbfish_feed_kategoria( $p->get_id() );
 		$galeria = array_map( 'wp_get_attachment_url', $p->get_gallery_image_ids() );
