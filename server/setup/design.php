@@ -266,6 +266,7 @@ $mods = array(
 	'nav_position_color'            => 'dark',
 	'nav_uppercase_bottom'          => 1,
 	'search_placeholder'            => 'Szukaj: balansówka, blacha, wędka…',
+	'search_by_sku'                 => 1, // podpowiedzi wyszukiwarki także po kodzie produktu (SKU)
 	'footer_1'                      => 1,
 	'footer_1_columns'              => '4',
 	'footer_1_color'                => 'dark',

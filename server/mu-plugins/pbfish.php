@@ -287,7 +287,16 @@ function pbfish_product_trust() {
 		. '<li><b>Wysyłka w 24 h</b> w dni robocze</li>'
 		. '<li><b>14 dni na zwrot</b> bez podawania przyczyny</li>'
 		. '</ul>';
-	if ( $product->get_sku() ) echo '<p class="pb-sku">Kod produktu: ' . esc_html( $product->get_sku() ) . '</p>';
+	// Produkt z wariantami: kod wybranej wagi (podmieniany skryptem po wyborze wariantu)
+	$sku = $product->get_sku();
+	if ( ! $sku && $product->is_type( 'variable' ) ) {
+		$def = $product->get_default_attributes();
+		foreach ( $product->get_children() as $cid ) {
+			$c = wc_get_product( $cid );
+			if ( $c && ( ! $def || $c->get_attributes() == $def ) ) { $sku = $c->get_sku(); break; }
+		}
+	}
+	if ( $sku ) echo '<p class="pb-sku">Kod produktu: <span class="pb-sku-val">' . esc_html( $sku ) . '</span></p>';
 }
 
 // Pole „Podtytuł na karcie produktu” w Produkty → Edytuj → Dane produktu → Ogólne.
@@ -328,6 +337,7 @@ jQuery(function($){
 	$('form.variations_form').on('found_variation', function(e, v){
 		if (v.price_html) $price.html($(v.price_html).html() || v.price_html);
 		set('pa_waga', v.pb_waga); set('pa_dlugosc', v.pb_dlugosc);
+		if (v.sku) $('.pb-sku-val').text(v.sku);
 	}).on('reset_data', function(){ $price.html(orig); set('pa_waga'); set('pa_dlugosc'); });
 });
 </script>
@@ -340,4 +350,24 @@ add_filter( 'sidebars_widgets', function ( $sb ) {
 		$sb['shop-sidebar'] = array_values( array_filter( $sb['shop-sidebar'], function ( $w ) { return strpos( $w, 'woocommerce_price_filter' ) !== 0; } ) );
 	}
 	return $sb;
+} );
+
+// Wyszukiwarka sklepu: także po kodzie produktu (SKU), łącznie z kodami wariantów (wynik = produkt główny).
+add_filter( 'posts_search', function ( $search, $q ) {
+	if ( is_admin() || ! $q->is_main_query() || ! $q->is_search() ) return $search;
+	$term = trim( (string) $q->get( 's' ) );
+	if ( strlen( $term ) < 3 ) return $search;
+	global $wpdb;
+	$ids = $wpdb->get_col( $wpdb->prepare(
+		"SELECT DISTINCT IF(p.post_type = 'product_variation', p.post_parent, p.ID) FROM {$wpdb->postmeta} m
+		 JOIN {$wpdb->posts} p ON p.ID = m.post_id
+		 WHERE m.meta_key = '_sku' AND m.meta_value LIKE %s AND p.post_type IN ('product','product_variation')",
+		'%' . $wpdb->esc_like( $term ) . '%' ) );
+	if ( ! $ids || ! $search ) return $search;
+	return preg_replace( '/^\s*AND\s*\(/', " AND ( {$wpdb->posts}.ID IN (" . implode( ',', array_map( 'intval', $ids ) ) . ') OR (', $search, 1 ) . ')';
+}, 10, 2 );
+// Podpowiedzi wyszukiwarki (Flatsome): kod produktu „zawiera” zamiast „równa się” (np. BL-SW07 → wszystkie blachy Swing).
+add_filter( 'flatsome_ajax_search_products_by_sku_search_meta_query_args', function ( $args ) {
+	$args['compare'] = 'LIKE';
+	return $args;
 } );
