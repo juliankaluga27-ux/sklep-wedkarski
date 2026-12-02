@@ -1,5 +1,10 @@
 pbfish.pl {
-	encode gzip
+	encode zstd gzip
+
+	# Pliki statyczne: przechowywanie w przeglądarce 30 dni (style/skrypty mają ?ver=, zmienione zdjęcia dostają nowe nazwy)
+	@static path *.css *.js *.jpg *.jpeg *.png *.webp *.gif *.svg *.ico *.woff *.woff2 *.ttf
+	header @static Cache-Control "public, max-age=2592000"
+
 	reverse_proxy sklep-wp:80
 }
 
