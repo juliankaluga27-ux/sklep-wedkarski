@@ -134,6 +134,10 @@ add_action( 'wp_head', function () {
 		/* Opis kategorii pod produktami i „Pasuje do tego produktu” */
 		.pb-cat-opis { margin:30px 0 10px; padding:22px 26px; background:#f4f7f9; border:1px solid #e3e9ee; border-radius:10px; max-width:900px; font-size:15px; line-height:1.65; }
 		.pb-cat-opis h2, .pb-cat-opis h3 { font-size:18px; margin:1em 0 .4em; } .pb-cat-opis > :first-child { margin-top:0; }
+		.pb-cat-opis { position:relative; } .pb-cat-opis.pb-zwiniety { max-height:190px; overflow:hidden; }
+		.pb-cat-opis.pb-zwiniety::after { content:""; position:absolute; left:0; right:0; bottom:0; height:80px; background:linear-gradient(rgba(244,247,249,0),#f4f7f9); }
+		.pb-wiecej { margin:8px 0 20px; background:none; border:1px solid #0b4f6c; color:#0b4f6c; border-radius:6px; padding:8px 18px; font-size:14px; font-weight:600; text-transform:none; letter-spacing:0; cursor:pointer; }
+		.pb-wiecej:hover { background:#0b4f6c; color:#fff; }
 		.pb-pasuje { margin-top:28px; padding:20px 22px; border:1px solid #e3e9ee; border-radius:10px; background:#f9fbfc; }
 		.pb-pasuje h3 { font-size:18px; margin:0 0 12px; display:block !important; }
 		.pb-pasuje-g { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:18px; }
@@ -552,3 +556,19 @@ add_filter( 'image_editor_output_format', function ( $f ) {
 	$f['image/png']  = 'image/webp';
 	return $f;
 } );
+
+// Opis kategorii: dłuższy tekst zwinięty do pierwszego akapitu z przyciskiem „Czytaj więcej” (cały tekst jest w kodzie - Google go czyta).
+add_action( 'wp_footer', function () {
+	if ( ! function_exists( 'is_product_category' ) || ! is_product_category() ) return; ?>
+<script>
+(function(){ var o=document.querySelector('.pb-cat-opis'); if(!o||o.scrollHeight<320) return;
+	o.classList.add('pb-zwiniety'); var b=document.createElement('button'); b.type='button'; b.className='pb-wiecej'; b.textContent='Czytaj więcej'; b.setAttribute('aria-expanded','false');
+	b.addEventListener('click',function(){ var z=o.classList.toggle('pb-zwiniety'); b.textContent=z?'Czytaj więcej':'Zwiń'; b.setAttribute('aria-expanded',z?'false':'true'); });
+	o.after(b);
+})();
+</script>
+<?php } );
+
+// Opisy kategorii i tagów: dozwolony pełny HTML wpisów (nagłówki H2/H3, listy, linki) zamiast okrojonego filtra WordPressa.
+remove_filter( 'pre_term_description', 'wp_filter_kses' );
+add_filter( 'pre_term_description', 'wp_kses_post' );

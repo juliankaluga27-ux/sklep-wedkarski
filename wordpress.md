@@ -93,7 +93,9 @@ Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w p
 - Linki wewnętrzne (mu-plugin): sekcja „Pasuje do tego produktu” pod opisem – przynęta → wędki z pasującym pa_metoda + kołowrotek,
   wędka → balansówki/blachy wg pa_metoda + kołowrotek, kołowrotek → wędki; frazy w opisach → link (np. „Iron Wolf Ultra 800”).
   S2-Spot: metoda = balansówki, blaszki, mormyszka, beznasadki.
-- Opisy kategorii (teksty pisze właściciel): Produkty → Kategorie → Opis; wyświetlane POD produktami w ramce (.pb-cat-opis).
+- Opisy kategorii (teksty pisze właściciel): Produkty → Kategorie → Opis; wyświetlane POD produktami w ramce (.pb-cat-opis),
+  dłuższe zwinięte z „Czytaj więcej”; pełny HTML dozwolony (wp_kses_post). Gotowe: Wędki podlodowe (2026-12-02, + litewska marka
+  Iron Wolf, wkrótce Larus; bez mormyszek w zachęcie – brak w ofercie).
 - Zdjęcia (2026-12-02): polskie, zróżnicowane nazwy plików i alty (server/setup/obrazy-seo.php: główne = nazwa, co 3. produkt
   „na okonia”; galeria 2 „przynęta podlodowa na okonie” / „szczegóły”, 3 „zbliżenie”; wariant + waga). Jednorazowo:
   setup/jednorazowe/zdjecia-polskie-nazwy-2026-12-02.php (39 plików). tresci.php wypełnia puste alty tymi regułami.
