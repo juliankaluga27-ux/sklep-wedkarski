@@ -131,6 +131,15 @@ add_action( 'wp_head', function () {
 		@media (min-width:850px){ .sticky-add-to-cart-wrapper .sticky-add-to-cart, .sticky-add-to-cart--active { position:static !important; transform:none !important; box-shadow:none !important; background:transparent !important; padding:0 !important; } .sticky-add-to-cart__product { display:none !important; } }
 		/* GPSR */
 		.pb-gpsr { font-size:14px; } .pb-gpsr th { width:32%; text-align:left; vertical-align:top; color:#6b7c85; font-weight:600; padding-right:14px; }
+		/* Opis kategorii pod produktami i „Pasuje do tego produktu” */
+		.pb-cat-opis { margin:30px 0 10px; padding:22px 26px; background:#f4f7f9; border:1px solid #e3e9ee; border-radius:10px; max-width:900px; font-size:15px; line-height:1.65; }
+		.pb-cat-opis h2, .pb-cat-opis h3 { font-size:18px; margin:1em 0 .4em; } .pb-cat-opis > :first-child { margin-top:0; }
+		.pb-pasuje { margin-top:28px; padding:20px 22px; border:1px solid #e3e9ee; border-radius:10px; background:#f9fbfc; }
+		.pb-pasuje h3 { font-size:18px; margin:0 0 12px; display:block !important; }
+		.pb-pasuje-g { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:18px; }
+		.pb-pasuje h4 { font-size:14px; margin:0 0 6px; color:#13303d; }
+		.pb-pasuje ul { list-style:none; margin:0; padding:0; } .pb-pasuje li { margin:0 0 6px !important; font-size:14px; display:flex; justify-content:space-between; gap:10px; }
+		.pb-pasuje li span { color:#6b7c85; white-space:nowrap; }
 		/* ===== Strona produktu ===== */
 		.pb-crumbs { padding:14px 0 0; }
 		.pb-crumbs .breadcrumbs { font-size:13px; text-transform:none; letter-spacing:0; font-weight:400; color:#6b7c85; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin:0; }
@@ -430,4 +439,63 @@ add_filter( 'woocommerce_package_rates', function ( $rates ) {
 		if ( isset( $rates[ $rid ] ) ) { $rates[ $rid ]->set_cost( 0 ); $rates[ $rid ]->set_taxes( array() ); }
 	}
 	return $rates;
+}, 20 );
+
+// ===== Opis kategorii: pod produktami, w ramce (teksty SEO pisze właściciel: Produkty → Kategorie → Opis) =====
+add_action( 'wp', function () {
+	if ( ! function_exists( 'is_product_category' ) || ! is_product_category() ) return;
+	remove_action( 'woocommerce_archive_description', 'woocommerce_taxonomy_archive_description', 10 );
+	add_action( 'woocommerce_after_shop_loop', function () {
+		$t = get_queried_object();
+		if ( $t && trim( wp_strip_all_tags( $t->description ) ) !== '' && mb_strlen( wp_strip_all_tags( $t->description ) ) > 60 ) {
+			echo '<section class="pb-cat-opis">' . wp_kses_post( wpautop( $t->description ) ) . '</section>';
+		}
+	}, 30 );
+} );
+
+// ===== Linki wewnętrzne na karcie produktu =====
+// „Pasuje do tego produktu”: przynęta → wędki o pasującym przeznaczeniu (pa_metoda) i kołowrotek;
+// wędka → kategorie przynęt wg przeznaczenia (+ przykładowe produkty) i kołowrotek; kołowrotek → wędki.
+function pbfish_linki_produkty( $args ) {
+	return wc_get_products( array_merge( array( 'limit' => 4, 'status' => 'publish', 'stock_status' => 'instock', 'orderby' => 'rand' ), $args ) );
+}
+function pbfish_pasuje_do( $product ) {
+	$id = $product->get_id(); $sekcje = array();
+	$kat_link = function ( $slug ) { $t = get_term_by( 'slug', $slug, 'product_cat' ); return $t ? '<a href="' . esc_url( get_term_link( $t ) ) . '">' . esc_html( $t->name ) . '</a>' : ''; };
+	$lista = function ( $prods ) { return implode( '', array_map( function ( $p ) { return '<li><a href="' . esc_url( $p->get_permalink() ) . '">' . esc_html( preg_replace( '/\s(podlodowa|podlodowy|podlodowe)\b/u', '', preg_split( '/\s+[–-]\s+/u', $p->get_name(), 2 )[0] ) ) . '</a> <span>' . wc_price( wc_get_price_to_display( $p ) ) . '</span></li>'; }, $prods ) ); };
+	$PRZYNETY = array( 'balansowki' => 'Na balansówki', 'blachy-podlodowe' => 'Na blaszki', 'przynety-vib' => 'Na balansówki' );
+	foreach ( $PRZYNETY as $slug => $metoda ) {
+		if ( ! has_term( $slug, 'product_cat', $id ) ) continue;
+		$t = get_term_by( 'name', $metoda, 'pa_metoda' );
+		$wedki = $t ? pbfish_linki_produkty( array( 'category' => array( 'wedki-podlodowe' ), 'tax_query' => array( array( 'taxonomy' => 'pa_metoda', 'field' => 'term_id', 'terms' => $t->term_id ) ), 'limit' => 3 ) ) : array();
+		if ( $wedki ) $sekcje[] = '<h4>Wędki do tej przynęty</h4><ul>' . $lista( $wedki ) . '</ul>';
+		$kol = pbfish_linki_produkty( array( 'category' => array( 'kolowrotki-podlodowe' ), 'limit' => 1 ) );
+		if ( $kol ) $sekcje[] = '<h4>Kołowrotek</h4><ul>' . $lista( $kol ) . '</ul>';
+	}
+	if ( has_term( 'wedki-podlodowe', 'product_cat', $id ) ) {
+		$metody = $product->get_attribute( 'pa_metoda' );
+		foreach ( array( 'Na balansówki' => 'balansowki', 'Na blaszki' => 'blachy-podlodowe' ) as $m => $slug ) {
+			if ( strpos( $metody, $m ) === false ) continue;
+			$pr = pbfish_linki_produkty( array( 'category' => array( $slug ), 'limit' => 3 ) );
+			if ( $pr ) $sekcje[] = '<h4>' . $kat_link( $slug ) . ' do tej wędki</h4><ul>' . $lista( $pr ) . '</ul>';
+		}
+		$kol = pbfish_linki_produkty( array( 'category' => array( 'kolowrotki-podlodowe' ), 'limit' => 1 ) );
+		if ( $kol ) $sekcje[] = '<h4>Kołowrotek do tej wędki</h4><ul>' . $lista( $kol ) . '</ul>';
+	}
+	if ( has_term( 'kolowrotki-podlodowe', 'product_cat', $id ) ) {
+		$w = pbfish_linki_produkty( array( 'category' => array( 'wedki-podlodowe' ), 'limit' => 4 ) );
+		if ( $w ) $sekcje[] = '<h4>' . $kat_link( 'wedki-podlodowe' ) . ' do tego kołowrotka</h4><ul>' . $lista( $w ) . '</ul>';
+	}
+	return $sekcje ? '<section class="pb-pasuje"><h3>Pasuje do tego produktu</h3><div class="pb-pasuje-g">' . implode( '', array_map( function ( $s ) { return '<div>' . $s . '</div>'; }, $sekcje ) ) . '</div></section>' : '';
+}
+add_filter( 'the_content', function ( $html ) {
+	if ( ! function_exists( 'is_product' ) || ! is_product() || ! in_the_loop() ) return $html;
+	global $product;
+	if ( ! $product instanceof WC_Product ) return $html;
+	// wzmianki o konkretnych produktach w opisie → link (pierwsze wystąpienie, poza nagłówkami i linkami)
+	foreach ( array( 'Iron Wolf Ultra 800' => 'RIT-UL080' ) as $fraza => $sku ) {
+		$pid = wc_get_product_id_by_sku( $sku );
+		if ( $pid && $pid !== $product->get_id() ) $html = preg_replace( '/(?<![>\w])(' . preg_quote( $fraza, '/' ) . ')(?![^<]*<\/(a|h\d)>)/u', '<a href="' . esc_url( get_permalink( $pid ) ) . '">$1</a>', $html, 1 );
+	}
+	return $html . pbfish_pasuje_do( $product );
 }, 20 );

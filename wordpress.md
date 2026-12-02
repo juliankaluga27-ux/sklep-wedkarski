@@ -85,6 +85,10 @@ Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w p
   14184 Avižieniai (ulicę przyjęto jak w adresie Straideris – właściciel podał „g. 2”), kontakt: sprzedawca; ostrzeżenia wg kategorii.
   TODO: e-mail/www producenta Iron Wolf (GPSR wymaga adresu elektronicznego), producent pudełek DEZ.
 - Darmowa dostawa od 99 zł (koszyk brutto po rabatach): Paczkomat i Kurier 0 zł, pobranie płatne ($DARMOWA_OD w shipping.php).
+- Linki wewnętrzne (mu-plugin): sekcja „Pasuje do tego produktu” pod opisem – przynęta → wędki z pasującym pa_metoda + kołowrotek,
+  wędka → balansówki/blachy wg pa_metoda + kołowrotek, kołowrotek → wędki; frazy w opisach → link (np. „Iron Wolf Ultra 800”).
+  S2-Spot: metoda = balansówki, blaszki, mormyszka, beznasadki.
+- Opisy kategorii (teksty pisze właściciel): Produkty → Kategorie → Opis; wyświetlane POD produktami w ramce (.pb-cat-opis).
 - Poradnik: strona /poradnik/ (lista wpisów), kategoria Poradnik; w menu i stopce pojawi się, gdy będzie pierwszy opublikowany wpis.
 
 ## Feed dla narzędzia Allegro (2026-12-01)
