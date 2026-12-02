@@ -499,3 +499,43 @@ add_filter( 'the_content', function ( $html ) {
 	}
 	return $html . pbfish_pasuje_do( $product );
 }, 20 );
+
+// ===== Panel: lista produktów bez kolumn Rank Math (zajmowały dużo miejsca) =====
+$pb_bez_rm = function ( $cols ) {
+	foreach ( array_keys( $cols ) as $k ) if ( strpos( $k, 'rank_math' ) === 0 ) unset( $cols[ $k ] );
+	return $cols;
+};
+add_filter( 'manage_edit-product_columns', $pb_bez_rm, 999 );
+add_filter( 'manage_product_posts_columns', $pb_bez_rm, 999 );
+
+// ===== Panel: Produkty → Stany magazynowe (każdy kod SKU osobno, także warianty wagi) =====
+add_action( 'admin_menu', function () {
+	add_submenu_page( 'edit.php?post_type=product', 'Stany magazynowe', 'Stany magazynowe', 'manage_woocommerce', 'pb-stany', function () {
+		$wiersze = array();
+		foreach ( wc_get_products( array( 'limit' => -1, 'status' => array( 'publish', 'draft', 'private' ), 'orderby' => 'title', 'order' => 'ASC' ) ) as $p ) {
+			$kat = wc_get_product_terms( $p->get_id(), 'product_cat' );
+			$poz = $p->is_type( 'variable' ) ? array_filter( array_map( 'wc_get_product', $p->get_children() ) ) : array( $p );
+			foreach ( $poz as $i ) {
+				$wiersze[] = array(
+					'sku'   => $i->get_sku(),
+					'nazwa' => preg_split( '/\s+[–-]\s+/u', $p->get_name(), 2 )[0],
+					'war'   => $i->is_type( 'variation' ) ? $i->get_meta( '_pb_waga' ) : '',
+					'kat'   => $kat ? end( $kat )->name : '',
+					'stan'  => $i->get_manage_stock() ? (int) $i->get_stock_quantity() : ( $i->is_in_stock() ? '✓' : '0' ),
+					'cena'  => wc_price( wc_get_price_to_display( $i ) ),
+					'edit'  => get_edit_post_link( $p->get_id() ),
+				);
+			}
+		}
+		usort( $wiersze, function ( $a, $b ) { return strnatcmp( $a['sku'], $b['sku'] ); } );
+		$suma = array_sum( array_map( function ( $w ) { return is_int( $w['stan'] ) ? $w['stan'] : 0; }, $wiersze ) );
+		echo '<div class="wrap"><h1>Stany magazynowe <a href="#" class="page-title-action" onclick="window.print();return false;">Drukuj</a></h1>';
+		echo '<p>' . count( $wiersze ) . ' kodów SKU, razem ' . $suma . ' szt. Kliknij nazwę, aby edytować produkt (stan wariantu: zakładka Warianty).</p>';
+		echo '<table class="widefat striped pb-stany"><thead><tr><th>Kod (SKU)</th><th>Produkt</th><th>Waga</th><th>Kategoria</th><th style="text-align:right">Stan</th><th style="text-align:right">Cena</th></tr></thead><tbody>';
+		foreach ( $wiersze as $w ) {
+			$alarm = is_int( $w['stan'] ) && $w['stan'] <= 0 ? ' style="color:#b32d2e;font-weight:700"' : '';
+			echo '<tr><td><code>' . esc_html( $w['sku'] ) . '</code></td><td><a href="' . esc_url( $w['edit'] ) . '">' . esc_html( $w['nazwa'] ) . '</a></td><td>' . esc_html( $w['war'] ) . '</td><td>' . esc_html( $w['kat'] ) . '</td><td' . $alarm . ' align="right"><b>' . esc_html( $w['stan'] ) . '</b></td><td align="right">' . wp_kses_post( $w['cena'] ) . '</td></tr>';
+		}
+		echo '</tbody></table><style>@media print{#adminmenumain,#wpadminbar,.page-title-action,#wpfooter,.notice{display:none!important}#wpcontent{margin:0!important}}.pb-stany td,.pb-stany th{padding:6px 10px}</style></div>';
+	} );
+} );
