@@ -28,6 +28,8 @@ add_action( 'template_redirect', function () {
 add_action( 'wp_head', function () {
 	?>
 	<style id="pbfish-css">
+		/* Wyszukiwarka w nagłówku na komputerze: ok. 40% szersza (decyzja 2026-12-02) */
+		@media (min-width:850px){ #masthead .header-search-form, #masthead .header-search-form .searchform-wrapper { width:380px; max-width:380px; } #masthead .header-search-form .search-field { width:100%; } }
 		/* ===== Górna belka ===== */
 		.pb-top { font-size:13px; letter-spacing:.2px; }
 		.pb-top b { font-weight:700; color:#ffb877; }
