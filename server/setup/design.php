@@ -379,7 +379,8 @@ foreach ( array( 'hello-world', 'sample-page', 'przykladowa-strona' ) as $slug )
 // puste wartości atrybutów (np. po zmianie nazw)
 foreach ( wc_get_attribute_taxonomy_names() as $tx ) {
 	foreach ( get_terms( array( 'taxonomy' => $tx, 'hide_empty' => false ) ) as $t ) {
-		if ( (int) $t->count === 0 ) { wp_delete_term( $t->term_id, $tx ); pb( "usunięto pustą wartość $tx: {$t->name}" ); }
+		// count liczy tylko opublikowane - nie usuwamy wartości użytych w szkicach (np. nowe produkty przed publikacją)
+		if ( (int) $t->count === 0 && ! get_objects_in_term( $t->term_id, $tx ) ) { wp_delete_term( $t->term_id, $tx ); pb( "usunięto pustą wartość $tx: {$t->name}" ); }
 	}
 }
 flush_rewrite_rules( false );

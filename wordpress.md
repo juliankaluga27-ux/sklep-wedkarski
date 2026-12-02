@@ -139,6 +139,12 @@ Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w p
   pa_waga, pa_dlugosc, pa_kolor). Plik do importu: feed/pbfish_import_produktow.csv (poza repo). Import ręczny: Produkty → Importuj.
 - Uwagi do danych: patrz PODSUMOWANIE_z_chatu.md (BL-RC07SGR, VIB-042C, MEZ-S2SPOT28, SWD-2627551 45/55 cm).
 
+## Larus (2026-12-02)
+- 4 wędki jako SZKICE (#547–550): LAR-SF70SUL (20 szt.), LAR-SF70XUL, LAR-IB60UL, LAR-WC60UL (po 10 szt.); kategorie Wędki
+  podlodowe + Larus, marka Larus, opisy z tekstu właściciela. SKU tymczasowe (LAR-…) – podmienić na kody z faktury, jeśli są.
+  Do publikacji: ceny, zdjęcia, dane producenta Larus (GPSR: $PRODUCENCI w mu-plugin). Po publikacji: opis kat. Wędki „oraz Larus”.
+- design.php: porządki nie usuwają wartości atrybutów użytych w szkicach (get_objects_in_term).
+
 ## START SKLEPU: 2026-12-02 ok. 21:10
 - Tryb „Już wkrótce” wyłączony, indeksowanie włączone (blog_public=1). Przed startem: test zamówienia przez Store API
   (kurier + przelew, e-mail klienta sklep@pbfish.pl) – status Nowe, stan zdjęty, oba maile wysłane; test usunięty.
