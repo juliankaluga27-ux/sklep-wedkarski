@@ -545,3 +545,10 @@ add_action( 'admin_menu', function () {
 		echo '</tbody></table><style>@media print{#adminmenumain,#wpadminbar,.page-title-action,#wpfooter,.notice{display:none!important}#wpcontent{margin:0!important}}.pb-stany td,.pb-stany th{padding:6px 10px}</style></div>';
 	} );
 } );
+
+// ===== Obrazy: miniatury w formacie WebP (mniejsze pliki, szybsze ładowanie). Oryginał zostaje w JPG/PNG. =====
+add_filter( 'image_editor_output_format', function ( $f ) {
+	$f['image/jpeg'] = 'image/webp';
+	$f['image/png']  = 'image/webp';
+	return $f;
+} );

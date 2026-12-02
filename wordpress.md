@@ -94,8 +94,12 @@ Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w p
   wędka → balansówki/blachy wg pa_metoda + kołowrotek, kołowrotek → wędki; frazy w opisach → link (np. „Iron Wolf Ultra 800”).
   S2-Spot: metoda = balansówki, blaszki, mormyszka, beznasadki.
 - Opisy kategorii (teksty pisze właściciel): Produkty → Kategorie → Opis; wyświetlane POD produktami w ramce (.pb-cat-opis).
-- Alty zdjęć produktów: tresci.php wypełnia puste alty nazwą produktu (+ waga wariantu, „– zdjęcie N” w galerii); nazwy
-  plików nadal litewskie (37/51) – zmiana nazw + WebP + cache po 5.12 (średnie zużycie).
+- Zdjęcia (2026-12-02): polskie, zróżnicowane nazwy plików i alty (server/setup/obrazy-seo.php: główne = nazwa, co 3. produkt
+  „na okonia”; galeria 2 „przynęta podlodowa na okonie” / „szczegóły”, 3 „zbliżenie”; wariant + waga). Jednorazowo:
+  setup/jednorazowe/zdjecia-polskie-nazwy-2026-12-02.php (39 plików). tresci.php wypełnia puste alty tymi regułami.
+- WebP: mu-plugin image_editor_output_format (miniatury i nowe zdjęcia w WebP; oryginał JPG/PNG zostaje jako original_image).
+  Feed bierze wp_get_original_image_url (JPG/PNG). Cache stron: celowo BEZ wtyczki (TTFB 0,2–0,3 s; ryzyko starych stanów,
+  feedu i trybu „Już wkrótce”). Caddy: Cache-Control 30 dni dla plików statycznych, kompresja zstd/gzip.
 - Poradnik: 1. artykuł 2026-12-02 „Przynęty podlodowe na okonia” (/przynety-podlodowe-na-okonia/, tekst właściciela, [LINK:] → linki
   do kategorii/kołowrotka, obrazek: baner jezioro CC0). Artykuły bez paska bocznego, tekst 780 px.
 - Poradnik: strona /poradnik/ (lista wpisów), kategoria Poradnik; w menu i stopce pojawi się, gdy będzie pierwszy opublikowany wpis.

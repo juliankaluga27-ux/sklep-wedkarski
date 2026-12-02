@@ -55,7 +55,8 @@ function pbfish_feed_xml() {
 		$grupa   = $model ? 'PBF-' . $model[0]->slug : 'PBF-' . $p->get_id(); // stałe: model (slug) albo ID produktu
 		$nazwa_r = preg_split( '/\s+[–-]\s+/u', $p->get_name(), 2 ); // nazwa bez dopisku „– na okonia”
 		$typ     = pbfish_feed_kategoria( $p->get_id() );
-		$galeria = array_map( 'wp_get_attachment_url', $p->get_gallery_image_ids() );
+		// Oryginalne pliki JPG/PNG (sklep pokazuje WebP, ale feed dla Allegro/Google dostaje oryginał)
+		$galeria = array_map( 'wp_get_original_image_url', $p->get_gallery_image_ids() );
 
 		foreach ( $pozycje as $i ) {
 			if ( ! $i->get_sku() ) continue;
@@ -70,8 +71,8 @@ function pbfish_feed_xml() {
 			$tytul = $wariant ? trim( $nazwa_r[0] . ' ' . $cechy['pa_waga'] . ( ! empty( $cechy['pa_dlugosc'] ) ? ' / ' . $cechy['pa_dlugosc'] : '' ) ) : $nazwa_r[0];
 
 			$zdjecia = array();
-			if ( $i->get_image_id() ) $zdjecia[] = wp_get_attachment_url( $i->get_image_id() );
-			if ( $p->get_image_id() ) $zdjecia[] = wp_get_attachment_url( $p->get_image_id() );
+			if ( $i->get_image_id() ) $zdjecia[] = wp_get_original_image_url( $i->get_image_id() );
+			if ( $p->get_image_id() ) $zdjecia[] = wp_get_original_image_url( $p->get_image_id() );
 			$zdjecia = array_values( array_unique( array_filter( array_merge( $zdjecia, $galeria ) ) ) );
 
 			$ilosc = $i->get_manage_stock() ? max( 0, (int) $i->get_stock_quantity() ) : ( $i->is_in_stock() ? 1 : 0 );
