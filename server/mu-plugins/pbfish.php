@@ -140,6 +140,12 @@ add_action( 'wp_head', function () {
 		.pb-pasuje h4 { font-size:14px; margin:0 0 6px; color:#13303d; }
 		.pb-pasuje ul { list-style:none; margin:0; padding:0; } .pb-pasuje li { margin:0 0 6px !important; font-size:14px; display:flex; justify-content:space-between; gap:10px; }
 		.pb-pasuje li span { color:#6b7c85; white-space:nowrap; }
+		/* Poradnik: artykuł o wygodnej szerokości, bez pustego „przez” (autor) */
+		.single-post .entry-content, .single-post .entry-header, .single-post .entry-image { max-width:780px; margin-left:auto; margin-right:auto; }
+		.single-post .entry-content { font-size:17px; line-height:1.7; }
+		.single-post .entry-content h2 { font-size:24px; margin-top:1.6em; }
+		.single-post .entry-content table { font-size:15px; }
+		.entry-meta .byline { display:none; }
 		/* ===== Strona produktu ===== */
 		.pb-crumbs { padding:14px 0 0; }
 		.pb-crumbs .breadcrumbs { font-size:13px; text-transform:none; letter-spacing:0; font-weight:400; color:#6b7c85; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin:0; }

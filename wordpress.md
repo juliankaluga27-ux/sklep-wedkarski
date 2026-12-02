@@ -94,6 +94,8 @@ Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w p
   wędka → balansówki/blachy wg pa_metoda + kołowrotek, kołowrotek → wędki; frazy w opisach → link (np. „Iron Wolf Ultra 800”).
   S2-Spot: metoda = balansówki, blaszki, mormyszka, beznasadki.
 - Opisy kategorii (teksty pisze właściciel): Produkty → Kategorie → Opis; wyświetlane POD produktami w ramce (.pb-cat-opis).
+- Poradnik: 1. artykuł 2026-12-02 „Przynęty podlodowe na okonia” (/przynety-podlodowe-na-okonia/, tekst właściciela, [LINK:] → linki
+  do kategorii/kołowrotka, obrazek: baner jezioro CC0). Artykuły bez paska bocznego, tekst 780 px.
 - Poradnik: strona /poradnik/ (lista wpisów), kategoria Poradnik; w menu i stopce pojawi się, gdy będzie pierwszy opublikowany wpis.
 
 ## Zamówienia ręczne (2026-12-02)

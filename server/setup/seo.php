@@ -57,7 +57,8 @@ update_option( 'show_on_front', 'page' );
 update_option( 'permalink_structure', '/%postname%/' );
 update_option( 'category_base', 'poradnik-kategoria' );
 update_option( 'posts_per_page', 12 );
-set_theme_mod( 'blog_layout', 'right-sidebar' );
+set_theme_mod( 'blog_layout', 'no-sidebar' );       // lista artykułów bez pustego paska bocznego
+set_theme_mod( 'blog_post_layout', 'no-sidebar' );  // artykuł bez paska bocznego (tekst wyśrodkowany, mu-plugin)
 set_theme_mod( 'blog_style', 'normal' );
 flush_rewrite_rules( false );
 
