@@ -114,6 +114,26 @@ foreach ( wc_get_products( array( 'limit' => -1, 'status' => array( 'publish', '
 	pbt( "adres: $stary → " . $p->get_slug() );
 }
 
+// Opisy alt zdjęć produktów (SEO, dostępność): tylko puste alty - ręczne opisy zostają.
+$alty = 0;
+foreach ( wc_get_products( array( 'limit' => -1, 'status' => array( 'publish', 'draft' ) ) ) as $p ) {
+	$baza = preg_split( '/\s+[–-]\s+/u', $p->get_name(), 2 )[0];
+	$zdj  = array();
+	if ( $p->get_image_id() ) $zdj[ $p->get_image_id() ] = $baza;
+	if ( $p->is_type( 'variable' ) ) foreach ( $p->get_children() as $cid ) {
+		$t = get_post_thumbnail_id( $cid ); $c = wc_get_product( $cid );
+		if ( $t && ! isset( $zdj[ $t ] ) ) $zdj[ $t ] = trim( $baza . ' ' . $c->get_meta( '_pb_waga' ) );
+	}
+	$n = 2;
+	foreach ( $p->get_gallery_image_ids() as $g ) if ( ! isset( $zdj[ $g ] ) ) $zdj[ $g ] = $baza . ' – zdjęcie ' . $n++;
+	foreach ( $zdj as $id => $alt ) {
+		if ( trim( (string) get_post_meta( $id, '_wp_attachment_image_alt', true ) ) !== '' ) continue;
+		update_post_meta( $id, '_wp_attachment_image_alt', $alt );
+		$alty++;
+	}
+}
+pbt( "opisy alt zdjęć: uzupełniono $alty" );
+
 // Kontrola: czy zostały inne ryby niż okoń?
 $zostalo = array();
 foreach ( wc_get_products( array( 'limit' => -1, 'status' => array( 'publish', 'draft' ) ) ) as $p ) {
