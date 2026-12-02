@@ -95,6 +95,7 @@ function pbfish_feed_xml() {
 			$x[] = '<g:quantity>' . $ilosc . '</g:quantity>';
 			$x[] = '<g:availability>' . ( $ilosc > 0 ? 'in stock' : 'out of stock' ) . '</g:availability>';
 			$x[] = '<g:gtin>' . pbfish_feed_x( strlen( $ean ) >= 8 ? $ean : '' ) . '</g:gtin>'; // EAN tylko gdy jest w sklepie
+			if ( strlen( $ean ) < 8 ) $x[] = '<g:identifier_exists>no</g:identifier_exists>'; // Google Merchant: produkt bez EAN
 			$x[] = '<g:brand>' . pbfish_feed_x( $cechy['pa_marka'] ?? '' ) . '</g:brand>';
 			$x[] = '<g:mpn>' . pbfish_feed_x( $i->get_sku() ) . '</g:mpn>'; // kod Iron Wolf / Straideris
 			$x[] = '<g:condition>new</g:condition>';

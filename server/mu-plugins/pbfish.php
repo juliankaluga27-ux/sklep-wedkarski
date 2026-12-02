@@ -398,7 +398,7 @@ add_filter( 'wp_robots', function ( $r ) { if ( pbfish_url_filtra() ) { $r['noin
 // Producent wg marki (pa_marka). Ostrzeżenia wg kategorii. Kontakt w sprawach bezpieczeństwa: sprzedawca.
 function pbfish_gpsr( $product ) {
 	$PRODUCENCI = array(
-		'Iron Wolf' => 'UAB Iron Wolf, Gėlių g. 2, 14184 Avižieniai, rej. wileński, Litwa',
+		'Iron Wolf' => 'UAB Iron Wolf, Gėlių g. 2, 14184 Avižieniai, rej. wileński, Litwa, e-mail: info@straideris.lt',
 	);
 	$OSTRZEZENIA = array(
 		'balansowki'           => 'Produkt zawiera ostre haki. Zachowaj ostrożność przy zakładaniu, zdejmowaniu i przechowywaniu przynęty.',
@@ -422,7 +422,7 @@ function pbfish_gpsr( $product ) {
 	return $h;
 }
 add_filter( 'woocommerce_product_tabs', function ( $tabs ) {
-	$tabs['pb_gpsr'] = array( 'title' => 'Bezpieczeństwo produktu', 'priority' => 40, 'callback' => function () { global $product; echo pbfish_gpsr( $product ); } );
+	$tabs['pb_gpsr'] = array( 'title' => 'Informacje o bezpieczeństwie', 'priority' => 90, 'callback' => function () { global $product; echo pbfish_gpsr( $product ); } );
 	return $tabs;
 }, 99 );
 
