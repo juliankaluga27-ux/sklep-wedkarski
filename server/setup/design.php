@@ -17,7 +17,7 @@ $C = array(
 	'REGON'                => '280544036',
 	'TEL'                  => '+48 516 622 766',
 	'TEL_LINK'             => '+48516622766',
-	'EMAIL'                => 'kamilkaluga@gmail.com', // TODO: docelowo sklep@pbfish.pl
+	'EMAIL'                => 'sklep@pbfish.pl', // ImprovMX (odbiór → Gmail właściciela) + Brevo (wysyłka), od 2026-12-02
 	'GODZINY'              => '9:00–17:00',
 	'CZAS_WYSYLKI'         => '24 h',
 	'DATA'                 => '1 grudnia 2026 r.',
@@ -136,6 +136,8 @@ foreach ( get_posts( array( 'post_type' => 'product', 'numberposts' => -1, 'post
 WP_CLI::log( '== WooCommerce' );
 update_option( 'woocommerce_enable_reviews', 'no' );
 update_option( 'woocommerce_stock_format', 'no_amount' ); // bez liczby sztuk na karcie produktu (decyzja 2026-12-01)
+update_option( 'woocommerce_email_from_name', 'PB Fish' );  // nadawca maili sklepu (Brevo przez FluentSMTP)
+update_option( 'woocommerce_email_from_address', $C['EMAIL'] );
 update_option( 'woocommerce_thumbnail_cropping', 'uncropped' );
 update_option( 'woocommerce_catalog_columns', 4 );
 update_option( 'woocommerce_catalog_rows', 6 );

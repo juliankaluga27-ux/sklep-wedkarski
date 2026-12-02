@@ -415,7 +415,7 @@ function pbfish_gpsr( $product ) {
 	if ( $marka ) $h .= '<tr><th>Marka</th><td>' . esc_html( $marka ) . '</td></tr>';
 	if ( isset( $PRODUCENCI[ $marka ] ) ) $h .= '<tr><th>Producent</th><td>' . esc_html( $PRODUCENCI[ $marka ] ) . '</td></tr>';
 	$h .= '<tr><th>Sprzedawca i kontakt w sprawach bezpieczeństwa</th><td>Online Trade Services Kamil Kaluga, Rybical 139, 11-520 Ryn, Polska<br>'
-		. 'tel. +48 516 622 766, e-mail: ' . esc_html( get_option( 'admin_email' ) ) . '</td></tr>';
+		. 'tel. +48 516 622 766, e-mail: sklep@pbfish.pl' . '</td></tr>';
 	if ( $product->get_sku() || $product->is_type( 'variable' ) ) $h .= '<tr><th>Identyfikacja produktu</th><td>kod produktu (SKU) podany na karcie produktu i na opakowaniu</td></tr>';
 	$h .= '<tr><th>Ostrzeżenia</th><td>' . implode( '<br>', array_map( 'esc_html', array_unique( $ostrz ) ) ) . '</td></tr>';
 	$h .= '</tbody></table>';

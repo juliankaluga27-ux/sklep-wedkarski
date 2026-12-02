@@ -32,10 +32,14 @@ Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w p
 - `cd /opt/sklep && git pull && bash server/apply.sh` – uruchamia server/setup/design.php (wp eval-file): kategorie, strony
   (server/setup/pages/*.html z polami {{...}}), menu, nagłówek/stopka Flatsome (theme_mods), widżety, banery (Unsplash), porządki.
   Dane firmy i e-mail: tablica $C na górze design.php. Idempotentne.
+- Poczta (2026-12-02): sklep@pbfish.pl. Odbiór: ImprovMX (MX mx1/mx2.improvmx.com → Gmail właściciela). Wysyłka: Brevo
+  (DKIM CNAME brevo1/brevo2._domainkey, DMARC p=none, SPF: v=spf1 include:spf.improvmx.com include:spf.brevo.com ~all – JEDEN rekord)
+  przez wtyczkę FluentSMTP (Other SMTP, smtp-relay.brevo.com:587; klucz SMTP wpisany przez właściciela, bez wygasania).
+  Nadawca WooCommerce: PB Fish <sklep@pbfish.pl>; powiadomienia o zamówieniach → admin_email (Gmail).
 - server/mu-plugins/pbfish.php – poprawki PHP/CSS (montowane do wp-content/mu-plugins): bez zakładek Informacje dodatkowe/Opinie,
   bez znaczników (/tag/ → sklep), miniatury bez ucinania.
 - Firma (z molly.pl): Online Trade Services Kamil Kaluga, Rybical 139, 11-520 Ryn, NIP 8451866705, REGON 280544036;
-  zwroty: ul. K. Wallenroda 10 lok. 01/24, 11-520 Ryn; tel. +48 516 622 766. E-mail tymczasowo kamilkaluga@gmail.com (decyzja właściciela; TODO: sklep@pbfish.pl).
+  zwroty: ul. K. Wallenroda 10 lok. 01/24, 11-520 Ryn; tel. +48 516 622 766. E-mail sklepu: sklep@pbfish.pl.
 - Decyzje 2026-12-01: wysyłka w 24 h (CZAS_WYSYLKI); belka górna = ceny dostaw + telefon (nie dubluje paska zalet);
   stopka bez menu w dolnym pasku, bez ikon Stripe/PayPal (własne oznaczenia: BLIK, Przelewy24, Karta, Przelew, Pobranie, InPost),
   © bez nazwy firmy; kategoria: małe okruszki + tytuł H1, 3 kolumny, filtry z 1 opcją ukryte.
