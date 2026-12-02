@@ -18,7 +18,8 @@ $KONTO = array(
 	'bank_name'      => 'Alior Bank',
 	'account_number' => '74 2490 0005 0000 4500 7946 0961',
 );
-$VAT = 1.23; // WooCommerce: koszty wysyłki wpisuje się netto
+$VAT = 1.23;
+$DARMOWA_OD = 99; // zł brutto (koszyk po rabatach) - Paczkomat i Kurier gratis, pobranie płatne // WooCommerce: koszty wysyłki wpisuje się netto
 
 function pbs( $msg ) { WP_CLI::log( '  ' . $msg ); }
 
@@ -88,6 +89,8 @@ foreach ( $istniejace as $tytul => $m ) {
 WC_Cache_Helper::get_transient_version( 'shipping', true );
 // Identyfikatory dla mu-plugina (pobranie tylko z COD, kod paczkomatu).
 update_option( 'pbfish_shipping_ids', $ids, false );
+update_option( 'pbfish_darmowa_od', $DARMOWA_OD, false );
+pbs( "darmowa dostawa (Paczkomat, Kurier) od $DARMOWA_OD zł" );
 
 // ---------- Płatności ----------
 WP_CLI::log( '== Płatności' );

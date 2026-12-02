@@ -129,6 +129,8 @@ add_action( 'wp_head', function () {
 		.product-info form.variations_form .woocommerce-variation-add-to-cart { display:flex; gap:10px; }
 		/* Przyklejony pasek „Dodaj do koszyka”: tylko na telefonie i tablecie (na komputerze przycisk jest zawsze pod ręką) */
 		@media (min-width:850px){ .sticky-add-to-cart-wrapper .sticky-add-to-cart, .sticky-add-to-cart--active { position:static !important; transform:none !important; box-shadow:none !important; background:transparent !important; padding:0 !important; } .sticky-add-to-cart__product { display:none !important; } }
+		/* GPSR */
+		.pb-gpsr { font-size:14px; } .pb-gpsr th { width:32%; text-align:left; vertical-align:top; color:#6b7c85; font-weight:600; padding-right:14px; }
 		/* ===== Strona produktu ===== */
 		.pb-crumbs { padding:14px 0 0; }
 		.pb-crumbs .breadcrumbs { font-size:13px; text-transform:none; letter-spacing:0; font-weight:400; color:#6b7c85; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin:0; }
@@ -285,7 +287,8 @@ function pbfish_product_specs() {
 function pbfish_product_trust() {
 	global $product;
 	echo '<ul class="pb-trust">'
-		. '<li><b>InPost Paczkomat 15 zł</b> · Kurier 17 zł · Pobranie 20 zł</li>'
+		. '<li><b>Darmowa dostawa od ' . (int) get_option( 'pbfish_darmowa_od', 99 ) . ' zł</b> (Paczkomat, Kurier)</li>'
+		. '<li>Paczkomat 15 zł · Kurier 17 zł · Pobranie 20 zł</li>'
 		. '<li><b>Wysyłka w 24 h</b> w dni robocze</li>'
 		. '<li><b>14 dni na zwrot</b> bez podawania przyczyny</li>'
 		. '</ul>';
@@ -373,3 +376,58 @@ add_filter( 'flatsome_ajax_search_products_by_sku_search_meta_query_args', funct
 	$args['compare'] = 'LIKE';
 	return $args;
 } );
+
+// ===== SEO: strony filtrów i sortowania bez indeksowania (noindex, follow) =====
+function pbfish_url_filtra() {
+	foreach ( array_keys( $_GET ) as $k ) if ( strpos( $k, 'filter_' ) === 0 || in_array( $k, array( 'min_price', 'max_price', 'orderby', 'query_type_waga', 'rating_filter' ), true ) ) return true;
+	return false;
+}
+add_filter( 'rank_math/frontend/robots', function ( $r ) { if ( pbfish_url_filtra() ) { $r['index'] = 'noindex'; $r['follow'] = 'follow'; } return $r; } );
+add_filter( 'wp_robots', function ( $r ) { if ( pbfish_url_filtra() ) { $r['noindex'] = true; $r['follow'] = true; unset( $r['index'] ); } return $r; } );
+
+// ===== GPSR: zakładka „Bezpieczeństwo produktu” (rozporządzenie UE 2023/988) =====
+// Producent wg marki (pa_marka). Ostrzeżenia wg kategorii. Kontakt w sprawach bezpieczeństwa: sprzedawca.
+function pbfish_gpsr( $product ) {
+	$PRODUCENCI = array(
+		'Iron Wolf' => 'UAB Iron Wolf, Gėlių g. 2, 14184 Avižieniai, rej. wileński, Litwa',
+	);
+	$OSTRZEZENIA = array(
+		'balansowki'           => 'Produkt zawiera ostre haki. Zachowaj ostrożność przy zakładaniu, zdejmowaniu i przechowywaniu przynęty.',
+		'blachy-podlodowe'     => 'Produkt zawiera ostre haki. Zachowaj ostrożność przy zakładaniu, zdejmowaniu i przechowywaniu przynęty.',
+		'przynety-vib'         => 'Produkt zawiera ostre haki. Zachowaj ostrożność przy zakładaniu, zdejmowaniu i przechowywaniu przynęty.',
+		'wedki-podlodowe'      => 'Wędka z włókna węglowego przewodzi prąd – nie używaj jej w pobliżu linii energetycznych ani podczas burzy.',
+		'kolowrotki-podlodowe' => 'Zawiera małe elementy, które mogą zostać połknięte.',
+	);
+	$marka = $product->get_attribute( 'pa_marka' );
+	$ostrz = array();
+	foreach ( $OSTRZEZENIA as $slug => $t ) if ( has_term( $slug, 'product_cat', $product->get_id() ) ) $ostrz[] = $t;
+	$ostrz[] = 'Produkt nie jest zabawką. Przechowuj poza zasięgiem dzieci.';
+	$h  = '<table class="pb-gpsr"><tbody>';
+	if ( $marka ) $h .= '<tr><th>Marka</th><td>' . esc_html( $marka ) . '</td></tr>';
+	if ( isset( $PRODUCENCI[ $marka ] ) ) $h .= '<tr><th>Producent</th><td>' . esc_html( $PRODUCENCI[ $marka ] ) . '</td></tr>';
+	$h .= '<tr><th>Sprzedawca i kontakt w sprawach bezpieczeństwa</th><td>Online Trade Services Kamil Kaluga, Rybical 139, 11-520 Ryn, Polska<br>'
+		. 'tel. +48 516 622 766, e-mail: ' . esc_html( get_option( 'admin_email' ) ) . '</td></tr>';
+	if ( $product->get_sku() || $product->is_type( 'variable' ) ) $h .= '<tr><th>Identyfikacja produktu</th><td>kod produktu (SKU) podany na karcie produktu i na opakowaniu</td></tr>';
+	$h .= '<tr><th>Ostrzeżenia</th><td>' . implode( '<br>', array_map( 'esc_html', array_unique( $ostrz ) ) ) . '</td></tr>';
+	$h .= '</tbody></table>';
+	return $h;
+}
+add_filter( 'woocommerce_product_tabs', function ( $tabs ) {
+	$tabs['pb_gpsr'] = array( 'title' => 'Bezpieczeństwo produktu', 'priority' => 40, 'callback' => function () { global $product; echo pbfish_gpsr( $product ); } );
+	return $tabs;
+}, 99 );
+
+// ===== Darmowa dostawa od progu (opcja pbfish_darmowa_od, ustawia setup/shipping.php) =====
+// Gratis: Paczkomat i Kurier (identyfikatory w pbfish_shipping_ids). Kurier za pobraniem pozostaje płatny.
+add_filter( 'woocommerce_package_rates', function ( $rates ) {
+	$prog = (float) get_option( 'pbfish_darmowa_od', 0 );
+	if ( $prog <= 0 || ! WC()->cart ) return $rates;
+	$suma = (float) WC()->cart->get_subtotal() + (float) WC()->cart->get_subtotal_tax() - (float) WC()->cart->get_discount_total() - (float) WC()->cart->get_discount_tax();
+	if ( $suma < $prog ) return $rates;
+	$ids = get_option( 'pbfish_shipping_ids', array() );
+	foreach ( array( 'paczkomat', 'kurier' ) as $k ) {
+		$rid = 'flat_rate:' . ( $ids[ $k ] ?? 0 );
+		if ( isset( $rates[ $rid ] ) ) { $rates[ $rid ]->set_cost( 0 ); $rates[ $rid ]->set_taxes( array() ); }
+	}
+	return $rates;
+}, 20 );

@@ -77,6 +77,16 @@ Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w p
 - Decyzje 2026-11-30: „balansówki” zamiast „balansery” wszędzie; bez znaczników (tagów); bez opinii i zakładki Informacje dodatkowe;
   kategorie w menu pod nagłówkiem; tryb „Już wkrótce” WooCommerce włączony do startu (podgląd: link woo-share).
 
+## SEO, GPSR, dostawa (2026-12-02)
+- Rank Math (server/setup/seo.php): moduły sitemap, rich-snippet (Product z marką pa_marka, BreadcrumbList), woocommerce,
+  redirections, 404; tytuły/opisy z pól rank_math_* produktów; mapa: /sitemap_index.xml. Filtry/sortowanie: noindex,follow (mu-plugin).
+  Indeksowanie całej strony (blog_public=0) wyłączone do startu. Search Console: właściciel weryfikuje domenę wpisem TXT w home.pl.
+- GPSR: zakładka „Bezpieczeństwo produktu” (mu-plugin, pbfish_gpsr): producent wg marki – Iron Wolf = UAB Iron Wolf, Gėlių g. 2,
+  14184 Avižieniai (ulicę przyjęto jak w adresie Straideris – właściciel podał „g. 2”), kontakt: sprzedawca; ostrzeżenia wg kategorii.
+  TODO: e-mail/www producenta Iron Wolf (GPSR wymaga adresu elektronicznego), producent pudełek DEZ.
+- Darmowa dostawa od 99 zł (koszyk brutto po rabatach): Paczkomat i Kurier 0 zł, pobranie płatne ($DARMOWA_OD w shipping.php).
+- Poradnik: strona /poradnik/ (lista wpisów), kategoria Poradnik; w menu i stopce pojawi się, gdy będzie pierwszy opublikowany wpis.
+
 ## Feed dla narzędzia Allegro (2026-12-01)
 - server/mu-plugins/pbfish-feed.php: https://pbfish.pl/feed-allegro-<token>.xml (token w opcji WP pbfish_feed_token – NIE w repo;
   adres wypisuje `wp eval-file /setup/magazyn.php`). Google Merchant RSS 2.0, 1 item = 1 SKU (prosty lub wariant), także stan 0,

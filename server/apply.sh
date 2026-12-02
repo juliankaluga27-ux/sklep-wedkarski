@@ -16,6 +16,9 @@ $WP eval-file /setup/warianty.php
 $WP eval-file /setup/kolory.php
 $WP eval-file /setup/tresci.php
 
+echo "== SEO i poradnik"
+$WP eval-file /setup/seo.php
+
 echo "== Magazyn (stany, wagi, feed Allegro)"
 $WP eval-file /setup/magazyn.php
 

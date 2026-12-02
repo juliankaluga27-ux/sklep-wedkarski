@@ -1,0 +1,64 @@
+<?php
+/**
+ * SEO (Rank Math) i poradnik. Uruchamiane przez server/apply.sh:  wp eval-file /setup/seo.php
+ * Indeksowanie całej strony (blog_public) włączamy dopiero przy starcie sklepu - tu go nie ruszamy.
+ */
+function pbs2( $m ) { WP_CLI::log( '  ' . $m ); }
+WP_CLI::log( '== SEO (Rank Math)' );
+
+if ( defined( 'RANK_MATH_VERSION' ) ) {
+	// Moduły: mapa strony, dane strukturalne (Product, BreadcrumbList), WooCommerce, analiza SEO, licznik linków.
+	update_option( 'rank_math_modules', array( 'sitemap', 'rich-snippet', 'woocommerce', 'seo-analysis', 'link-counter', 'redirections', '404-monitor' ) );
+	update_option( 'rank_math_wizard_completed', true );
+	update_option( 'rank_math_registration_skip', true );
+
+	$g = get_option( 'rank-math-options-general', array() );
+	$g['breadcrumbs']            = 'on';       // BreadcrumbList w danych dla Google (wyświetla Flatsome)
+	$g['product_brand']          = 'pa_marka'; // marka w danych produktu
+	$g['wc_remove_generator']    = 'on';
+	$g['noindex_hidden_products']= 'on';
+	$g['strip_category_base']    = 'off';
+	update_option( 'rank-math-options-general', $g );
+
+	$t = get_option( 'rank-math-options-titles', array() );
+	$t['title_separator']              = '|';
+	$t['pt_product_title']             = '%title% %sep% %sitename%';
+	$t['pt_product_description']       = '%excerpt%';
+	$t['tax_product_cat_title']        = '%term% – sklep wędkarski %sep% %sitename%';
+	$t['tax_product_cat_description']  = '%term_description%';
+	$t['pt_product_default_rich_snippet'] = 'product';
+	$t['noindex_empty_taxonomies']     = 'on';
+	$t['tax_product_tag_robots']       = array( 'noindex' );
+	$t['tax_product_tag_custom_robots']= 'on';
+	update_option( 'rank-math-options-titles', $t );
+
+	$s = get_option( 'rank-math-options-sitemap', array() );
+	$s['pt_product_sitemap'] = 'on'; $s['tax_product_cat_sitemap'] = 'on'; $s['tax_product_tag_sitemap'] = 'off';
+	$s['pt_attachment_sitemap'] = 'off'; $s['include_images'] = 'on';
+	update_option( 'rank-math-options-sitemap', $s );
+	pbs2( 'Rank Math: moduły, tytuły, mapa strony, marka produktu' );
+}
+
+// Poradnik: kategoria wpisów i strona z listą wpisów (artykuły pisze właściciel).
+WP_CLI::log( '== Poradnik' );
+$kat = get_term_by( 'slug', 'poradnik', 'category' );
+if ( ! $kat ) { $r = wp_insert_term( 'Poradnik', 'category', array( 'slug' => 'poradnik', 'description' => 'Porady wędkarskie: łowienie okonia spod lodu, dobór sprzętu i przynęt.' ) ); pbs2( 'kategoria Poradnik' ); }
+$kat = get_term_by( 'slug', 'poradnik', 'category' );
+update_option( 'default_category', $kat->term_id );
+$unc = get_term_by( 'slug', 'uncategorized', 'category' ) ?: get_term_by( 'slug', 'bez-kategorii', 'category' );
+if ( $unc && $unc->term_id != $kat->term_id && ! $unc->count ) wp_delete_term( $unc->term_id, 'category' );
+$strona = get_page_by_path( 'poradnik' );
+if ( ! $strona ) {
+	$id = wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => 'Poradnik', 'post_name' => 'poradnik', 'post_content' => '' ) );
+	pbs2( 'strona Poradnik' );
+} else { $id = $strona->ID; }
+update_option( 'page_for_posts', $id );
+update_option( 'show_on_front', 'page' );
+update_option( 'permalink_structure', '/%postname%/' );
+update_option( 'category_base', 'poradnik-kategoria' );
+update_option( 'posts_per_page', 12 );
+set_theme_mod( 'blog_layout', 'right-sidebar' );
+set_theme_mod( 'blog_style', 'normal' );
+flush_rewrite_rules( false );
+
+WP_CLI::success( 'SEO i poradnik gotowe.' );
