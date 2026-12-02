@@ -96,6 +96,9 @@ Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w p
   z podpowiedzią stanu, opcjonalna cena ręczna, klient, dostawa (+kod paczkomatu, koszt), płatność, status. Tworzy zwykłe
   zamówienie (created_via pb-reczne, meta _pb_zrodlo) i zdejmuje stan (wc_reduce_stock_levels). Blokuje ilość > stan, chyba że
   zaznaczono „zapisz mimo braku”. Anulowanie zamówienia w WooCommerce zwraca stan automatycznie.
+- Statusy zamówień (nazwy wbudowanych, logika WooCommerce bez zmian): on-hold = „Nowe – czeka na płatność” (przelew),
+  processing = „Do realizacji” (opłacone/pobranie – do wysłania), completed = „Wysłane / zrealizowane”. Lista do wysłania:
+  /wp-admin/admin.php?page=wc-orders&status=wc-processing (HPOS włączone). Szybkie zamówienie: status domyślny wg płatności.
 - Produkty → Stany magazynowe: wszystkie SKU z ilościami (druk). Lista produktów bez kolumn Rank Math.
 
 ## Feed dla narzędzia Allegro (2026-12-01)

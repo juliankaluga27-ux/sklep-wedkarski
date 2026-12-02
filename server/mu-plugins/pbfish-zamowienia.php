@@ -86,7 +86,7 @@ function pbfish_zam_strona() {
 			if ( trim( $d['notatka'] ?? '' ) !== '' ) $order->set_customer_note( sanitize_textarea_field( $d['notatka'] ) );
 			$order->calculate_totals( true );
 			$order->add_order_note( 'Zamówienie wprowadzone ręcznie (źródło: ' . $zrodlo . ') przez ' . wp_get_current_user()->display_name . '.' );
-			$status = in_array( $d['status'] ?? '', array( 'processing', 'completed', 'on-hold' ), true ) ? $d['status'] : 'processing';
+			$status = in_array( $d['status'] ?? '', array( 'processing', 'completed', 'on-hold' ), true ) ? $d['status'] : ( $pl === 'przelew' ? 'on-hold' : 'processing' );
 			$order->set_status( $status );
 			$order->save();
 			wc_reduce_stock_levels( $order->get_id() ); // zdjęcie ze stanu (raz - WooCommerce zapisuje, że już zdjęto)
@@ -127,7 +127,7 @@ function pbfish_zam_strona() {
 	<p><label>Kod pocztowy<br><input name="kod" style="width:110px" value="<?php echo $v( 'kod' ); ?>" placeholder="00-000"></label> <label>Miasto<br><input name="miasto" value="<?php echo $v( 'miasto' ); ?>"></label></p></div>
 	<p><label>Koszt dostawy brutto (zł)<br><input name="koszt" inputmode="decimal" style="width:110px" value="<?php echo $v( 'koszt' ) ?: '0'; ?>"></label></p>
 	<p><label>Płatność<br><select name="platnosc"><?php foreach ( array( 'przelew' => 'Przelew tradycyjny', 'blik' => 'BLIK', 'pobranie' => 'Za pobraniem', 'gotowka' => 'Gotówka', 'olx' => 'Płatność OLX / Allegro' ) as $k => $l ) echo '<option value="' . $k . '"' . selected( $v( 'platnosc' ), $k, false ) . '>' . $l . '</option>'; ?></select></label></p>
-	<p><label>Status<br><select name="status"><option value="processing">W realizacji (opłacone / do wysłania)</option><option value="on-hold">Wstrzymane (czeka na wpłatę)</option><option value="completed">Zrealizowane (już wydane)</option></select></label></p>
+	<p><label>Status<br><select name="status"><option value="on-hold">Nowe – czeka na płatność</option><option value="processing">Do realizacji (opłacone lub pobranie – do wysłania)</option><option value="completed">Wysłane / zrealizowane (już wydane)</option></select></label></p>
 	<p><label>Notatka<br><textarea name="notatka" rows="3" class="large-text"><?php echo esc_textarea( wp_unslash( $_POST['notatka'] ?? '' ) ); ?></textarea></label></p>
 	</div></div>
 	<p><button class="button button-primary button-hero">Zapisz zamówienie i zdejmij ze stanu</button></p>
@@ -137,9 +137,13 @@ function pbfish_zam_strona() {
 		function pokaz(){ var w=s.value;
 			document.querySelectorAll('.pb-dla-paczkomat').forEach(function(e){ e.hidden = w!=='paczkomat'; });
 			document.querySelectorAll('.pb-dla-adres').forEach(function(e){ e.hidden = !(w==='kurier'||w==='pobranie'||w==='olx'); });
-			var pl=document.querySelector('select[name=platnosc]'); if (w==='pobranie') pl.value='pobranie';
+			var pl=document.querySelector('select[name=platnosc]'); if (w==='pobranie') pl.value='pobranie'; ustawStatus();
 			var k=document.querySelector('input[name=koszt]'); if (k.dataset.reczny!=='1') k.value = {paczkomat:'15',kurier:'17',pobranie:'20',odbior:'0',olx:'0'}[w];
 		}
+		// status domyślny wg płatności: przelew = Nowe (czeka na wpłatę), pobranie/gotówka/BLIK/OLX = Do realizacji
+		function ustawStatus(){ var st=document.querySelector('select[name=status]'); if (st.dataset.reczny==='1') return; st.value = document.querySelector('select[name=platnosc]').value==='przelew' ? 'on-hold' : 'processing'; }
+		document.querySelector('select[name=status]').addEventListener('change', function(){ this.dataset.reczny='1'; });
+		document.querySelector('select[name=platnosc]').addEventListener('change', ustawStatus);
 		document.querySelector('input[name=koszt]').addEventListener('input', function(){ this.dataset.reczny='1'; });
 		s.addEventListener('change', pokaz); pokaz();
 	})();
@@ -147,4 +151,28 @@ function pbfish_zam_strona() {
 	<style>.pb-kol{display:flex;gap:40px;flex-wrap:wrap}.pb-kol>div{flex:1;min-width:300px}.pb-linie td,.pb-linie th{padding:6px 8px}.pb-zam h2{margin-top:22px}</style>
 	</div>
 	<?php
+}
+
+// ===== Nazwy statusów zamówień dla obsługi sklepu =====
+// Wbudowane statusy WooCommerce (logika stanów, maili i płatności bez zmian), tylko czytelne nazwy:
+// on-hold = nowe, czeka na płatność (przelew); processing = do realizacji (opłacone / pobranie); completed = wysłane.
+function pbfish_nazwy_statusow() {
+	return array( 'wc-on-hold' => 'Nowe – czeka na płatność', 'wc-processing' => 'Do realizacji', 'wc-completed' => 'Wysłane / zrealizowane' );
+}
+add_filter( 'wc_order_statuses', function ( $st ) {
+	foreach ( pbfish_nazwy_statusow() as $k => $n ) if ( isset( $st[ $k ] ) ) $st[ $k ] = $n;
+	return $st;
+} );
+add_filter( 'woocommerce_register_shop_order_post_statuses', function ( $st ) {
+	foreach ( pbfish_nazwy_statusow() as $k => $n ) if ( isset( $st[ $k ] ) ) { $st[ $k ]['label'] = $n; $st[ $k ]['label_count'] = _n_noop( $n . ' <span class="count">(%s)</span>', $n . ' <span class="count">(%s)</span>' ); }
+	return $st;
+} );
+// Akcje masowe na liście zamówień
+foreach ( array( 'bulk_actions-edit-shop_order', 'bulk_actions-woocommerce_page_wc-orders' ) as $hook ) {
+	add_filter( $hook, function ( $a ) {
+		if ( isset( $a['mark_processing'] ) ) $a['mark_processing'] = 'Zmień status na: Do realizacji';
+		if ( isset( $a['mark_on-hold'] ) )    $a['mark_on-hold']    = 'Zmień status na: Nowe – czeka na płatność';
+		if ( isset( $a['mark_completed'] ) )  $a['mark_completed']  = 'Zmień status na: Wysłane / zrealizowane';
+		return $a;
+	}, 99 );
 }
