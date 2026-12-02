@@ -91,6 +91,13 @@ Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w p
 - Opisy kategorii (teksty pisze właściciel): Produkty → Kategorie → Opis; wyświetlane POD produktami w ramce (.pb-cat-opis).
 - Poradnik: strona /poradnik/ (lista wpisów), kategoria Poradnik; w menu i stopce pojawi się, gdy będzie pierwszy opublikowany wpis.
 
+## Zamówienia ręczne (2026-12-02)
+- server/mu-plugins/pbfish-zamowienia.php: WooCommerce → Szybkie zamówienie (telefon/OLX/FB/osobiście): produkty po SKU/nazwie
+  z podpowiedzią stanu, opcjonalna cena ręczna, klient, dostawa (+kod paczkomatu, koszt), płatność, status. Tworzy zwykłe
+  zamówienie (created_via pb-reczne, meta _pb_zrodlo) i zdejmuje stan (wc_reduce_stock_levels). Blokuje ilość > stan, chyba że
+  zaznaczono „zapisz mimo braku”. Anulowanie zamówienia w WooCommerce zwraca stan automatycznie.
+- Produkty → Stany magazynowe: wszystkie SKU z ilościami (druk). Lista produktów bez kolumn Rank Math.
+
 ## Feed dla narzędzia Allegro (2026-12-01)
 - server/mu-plugins/pbfish-feed.php: https://pbfish.pl/feed-allegro-<token>.xml (token w opcji WP pbfish_feed_token – NIE w repo;
   adres wypisuje `wp eval-file /setup/magazyn.php`). Google Merchant RSS 2.0, 1 item = 1 SKU (prosty lub wariant), także stan 0,

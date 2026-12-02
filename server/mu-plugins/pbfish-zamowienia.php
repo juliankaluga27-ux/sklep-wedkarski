@@ -1,0 +1,133 @@
+<?php
+/**
+ * Panel: WooCommerce → Szybkie zamówienie - ręczne wprowadzanie zamówień (telefon, OLX, Facebook…).
+ * Tworzy zwykłe zamówienie WooCommerce i od razu zdejmuje towar ze stanu magazynowego
+ * (wc_reduce_stock_levels - te same stany widzi sklep i feed dla Allegro).
+ */
+
+function pbfish_zam_pozycje() {
+	$out = array();
+	foreach ( wc_get_products( array( 'limit' => -1, 'status' => 'publish' ) ) as $p ) {
+		$poz = $p->is_type( 'variable' ) ? array_filter( array_map( 'wc_get_product', $p->get_children() ) ) : array( $p );
+		foreach ( $poz as $i ) {
+			if ( ! $i->get_sku() ) continue;
+			$nazwa = preg_split( '/\s+[–-]\s+/u', $p->get_name(), 2 )[0] . ( $i->is_type( 'variation' ) ? ' ' . $i->get_meta( '_pb_waga' ) : '' );
+			$out[ $i->get_sku() ] = array( 'id' => $i->get_id(), 'nazwa' => $nazwa, 'cena' => (float) wc_get_price_including_tax( $i ), 'stan' => $i->get_manage_stock() ? (int) $i->get_stock_quantity() : null );
+		}
+	}
+	ksort( $out, SORT_NATURAL );
+	return $out;
+}
+
+add_action( 'admin_menu', function () {
+	add_submenu_page( 'woocommerce', 'Szybkie zamówienie', 'Szybkie zamówienie', 'manage_woocommerce', 'pb-szybkie-zamowienie', 'pbfish_zam_strona', 2 );
+}, 60 );
+
+function pbfish_zam_strona() {
+	$poz = pbfish_zam_pozycje();
+	$bledy = array();
+
+	if ( 'POST' === $_SERVER['REQUEST_METHOD'] && check_admin_referer( 'pb_zam' ) ) {
+		$d = wp_unslash( $_POST );
+		$linie = array();
+		foreach ( (array) ( $d['sku'] ?? array() ) as $k => $sku ) {
+			$sku = strtoupper( trim( preg_replace( '/\s.*$/', '', (string) $sku ) ) ); // z podpowiedzi „KOD — nazwa” bierzemy sam kod
+			$ile = max( 0, (int) ( $d['ile'][ $k ] ?? 0 ) );
+			if ( $sku === '' || ! $ile ) continue;
+			if ( ! isset( $poz[ $sku ] ) ) { $bledy[] = "Nie ma produktu o kodzie $sku."; continue; }
+			$cena = trim( (string) ( $d['cena'][ $k ] ?? '' ) );
+			$linie[] = array( 'sku' => $sku, 'ile' => $ile, 'cena' => $cena === '' ? null : (float) str_replace( ',', '.', $cena ) );
+			$st = $poz[ $sku ]['stan'];
+			if ( $st !== null && $ile > $st && empty( $d['mimo_stanu'] ) ) $bledy[] = "$sku: zamawiasz $ile szt., a na stanie jest $st. Zaznacz „zapisz mimo braku”, jeśli to świadome.";
+		}
+		if ( ! $linie ) $bledy[] = 'Dodaj co najmniej jeden produkt.';
+		if ( trim( $d['nazwisko'] ?? '' ) === '' ) $bledy[] = 'Podaj imię i nazwisko klienta.';
+
+		if ( ! $bledy ) {
+			$order = wc_create_order( array( 'created_via' => 'pb-reczne' ) );
+			foreach ( $linie as $l ) {
+				$prod = wc_get_product( $poz[ $l['sku'] ]['id'] );
+				$args = array();
+				if ( $l['cena'] !== null ) { // cena brutto podana ręcznie (np. negocjowana) - przeliczamy na netto pozycji
+					$netto = wc_get_price_excluding_tax( $prod, array( 'price' => $l['cena'], 'qty' => $l['ile'] ) );
+					$args  = array( 'subtotal' => $netto, 'total' => $netto );
+				}
+				$order->add_product( $prod, $l['ile'], $args );
+			}
+			$imie = explode( ' ', trim( $d['nazwisko'] ), 2 );
+			$adres = array(
+				'first_name' => $imie[0], 'last_name' => $imie[1] ?? '', 'phone' => sanitize_text_field( $d['tel'] ?? '' ), 'email' => sanitize_email( $d['email'] ?? '' ),
+				'address_1' => sanitize_text_field( $d['ulica'] ?? '' ), 'postcode' => sanitize_text_field( $d['kod'] ?? '' ), 'city' => sanitize_text_field( $d['miasto'] ?? '' ), 'country' => 'PL',
+			);
+			$order->set_address( $adres, 'billing' );
+			$order->set_address( $adres, 'shipping' );
+
+			$DOSTAWY = array( 'paczkomat' => 'InPost Paczkomat 24/7', 'kurier' => 'Kurier InPost', 'pobranie' => 'Kurier InPost – za pobraniem', 'odbior' => 'Odbiór osobisty', 'olx' => 'Przesyłka OLX / inna' );
+			$dost = $d['dostawa'] ?? 'odbior';
+			$koszt = (float) str_replace( ',', '.', (string) ( $d['koszt'] ?? '0' ) );
+			$sh = new WC_Order_Item_Shipping();
+			$sh->set_method_title( $DOSTAWY[ $dost ] ?? 'Dostawa' );
+			$sh->set_method_id( 'pb_reczna' );
+			$sh->set_total( $koszt > 0 ? round( $koszt / 1.23, 4 ) : 0 );
+			$order->add_item( $sh );
+			if ( ! empty( $d['paczkomat'] ) ) $order->update_meta_data( '_pb_paczkomat', sanitize_text_field( $d['paczkomat'] ) );
+
+			$PLATNOSCI = array( 'przelew' => 'Przelew tradycyjny', 'pobranie' => 'Za pobraniem', 'gotowka' => 'Gotówka', 'blik' => 'BLIK', 'olx' => 'Płatność OLX / Allegro' );
+			$pl = $d['platnosc'] ?? 'przelew';
+			$order->set_payment_method( $pl === 'pobranie' ? 'cod' : ( $pl === 'przelew' ? 'bacs' : 'other' ) );
+			$order->set_payment_method_title( $PLATNOSCI[ $pl ] ?? 'Inna' );
+
+			$zrodlo = sanitize_text_field( $d['zrodlo'] ?? 'telefon' );
+			$order->update_meta_data( '_pb_zrodlo', $zrodlo );
+			if ( trim( $d['notatka'] ?? '' ) !== '' ) $order->set_customer_note( sanitize_textarea_field( $d['notatka'] ) );
+			$order->calculate_totals( true );
+			$order->add_order_note( 'Zamówienie wprowadzone ręcznie (źródło: ' . $zrodlo . ') przez ' . wp_get_current_user()->display_name . '.' );
+			$status = in_array( $d['status'] ?? '', array( 'processing', 'completed', 'on-hold' ), true ) ? $d['status'] : 'processing';
+			$order->set_status( $status );
+			$order->save();
+			wc_reduce_stock_levels( $order->get_id() ); // zdjęcie ze stanu (raz - WooCommerce zapisuje, że już zdjęto)
+			$url = $order->get_edit_order_url();
+			echo '<div class="notice notice-success"><p><b>Zapisano zamówienie #' . $order->get_order_number() . '</b> (' . wc_price( $order->get_total() ) . '). Stan magazynowy zmniejszony. <a href="' . esc_url( $url ) . '">Otwórz zamówienie</a></p></div>';
+			$poz = pbfish_zam_pozycje(); // odśwież stany w podpowiedziach
+			$_POST = array();
+		}
+	}
+	foreach ( $bledy as $b ) echo '<div class="notice notice-error"><p>' . esc_html( $b ) . '</p></div>';
+	$v = function ( $k, $i = null ) { $x = $_POST[ $k ] ?? ''; if ( $i !== null ) $x = $x[ $i ] ?? ''; return esc_attr( wp_unslash( (string) $x ) ); };
+	?>
+	<div class="wrap pb-zam"><h1>Szybkie zamówienie</h1>
+	<p>Zamówienie z telefonu, OLX lub Facebooka. Po zapisaniu towar od razu schodzi ze stanu (także w feedzie dla Allegro).</p>
+	<form method="post"><?php wp_nonce_field( 'pb_zam' ); ?>
+	<datalist id="pb-sku"><?php foreach ( $poz as $sku => $x ) echo '<option value="' . esc_attr( $sku ) . ' — ' . esc_attr( $x['nazwa'] ) . ' — ' . esc_attr( wc_format_localized_price( $x['cena'] ) ) . ' zł — stan: ' . ( $x['stan'] === null ? '-' : (int) $x['stan'] ) . '">'; ?></datalist>
+	<h2>Produkty</h2>
+	<table class="widefat pb-linie"><thead><tr><th>Kod lub nazwa (zacznij pisać)</th><th style="width:90px">Ilość</th><th style="width:150px">Cena brutto / szt.<br><small>puste = cena ze sklepu</small></th></tr></thead><tbody>
+	<?php for ( $i = 0; $i < 6; $i++ ) : ?>
+		<tr><td><input name="sku[]" list="pb-sku" class="large-text" value="<?php echo $v( 'sku', $i ); ?>" placeholder="<?php echo $i ? '' : 'np. BZ-4492NA albo Ice Loke'; ?>"></td>
+		<td><input name="ile[]" type="number" min="0" value="<?php echo $v( 'ile', $i ) ?: ( $i ? '' : 1 ); ?>" style="width:80px"></td>
+		<td><input name="cena[]" inputmode="decimal" value="<?php echo $v( 'cena', $i ); ?>" style="width:120px"></td></tr>
+	<?php endfor; ?>
+	</tbody></table>
+	<p><label><input type="checkbox" name="mimo_stanu" value="1"> zapisz mimo braku na stanie</label></p>
+	<div class="pb-kol"><div>
+	<h2>Klient</h2>
+	<p><label>Źródło<br><select name="zrodlo"><?php foreach ( array( 'telefon' => 'Telefon', 'OLX' => 'OLX', 'Facebook' => 'Facebook / Messenger', 'Allegro' => 'Allegro (ręcznie)', 'osobiście' => 'Osobiście', 'inne' => 'Inne' ) as $k => $l ) echo '<option value="' . esc_attr( $k ) . '"' . selected( $v( 'zrodlo' ), $k, false ) . '>' . esc_html( $l ) . '</option>'; ?></select></label></p>
+	<p><label>Imię i nazwisko *<br><input name="nazwisko" class="regular-text" value="<?php echo $v( 'nazwisko' ); ?>" required></label></p>
+	<p><label>Telefon<br><input name="tel" class="regular-text" value="<?php echo $v( 'tel' ); ?>"></label></p>
+	<p><label>E-mail<br><input name="email" type="email" class="regular-text" value="<?php echo $v( 'email' ); ?>"></label></p>
+	<p><label>Ulica i numer<br><input name="ulica" class="regular-text" value="<?php echo $v( 'ulica' ); ?>"></label></p>
+	<p><label>Kod pocztowy<br><input name="kod" style="width:110px" value="<?php echo $v( 'kod' ); ?>"></label> <label>Miasto<br><input name="miasto" value="<?php echo $v( 'miasto' ); ?>"></label></p>
+	</div><div>
+	<h2>Dostawa i płatność</h2>
+	<p><label>Dostawa<br><select name="dostawa"><?php foreach ( array( 'paczkomat' => 'InPost Paczkomat', 'kurier' => 'Kurier InPost', 'pobranie' => 'Kurier za pobraniem', 'odbior' => 'Odbiór osobisty', 'olx' => 'Przesyłka OLX / inna' ) as $k => $l ) echo '<option value="' . $k . '"' . selected( $v( 'dostawa' ), $k, false ) . '>' . $l . '</option>'; ?></select></label></p>
+	<p><label>Kod paczkomatu<br><input name="paczkomat" style="width:140px" value="<?php echo $v( 'paczkomat' ); ?>" placeholder="np. RYN01M"></label></p>
+	<p><label>Koszt dostawy brutto (zł)<br><input name="koszt" inputmode="decimal" style="width:110px" value="<?php echo $v( 'koszt' ) ?: '0'; ?>"></label></p>
+	<p><label>Płatność<br><select name="platnosc"><?php foreach ( array( 'przelew' => 'Przelew tradycyjny', 'blik' => 'BLIK', 'pobranie' => 'Za pobraniem', 'gotowka' => 'Gotówka', 'olx' => 'Płatność OLX / Allegro' ) as $k => $l ) echo '<option value="' . $k . '"' . selected( $v( 'platnosc' ), $k, false ) . '>' . $l . '</option>'; ?></select></label></p>
+	<p><label>Status<br><select name="status"><option value="processing">W realizacji (opłacone / do wysłania)</option><option value="on-hold">Wstrzymane (czeka na wpłatę)</option><option value="completed">Zrealizowane (już wydane)</option></select></label></p>
+	<p><label>Notatka<br><textarea name="notatka" rows="3" class="large-text"><?php echo esc_textarea( wp_unslash( $_POST['notatka'] ?? '' ) ); ?></textarea></label></p>
+	</div></div>
+	<p><button class="button button-primary button-hero">Zapisz zamówienie i zdejmij ze stanu</button></p>
+	</form>
+	<style>.pb-kol{display:flex;gap:40px;flex-wrap:wrap}.pb-kol>div{flex:1;min-width:300px}.pb-linie td,.pb-linie th{padding:6px 8px}.pb-zam h2{margin-top:22px}</style>
+	</div>
+	<?php
+}
