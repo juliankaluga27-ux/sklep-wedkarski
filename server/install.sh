@@ -33,7 +33,7 @@ $WP language core install pl_PL --activate
 $WP language core update || true
 $WP plugin install woocommerce --activate
 $WP language plugin install woocommerce pl_PL || true
-$WP option update blog_public 0          # noindex na czas prac
+# blog_public: od startu sklepu 2026-12-02 = 1 (indeksowanie włączone) – nie zmieniać przy reinstalacji
 $WP option update timezone_string Europe/Warsaw
 $WP option update woocommerce_currency PLN
 $WP option update woocommerce_default_country PL

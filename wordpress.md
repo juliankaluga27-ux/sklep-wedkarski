@@ -138,6 +138,12 @@ Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w p
   pa_waga, pa_dlugosc, pa_kolor). Plik do importu: feed/pbfish_import_produktow.csv (poza repo). Import ręczny: Produkty → Importuj.
 - Uwagi do danych: patrz PODSUMOWANIE_z_chatu.md (BL-RC07SGR, VIB-042C, MEZ-S2SPOT28, SWD-2627551 45/55 cm).
 
+## START SKLEPU: 2026-12-02 ok. 21:10
+- Tryb „Już wkrótce” wyłączony, indeksowanie włączone (blog_public=1). Przed startem: test zamówienia przez Store API
+  (kurier + przelew, e-mail klienta sklep@pbfish.pl) – status Nowe, stan zdjęty, oba maile wysłane; test usunięty.
+- Po starcie: Google Search Console (TXT w home.pl) + zgłoszenie sitemap_index.xml, potem Merchant Center (feed z tokenem).
+- Strona główna: tytuł SEO „PB Fish – przynęty i wędki podlodowe na okonia | Sklep wędkarski” (seo.php).
+
 ## Do zrobienia
 1. Domena pbfish.pl – DNS ustawiony, Caddy skonfigurowany (2026-11-30).
 2. Sklep działa pod https://pbfish.pl (2026-11-30): HTTPS, przekierowania www/pokiju, noindex włączony na czas prac.

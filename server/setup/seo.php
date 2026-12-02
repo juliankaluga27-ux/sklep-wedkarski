@@ -39,6 +39,15 @@ if ( defined( 'RANK_MATH_VERSION' ) ) {
 	pbs2( 'Rank Math: moduły, tytuły, mapa strony, marka produktu' );
 }
 
+// Strona główna: tytuł i opis w Google (zamiast „Strona główna | PB Fish”)
+$front = (int) get_option( 'page_on_front' );
+if ( $front ) {
+	update_post_meta( $front, 'rank_math_title', 'PB Fish – przynęty i wędki podlodowe na okonia | Sklep wędkarski' );
+	update_post_meta( $front, 'rank_math_description', 'Sklep wędkarski PB Fish: balansówki, blachy podlodowe, cykady VIB i wędki podlodowe Iron Wolf na okonia. Wysyłka w 24 h, darmowa dostawa od 99 zł.' );
+	update_post_meta( $front, 'rank_math_focus_keyword', 'przynęty podlodowe' );
+	pbs2( 'strona główna: tytuł i opis SEO' );
+}
+
 // Poradnik: kategoria wpisów i strona z listą wpisów (artykuły pisze właściciel).
 WP_CLI::log( '== Poradnik' );
 $kat = get_term_by( 'slug', 'poradnik', 'category' );
