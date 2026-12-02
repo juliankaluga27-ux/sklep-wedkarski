@@ -42,6 +42,10 @@ function pbfish_zam_strona() {
 		}
 		if ( ! $linie ) $bledy[] = 'Dodaj co najmniej jeden produkt.';
 		if ( trim( $d['nazwisko'] ?? '' ) === '' ) $bledy[] = 'Podaj imię i nazwisko klienta.';
+		$dost_w = $d['dostawa'] ?? '';
+		if ( in_array( $dost_w, array( 'kurier', 'pobranie' ), true ) && ( trim( $d['ulica'] ?? '' ) === '' || trim( $d['kod'] ?? '' ) === '' || trim( $d['miasto'] ?? '' ) === '' ) ) $bledy[] = 'Kurier: podaj pełny adres dostawy (ulica, kod pocztowy, miasto).';
+		if ( $dost_w === 'paczkomat' && trim( $d['paczkomat'] ?? '' ) === '' ) $bledy[] = 'Paczkomat: podaj kod paczkomatu.';
+		if ( in_array( $dost_w, array( 'pobranie', 'kurier', 'paczkomat' ), true ) && trim( $d['tel'] ?? '' ) === '' ) $bledy[] = 'Do wysyłki InPost potrzebny jest telefon klienta.';
 
 		if ( ! $bledy ) {
 			$order = wc_create_order( array( 'created_via' => 'pb-reczne' ) );
@@ -114,12 +118,13 @@ function pbfish_zam_strona() {
 	<p><label>Imię i nazwisko *<br><input name="nazwisko" class="regular-text" value="<?php echo $v( 'nazwisko' ); ?>" required></label></p>
 	<p><label>Telefon<br><input name="tel" class="regular-text" value="<?php echo $v( 'tel' ); ?>"></label></p>
 	<p><label>E-mail<br><input name="email" type="email" class="regular-text" value="<?php echo $v( 'email' ); ?>"></label></p>
-	<p><label>Ulica i numer<br><input name="ulica" class="regular-text" value="<?php echo $v( 'ulica' ); ?>"></label></p>
-	<p><label>Kod pocztowy<br><input name="kod" style="width:110px" value="<?php echo $v( 'kod' ); ?>"></label> <label>Miasto<br><input name="miasto" value="<?php echo $v( 'miasto' ); ?>"></label></p>
 	</div><div>
 	<h2>Dostawa i płatność</h2>
 	<p><label>Dostawa<br><select name="dostawa"><?php foreach ( array( 'paczkomat' => 'InPost Paczkomat', 'kurier' => 'Kurier InPost', 'pobranie' => 'Kurier za pobraniem', 'odbior' => 'Odbiór osobisty', 'olx' => 'Przesyłka OLX / inna' ) as $k => $l ) echo '<option value="' . $k . '"' . selected( $v( 'dostawa' ), $k, false ) . '>' . $l . '</option>'; ?></select></label></p>
-	<p><label>Kod paczkomatu<br><input name="paczkomat" style="width:140px" value="<?php echo $v( 'paczkomat' ); ?>" placeholder="np. RYN01M"></label></p>
+	<div class="pb-pole pb-dla-paczkomat"><p><label>Kod paczkomatu *<br><input name="paczkomat" style="width:140px" value="<?php echo $v( 'paczkomat' ); ?>" placeholder="np. RYN01M"></label></p></div>
+	<div class="pb-pole pb-dla-adres"><p><b>Adres dostawy *</b></p>
+	<p><label>Ulica i numer<br><input name="ulica" class="regular-text" value="<?php echo $v( 'ulica' ); ?>"></label></p>
+	<p><label>Kod pocztowy<br><input name="kod" style="width:110px" value="<?php echo $v( 'kod' ); ?>" placeholder="00-000"></label> <label>Miasto<br><input name="miasto" value="<?php echo $v( 'miasto' ); ?>"></label></p></div>
 	<p><label>Koszt dostawy brutto (zł)<br><input name="koszt" inputmode="decimal" style="width:110px" value="<?php echo $v( 'koszt' ) ?: '0'; ?>"></label></p>
 	<p><label>Płatność<br><select name="platnosc"><?php foreach ( array( 'przelew' => 'Przelew tradycyjny', 'blik' => 'BLIK', 'pobranie' => 'Za pobraniem', 'gotowka' => 'Gotówka', 'olx' => 'Płatność OLX / Allegro' ) as $k => $l ) echo '<option value="' . $k . '"' . selected( $v( 'platnosc' ), $k, false ) . '>' . $l . '</option>'; ?></select></label></p>
 	<p><label>Status<br><select name="status"><option value="processing">W realizacji (opłacone / do wysłania)</option><option value="on-hold">Wstrzymane (czeka na wpłatę)</option><option value="completed">Zrealizowane (już wydane)</option></select></label></p>
@@ -127,6 +132,18 @@ function pbfish_zam_strona() {
 	</div></div>
 	<p><button class="button button-primary button-hero">Zapisz zamówienie i zdejmij ze stanu</button></p>
 	</form>
+	<script>
+	(function(){ var s=document.querySelector('select[name=dostawa]');
+		function pokaz(){ var w=s.value;
+			document.querySelectorAll('.pb-dla-paczkomat').forEach(function(e){ e.hidden = w!=='paczkomat'; });
+			document.querySelectorAll('.pb-dla-adres').forEach(function(e){ e.hidden = !(w==='kurier'||w==='pobranie'||w==='olx'); });
+			var pl=document.querySelector('select[name=platnosc]'); if (w==='pobranie') pl.value='pobranie';
+			var k=document.querySelector('input[name=koszt]'); if (k.dataset.reczny!=='1') k.value = {paczkomat:'15',kurier:'17',pobranie:'20',odbior:'0',olx:'0'}[w];
+		}
+		document.querySelector('input[name=koszt]').addEventListener('input', function(){ this.dataset.reczny='1'; });
+		s.addEventListener('change', pokaz); pokaz();
+	})();
+	</script>
 	<style>.pb-kol{display:flex;gap:40px;flex-wrap:wrap}.pb-kol>div{flex:1;min-width:300px}.pb-linie td,.pb-linie th{padding:6px 8px}.pb-zam h2{margin-top:22px}</style>
 	</div>
 	<?php
