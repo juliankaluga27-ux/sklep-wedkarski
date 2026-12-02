@@ -39,7 +39,7 @@ Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w p
 - server/mu-plugins/pbfish.php – poprawki PHP/CSS (montowane do wp-content/mu-plugins): bez zakładek Informacje dodatkowe/Opinie,
   bez znaczników (/tag/ → sklep), miniatury bez ucinania.
 - Firma (z molly.pl): Online Trade Services Kamil Kaluga, Rybical 139, 11-520 Ryn, NIP 8451866705, REGON 280544036;
-  zwroty: ul. K. Wallenroda 10 lok. 01/24, 11-520 Ryn; tel. +48 516 622 766. E-mail sklepu: sklep@pbfish.pl.
+  zwroty: ul. K. Wallenroda 10 lok. 01/24, 11-520 Ryn; tel. +48 797 878 356. E-mail sklepu: sklep@pbfish.pl.
 - Decyzje 2026-12-01: wysyłka w 24 h (CZAS_WYSYLKI); belka górna = ceny dostaw + telefon (nie dubluje paska zalet);
   stopka bez menu w dolnym pasku, bez ikon Stripe/PayPal (własne oznaczenia: BLIK, Przelewy24, Karta, Przelew, Pobranie, InPost),
   © bez nazwy firmy; kategoria: małe okruszki + tytuł H1, 3 kolumny, filtry z 1 opcją ukryte.

@@ -150,15 +150,15 @@ add_action( 'wp_head', function () {
 		.single-post .entry-content h2 { font-size:24px; margin-top:1.6em; }
 		.single-post .entry-content table { font-size:15px; }
 		.entry-meta .byline { display:none; }
-		/* Nagłówek kategorii: wyśrodkowany, z oddechem; sortowanie w osobnym rzędzie po prawej (2026-12-02) */
-		.shop-page-title .page-title-inner { flex-direction:column !important; align-items:stretch !important; text-align:center !important; padding-top:26px !important; padding-bottom:4px !important; gap:14px; }
-		.shop-page-title .page-title-inner > .flex-col { width:100%; text-align:center !important; }
-		.shop-page-title .page-title-inner > .flex-col:last-child { text-align:right !important; }
-		.shop-page-title .breadcrumbs { justify-content:center; text-align:center !important; white-space:normal; margin-bottom:6px; }
-		.pb-cat-head { justify-content:center; margin:0 0 4px; } .pb-cat-title { margin:0 !important; font-size:32px; text-align:center !important; }
-		.shop-page-title .category-filtering { text-align:center !important; }
-		.shop-page-title .woocommerce-ordering { display:inline-block; }
-		@media (max-width:849px){ .pb-cat-title { font-size:26px; } .shop-page-title .page-title-inner > .flex-col:last-child { text-align:center !important; } .woocommerce-ordering, .woocommerce-ordering select { width:100%; } }
+		/* Nagłówek kategorii: okruszki po lewej; tytuł wyśrodkowany nad siatką, sortowanie po prawej w tym samym rzędzie */
+		.shop-page-title .page-title-inner { padding-top:18px !important; padding-bottom:0 !important; }
+		.shop-page-title .breadcrumbs { text-align:left; justify-content:flex-start; }
+		.pb-lista-gora { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:16px; margin:0 0 22px; }
+		.pb-lista-gora .pb-cat-title { margin:0 !important; font-size:30px; text-align:center; grid-column:2; }
+		.pb-lista-p { grid-column:3; justify-self:end; display:flex; align-items:center; gap:8px; }
+		.pb-sort-l { font-size:14px; color:#6b7c85; margin:0; font-weight:400; }
+		.pb-lista-p .woocommerce-ordering { margin:0 !important; } .pb-lista-p select { margin:0; height:38px; font-size:14px; min-width:190px; border-radius:6px; }
+		@media (max-width:849px){ .shop-page-title + .row, .shop-page-title + div .row, .category-page-row { padding-top:6px !important; } .shop-page-title .page-title-inner { padding-bottom:0 !important; min-height:0 !important; } .pb-lista-gora { grid-template-columns:1fr; gap:10px; margin-top:4px; } .pb-lista-gora .pb-cat-title { grid-column:1; font-size:24px; text-align:center; } .pb-lista-p { grid-column:1; justify-self:stretch; } .pb-lista-p .woocommerce-ordering, .pb-lista-p select { flex:1; width:100%; } }
 		/* ===== Strona produktu ===== */
 		.pb-crumbs { padding:14px 0 0; }
 		.pb-crumbs .breadcrumbs { font-size:13px; text-transform:none; letter-spacing:0; font-weight:400; color:#6b7c85; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin:0; }
@@ -233,13 +233,20 @@ add_filter( 'woocommerce_available_payment_gateways', function ( $gateways ) {
 } );
 
 // Strona kategorii: wyraźny tytuł (H1) pod okruszkami zamiast samych dużych okruszków.
-add_action( 'flatsome_category_title', function () {
-	if ( ! ( is_product_category() || is_shop() ) ) return;
-	$total = (int) wc_get_loop_prop( 'total' );
-	$label = $total === 1 ? 'produkt' : ( ( $total % 10 >= 2 && $total % 10 <= 4 && ( $total % 100 < 10 || $total % 100 >= 20 ) ) ? 'produkty' : 'produktów' );
-	echo '<div class="pb-cat-head"><h1 class="pb-cat-title">' . esc_html( woocommerce_page_title( false ) ) . '</h1>';
-	echo '</div>';
-}, 15 );
+// Nagłówek kategorii: okruszki w nagłówku (lewa), tytuł i sortowanie nad siatką produktów (tytuł wyśrodkowany względem kolumn).
+add_action( 'wp', function () {
+	if ( ! function_exists( 'is_product_category' ) || ! ( is_product_category() || is_shop() ) ) return;
+	remove_action( 'flatsome_category_title_alt', 'flatsome_woocommerce_catalog_ordering', 30 );
+	add_action( 'woocommerce_before_shop_loop', function () {
+		echo '<div class="pb-lista-gora"><span class="pb-lista-l"></span><h1 class="pb-cat-title">' . esc_html( woocommerce_page_title( false ) ) . '</h1><div class="pb-lista-p"><label class="pb-sort-l" for="pb-sort">Sortuj:</label>';
+		woocommerce_catalog_ordering();
+		echo '</div></div>';
+	}, 5 );
+} );
+// Czytelne nazwy sortowania; bez „wg ocen” (opinie wyłączone)
+add_filter( 'woocommerce_catalog_orderby', function ( $o ) {
+	return array( 'menu_order' => 'Polecane', 'popularity' => 'Najpopularniejsze', 'date' => 'Najnowsze', 'price' => 'Cena: od najniższej', 'price-desc' => 'Cena: od najwyższej' );
+} );
 
 // Karty produktów: krótka nazwa (do „ – ”), pełna w atrybucie title i w adresie/SEO.
 function woocommerce_template_loop_product_title() {
@@ -433,7 +440,7 @@ function pbfish_gpsr( $product ) {
 	if ( $marka ) $h .= '<tr><th>Marka</th><td>' . esc_html( $marka ) . '</td></tr>';
 	if ( isset( $PRODUCENCI[ $marka ] ) ) $h .= '<tr><th>Producent</th><td>' . esc_html( $PRODUCENCI[ $marka ] ) . '</td></tr>';
 	$h .= '<tr><th>Sprzedawca i kontakt w sprawach bezpieczeństwa</th><td>Online Trade Services Kamil Kaluga, Rybical 139, 11-520 Ryn, Polska<br>'
-		. 'tel. +48 516 622 766, e-mail: sklep@pbfish.pl' . '</td></tr>';
+		. 'tel. +48 797 878 356, e-mail: sklep@pbfish.pl' . '</td></tr>';
 	if ( $product->get_sku() || $product->is_type( 'variable' ) ) $h .= '<tr><th>Identyfikacja produktu</th><td>kod produktu (SKU) podany na karcie produktu i na opakowaniu</td></tr>';
 	$h .= '<tr><th>Ostrzeżenia</th><td>' . implode( '<br>', array_map( 'esc_html', array_unique( $ostrz ) ) ) . '</td></tr>';
 	$h .= '</tbody></table>';
