@@ -140,12 +140,13 @@ Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w p
 - Uwagi do danych: patrz PODSUMOWANIE_z_chatu.md (BL-RC07SGR, VIB-042C, MEZ-S2SPOT28, SWD-2627551 45/55 cm).
 
 ## Larus (2026-12-02)
-- 4 wędki jako SZKICE (#547–550): LAR-SF70SUL (20 szt.), LAR-SF70XUL, LAR-IB60UL, LAR-WC60UL (po 10 szt.); kategorie Wędki
+- 4 wędki (#547–550): LAR-SF70SUL (20 szt.), LAR-SF70XUL, LAR-IB60UL, LAR-WC60UL (po 10 szt.); kategorie Wędki
   podlodowe + Larus, marka Larus, opisy z tekstu właściciela. SKU tymczasowe (LAR-…) – podmienić na kody z faktury, jeśli są.
   SKU = kody z oferty Larus 30.11.2026 (2009000101739/746/760/852 – zakres 200… to kody wewnętrzne, NIE EAN).
   Ceny (zakup brutto zł × 2, x4,90/x9,90): Snowflake 129,90; Ice Bee 209,90; Winter Catch 179,90. GPSR Larus: UAB „Caputis”, Wilno.
   Zdjęcia: autorem jest Larus (larus.lt – z dużym logo; czyste wersje mają dealerzy: x-fish.pl, zvejoklis.lt, lureland.lt).
-  Do publikacji: zdjęcia (czyste od Larus/Caputis). Po publikacji: opis kat. Wędki „oraz Larus”.
+  OPUBLIKOWANE 2026-12-02 ze zdjęciami z katalogu producenta (z logo Larus; XUL bez zdjęcia czerwonej szczytówki SUL).
+  TODO: czyste zdjęcia od Larus/Caputis → podmienić. Opis kat. Wędki: „litewskich marek Iron Wolf i Larus”.
 - design.php: porządki nie usuwają wartości atrybutów użytych w szkicach (get_objects_in_term).
 
 ## START SKLEPU: 2026-12-02 ok. 21:10
