@@ -142,7 +142,10 @@ Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w p
 ## Larus (2026-12-02)
 - 4 wędki jako SZKICE (#547–550): LAR-SF70SUL (20 szt.), LAR-SF70XUL, LAR-IB60UL, LAR-WC60UL (po 10 szt.); kategorie Wędki
   podlodowe + Larus, marka Larus, opisy z tekstu właściciela. SKU tymczasowe (LAR-…) – podmienić na kody z faktury, jeśli są.
-  Do publikacji: ceny, zdjęcia, dane producenta Larus (GPSR: $PRODUCENCI w mu-plugin). Po publikacji: opis kat. Wędki „oraz Larus”.
+  SKU = kody z oferty Larus 30.11.2026 (2009000101739/746/760/852 – zakres 200… to kody wewnętrzne, NIE EAN).
+  Ceny (zakup brutto zł × 2, x4,90/x9,90): Snowflake 129,90; Ice Bee 209,90; Winter Catch 179,90. GPSR Larus: UAB „Caputis”, Wilno.
+  Zdjęcia: autorem jest Larus (larus.lt – z dużym logo; czyste wersje mają dealerzy: x-fish.pl, zvejoklis.lt, lureland.lt).
+  Do publikacji: zdjęcia (czyste od Larus/Caputis). Po publikacji: opis kat. Wędki „oraz Larus”.
 - design.php: porządki nie usuwają wartości atrybutów użytych w szkicach (get_objects_in_term).
 
 ## START SKLEPU: 2026-12-02 ok. 21:10
