@@ -150,6 +150,15 @@ add_action( 'wp_head', function () {
 		.single-post .entry-content h2 { font-size:24px; margin-top:1.6em; }
 		.single-post .entry-content table { font-size:15px; }
 		.entry-meta .byline { display:none; }
+		/* Nagłówek kategorii: wyśrodkowany, z oddechem; sortowanie w osobnym rzędzie po prawej (2026-12-02) */
+		.shop-page-title .page-title-inner { flex-direction:column !important; align-items:stretch !important; text-align:center !important; padding-top:26px !important; padding-bottom:4px !important; gap:14px; }
+		.shop-page-title .page-title-inner > .flex-col { width:100%; text-align:center !important; }
+		.shop-page-title .page-title-inner > .flex-col:last-child { text-align:right !important; }
+		.shop-page-title .breadcrumbs { justify-content:center; text-align:center !important; white-space:normal; margin-bottom:6px; }
+		.pb-cat-head { justify-content:center; margin:0 0 4px; } .pb-cat-title { margin:0 !important; font-size:32px; text-align:center !important; }
+		.shop-page-title .category-filtering { text-align:center !important; }
+		.shop-page-title .woocommerce-ordering { display:inline-block; }
+		@media (max-width:849px){ .pb-cat-title { font-size:26px; } .shop-page-title .page-title-inner > .flex-col:last-child { text-align:center !important; } .woocommerce-ordering, .woocommerce-ordering select { width:100%; } }
 		/* ===== Strona produktu ===== */
 		.pb-crumbs { padding:14px 0 0; }
 		.pb-crumbs .breadcrumbs { font-size:13px; text-transform:none; letter-spacing:0; font-weight:400; color:#6b7c85; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin:0; }
@@ -229,7 +238,6 @@ add_action( 'flatsome_category_title', function () {
 	$total = (int) wc_get_loop_prop( 'total' );
 	$label = $total === 1 ? 'produkt' : ( ( $total % 10 >= 2 && $total % 10 <= 4 && ( $total % 100 < 10 || $total % 100 >= 20 ) ) ? 'produkty' : 'produktów' );
 	echo '<div class="pb-cat-head"><h1 class="pb-cat-title">' . esc_html( woocommerce_page_title( false ) ) . '</h1>';
-	if ( $total ) echo '<span class="pb-cat-count">' . $total . ' ' . $label . '</span>';
 	echo '</div>';
 }, 15 );
 

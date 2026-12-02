@@ -94,8 +94,9 @@ Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w p
   wędka → balansówki/blachy wg pa_metoda + kołowrotek, kołowrotek → wędki; frazy w opisach → link (np. „Iron Wolf Ultra 800”).
   S2-Spot: metoda = balansówki, blaszki, mormyszka, beznasadki.
 - Opisy kategorii (teksty pisze właściciel): Produkty → Kategorie → Opis; wyświetlane POD produktami w ramce (.pb-cat-opis),
-  dłuższe zwinięte z „Czytaj więcej”; pełny HTML dozwolony (wp_kses_post). Gotowe: Wędki podlodowe (2026-12-02, + litewska marka
-  Iron Wolf, wkrótce Larus; bez mormyszek w zachęcie – brak w ofercie).
+  dłuższe zwinięte z „Czytaj więcej”; pełny HTML dozwolony (wp_kses_post). Gotowe (2026-12-02, teksty właściciela): Wędki, Balansówki,
+  Blachy, Przynęty VIB, Kołowrotki, Pudełka. Larus: „wkrótce” (brak w ofercie) – po dodaniu zmienić w Wędkach i Balansówkach.
+- Nagłówek kategorii: wyśrodkowane okruszki i H1, bez licznika produktów, sortowanie w osobnym rzędzie po prawej.
 - Zdjęcia (2026-12-02): polskie, zróżnicowane nazwy plików i alty (server/setup/obrazy-seo.php: główne = nazwa, co 3. produkt
   „na okonia”; galeria 2 „przynęta podlodowa na okonie” / „szczegóły”, 3 „zbliżenie”; wariant + waga). Jednorazowo:
   setup/jednorazowe/zdjecia-polskie-nazwy-2026-12-02.php (39 plików). tresci.php wypełnia puste alty tymi regułami.
