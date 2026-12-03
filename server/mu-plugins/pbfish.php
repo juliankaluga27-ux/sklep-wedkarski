@@ -607,7 +607,7 @@ add_filter( 'woocommerce_order_number', function ( $nr ) {
 	return $nr;
 }, 99 );
 
-// Apaczka: zamówienie z wędką → domyślna paczka 80 x 8 x 8 cm, 0,5 kg (zamiast 20 x 10 x 10 cm dla przynęt).
+// Apaczka: zamówienie z wędką → domyślna paczka 80 x 8 x 8 cm, 1 kg (zamiast 20 x 10 x 10 cm dla przynęt).
 // Działa w formularzu przesyłki w zamówieniu; inne wymiary można zawsze wpisać ręcznie.
 function pbfish_apaczka_zam_z_wedka() {
 	static $wynik = null;
@@ -618,7 +618,7 @@ function pbfish_apaczka_zam_z_wedka() {
 	if ( $o ) foreach ( $o->get_items() as $it ) if ( has_term( 'wedki-podlodowe', 'product_cat', $it->get_product_id() ) ) { $wynik = true; break; }
 	return $wynik;
 }
-foreach ( array( 'package_length' => '80', 'package_width' => '8', 'package_height' => '8', 'package_weight' => '0.5' ) as $pole => $wartosc ) {
+foreach ( array( 'package_length' => '80', 'package_width' => '8', 'package_height' => '8', 'package_weight' => '1' ) as $pole => $wartosc ) {
 	add_filter( 'pre_option_alsendo_connect_settings_general_' . $pole, function ( $v ) use ( $wartosc ) {
 		return ( is_admin() && function_exists( 'wc_get_order' ) && pbfish_apaczka_zam_z_wedka() ) ? $wartosc : $v;
 	} );
