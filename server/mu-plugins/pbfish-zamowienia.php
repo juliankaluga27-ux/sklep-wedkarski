@@ -259,3 +259,56 @@ jQuery( function ( $ ) {
 } );
 </script>
 <?php } );
+
+/* ---------- Numer nadania przy wysyłce poza Apaczką (ręcznie) ----------
+ * Ramka w bocznej kolumnie zamówienia: przewoźnik + numer. Zapisany numer trafia do maila „Zamówienie zrealizowane”
+ * (status „Wysłane / zrealizowane”) i do szczegółów zamówienia na koncie klienta, z linkiem do śledzenia. */
+function pbfish_przewoznicy() {
+	return array(
+		'inpost'  => array( 'InPost', 'https://inpost.pl/sledzenie-przesylek?number=' ),
+		'dpd'     => array( 'DPD', 'https://tracktrace.dpd.com.pl/parcelDetails?typ=1&p1=' ),
+		'poczta'  => array( 'Poczta Polska', 'https://emonitoring.poczta-polska.pl/?numer=' ),
+		'orlen'   => array( 'ORLEN Paczka', 'https://www.orlenpaczka.pl/sledz-paczke/?numer=' ),
+		'dhl'     => array( 'DHL', 'https://www.dhl.com/pl-pl/home/sledzenie.html?tracking-id=' ),
+		'gls'     => array( 'GLS', 'https://gls-group.com/PL/pl/sledzenie-paczek?match=' ),
+		'inny'    => array( 'Inny przewoźnik', '' ),
+	);
+}
+function pbfish_nadanie_html( $order, $email = false ) {
+	$nr = trim( (string) $order->get_meta( '_pb_nr_nadania' ) );
+	if ( '' === $nr ) return '';
+	$p = pbfish_przewoznicy()[ $order->get_meta( '_pb_przewoznik' ) ] ?? pbfish_przewoznicy()['inny'];
+	$link = $p[1] ? ' <a href="' . esc_url( $p[1] . rawurlencode( $nr ) ) . '">Śledź przesyłkę</a>' : '';
+	$styl = $email ? ' style="margin:0 0 16px;padding:12px;border:1px solid #e3e9ee;background:#f4f7f9"' : ' class="pb-nadanie"';
+	return '<p' . $styl . '><strong>Przesyłka nadana: ' . esc_html( $p[0] ) . '</strong><br>Numer przesyłki: <strong>' . esc_html( $nr ) . '</strong>' . $link . '</p>';
+}
+add_action( 'add_meta_boxes', function () {
+	foreach ( array( 'shop_order', 'woocommerce_page_wc-orders' ) as $ekran ) {
+		add_meta_box( 'pb-nadanie', 'Numer nadania (wysyłka poza Apaczką)', function ( $obj ) {
+			$o = $obj instanceof WC_Order ? $obj : wc_get_order( $obj->ID );
+			if ( ! $o ) return;
+			$wyb = $o->get_meta( '_pb_przewoznik' ) ?: 'inpost';
+			echo '<p><label>Przewoźnik<br><select name="pb_przewoznik" style="width:100%">';
+			foreach ( pbfish_przewoznicy() as $k => $p ) echo '<option value="' . esc_attr( $k ) . '"' . selected( $wyb, $k, false ) . '>' . esc_html( $p[0] ) . '</option>';
+			echo '</select></label></p><p><label>Numer nadania<br><input type="text" name="pb_nr_nadania" style="width:100%" value="' . esc_attr( $o->get_meta( '_pb_nr_nadania' ) ) . '"></label></p>';
+			echo '<p class="description">Wpisz numer, ustaw status „Wysłane / zrealizowane” i kliknij Aktualizuj – klient dostanie e-mail z numerem i linkiem do śledzenia.</p>';
+			wp_nonce_field( 'pb_nadanie', 'pb_nadanie_nonce' );
+		}, $ekran, 'side', 'high' );
+	}
+} );
+add_action( 'woocommerce_process_shop_order_meta', function ( $id ) {
+	if ( ! isset( $_POST['pb_nadanie_nonce'] ) || ! wp_verify_nonce( $_POST['pb_nadanie_nonce'], 'pb_nadanie' ) ) return;
+	$o = wc_get_order( $id ); if ( ! $o ) return;
+	$nr  = sanitize_text_field( wp_unslash( $_POST['pb_nr_nadania'] ?? '' ) );
+	$prz = sanitize_key( $_POST['pb_przewoznik'] ?? 'inny' );
+	if ( $nr !== $o->get_meta( '_pb_nr_nadania' ) && '' !== $nr ) $o->add_order_note( 'Numer nadania: ' . ( pbfish_przewoznicy()[ $prz ][0] ?? $prz ) . ' ' . $nr );
+	$o->update_meta_data( '_pb_nr_nadania', $nr );
+	$o->update_meta_data( '_pb_przewoznik', isset( pbfish_przewoznicy()[ $prz ] ) ? $prz : 'inny' );
+	$o->save();
+}, 5 ); // przed zmianą statusu (priorytet 40+), żeby mail „zrealizowane” miał już numer
+add_action( 'woocommerce_email_before_order_table', function ( $order, $sent_to_admin, $plain, $email ) {
+	if ( $sent_to_admin || ! $email || 'customer_completed_order' !== $email->id ) return;
+	$h = pbfish_nadanie_html( $order, true );
+	if ( $h ) echo $plain ? wp_strip_all_tags( str_replace( '<br>', "\n", $h ) ) . "\n\n" : $h;
+}, 10, 4 );
+add_action( 'woocommerce_order_details_before_order_table', function ( $order ) { echo pbfish_nadanie_html( $order ); } );
