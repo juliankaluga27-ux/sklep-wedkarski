@@ -214,7 +214,7 @@ function pbfish_zam_brutto_html( $order ) {
 	}
 	$rabat = (float) $order->get_discount_total() + (float) $order->get_discount_tax();
 	if ( $rabat > 0 ) $h .= '<tr class="pb-b-dod"><td></td><td>Rabat</td><td></td><td></td><td class="pb-b-cena">−' . wc_price( $rabat ) . '</td></tr>';
-	$h .= '</tbody><tfoot><tr><th colspan="4">RAZEM DO ZAPŁATY (brutto) · ' . esc_html( $order->get_payment_method_title() ) . '</th><th class="pb-b-cena">' . wc_price( $order->get_total() ) . '</th></tr></tfoot></table>';
+	$h .= '</tbody><tfoot><tr><th colspan="4">RAZEM DO ZAPŁATY (brutto) · ' . esc_html( $order->get_payment_method_title() ) . ( function_exists( 'pbfish_dokument' ) ? ' · <span class="pb-b-dok">' . esc_html( pbfish_dokument( $order ) ) . '</span>' : '' ) . '</th><th class="pb-b-cena">' . wc_price( $order->get_total() ) . '</th></tr></tfoot></table>';
 	return $h;
 }
 add_action( 'add_meta_boxes', function () {
@@ -240,6 +240,7 @@ add_action( 'admin_head', function () { ?>
 #pb-brutto th:nth-child(n+3) { text-align:right; } #pb-brutto thead th:nth-child(2) { text-align:center; }
 #pb-brutto .pb-b-dod td { font-size:14px; color:#3c434a; }
 #pb-brutto tfoot th { font-size:17px; background:#f4f7f9; color:#13303d; }
+#pb-brutto .pb-b-dok { color:#e07a1f; }
 #woocommerce-order-items.closed .hndle { color:#8a6d3b; }
 </style>
 <?php } );

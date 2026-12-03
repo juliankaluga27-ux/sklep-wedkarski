@@ -198,7 +198,27 @@ add_action( 'wp_head', function () {
 		.product-info .stock.in-stock, .product-info .stock.available-on-backorder { display:none; }
 		/* Opis: bez powtórzonego tytułu na początku, czytelna szerokość */
 		.woocommerce-Tabs-panel--description > h2:first-child { display:none; }
-		.woocommerce-Tabs-panel--description { max-width:760px; font-size:16px; line-height:1.65; }
+		.woocommerce-Tabs-panel--description { font-size:16px; line-height:1.65; } /* pełna szerokość: jak zdjęcia + koszyk */
+		/* Specyfikacja w opisie: karta z nazwą parametru (szara) i wartością (pogrubiona), krój jak reszta strony */
+		.woocommerce-Tabs-panel--description table { width:100%; max-width:720px; border:1px solid #e3e9ee; border-radius:10px; border-collapse:separate; border-spacing:0; overflow:hidden; margin:10px 0 24px; font-size:15px; }
+		.woocommerce-Tabs-panel--description table td, .woocommerce-Tabs-panel--description table th { padding:11px 16px; border:0; border-bottom:1px solid #e3e9ee; color:#13303d; font-family:inherit; text-transform:none; letter-spacing:0; vertical-align:top; }
+		.woocommerce-Tabs-panel--description table tr:last-child td { border-bottom:0; }
+		.woocommerce-Tabs-panel--description table tr:nth-child(odd) td { background:#f6f9fb; }
+		.woocommerce-Tabs-panel--description table td:first-child { width:38%; color:#5d6f78; font-weight:400; }
+		.woocommerce-Tabs-panel--description table td:first-child strong { font-weight:400; }
+		.woocommerce-Tabs-panel--description table td:last-child:not(:first-child) { font-weight:600; }
+		.pb-pasuje { max-width:none; }
+		/* Koszyk i zamówienie: większa, czytelniejsza czcionka */
+		.wc-block-checkout, .wc-block-cart { font-size:16px; }
+		.wc-block-checkout .wc-block-components-text-input input, .wc-block-checkout .wc-block-components-combobox input, .wc-block-checkout select, .wc-block-checkout textarea { font-size:17px !important; }
+		.wc-block-checkout .wc-block-components-text-input label, .wc-block-checkout .wc-block-components-combobox label { font-size:16px; }
+		.wc-block-checkout .wc-block-components-checkout-step__title, .wc-block-checkout .wc-block-components-title { font-size:22px !important; font-weight:600; }
+		.wc-block-checkout .wc-block-components-radio-control__label, .wc-block-checkout .wc-block-components-radio-control__secondary-label, .wc-block-checkout .wc-block-components-checkbox__label { font-size:16px !important; }
+		.wc-block-checkout .wc-block-components-radio-control__description, .wc-block-checkout .wc-block-components-checkout-step__description, .wc-block-checkout .wc-block-checkout__guest-checkout-notice, .wc-block-checkout .wc-block-checkout__terms { font-size:15px !important; }
+		.wc-block-checkout .wc-block-components-order-summary-item, .wc-block-checkout .wc-block-components-totals-item, .wc-block-cart .wc-block-components-totals-item { font-size:16px !important; }
+		.wc-block-checkout .wc-block-components-order-summary-item__description { font-size:13px; }
+		.wc-block-checkout .wc-block-components-totals-footer-item .wc-block-components-totals-item__label, .wc-block-checkout .wc-block-components-totals-footer-item .wc-block-components-totals-item__value { font-size:22px !important; font-weight:700; }
+		.wc-block-checkout .wc-block-components-checkout-place-order-button { font-size:18px; min-height:56px; }
 		.woocommerce-Tabs-panel--description h2, .woocommerce-Tabs-panel--description h3 { font-size:19px; margin-top:1.4em; }
 		@media (max-width:549px){ .product-info .product-title { font-size:21px; } .product-info .price-wrapper .price { font-size:26px; } .pb-crumbs { padding-top:10px; } }
 		/* Miniatury produktów: całe zdjęcie w kwadracie, bez ucinania */
@@ -710,3 +730,27 @@ add_filter( 'rank_math/json_ld', function ( $data ) {
 	}
 	return $data;
 }, 99 );
+
+// Zamówienie (blokowe): domyślnie paragon; „Chcę fakturę VAT” odsłania pola Firma i NIP (wtedy wymagane).
+// Pola są widoczne w zamówieniu w panelu i w mailach (meta _wc_other/pbfish/…).
+add_action( 'woocommerce_init', function () {
+	if ( ! function_exists( 'woocommerce_register_additional_checkout_field' ) ) return;
+	$gdy_faktura = function ( $warunek ) {
+		return array( 'type' => 'object', 'properties' => array( 'checkout' => array( 'properties' => array( 'additional_fields' => array( 'properties' => array( 'pbfish/faktura' => $warunek ) ) ) ) ) );
+	};
+	$ukryj  = $gdy_faktura( array( 'not' => array( 'const' => true ) ) );
+	$wymagaj = array( 'type' => 'object', 'properties' => array( 'checkout' => array( 'properties' => array( 'additional_fields' => array( 'required' => array( 'pbfish/faktura' ), 'properties' => array( 'pbfish/faktura' => array( 'const' => true ) ) ) ) ) ) );
+	woocommerce_register_additional_checkout_field( array( 'id' => 'pbfish/faktura', 'label' => 'Chcę fakturę VAT zamiast paragonu', 'location' => 'order', 'type' => 'checkbox' ) );
+	woocommerce_register_additional_checkout_field( array( 'id' => 'pbfish/firma', 'label' => 'Nazwa firmy', 'location' => 'order', 'type' => 'text', 'required' => $wymagaj, 'hidden' => $ukryj ) );
+	woocommerce_register_additional_checkout_field( array( 'id' => 'pbfish/nip', 'label' => 'NIP', 'location' => 'order', 'type' => 'text', 'required' => $wymagaj, 'hidden' => $ukryj,
+		'sanitize_callback' => function ( $v ) { return preg_replace( '/[^0-9A-Z]/', '', strtoupper( (string) $v ) ); },
+		'validate_callback' => function ( $v ) { if ( $v !== '' && ! preg_match( '/^(PL)?\d{10}$/', $v ) ) return new WP_Error( 'pb_nip', 'NIP powinien mieć 10 cyfr.' ); } ) );
+	woocommerce_register_additional_checkout_field( array( 'id' => 'pbfish/adres_faktury', 'label' => 'Adres firmy (jeśli inny niż adres wysyłki)', 'location' => 'order', 'type' => 'text', 'required' => false, 'hidden' => $ukryj ) );
+} );
+// Dokument sprzedaży dla pracownika: „Paragon” albo „Faktura: firma, NIP”.
+function pbfish_dokument( $o ) {
+	if ( ! $o || ! $o->get_meta( '_wc_other/pbfish/faktura' ) ) return 'Paragon';
+	$t = 'Faktura VAT: ' . trim( $o->get_meta( '_wc_other/pbfish/firma' ) ) . ', NIP ' . trim( $o->get_meta( '_wc_other/pbfish/nip' ) );
+	$a = trim( (string) $o->get_meta( '_wc_other/pbfish/adres_faktury' ) );
+	return $a ? $t . ', ' . $a : $t;
+}

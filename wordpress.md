@@ -111,6 +111,13 @@ Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w p
   do kategorii/kołowrotka, obrazek: baner jezioro CC0). Artykuły bez paska bocznego, tekst 780 px.
 - Poradnik: strona /poradnik/ (lista wpisów), kategoria Poradnik; w menu i stopce pojawi się, gdy będzie pierwszy opublikowany wpis.
 
+## Zamówienie w sklepie (2026-12-03)
+- Checkout blokowy: większa czcionka (CSS w mu-plugin), telefon obowiązkowy (woocommerce_checkout_phone_field=required, design.php).
+- Paragon domyślnie; pole „Chcę fakturę VAT zamiast paragonu” (additional checkout fields pbfish/faktura) odsłania Nazwa firmy + NIP
+  (wymagane, NIP 10 cyfr) i opcjonalny adres firmy; meta _wc_other/pbfish/…; ramka „Do kasy” pokazuje Paragon / Faktura + NIP.
+- Karta produktu: opis na pełnej szerokości; tabela specyfikacji jako karta (parametr szary, wartość pogrubiona).
+  Larus: wiersze specyfikacji poprawione jednorazowo (setup/jednorazowe/larus-specyfikacja-2026-12-03.php).
+
 ## Zamówienia ręczne (2026-12-02)
 - server/mu-plugins/pbfish-zamowienia.php: WooCommerce → Szybkie zamówienie (telefon/OLX/FB/osobiście): produkty po SKU/nazwie
   z podpowiedzią stanu, opcjonalna cena ręczna, klient, (dla kuriera/pobrania zapisuje dane przesyłki Apaczki – meta alsendo_connect_wc_order), dostawa (+kod paczkomatu, koszt), płatność, status. Tworzy zwykłe
