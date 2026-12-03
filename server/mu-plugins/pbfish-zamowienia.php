@@ -410,3 +410,17 @@ add_action( 'woocommerce_process_shop_order_meta', function ( $id ) {
 	$o->update_meta_data( 'alsendo_connect_wc_order', $m );
 	$o->save();
 }, 70 );
+
+// Lista zamówień: ręczny numer nadania w kolumnie statusu przesyłki Apaczki (Alsendo pokazuje tylko swoje przesyłki).
+function pbfish_lista_nadanie( $column, $order ) {
+	if ( 'alsendo_connect_shipping_statuses' !== $column ) return;
+	$o = $order instanceof WC_Order ? $order : wc_get_order( $order );
+	if ( ! $o ) return;
+	$nr = trim( (string) $o->get_meta( '_pb_nr_nadania' ) );
+	if ( '' === $nr ) return;
+	$p = pbfish_przewoznicy()[ $o->get_meta( '_pb_przewoznik' ) ] ?? pbfish_przewoznicy()['inny'];
+	$t = esc_html( $p[0] . ': ' . $nr );
+	echo '<div style="margin-top:4px;font-size:12px">📦 ' . ( $p[1] ? '<a href="' . esc_url( $p[1] . rawurlencode( $nr ) ) . '" target="_blank" onclick="event.stopPropagation()">' . $t . '</a>' : $t ) . '</div>';
+}
+add_action( 'manage_woocommerce_page_wc-orders_custom_column', 'pbfish_lista_nadanie', 20, 2 );
+add_action( 'manage_shop_order_posts_custom_column', 'pbfish_lista_nadanie', 20, 2 );
