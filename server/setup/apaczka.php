@@ -32,4 +32,15 @@ $NADAWCA = array(
 	'package_weight'             => '1',   // pole w formularzu Apaczki przyjmuje tylko pełne kg (0,5 blokowało zapis zamówienia)
 );
 foreach ( $NADAWCA as $k => $v ) update_option( 'alsendo_connect_settings_general_' . $k, $v );
+
+// Ta wersja wtyczki bierze nadawcę z SZABLONU NADAWCY (stare pola sender_* są ignorowane): szablon „PB Fish” jako domyślny.
+if ( class_exists( 'Inspire_Labs\Alsendo_Connect\Sender_Template_Manager' ) ) {
+	$m   = \Inspire_Labs\Alsendo_Connect\Sender_Template_Manager::get_instance();
+	$ist = 0;
+	foreach ( $m->get_data() as $id => $t ) if ( ( $t['template_slug'] ?? '' ) === 'pb-fish' ) $ist = (int) $id;
+	$tpl = array( 'id' => $ist, 'name' => 'PB Fish', 'is_residential' => '0', 'country' => 'PL' );
+	foreach ( array( 'company_name', 'first_name', 'last_name', 'street', 'building_number', 'apartment_number', 'postal_code', 'province', 'city', 'contact_person', 'phone', 'email', 'bank_account_number' ) as $k ) $tpl[ $k ] = $NADAWCA[ 'sender_' . $k ];
+	$m->save( $tpl );
+	update_option( 'alsendo_connect_settings_general_select_sender_template', 'pb-fish' );
+}
 WP_CLI::success( 'Apaczka: dane nadawcy, konto do pobrań i zawartość przesyłki ustawione.' );
