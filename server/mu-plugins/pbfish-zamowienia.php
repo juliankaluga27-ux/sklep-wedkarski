@@ -92,6 +92,7 @@ function pbfish_zam_strona() {
 			$status = in_array( $d['status'] ?? '', array( 'processing', 'completed', 'on-hold' ), true ) ? $d['status'] : ( $pl === 'przelew' ? 'on-hold' : 'processing' );
 			$order->set_status( $status );
 			$order->save();
+			if ( isset( $ids_wys[ $dost ] ) ) pbfish_zam_apaczka( $order->get_id() ); // ramka „Wyślij paczkę” także dla kuriera/pobrania
 			wc_reduce_stock_levels( $order->get_id() ); // zdjęcie ze stanu (raz - WooCommerce zapisuje, że już zdjęto)
 			$url = $order->get_edit_order_url();
 			echo '<div class="notice notice-success"><p><b>Zapisano zamówienie #' . $order->get_order_number() . '</b> (' . wc_price( $order->get_total() ) . '). Stan magazynowy zmniejszony. <a href="' . esc_url( $url ) . '">Otwórz zamówienie</a></p></div>';
@@ -312,3 +313,11 @@ add_action( 'woocommerce_email_before_order_table', function ( $order, $sent_to_
 	if ( $h ) echo $plain ? wp_strip_all_tags( str_replace( '<br>', "\n", $h ) ) . "\n\n" : $h;
 }, 10, 4 );
 add_action( 'woocommerce_order_details_before_order_table', function ( $order ) { echo pbfish_nadanie_html( $order ); } );
+
+// Dane przesyłki dla Apaczki (meta alsendo_connect_wc_order: odbiorca + paczka) - te same, które wtyczka zapisuje przy
+// zamówieniu ze sklepu. Bez nich Apaczka nie pokazuje ramki „Wyślij paczkę” (kurier/pobranie z szybkiego zamówienia).
+function pbfish_zam_apaczka( $order_id ) {
+	if ( ! function_exists( 'alsendo_connect' ) ) return;
+	$m = alsendo_connect()->shipping_methods['alsendo_connect'] ?? null;
+	if ( $m && method_exists( $m, 'woocommerce_checkout_update_order_meta' ) ) $m->woocommerce_checkout_update_order_meta( $order_id );
+}

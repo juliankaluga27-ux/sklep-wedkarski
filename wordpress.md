@@ -110,7 +110,7 @@ Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w p
 
 ## Zamówienia ręczne (2026-12-02)
 - server/mu-plugins/pbfish-zamowienia.php: WooCommerce → Szybkie zamówienie (telefon/OLX/FB/osobiście): produkty po SKU/nazwie
-  z podpowiedzią stanu, opcjonalna cena ręczna, klient, dostawa (+kod paczkomatu, koszt), płatność, status. Tworzy zwykłe
+  z podpowiedzią stanu, opcjonalna cena ręczna, klient, (dla kuriera/pobrania zapisuje dane przesyłki Apaczki – meta alsendo_connect_wc_order), dostawa (+kod paczkomatu, koszt), płatność, status. Tworzy zwykłe
   zamówienie (created_via pb-reczne, meta _pb_zrodlo) i zdejmuje stan (wc_reduce_stock_levels). Blokuje ilość > stan, chyba że
   zaznaczono „zapisz mimo braku”. Anulowanie zamówienia w WooCommerce zwraca stan automatycznie.
 - Statusy zamówień (nazwy wbudowanych, logika WooCommerce bez zmian): on-hold = „Nowe – czeka na płatność” (przelew),
