@@ -433,3 +433,36 @@ add_filter( 'gettext_alsendo-connect', function ( $t, $orig ) {
 	if ( 'Courier pickup request' === $orig ) return 'Nadanie: kurier odbiera';
 	return $t;
 }, 10, 2 );
+
+// Lista zamówień – kolumna przesyłki: zamiast „Jeszcze nie utworzono (PL: …)” i wyboru sposobu nadania tylko dwa
+// oznaczenia: forma dostawy (Paczkomat / Kurier / !POBRANIE!) i płatność (OPŁACONE zielone / NIEOPŁACONE czerwone).
+// Numer listu, etykieta i błędy Apaczki zostają. Pobranie = NIEOPŁACONE (klient płaci kurierowi przy odbiorze).
+function pbfish_lista_oznaczenia( $column, $order ) {
+	if ( 'alsendo_connect_shipping_statuses' !== $column ) return;
+	$o = $order instanceof WC_Order ? $order : wc_get_order( $order );
+	if ( ! $o ) return;
+	list( $typ ) = pbfish_dostawa_obecna( $o );
+	$D = array( 'paczkomat' => array( 'Paczkomat', 'pb-l-dost' ), 'kurier' => array( 'Kurier', 'pb-l-dost' ), 'pobranie' => array( '!POBRANIE!', 'pb-l-pobr' ), 'odbior' => array( 'Odbiór osobisty', 'pb-l-dost' ) );
+	$oplacone = 'cod' !== $o->get_payment_method() && $o->is_paid();
+	echo '<div class="pb-l">';
+	if ( isset( $D[ $typ ] ) ) echo '<span class="pb-l-b ' . $D[ $typ ][1] . '">' . esc_html( $D[ $typ ][0] ) . '</span>';
+	if ( ! $o->has_status( array( 'cancelled', 'refunded', 'failed', 'trash' ) ) ) echo '<span class="pb-l-b ' . ( $oplacone ? 'pb-l-ok">OPŁACONE' : 'pb-l-nie">NIEOPŁACONE' ) . '</span>';
+	echo '</div>';
+}
+add_action( 'manage_woocommerce_page_wc-orders_custom_column', 'pbfish_lista_oznaczenia', 5, 2 );
+add_action( 'manage_shop_order_posts_custom_column', 'pbfish_lista_oznaczenia', 5, 2 );
+add_filter( 'manage_woocommerce_page_wc-orders_columns', function ( $c ) { if ( isset( $c['alsendo_connect_shipping_statuses'] ) ) $c['alsendo_connect_shipping_statuses'] = 'Wysyłka / płatność'; return $c; }, 20 );
+add_action( 'admin_head', function () { ?>
+<style>
+.column-alsendo_connect_shipping_statuses .pb-l { display:flex; flex-wrap:wrap; gap:4px; margin-bottom:4px; }
+.pb-l-b { display:inline-block; padding:3px 8px; border-radius:4px; font-size:12px; font-weight:700; line-height:1.3; }
+.pb-l-dost { background:#e3eef3; color:#0b4f6c; }
+.pb-l-pobr { background:#e07a1f; color:#fff; }
+.pb-l-ok { background:#d7f0dd; color:#14692b; }
+.pb-l-nie { background:#fbdcdc; color:#b11d1d; }
+/* bez „Jeszcze nie utworzono (PL: …)”, „PL: …” i wyboru sposobu nadania; linki, etykieta i błędy zostają */
+.column-alsendo_connect_shipping_statuses .alsendo-connect-inside-td, .column-alsendo_connect_shipping_statuses .alsendo-connect-status-inside-td { font-size:0; }
+td.column-alsendo_connect_shipping_statuses select#alsendo-connect-bulk-template-select, .column-alsendo_connect_shipping_statuses select, .column-alsendo_connect_shipping_statuses .select2, .column-alsendo_connect_shipping_statuses .alsendo-method-name, .column-alsendo_connect_shipping_statuses .alsendo-connect-status-inside-td br { display:none !important; }
+.column-alsendo_connect_shipping_statuses .alsendo-connect-status-inside-td a, .column-alsendo_connect_shipping_statuses .alsendo_connect_order_list_status_error { font-size:12px; }
+</style>
+<?php } );
