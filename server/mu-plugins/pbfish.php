@@ -6,14 +6,13 @@
 
 defined( 'ABSPATH' ) || exit;
 
-// Karta produktu: bez zakładek "Informacje dodatkowe" i "Opinie" (specyfikacja jest w opisie).
+// Karta produktu: bez zakładek "Informacje dodatkowe" i "Opinie" (specyfikacja w opisie; opinie jako sekcja pod opisem – pbfish-opinie.php).
 add_filter( 'woocommerce_product_tabs', function ( $tabs ) {
 	unset( $tabs['additional_information'], $tabs['reviews'] );
 	return $tabs;
 }, 98 );
 
-// Opinie wyłączone w całym sklepie.
-add_filter( 'pre_option_woocommerce_enable_reviews', fn() => 'no' );
+// Opinie: tylko przez osobisty link z e-maila (mu-plugins/pbfish-opinie.php) – zwykły formularz komentarzy zamknięty (spam).
 add_filter( 'comments_open', fn( $open, $post_id ) => get_post_type( $post_id ) === 'product' ? false : $open, 10, 2 );
 
 // Znaczniki produktów nie są używane - nie pokazujemy ich i nie tworzymy stron /tag/.
@@ -693,8 +692,7 @@ add_action( 'wp_ajax_alsendo_connect', function () {
 }, 1 );
 
 // Dane strukturalne produktu (Search Console „Informacje o sprzedawcy”): koszt i czas dostawy, zasady zwrotu,
-// validFrom oraz logo sprzedawcy – dopisywane do oferty Rank Math. Opinii (aggregateRating/review) celowo brak –
-// sklep nie zbiera opinii, a Google oznacza ich brak tylko jako problem niekrytyczny.
+// validFrom oraz logo sprzedawcy – dopisywane do oferty Rank Math. aggregateRating/review dodaje Rank Math sam, gdy są opinie.
 add_filter( 'rank_math/json_ld', function ( $data ) {
 	if ( ! is_singular( 'product' ) ) return $data;
 	$product = wc_get_product( get_queried_object_id() );

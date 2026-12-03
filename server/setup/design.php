@@ -134,7 +134,7 @@ foreach ( get_posts( array( 'post_type' => 'product', 'numberposts' => -1, 'post
 
 // ---------- 5. Ustawienia WooCommerce ----------
 WP_CLI::log( '== WooCommerce' );
-update_option( 'woocommerce_enable_reviews', 'no' );
+update_option( 'woocommerce_enable_reviews', 'yes' ); // opinie tylko od kupujących (mu-plugins/pbfish-opinie.php)
 update_option( 'woocommerce_stock_format', 'no_amount' ); // bez liczby sztuk na karcie produktu (decyzja 2026-12-01)
 update_option( 'woocommerce_checkout_phone_field', 'required' ); // telefon obowiązkowy (kurier/Paczkomat potrzebują numeru)
 update_option( 'woocommerce_email_from_name', 'PB Fish' );  // nadawca maili sklepu (Brevo przez FluentSMTP)
