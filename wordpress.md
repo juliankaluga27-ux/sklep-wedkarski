@@ -118,6 +118,7 @@ Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w p
   /wp-admin/admin.php?page=wc-orders&status=wc-processing (HPOS włączone). Szybkie zamówienie: status domyślny wg płatności.
 - Zamówienie w panelu: ramka „Do kasy fiskalnej – ceny brutto” (2026-12-03) – miniatura, nazwa, waga, kod, ilość szt., cena brutto/szt.
   i wartość, dostawa z kodem Paczkomatu, razem + płatność (pracownik nabija na kasę fiskalną bez przeliczania netto).
+  Ramka jest nad pozycjami WooCommerce, które są zwinięte (ceny netto; rozwija się kliknięciem; nowe puste zamówienie rozwinięte).
 - Produkty → Stany magazynowe: wszystkie SKU z ilościami (druk). Lista produktów bez kolumn Rank Math.
 
 ## Feed dla narzędzia Allegro (2026-12-01)

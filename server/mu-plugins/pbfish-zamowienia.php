@@ -239,5 +239,23 @@ add_action( 'admin_head', function () { ?>
 #pb-brutto th:nth-child(n+3) { text-align:right; } #pb-brutto thead th:nth-child(2) { text-align:center; }
 #pb-brutto .pb-b-dod td { font-size:14px; color:#3c434a; }
 #pb-brutto tfoot th { font-size:17px; background:#f4f7f9; color:#13303d; }
+#woocommerce-order-items.closed .hndle { color:#8a6d3b; }
 </style>
+<?php } );
+// Ramka brutto na samej górze, a sekcja pozycji WooCommerce (ceny NETTO) zwinięta, żeby pracownik nie nabił netto na kasę.
+// Rozwija się kliknięciem (edycja zamówienia). Nowe, puste zamówienie zostaje rozwinięte (trzeba dodać produkty).
+add_action( 'admin_footer', function () {
+	$ekran = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+	if ( ! $ekran || ! in_array( $ekran->id, array( 'shop_order', 'woocommerce_page_wc-orders' ), true ) ) return; ?>
+<script>
+jQuery( function ( $ ) {
+	var pb = $( '#pb-brutto' ), poz = $( '#woocommerce-order-items' );
+	if ( ! pb.length || ! poz.length ) return;
+	poz.before( pb );
+	if ( pb.find( 'tbody tr' ).length ) {
+		poz.addClass( 'closed' );
+		poz.find( '.hndle' ).first().text( 'Pozycje zamówienia – ceny NETTO (tylko do edycji, NIE do kasy) – kliknij, aby rozwinąć' );
+	}
+} );
+</script>
 <?php } );
