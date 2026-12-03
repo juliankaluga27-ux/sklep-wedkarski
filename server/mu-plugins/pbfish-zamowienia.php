@@ -71,10 +71,13 @@ function pbfish_zam_strona() {
 			$koszt = (float) str_replace( ',', '.', (string) ( $d['koszt'] ?? '0' ) );
 			$sh = new WC_Order_Item_Shipping();
 			$sh->set_method_title( $DOSTAWY[ $dost ] ?? 'Dostawa' );
-			$sh->set_method_id( 'pb_reczna' );
+			// Paczkomat/Kurier/Pobranie = prawdziwe metody sklepu (Apaczka rozpoznaje po nich usługę InPost i pokazuje „Wyślij paczkę”)
+			$ids_wys = get_option( 'pbfish_shipping_ids', array() );
+			if ( isset( $ids_wys[ $dost ] ) ) { $sh->set_method_id( 'flat_rate' ); $sh->set_instance_id( (int) $ids_wys[ $dost ] ); }
+			else $sh->set_method_id( 'pb_reczna' );
 			$sh->set_total( $koszt > 0 ? round( $koszt / 1.23, 4 ) : 0 );
 			$order->add_item( $sh );
-			if ( ! empty( $d['paczkomat'] ) ) $order->update_meta_data( '_pb_paczkomat', sanitize_text_field( $d['paczkomat'] ) );
+			if ( ! empty( $d['paczkomat'] ) ) pbfish_zam_paczkomat( $order, sanitize_text_field( $d['paczkomat'] ) );
 
 			$PLATNOSCI = array( 'przelew' => 'Przelew tradycyjny', 'pobranie' => 'Za pobraniem', 'gotowka' => 'Gotówka', 'blik' => 'BLIK', 'olx' => 'Płatność OLX / Allegro' );
 			$pl = $d['platnosc'] ?? 'przelew';
@@ -175,4 +178,14 @@ foreach ( array( 'bulk_actions-edit-shop_order', 'bulk_actions-woocommerce_page_
 		if ( isset( $a['mark_completed'] ) )  $a['mark_completed']  = 'Zmień status na: Wysłane / zrealizowane';
 		return $a;
 	}, 99 );
+}
+
+// Kod Paczkomatu w formacie, którego używa Apaczka (meta apaczka_delivery_point - jak przy wyborze na mapie w koszyku).
+function pbfish_zam_paczkomat( $order, $kod ) {
+	$kod = strtoupper( trim( $kod ) );
+	$order->update_meta_data( '_pb_paczkomat', $kod );
+	$order->update_meta_data( 'apaczka_delivery_point', array(
+		'apm_access_point_id' => $kod, 'apm_supplier' => 'INPOST', 'apm_name' => 'Paczkomat ' . $kod, 'apm_foreign_access_point_id' => $kod,
+		'apm_street' => '', 'apm_city' => '', 'apm_postal_code' => '', 'apm_country_code' => 'PL',
+	) );
 }
