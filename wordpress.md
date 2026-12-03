@@ -134,7 +134,7 @@ Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w p
 - Zmiana dostawy (2026-12-03): pomarańczowa ramka pod adresem wysyłki (dane zamówienia, góra strony) – metoda (Paczkomat/Kurier/Pobranie/Odbiór), kod Paczkomatu,
   koszt brutto; z Paczkomatu na kuriera adres wysyłki = adres płatnika; pobranie → płatność COD; dane Apaczki budowane od nowa.
 - Lista zamówień (2026-12-03): kolumna „Wysyłka / płatność” – Paczkomat / Kurier / !POBRANIE! i OPŁACONE (zielone) / NIEOPŁACONE
-  (czerwone; pobranie = nieopłacone); ukryte „Jeszcze nie utworzono” i wybór sposobu nadania Alsendo (zostaje domyślny „w punkcie”).
+  (czerwone; przy pobraniu tylko !POBRANIE!, bez oznaczenia płatności); ukryte „Jeszcze nie utworzono” i wybór sposobu nadania Alsendo (zostaje domyślny „w punkcie”).
 - Produkty → Stany magazynowe: wszystkie SKU z ilościami (druk). Lista produktów bez kolumn Rank Math.
 
 ## Feed dla narzędzia Allegro (2026-12-01)

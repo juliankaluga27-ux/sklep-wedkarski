@@ -436,7 +436,7 @@ add_filter( 'gettext_alsendo-connect', function ( $t, $orig ) {
 
 // Lista zamówień – kolumna przesyłki: zamiast „Jeszcze nie utworzono (PL: …)” i wyboru sposobu nadania tylko dwa
 // oznaczenia: forma dostawy (Paczkomat / Kurier / !POBRANIE!) i płatność (OPŁACONE zielone / NIEOPŁACONE czerwone).
-// Numer listu, etykieta i błędy Apaczki zostają. Pobranie = NIEOPŁACONE (klient płaci kurierowi przy odbiorze).
+// Numer listu, etykieta i błędy Apaczki zostają. Pobranie: tylko !POBRANIE! (bez oznaczenia płatności).
 function pbfish_lista_oznaczenia( $column, $order ) {
 	if ( 'alsendo_connect_shipping_statuses' !== $column ) return;
 	$o = $order instanceof WC_Order ? $order : wc_get_order( $order );
@@ -446,7 +446,7 @@ function pbfish_lista_oznaczenia( $column, $order ) {
 	$oplacone = 'cod' !== $o->get_payment_method() && $o->is_paid();
 	echo '<div class="pb-l">';
 	if ( isset( $D[ $typ ] ) ) echo '<span class="pb-l-b ' . $D[ $typ ][1] . '">' . esc_html( $D[ $typ ][0] ) . '</span>';
-	if ( ! $o->has_status( array( 'cancelled', 'refunded', 'failed', 'trash' ) ) ) echo '<span class="pb-l-b ' . ( $oplacone ? 'pb-l-ok">OPŁACONE' : 'pb-l-nie">NIEOPŁACONE' ) . '</span>';
+	if ( 'cod' !== $o->get_payment_method() && ! $o->has_status( array( 'cancelled', 'refunded', 'failed', 'trash' ) ) ) echo '<span class="pb-l-b ' . ( $oplacone ? 'pb-l-ok">OPŁACONE' : 'pb-l-nie">NIEOPŁACONE' ) . '</span>';
 	echo '</div>';
 }
 add_action( 'manage_woocommerce_page_wc-orders_custom_column', 'pbfish_lista_oznaczenia', 5, 2 );
