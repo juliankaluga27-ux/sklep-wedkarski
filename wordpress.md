@@ -137,6 +137,11 @@ Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w p
   (czerwone; przy pobraniu tylko !POBRANIE!, bez oznaczenia płatności); ukryte „Jeszcze nie utworzono” i wybór sposobu nadania Alsendo (zostaje domyślny „w punkcie”).
 - Produkty → Stany magazynowe: wszystkie SKU z ilościami (druk). Lista produktów bez kolumn Rank Math.
 
+## Analityka (2026-12-03)
+- Wtyczki: Site Kit by Google (GA4 + Search Console, zdarzenia WooCommerce), Complianz (baner zgód RODO, Consent Mode v2),
+  WP Consent API. Połączenie Site Kit z kontem Google i kreator Complianz robi właściciel w panelu (OAuth – nie przez czat).
+- Atrybucja zamówień WooCommerce (źródło, strona wejścia) działa niezależnie – meta _wc_order_attribution_*.
+
 ## Feed dla narzędzia Allegro (2026-12-01)
 - server/mu-plugins/pbfish-feed.php: https://pbfish.pl/feed-allegro-<token>.xml (token w opcji WP pbfish_feed_token – NIE w repo;
   adres wypisuje `wp eval-file /setup/magazyn.php`). Google Merchant RSS 2.0, 1 item = 1 SKU (prosty lub wariant), także stan 0,
