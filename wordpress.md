@@ -174,7 +174,8 @@ Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w p
    - Wysyłka przez apaczka.pl (decyzja właściciela): zainstalowane wtyczki alsendo-connect (zamówienia/etykiety) i
      apaczka-pl-mapa-punktow (mapa paczkomatów). Klucze App ID/Secret z panelu apaczka (Integracje API) wpisuje właściciel w WP.
      Klucze wpisane 2026-12-01. Dane nadawcy (server/setup/apaczka.php, 2026-12-03): Online Trade Services Kamil Kaluga,
-  ul. Konrada Wallenroda 10/01/24, 11-520 Ryn (adres nadania – do potwierdzenia przez właściciela), tel. 797878356,
+  ul. Konrada Wallenroda 10/01/24, 11-520 Ryn (nadawca i zwroty na etykiecie; ODBIÓR kuriera: ul. Jasna 1, Ryn – ustalenie
+  z kierowcą InPost, bo API Apaczki nie ma osobnego adresu odbioru; nowy kierowca → poinformować), tel. 797878356,
   sklep@pbfish.pl, konto pobrań Alior; zawartość = „PB Fish – zamówienie nr X” (filtr numeru tylko dla Alsendo, mu-plugin). shipping.php przypisuje usługi: paczkomat = 41 InPost Paczkomat + mapa INPOST, kurier i pobranie
      = 42 InPost Kurier (kwota pobrania = suma zamówienia). Mapa działa w blokowym checkoucie (sprawdzone).
    - Przelewy24: wtyczka woo-przelewy24 1.2.1 wgrana, ale test połączenia = 401 „Incorrect authentication” (serwer i IP OK).

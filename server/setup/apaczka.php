@@ -2,6 +2,9 @@
 /**
  * Apaczka.pl (wtyczka Alsendo Connect): dane nadawcy, konto do zwrotu pobrań, zawartość przesyłki.
  * Uruchamiane przez server/apply.sh:  wp eval-file /setup/apaczka.php   (klucze API wpisuje właściciel w panelu - tu ich nie ma)
+ * Adres nadawcy/zwrotów na etykiecie: Wallenroda 10/01/24. FAKTYCZNY ODBIÓR KURIERA: ul. Jasna 1, 11-520 Ryn – ustalenie
+ * z kierowcą InPost (API Apaczki nie przekazuje osobnego adresu odbioru). Przy zmianie kierowcy: poinformować go albo
+ * zmienić tu sender_* na Jasna 1 (wtedy Jasna będzie też na etykiecie).
  * Zawartość przesyłki: numer zamówienia; mu-plugin dopisuje przed nim „PB Fish – zamówienie nr” (tylko dla Apaczki).
  */
 $NADAWCA = array(
