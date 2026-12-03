@@ -663,3 +663,50 @@ add_action( 'wp_ajax_alsendo_connect', function () {
 		unset( $_POST['alsendo_connect_create']['package_properties']['package_contents_tag'] );
 	}
 }, 1 );
+
+// Dane strukturalne produktu (Search Console „Informacje o sprzedawcy”): koszt i czas dostawy, zasady zwrotu,
+// validFrom oraz logo sprzedawcy – dopisywane do oferty Rank Math. Opinii (aggregateRating/review) celowo brak –
+// sklep nie zbiera opinii, a Google oznacza ich brak tylko jako problem niekrytyczny.
+add_filter( 'rank_math/json_ld', function ( $data ) {
+	if ( ! is_singular( 'product' ) ) return $data;
+	$product = wc_get_product( get_queried_object_id() );
+	if ( ! $product ) return $data;
+	$prog  = (float) get_option( 'pbfish_darmowa_od', 199 );
+	$cena  = (float) wc_get_price_to_display( $product );
+	$dlugi = (int) $product->get_meta( '_pb_paczka' ) > 64 || preg_match( '/^(\d+)x/', (string) $product->get_meta( '_pb_paczka' ), $m ) && (int) $m[1] > 64;
+	$koszt = $cena >= $prog ? 0 : ( $dlugi ? 17 : 15 );
+	$wysylka = array(
+		'@type' => 'OfferShippingDetails',
+		'shippingRate' => array( '@type' => 'MonetaryAmount', 'value' => $koszt, 'currency' => 'PLN' ),
+		'shippingDestination' => array( '@type' => 'DefinedRegion', 'addressCountry' => 'PL' ),
+		'deliveryTime' => array(
+			'@type' => 'ShippingDeliveryTime',
+			'handlingTime' => array( '@type' => 'QuantitativeValue', 'minValue' => 0, 'maxValue' => 1, 'unitCode' => 'DAY' ),
+			'transitTime'  => array( '@type' => 'QuantitativeValue', 'minValue' => 1, 'maxValue' => 2, 'unitCode' => 'DAY' ),
+		),
+	);
+	$zwrot = array(
+		'@type' => 'MerchantReturnPolicy',
+		'applicableCountry' => 'PL',
+		'returnPolicyCategory' => 'https://schema.org/MerchantReturnFiniteReturnWindow',
+		'merchantReturnDays' => 14,
+		'returnMethod' => 'https://schema.org/ReturnByMail',
+		'returnFees' => 'https://schema.org/ReturnFeesCustomerResponsibility',
+	);
+	$od   = $product->get_date_created() ? $product->get_date_created()->date( 'c' ) : '';
+	$logo = wp_get_attachment_image_url( (int) get_theme_mod( 'site_logo' ), 'full' ) ?: '';
+	$popraw = function ( $o ) use ( $wysylka, $zwrot, $od, $logo ) {
+		if ( ! is_array( $o ) ) return $o;
+		$o['shippingDetails'] = $wysylka;
+		$o['hasMerchantReturnPolicy'] = $zwrot;
+		if ( $od && empty( $o['validFrom'] ) ) $o['validFrom'] = $od;
+		if ( $logo && isset( $o['seller'] ) && is_array( $o['seller'] ) && empty( $o['seller']['logo'] ) ) $o['seller']['logo'] = $logo;
+		return $o;
+	};
+	foreach ( $data as $k => $e ) {
+		if ( ! is_array( $e ) || ( $e['@type'] ?? '' ) !== 'Product' || empty( $e['offers'] ) ) continue;
+		$of = $e['offers'];
+		$data[ $k ]['offers'] = isset( $of['@type'] ) ? $popraw( $of ) : array_map( $popraw, $of );
+	}
+	return $data;
+}, 99 );
