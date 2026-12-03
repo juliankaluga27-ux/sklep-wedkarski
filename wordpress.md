@@ -203,6 +203,8 @@ Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w p
   _apaczka[receiver] do meta alsendo_connect_wc_order (2026-12-03).
   Deklarowana wartość: 0 zł (declared_content_auto=no) – deklaracja = ubezpieczenie, droższa wycena (15,26 vs 13,21 zł);
   przy pobraniu wtyczka sama bierze sumę zamówienia.
+  „Dostawa do punktu” w Alsendo = sposób NADANIA (POINT), nie dostawa do klienta – przetłumaczone na „Nadanie: zanoszę do punktu”
+  / „Nadanie: kurier odbiera” (gettext w pbfish-zamowienia.php, 2026-12-03).
   Paczki wędek (meta _pb_paczka, shipping.php $WEDKI_PACZKOMAT): Ice Doctor, Ice Compact, Multi Ice Hard = 50×8×8 (mieszczą się
   w Paczkomacie); pozostałe 80×8×8 – w koszyku bez Paczkomatu (skrytka max 64 cm), na karcie „tylko kurier”. Do decyzji: Larus
   Ice Bee i Winter Catch (2-częściowe 60 cm) – na razie jako długie. Apaczka: domyślnie nadanie POINT, punkt nadawczy ANY.

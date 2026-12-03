@@ -425,3 +425,11 @@ function pbfish_lista_nadanie( $column, $order ) {
 }
 add_action( 'manage_woocommerce_page_wc-orders_custom_column', 'pbfish_lista_nadanie', 20, 2 );
 add_action( 'manage_shop_order_posts_custom_column', 'pbfish_lista_nadanie', 20, 2 );
+
+// Apaczka: polskie tłumaczenie „Shipment directly at the point” brzmiało „Dostawa do punktu” i myliło się z dostawą do
+// klienta (Paczkomat). To sposób NADANIA przez nas – zanosimy paczkę do punktu (POINT) albo kurier ją odbiera (COURIER).
+add_filter( 'gettext_alsendo-connect', function ( $t, $orig ) {
+	if ( 'Shipment directly at the point' === $orig ) return 'Nadanie: zanoszę do punktu';
+	if ( 'Courier pickup request' === $orig ) return 'Nadanie: kurier odbiera';
+	return $t;
+}, 10, 2 );
