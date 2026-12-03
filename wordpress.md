@@ -118,6 +118,14 @@ Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w p
 - Karta produktu: opis na pełnej szerokości; tabela specyfikacji jako karta (parametr szary, wartość pogrubiona).
   Larus: wiersze specyfikacji poprawione jednorazowo (setup/jednorazowe/larus-specyfikacja-2026-12-03.php).
 
+## Opinie (2026-12-03, server/mu-plugins/pbfish-opinie.php)
+- Tylko zweryfikowani kupujący: osobisty link z podpisem (zamówienie+produkt, HMAC) w e-mailu; zwykły formularz komentarzy zamknięty.
+- E-mail z prośbą: 5 dni po „Wysłane / zrealizowane”, TYLKO gdy klient zaznaczył zgodę przy zamówieniu (pole pbfish/opinia – RODO);
+  w zamówieniu (pod adresem wysyłki) status prośby + „wyślij teraz” (np. zgoda telefoniczna). Jedna prośba na zamówienie.
+- Moderacja: nowe opinie czekają w Produkty → Opinie (mail do admina); publikujemy wszystkie (Omnibus – informacja pod opiniami),
+  odpowiedź sklepu = odpowiedź na opinię w panelu. Gwiazdki pod nazwą (gdy są opinie), sekcja „Opinie klientów” pod opisem.
+  aggregateRating/review w danych Google dodaje Rank Math automatycznie.
+
 ## Zamówienia ręczne (2026-12-02)
 - server/mu-plugins/pbfish-zamowienia.php: WooCommerce → Szybkie zamówienie (telefon/OLX/FB/osobiście): produkty po SKU/nazwie
   z podpowiedzią stanu, opcjonalna cena ręczna, klient, (dla kuriera/pobrania zapisuje dane przesyłki Apaczki – meta alsendo_connect_wc_order), dostawa (+kod paczkomatu, koszt), płatność, status. Tworzy zwykłe
@@ -172,7 +180,7 @@ Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w p
   Ceny (zakup brutto zł × 2, x4,90/x9,90): Snowflake 129,90; Ice Bee 209,90; Winter Catch 179,90. GPSR Larus: UAB „Caputis”, Wilno.
   Zdjęcia: autorem jest Larus (larus.lt – z dużym logo; czyste wersje mają dealerzy: x-fish.pl, zvejoklis.lt, lureland.lt).
   OPUBLIKOWANE 2026-12-02 ze zdjęciami z katalogu producenta (z logo Larus; XUL bez zdjęcia czerwonej szczytówki SUL).
-  TODO: czyste zdjęcia od Larus/Caputis → podmienić. Opis kat. Wędki: „litewskich marek Iron Wolf i Larus”.
+  Czyste zdjęcia (bez logo) od właściciela wgrane 2026-12-03 (SUL/XUL: całość, szczytówka, rękojeść; Ice Bee/Winter: całość, rękojeść). Opis kat. Wędki: „litewskich marek Iron Wolf i Larus”.
 - design.php: porządki nie usuwają wartości atrybutów użytych w szkicach (get_objects_in_term).
 
 ## START SKLEPU: 2026-12-02 ok. 21:10
@@ -215,8 +223,8 @@ Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w p
   „Dostawa do punktu” w Alsendo = sposób NADANIA (POINT), nie dostawa do klienta – przetłumaczone na „Nadanie: zanoszę do punktu”
   / „Nadanie: kurier odbiera” (gettext w pbfish-zamowienia.php, 2026-12-03).
   Paczki wędek (meta _pb_paczka, shipping.php $WEDKI_PACZKOMAT): Ice Doctor, Ice Compact, Multi Ice Hard = 50×8×8 (mieszczą się
-  w Paczkomacie); pozostałe 80×8×8 – w koszyku bez Paczkomatu (skrytka max 64 cm), na karcie „tylko kurier”. Do decyzji: Larus
-  Ice Bee i Winter Catch (2-częściowe 60 cm) – na razie jako długie. Apaczka: domyślnie nadanie POINT, punkt nadawczy ANY.
+  w Paczkomacie); pozostałe 80×8×8 – w koszyku bez Paczkomatu (skrytka max 64 cm), na karcie „tylko kurier”. Bałałajka, Larus Ice Bee
+  i Winter Catch mieszczą się w Paczkomacie (potwierdzone 2026-12-03) – 50×8×8. Apaczka: domyślnie nadanie POINT, punkt nadawczy ANY.
   Domyślna paczka (przynęty): 20×10×10 cm (pre_option w mu-plugin); waga 1 kg – pole wagi Alsendo
   przyjmuje tylko pełne kg (0,5 blokowało zapis zamówienia w panelu, 2026-12-03). shipping.php przypisuje usługi: paczkomat = 41 InPost Paczkomat + mapa INPOST, kurier i pobranie
      = 42 InPost Kurier (kwota pobrania = suma zamówienia). Mapa działa w blokowym checkoucie (sprawdzone).
