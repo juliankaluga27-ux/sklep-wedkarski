@@ -169,8 +169,10 @@ add_action( 'wp_head', function () {
 		.product-main { padding-top:16px; }
 		.product-info { max-width:none; padding-left:clamp(16px,3vw,48px); }
 		.pb-brand { font-size:12px; font-weight:700; letter-spacing:1.2px; text-transform:uppercase; color:#e07a1f; margin-bottom:4px; }
-		.product-info .product-title { font-size:26px; line-height:1.25; font-weight:700; color:#13303d; margin-bottom:4px; }
-		.pb-subtitle { font-size:15px; color:#6b7c85; margin:0 0 14px; }
+		.product-info .product-title { font-size:26px; line-height:1.25; font-weight:700; color:#13303d; margin-bottom:16px; }
+		.product-info .product-title + .pb-subtitle { margin-top:-12px; }
+		.pb-subtitle { font-size:15px; color:#6b7c85; margin:0 0 16px; }
+		.product-info .price-wrapper { border-top:1px solid #e3e9ee; padding-top:12px; }
 		.product-info .price-wrapper .price { font-size:30px; font-weight:800; color:#13303d; margin:4px 0 2px; }
 		.product-info .price .woocommerce-Price-currencySymbol { font-size:inherit; vertical-align:baseline; top:0; margin-left:0; }
 		.pb-stock { font-size:14px; font-weight:600; margin:6px 0 14px; }
