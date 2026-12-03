@@ -623,3 +623,17 @@ foreach ( array( 'package_length' => '80', 'package_width' => '8', 'package_heig
 		return ( is_admin() && function_exists( 'wc_get_order' ) && pbfish_apaczka_zam_z_wedka() ) ? $wartosc : $v;
 	} );
 }
+
+// Apaczka: pole „Zawartość przesyłki” w formularzu zamówienia jest zablokowane (przeglądarka go nie wysyła), więc
+// przed „Wyślij paczkę” uzupełniamy pustą zawartość tekstem „PB Fish – zamówienie nr X” (priorytet 1 = przed wtyczką).
+add_action( 'wp_ajax_alsendo_connect', function () {
+	if ( ( $_REQUEST['alsendo_connect_action'] ?? '' ) === '' || strpos( (string) $_REQUEST['alsendo_connect_action'], 'create_package' ) !== 0 ) return;
+	$id = absint( $_POST['order_id'] ?? 0 );
+	$o  = $id ? wc_get_order( $id ) : null;
+	if ( ! $o ) return;
+	$tekst = 'PB Fish – zamówienie nr ' . $o->get_id();
+	if ( empty( $_POST['alsendo_connect_create']['package_properties']['package_contents'] ) ) {
+		$_POST['alsendo_connect_create']['package_properties']['package_contents'] = $tekst;
+		unset( $_POST['alsendo_connect_create']['package_properties']['package_contents_tag'] );
+	}
+}, 1 );
