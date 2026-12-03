@@ -208,6 +208,14 @@ add_action( 'wp_head', function () {
 		.woocommerce-Tabs-panel--description table td:first-child strong { font-weight:400; }
 		.woocommerce-Tabs-panel--description table td:last-child:not(:first-child) { font-weight:600; }
 		.pb-pasuje { max-width:none; }
+		/* Baner zgód (Complianz): mniejszy, zwarty */
+		.cmplz-cookiebanner { padding:14px 16px !important; grid-row-gap:8px !important; row-gap:8px !important; box-shadow:0 6px 24px rgba(11,79,108,.18) !important; }
+		.cmplz-cookiebanner .cmplz-header { font-size:14px; font-weight:700; }
+		.cmplz-cookiebanner .cmplz-message { font-size:12.5px; line-height:1.45; margin:0 !important; }
+		.cmplz-cookiebanner .cmplz-buttons { gap:6px !important; }
+		.cmplz-cookiebanner .cmplz-buttons .cmplz-btn { height:36px !important; min-height:0 !important; padding:4px 10px !important; font-size:13px !important; font-weight:600 !important; text-transform:none !important; letter-spacing:0 !important; }
+		.cmplz-cookiebanner .cmplz-documents, .cmplz-cookiebanner .cmplz-links { font-size:12px; margin:0 !important; }
+		@media (max-width:768px){ .cmplz-cookiebanner { padding:12px !important; } .cmplz-cookiebanner .cmplz-message { font-size:12px; } .cmplz-cookiebanner .cmplz-buttons { flex-direction:row !important; flex-wrap:nowrap !important; } .cmplz-cookiebanner .cmplz-buttons .cmplz-btn { flex:1 1 0 !important; width:auto !important; min-width:0 !important; margin:0 !important; padding:4px 6px !important; } }
 		/* Koszyk i zamówienie: większa, czytelniejsza czcionka */
 		.wc-block-checkout, .wc-block-cart { font-size:16px; }
 		.wc-block-checkout .wc-block-components-text-input input, .wc-block-checkout .wc-block-components-combobox input, .wc-block-checkout select, .wc-block-checkout textarea { font-size:17px !important; }

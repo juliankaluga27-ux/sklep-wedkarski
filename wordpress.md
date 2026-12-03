@@ -141,6 +141,8 @@ Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w p
 - Wtyczki: Site Kit by Google (GA4 + Search Console, zdarzenia WooCommerce), Complianz (baner zgód RODO, Consent Mode v2),
   WP Consent API. Połączenie Site Kit z kontem Google i kreator Complianz robi właściciel w panelu (OAuth – nie przez czat).
 - Atrybucja zamówień WooCommerce (źródło, strona wejścia) działa niezależnie – meta _wc_order_attribution_*.
+- Baner: polskie teksty i kolory sklepu (server/setup/zgody.php, w apply.sh; zapis jako administrator), wymiary CSS w mu-plugin;
+  blokada skryptów Complianz WYŁĄCZONA (mapa Paczkomatów), GA4 przez Consent Mode (przed zgodą gcs=G100, bez _ga).
 
 ## Feed dla narzędzia Allegro (2026-12-01)
 - server/mu-plugins/pbfish-feed.php: https://pbfish.pl/feed-allegro-<token>.xml (token w opcji WP pbfish_feed_token – NIE w repo;
