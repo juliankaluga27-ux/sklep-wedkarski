@@ -121,6 +121,8 @@ Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w p
   Ramka jest nad pozycjami WooCommerce, które są zwinięte (ceny netto; rozwija się kliknięciem; nowe puste zamówienie rozwinięte).
 - Numer nadania poza Apaczką (2026-12-03): ramka w bocznej kolumnie zamówienia (przewoźnik + numer, meta _pb_przewoznik/_pb_nr_nadania);
   trafia do maila „Zamówienie zrealizowane” i na konto klienta z linkiem śledzenia, notatka w zamówieniu.
+- Zmiana dostawy (2026-12-03): boczna ramka „Zmiana dostawy” w zamówieniu – metoda (Paczkomat/Kurier/Pobranie/Odbiór), kod Paczkomatu,
+  koszt brutto; z Paczkomatu na kuriera adres wysyłki = adres płatnika; pobranie → płatność COD; dane Apaczki budowane od nowa.
 - Produkty → Stany magazynowe: wszystkie SKU z ilościami (druk). Lista produktów bez kolumn Rank Math.
 
 ## Feed dla narzędzia Allegro (2026-12-01)

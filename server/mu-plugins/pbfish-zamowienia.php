@@ -321,3 +321,65 @@ function pbfish_zam_apaczka( $order_id ) {
 	$m = alsendo_connect()->shipping_methods['alsendo_connect'] ?? null;
 	if ( $m && method_exists( $m, 'woocommerce_checkout_update_order_meta' ) ) $m->woocommerce_checkout_update_order_meta( $order_id );
 }
+
+/* ---------- Zmiana sposobu dostawy w istniejącym zamówieniu (boczna ramka) ----------
+ * WooCommerce nie pozwala edytować pozycji zamówienia „Do realizacji”, a przy zmianie Paczkomat → kurier zostaje stary
+ * punkt i dane Apaczki. Ramka zmienia metodę (prawdziwe metody sklepu – Apaczka rozpoznaje usługę), koszt brutto,
+ * punkt Paczkomatu, adres wysyłki (z danych płatnika, gdy był Paczkomat), płatność przy pobraniu i dane przesyłki Apaczki. */
+function pbfish_dostawa_obecna( $o ) {
+	$ids = array_flip( array_map( 'intval', (array) get_option( 'pbfish_shipping_ids', array() ) ) );
+	foreach ( $o->get_items( 'shipping' ) as $s ) {
+		if ( 'flat_rate' === $s->get_method_id() && isset( $ids[ (int) $s->get_instance_id() ] ) ) return array( $ids[ (int) $s->get_instance_id() ], $s );
+		return array( 'odbior', $s );
+	}
+	return array( '', null );
+}
+add_action( 'add_meta_boxes', function () {
+	foreach ( array( 'shop_order', 'woocommerce_page_wc-orders' ) as $ekran ) {
+		add_meta_box( 'pb-dostawa', 'Zmiana dostawy', function ( $obj ) {
+			$o = $obj instanceof WC_Order ? $obj : wc_get_order( $obj->ID );
+			if ( ! $o || ! $o->get_id() ) return;
+			list( $akt, $s ) = pbfish_dostawa_obecna( $o );
+			$koszt = $s ? (float) $s->get_total() + (float) $s->get_total_tax() : 0;
+			$opcje = array( '' => '– bez zmian –', 'paczkomat' => 'InPost Paczkomat', 'kurier' => 'Kurier InPost', 'pobranie' => 'Kurier InPost – za pobraniem', 'odbior' => 'Odbiór osobisty' );
+			echo '<p>Teraz: <b>' . esc_html( $s ? $s->get_method_title() : 'brak' ) . '</b>, ' . wc_price( $koszt ) . '</p>';
+			echo '<p><label>Nowa dostawa<br><select name="pb_dost_nowa" style="width:100%">';
+			foreach ( $opcje as $k => $t ) echo '<option value="' . esc_attr( $k ) . '">' . esc_html( $t ) . '</option>';
+			echo '</select></label></p>';
+			echo '<p><label>Kod Paczkomatu (tylko Paczkomat)<br><input type="text" name="pb_dost_pk" style="width:100%" placeholder="np. WAW469M" value="' . esc_attr( $o->get_meta( '_pb_paczkomat' ) ?: ( $o->get_meta( 'apaczka_delivery_point' )['apm_foreign_access_point_id'] ?? '' ) ) . '"></label></p>';
+			echo '<p><label>Koszt dostawy brutto (zł)<br><input type="text" name="pb_dost_koszt" style="width:100%" value="' . esc_attr( wc_format_localized_decimal( $koszt ) ) . '"></label></p>';
+			echo '<p class="description">Wybierz nową dostawę i kliknij Aktualizuj. Przy zmianie z Paczkomatu na kuriera adres wysyłki = adres płatnika (inny adres: popraw „Wysyłka” i zapisz jeszcze raz). Pobranie ustawia płatność „Za pobraniem”. Suma zamówienia przeliczy się z nowym kosztem – przy opłaconym przelewem zostaw stary koszt.</p>';
+			wp_nonce_field( 'pb_dostawa', 'pb_dostawa_nonce' );
+		}, $ekran, 'side', 'default' );
+	}
+} );
+add_action( 'woocommerce_process_shop_order_meta', function ( $id ) {
+	if ( empty( $_POST['pb_dostawa_nonce'] ) || ! wp_verify_nonce( $_POST['pb_dostawa_nonce'], 'pb_dostawa' ) ) return;
+	$nowa = sanitize_key( $_POST['pb_dost_nowa'] ?? '' );
+	if ( ! in_array( $nowa, array( 'paczkomat', 'kurier', 'pobranie', 'odbior' ), true ) ) return;
+	$o = wc_get_order( $id ); if ( ! $o ) return;
+	list( $stara, $s ) = pbfish_dostawa_obecna( $o );
+	$pk    = strtoupper( sanitize_text_field( wp_unslash( $_POST['pb_dost_pk'] ?? '' ) ) );
+	$koszt = (float) str_replace( ',', '.', (string) wp_unslash( $_POST['pb_dost_koszt'] ?? '0' ) );
+	if ( 'paczkomat' === $nowa && '' === $pk ) { $o->add_order_note( 'Zmiana dostawy NIE wykonana: brak kodu Paczkomatu.' ); return; }
+	$ids = (array) get_option( 'pbfish_shipping_ids', array() );
+	if ( ! $s ) { $s = new WC_Order_Item_Shipping(); $o->add_item( $s ); }
+	if ( isset( $ids[ $nowa ] ) ) {
+		$m = WC_Shipping_Zones::get_shipping_method( (int) $ids[ $nowa ] );
+		$s->set_method_id( 'flat_rate' ); $s->set_instance_id( (int) $ids[ $nowa ] );
+		$s->set_method_title( $m ? $m->get_title() : $nowa );
+	} else { $s->set_method_id( 'pb_reczna' ); $s->set_instance_id( 0 ); $s->set_method_title( 'Odbiór osobisty' ); }
+	$s->set_total( $koszt > 0 ? round( $koszt / 1.23, 4 ) : 0 ); $s->set_taxes( array( 'total' => array() ) ); $s->save();
+	if ( 'paczkomat' === $nowa ) pbfish_zam_paczkomat( $o, $pk );
+	else { $o->delete_meta_data( 'apaczka_delivery_point' ); $o->delete_meta_data( 'alsendo_connect_delivery_point' ); $o->delete_meta_data( '_pb_paczkomat' ); }
+	if ( 'paczkomat' === $stara && 'paczkomat' !== $nowa ) {
+		foreach ( array( 'first_name', 'last_name', 'company', 'address_1', 'address_2', 'city', 'postcode', 'country' ) as $f ) $o->{"set_shipping_$f"}( $o->{"get_billing_$f"}() );
+	}
+	if ( ! $o->get_shipping_phone() ) $o->set_shipping_phone( $o->get_billing_phone() );
+	if ( 'pobranie' === $nowa ) { $o->set_payment_method( 'cod' ); $o->set_payment_method_title( 'Za pobraniem' ); }
+	$o->calculate_totals( true );
+	$o->add_order_note( 'Zmiana dostawy: ' . $stara . ' → ' . $s->get_method_title() . ( 'paczkomat' === $nowa ? ' ' . $pk : '' ) . ', koszt ' . wc_format_localized_price( $koszt ) . ' zł brutto, razem ' . wc_format_localized_price( $o->get_total() ) . ' zł.' . ( 'pobranie' === $stara && 'pobranie' !== $nowa ? ' UWAGA: sprawdź metodę płatności (była za pobraniem).' : '' ) );
+	$o->delete_meta_data( 'alsendo_connect_wc_order' ); // Apaczka zbuduje dane przesyłki od nowa (odbiorca, punkt, pobranie)
+	$o->save();
+	if ( 'odbior' !== $nowa ) pbfish_zam_apaczka( $o->get_id() );
+}, 60 ); // po zapisie danych zamówienia przez WooCommerce (40), żeby nie nadpisało adresu
