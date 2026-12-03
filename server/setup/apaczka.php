@@ -24,7 +24,8 @@ $NADAWCA = array(
 	'sender_is_residential'      => 'no',
 	'sender_bank_account_number' => '74249000050000450079460961', // Alior - zwrot pobrań (to samo konto co przelewy)
 	'package_contents'           => 'order_id',                   // + dopisek „PB Fish – zamówienie nr” w mu-plugin
-	'declared_content_auto'      => 'yes',                        // deklarowana wartość = suma zamówienia
+	'declared_content_auto'      => 'no',                         // bez deklarowanej wartości (ubezpieczenie podnosiło cenę); pobranie: wtyczka i tak bierze sumę zamówienia
+	'declared_content'           => '0',
 	// Domyślna paczka (przynęty i drobne): 20 x 10 x 10 cm, 1 kg. Zamówienie z wędką: 80 x 8 x 8 cm, 1 kg (mu-plugin).
 	'package_length'             => '20',
 	'package_width'              => '10',
