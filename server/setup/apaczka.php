@@ -26,6 +26,8 @@ $NADAWCA = array(
 	'package_contents'           => 'order_id',                   // + dopisek „PB Fish – zamówienie nr” w mu-plugin
 	'declared_content_auto'      => 'no',                         // bez deklarowanej wartości (ubezpieczenie podnosiło cenę); pobranie: wtyczka i tak bierze sumę zamówienia
 	'declared_content'           => '0',
+	'shipping_method'            => 'POINT',   // nadanie w punkcie/Paczkomacie - bez zamawiania podjazdu kuriera (kierowca InPost i tak odbiera z Jasnej 1)
+	// 'dispath_point_inpost'    => 'RYN…',    // TODO: kod domyślnego punktu nadawczego InPost w Rynie (poda właściciel)
 	// Domyślna paczka (przynęty i drobne): 20 x 10 x 10 cm, 1 kg. Zamówienie z wędką: 80 x 8 x 8 cm, 1 kg (mu-plugin).
 	'package_length'             => '20',
 	'package_width'              => '10',
