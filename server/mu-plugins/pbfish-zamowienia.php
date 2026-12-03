@@ -334,25 +334,38 @@ function pbfish_dostawa_obecna( $o ) {
 	}
 	return array( '', null );
 }
-add_action( 'add_meta_boxes', function () {
-	foreach ( array( 'shop_order', 'woocommerce_page_wc-orders' ) as $ekran ) {
-		add_meta_box( 'pb-dostawa', 'Zmiana dostawy', function ( $obj ) {
-			$o = $obj instanceof WC_Order ? $obj : wc_get_order( $obj->ID );
-			if ( ! $o || ! $o->get_id() ) return;
-			list( $akt, $s ) = pbfish_dostawa_obecna( $o );
-			$koszt = $s ? (float) $s->get_total() + (float) $s->get_total_tax() : 0;
-			$opcje = array( '' => '– bez zmian –', 'paczkomat' => 'InPost Paczkomat', 'kurier' => 'Kurier InPost', 'pobranie' => 'Kurier InPost – za pobraniem', 'odbior' => 'Odbiór osobisty' );
-			echo '<p>Teraz: <b>' . esc_html( $s ? $s->get_method_title() : 'brak' ) . '</b>, ' . wc_price( $koszt ) . '</p>';
-			echo '<p><label>Nowa dostawa<br><select name="pb_dost_nowa" style="width:100%">';
-			foreach ( $opcje as $k => $t ) echo '<option value="' . esc_attr( $k ) . '">' . esc_html( $t ) . '</option>';
-			echo '</select></label></p>';
-			echo '<p><label>Kod Paczkomatu (tylko Paczkomat)<br><input type="text" name="pb_dost_pk" style="width:100%" placeholder="np. WAW469M" value="' . esc_attr( $o->get_meta( '_pb_paczkomat' ) ?: ( $o->get_meta( 'apaczka_delivery_point' )['apm_foreign_access_point_id'] ?? '' ) ) . '"></label></p>';
-			echo '<p><label>Koszt dostawy brutto (zł)<br><input type="text" name="pb_dost_koszt" style="width:100%" value="' . esc_attr( wc_format_localized_decimal( $koszt ) ) . '"></label></p>';
-			echo '<p class="description">Wybierz nową dostawę i kliknij Aktualizuj. Przy zmianie z Paczkomatu na kuriera adres wysyłki = adres płatnika (inny adres: popraw „Wysyłka” i zapisz jeszcze raz). Pobranie ustawia płatność „Za pobraniem”. Suma zamówienia przeliczy się z nowym kosztem – przy opłaconym przelewem zostaw stary koszt.</p>';
-			wp_nonce_field( 'pb_dostawa', 'pb_dostawa_nonce' );
-		}, $ekran, 'side', 'default' );
-	}
+// Ramka w sekcji danych zamówienia, pod adresem wysyłki (kolumna „Wysyłka”) – na górze strony, przy formie dostawy.
+add_action( 'woocommerce_admin_order_data_after_shipping_address', function ( $o ) {
+	if ( ! $o || ! $o->get_id() ) return;
+	list( $akt, $s ) = pbfish_dostawa_obecna( $o );
+	$koszt = $s ? (float) $s->get_total() + (float) $s->get_total_tax() : 0;
+	$pk = $o->get_meta( '_pb_paczkomat' ) ?: ( $o->get_meta( 'apaczka_delivery_point' )['apm_foreign_access_point_id'] ?? '' );
+	$opcje = array( '' => '– bez zmian –', 'paczkomat' => 'InPost Paczkomat', 'kurier' => 'Kurier InPost', 'pobranie' => 'Kurier InPost – za pobraniem', 'odbior' => 'Odbiór osobisty' );
+	echo '<div class="pb-dostawa"><div class="pb-dost-teraz">Forma dostawy: <b>' . esc_html( $s ? $s->get_method_title() : 'brak' ) . '</b>' . ( $pk && 'paczkomat' === $akt ? ' – <b>' . esc_html( $pk ) . '</b>' : '' ) . ' · ' . wc_price( $koszt ) . '</div>';
+	echo '<label>Zmień na:<select name="pb_dost_nowa">';
+	foreach ( $opcje as $k => $t ) echo '<option value="' . esc_attr( $k ) . '">' . esc_html( $t ) . '</option>';
+	echo '</select></label>';
+	echo '<label class="pb-dost-pk">Kod Paczkomatu:<input type="text" name="pb_dost_pk" placeholder="np. WAW469M" value="' . esc_attr( $pk ) . '"></label>';
+	echo '<label>Koszt dostawy brutto (zł):<input type="text" name="pb_dost_koszt" value="' . esc_attr( wc_format_localized_decimal( $koszt ) ) . '"></label>';
+	echo '<p class="description">Wybierz i kliknij <b>Aktualizuj</b>. Z Paczkomatu na kuriera: adres wysyłki = adres płatnika. Pobranie ustawia płatność „Za pobraniem”. Opłacone przelewem – zostaw stary koszt.</p>';
+	wp_nonce_field( 'pb_dostawa', 'pb_dostawa_nonce' );
+	echo '</div>';
 } );
+add_action( 'admin_head', function () { ?>
+<style>
+.pb-dostawa { clear:both; margin:12px 0 0; padding:10px 12px; border:2px solid #e07a1f; border-radius:6px; background:#fff8f1; }
+.pb-dostawa .pb-dost-teraz { font-size:14px; margin-bottom:8px; }
+.pb-dostawa label { display:block; margin:6px 0; font-weight:600; }
+.pb-dostawa select, .pb-dostawa input[type=text] { display:block; width:100%; margin-top:2px; font-weight:400; }
+.pb-dostawa .pb-dost-pk { display:none; }
+.pb-dostawa.pb-pk .pb-dost-pk { display:block; }
+</style>
+<script>
+jQuery( function ( $ ) {
+	$( document ).on( 'change', '.pb-dostawa select', function () { $( this ).closest( '.pb-dostawa' ).toggleClass( 'pb-pk', this.value === 'paczkomat' ); } );
+} );
+</script>
+<?php } );
 add_action( 'woocommerce_process_shop_order_meta', function ( $id ) {
 	if ( empty( $_POST['pb_dostawa_nonce'] ) || ! wp_verify_nonce( $_POST['pb_dostawa_nonce'], 'pb_dostawa' ) ) return;
 	$nowa = sanitize_key( $_POST['pb_dost_nowa'] ?? '' );
