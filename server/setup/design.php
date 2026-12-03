@@ -360,13 +360,20 @@ $sb['sidebar-footer-1'] = $ids_w;
 $sb['sidebar-footer-2'] = array();
 // panel boczny strony/bloga - pusty (sklep ma własny panel z filtrami)
 $sb['sidebar-main'] = array();
-// Bez filtra Kolor (mała oferta, kolor widać na zdjęciach - decyzja 2026-12-01)
+// Bez filtrów Kolor (kolor widać na zdjęciach, 2026-12-01) i Model (2026-12-03); Marka pierwsza
 $lnav = get_option( 'widget_woocommerce_layered_nav', array() );
 if ( ! empty( $sb['shop-sidebar'] ) ) {
 	$sb['shop-sidebar'] = array_values( array_filter( $sb['shop-sidebar'], function ( $w ) use ( $lnav ) {
-		if ( preg_match( '/^woocommerce_layered_nav-(\d+)$/', $w, $m ) && ( $lnav[ $m[1] ]['attribute'] ?? '' ) === 'kolor' ) return false;
+		// bez filtra Kolor i Model (każdy model to 1 produkt - filtr nic nie zawęża, decyzja 2026-12-03)
+		if ( preg_match( '/^woocommerce_layered_nav-(\d+)$/', $w, $m ) && in_array( $lnav[ $m[1] ]['attribute'] ?? '', array( 'kolor', 'model' ), true ) ) return false;
 		return true;
 	} ) );
+	// Marka na samej górze panelu filtrów
+	usort( $sb['shop-sidebar'], function ( $a, $b ) use ( $lnav ) {
+		$ma = preg_match( '/^woocommerce_layered_nav-(\d+)$/', $a, $x ) && ( $lnav[ $x[1] ]['attribute'] ?? '' ) === 'marka';
+		$mb = preg_match( '/^woocommerce_layered_nav-(\d+)$/', $b, $y ) && ( $lnav[ $y[1] ]['attribute'] ?? '' ) === 'marka';
+		return (int) $mb - (int) $ma;
+	} );
 }
 if ( ! empty( $sb['shop-sidebar'] ) ) {
 	$sb['shop-sidebar'] = array_values( array_filter( $sb['shop-sidebar'], function ( $w ) { return strpos( $w, 'woocommerce_product_categories' ) !== 0; } ) );

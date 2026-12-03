@@ -46,7 +46,7 @@ Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w p
 - Typografia (2026-12-01): Inter (teksty, nagłówki, menu) zamiast domyślnego Lato, czcionki z własnego serwera (RODO),
   tekst #2b3a42 zamiast szarego #777 Flatsome.
 - Strona kategorii (2026-12-01): H1 + liczba produktów, chipsy podkategorii (lub siostrzanych), bez drzewa kategorii w panelu,
-  filtry jako pola wyboru, karty: jasny kafelek pod zdjęciem, marka zamiast kategorii, krótka nazwa (do „ – ”) w 2 liniach.
+  filtry jako pola wyboru (Marka pierwsza; bez filtrów Kolor i Model – 2026-12-03), karty: jasny kafelek pod zdjęciem, marka zamiast kategorii, krótka nazwa (do „ – ”) w 2 liniach.
 - Warianty wagi (decyzja 2026-12-01): kolor = osobny produkt, waga = wariant (przyciski). server/setup/warianty.php łączy proste
   produkty z kategorii przynęt o tym samym pa_model + pa_kolor i różnych wagach (Ice Loke NA/TN/TX 7+12 g, Deep Luster TG
   4/7/11 g → 36 produktów zamiast 41). Blachy: każdy kolor w jednej wadze (sprawdzone w fakturze) – bez wariantów.
