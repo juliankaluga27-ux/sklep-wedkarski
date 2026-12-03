@@ -153,6 +153,7 @@ Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w p
   blokada skryptów Complianz WYŁĄCZONA (mapa Paczkomatów), GA4 przez Consent Mode (przed zgodą gcs=G100, bez _ga).
 
 ## Feed dla narzędzia Allegro (2026-12-01)
+- Google Merchant Center: https://pbfish.pl/feed-google-<token>.xml (ten sam token; opis tekstem, bez pustego GTIN; 2026-12-03).
 - server/mu-plugins/pbfish-feed.php: https://pbfish.pl/feed-allegro-<token>.xml (token w opcji WP pbfish_feed_token – NIE w repo;
   adres wypisuje `wp eval-file /setup/magazyn.php`). Google Merchant RSS 2.0, 1 item = 1 SKU (prosty lub wariant), także stan 0,
   generowany w locie (aktualne stany/ceny), działa przy „Już wkrótce”. item_group_id = PBF-<model> (stałe; bez modelu PBF-<ID>). gtin puste (brak EAN;

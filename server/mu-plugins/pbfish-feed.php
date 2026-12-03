@@ -14,11 +14,14 @@ add_action( 'parse_request', function () {
 	$token = get_option( 'pbfish_feed_token' );
 	if ( ! $token ) return;
 	$path = trim( (string) parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH ), '/' );
-	if ( ! hash_equals( 'feed-allegro-' . $token . '.xml', $path ) ) return;
+	// feed-allegro-<token>.xml – dla narzędzia Allegro (opis HTML); feed-google-<token>.xml – Google Merchant Center
+	// (opis zwykłym tekstem, bez pustego GTIN) – ten sam token.
+	$google = hash_equals( 'feed-google-' . $token . '.xml', $path );
+	if ( ! $google && ! hash_equals( 'feed-allegro-' . $token . '.xml', $path ) ) return;
 	nocache_headers();
 	header( 'Content-Type: application/xml; charset=UTF-8' );
 	header( 'X-Robots-Tag: noindex, nofollow' );
-	echo pbfish_feed_xml();
+	echo pbfish_feed_xml( $google );
 	exit;
 }, 0 );
 
@@ -39,7 +42,7 @@ function pbfish_feed_kategoria( $product_id ) {
 	return implode( ' > ', $sciezka );
 }
 
-function pbfish_feed_xml() {
+function pbfish_feed_xml( $google = false ) {
 	$ETYKIETY = array( 'pa_marka' => 'Marka', 'pa_model' => 'Model', 'pa_waga' => 'Waga', 'pa_dlugosc' => 'Długość', 'pa_kolor' => 'Kolor', 'pa_metoda' => 'Metoda' );
 	$out = array();
 	$out[] = '<?xml version="1.0" encoding="UTF-8"?>';
@@ -86,7 +89,7 @@ function pbfish_feed_xml() {
 			$x[] = '<g:id>' . pbfish_feed_x( $i->get_sku() ) . '</g:id>';
 			$x[] = '<g:item_group_id>' . pbfish_feed_x( $grupa ) . '</g:item_group_id>';
 			$x[] = '<title>' . pbfish_feed_x( $tytul ) . '</title>';
-			$x[] = '<description>' . pbfish_feed_cdata( $p->get_description() ) . '</description>';
+			$x[] = '<description>' . pbfish_feed_cdata( $google ? mb_substr( trim( preg_replace( '/\s+/u', ' ', html_entity_decode( wp_strip_all_tags( str_replace( array( '</p>', '</li>', '</h2>', '</h3>', '<br>', '</tr>' ), array( '</p> ', '</li>; ', '</h2>. ', '</h3>: ', ' ', '</tr>; ' ), $p->get_description() ) ), ENT_QUOTES, 'UTF-8' ) ) ), 0, 4900 ) : $p->get_description() ) . '</description>';
 			$x[] = '<link>' . pbfish_feed_x( $i->get_permalink() ) . '</link>';
 			if ( $zdjecia ) {
 				$x[] = '<g:image_link>' . pbfish_feed_x( array_shift( $zdjecia ) ) . '</g:image_link>';
@@ -95,7 +98,7 @@ function pbfish_feed_xml() {
 			$x[] = '<g:price>' . number_format( (float) wc_get_price_including_tax( $i ), 2, '.', '' ) . ' PLN</g:price>';
 			$x[] = '<g:quantity>' . $ilosc . '</g:quantity>';
 			$x[] = '<g:availability>' . ( $ilosc > 0 ? 'in stock' : 'out of stock' ) . '</g:availability>';
-			$x[] = '<g:gtin>' . pbfish_feed_x( strlen( $ean ) >= 8 ? $ean : '' ) . '</g:gtin>'; // EAN tylko gdy jest w sklepie
+			if ( ! $google || strlen( $ean ) >= 8 ) $x[] = '<g:gtin>' . pbfish_feed_x( strlen( $ean ) >= 8 ? $ean : '' ) . '</g:gtin>'; // EAN tylko gdy jest w sklepie
 			if ( strlen( $ean ) < 8 ) $x[] = '<g:identifier_exists>no</g:identifier_exists>'; // Google Merchant: produkt bez EAN
 			$x[] = '<g:brand>' . pbfish_feed_x( $cechy['pa_marka'] ?? '' ) . '</g:brand>';
 			$x[] = '<g:mpn>' . pbfish_feed_x( $i->get_sku() ) . '</g:mpn>'; // kod Iron Wolf / Straideris
