@@ -489,6 +489,8 @@ add_action( 'wp', function () {
 function pbfish_linki_produkty( $args ) {
 	return wc_get_products( array_merge( array( 'limit' => 4, 'status' => 'publish', 'stock_status' => 'instock', 'orderby' => 'rand' ), $args ) );
 }
+// Wędki ze zintegrowanym nawijakiem (Bałałajka) – bez kołowrotka w powiązaniach.
+function pbfish_bez_kolowrotka( $p ) { return $p && mb_stripos( $p->get_name(), 'Bałałajka' ) !== false; }
 function pbfish_pasuje_do( $product ) {
 	$id = $product->get_id(); $sekcje = array();
 	$kat_link = function ( $slug ) { $t = get_term_by( 'slug', $slug, 'product_cat' ); return $t ? '<a href="' . esc_url( get_term_link( $t ) ) . '">' . esc_html( $t->name ) . '</a>' : ''; };
@@ -509,11 +511,11 @@ function pbfish_pasuje_do( $product ) {
 			$pr = pbfish_linki_produkty( array( 'category' => array( $slug ), 'limit' => 3 ) );
 			if ( $pr ) $sekcje[] = '<h4>' . $kat_link( $slug ) . ' do tej wędki</h4><ul>' . $lista( $pr ) . '</ul>';
 		}
-		$kol = pbfish_linki_produkty( array( 'category' => array( 'kolowrotki-podlodowe' ), 'limit' => 1 ) );
+		$kol = pbfish_bez_kolowrotka( $product ) ? array() : pbfish_linki_produkty( array( 'category' => array( 'kolowrotki-podlodowe' ), 'limit' => 1 ) );
 		if ( $kol ) $sekcje[] = '<h4>Kołowrotek do tej wędki</h4><ul>' . $lista( $kol ) . '</ul>';
 	}
 	if ( has_term( 'kolowrotki-podlodowe', 'product_cat', $id ) ) {
-		$w = pbfish_linki_produkty( array( 'category' => array( 'wedki-podlodowe' ), 'limit' => 4 ) );
+		$w = array_slice( array_values( array_filter( pbfish_linki_produkty( array( 'category' => array( 'wedki-podlodowe' ), 'limit' => 6 ) ), function ( $x ) { return ! pbfish_bez_kolowrotka( $x ); } ) ), 0, 4 );
 		if ( $w ) $sekcje[] = '<h4>' . $kat_link( 'wedki-podlodowe' ) . ' do tego kołowrotka</h4><ul>' . $lista( $w ) . '</ul>';
 	}
 	return $sekcje ? '<section class="pb-pasuje"><h3>Pasuje do tego produktu</h3><div class="pb-pasuje-g">' . implode( '', array_map( function ( $s ) { return '<div>' . $s . '</div>'; }, $sekcje ) ) . '</div></section>' : '';

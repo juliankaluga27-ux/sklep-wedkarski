@@ -94,6 +94,7 @@ Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w p
 - Linki wewnętrzne (mu-plugin): sekcja „Pasuje do tego produktu” pod opisem – przynęta → wędki z pasującym pa_metoda + kołowrotek,
   wędka → balansówki/blachy wg pa_metoda + kołowrotek, kołowrotek → wędki; frazy w opisach → link (np. „Iron Wolf Ultra 800”).
   S2-Spot: metoda = balansówki, blaszki, mormyszka, beznasadki.
+  Bałałajka: zintegrowany nawijak – bez kołowrotka w powiązaniach i nie pokazywana przy kołowrotku; w opisie FAQ o nawijaku (tresci.php).
 - Opisy kategorii (teksty pisze właściciel): Produkty → Kategorie → Opis; wyświetlane POD produktami w ramce (.pb-cat-opis),
   dłuższe zwinięte z „Czytaj więcej”; pełny HTML dozwolony (wp_kses_post). Gotowe (2026-12-02, teksty właściciela): Wędki, Balansówki,
   Blachy, Przynęty VIB, Kołowrotki, Pudełka. Larus: „wkrótce” (brak w ofercie) – po dodaniu zmienić w Wędkach i Balansówkach.

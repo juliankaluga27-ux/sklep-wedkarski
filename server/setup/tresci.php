@@ -134,4 +134,13 @@ foreach ( wc_get_products( array( 'limit' => -1, 'status' => array( 'publish', '
 }
 if ( $zostalo ) WP_CLI::warning( 'Nadal wspominają inne ryby: ' . implode( '; ', $zostalo ) );
 
+// Bałałajka ma zintegrowany nawijak – bez kołowrotka: zamiast pytania „Jaki kołowrotek…” odpowiedź o nawijaku.
+foreach ( wc_get_products( array( 'limit' => -1, 'status' => array( 'publish', 'draft' ) ) ) as $p ) {
+	if ( mb_stripos( $p->get_name(), 'Bałałajka' ) === false ) continue;
+	$d = $p->get_description();
+	// Format z <p>…</p> albo z importu: <strong>pytanie</strong> + nowa linia + odpowiedź (do pustej linii / końca).
+	$n = preg_replace( '#<strong>Jaki kołowrotek pasuje do wędki podlodowej\?</strong>(<br\s*/?>|\s)*[^<\n]*#u', '<strong>Czy do Bałałajki potrzebny jest kołowrotek?</strong>' . "\n" . 'Nie. Bałałajka ma zintegrowany nawijak na żyłkę, więc łowisz nią bez kołowrotka – wystarczy nawinąć żyłkę i zawiązać mormyszkę.', $d );
+	if ( $n !== $d ) { $p->set_description( $n ); $p->save(); pbt( 'Bałałajka: opis bez kołowrotka (#' . $p->get_id() . ')' ); }
+}
+
 WP_CLI::success( 'Treści poprawione.' );
