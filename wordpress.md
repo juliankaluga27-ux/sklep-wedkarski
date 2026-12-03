@@ -176,7 +176,9 @@ Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w p
      Klucze wpisane 2026-12-01. Dane nadawcy (server/setup/apaczka.php, 2026-12-03): Online Trade Services Kamil Kaluga,
   ul. Konrada Wallenroda 10/01/24, 11-520 Ryn (nadawca i zwroty na etykiecie; ODBIÓR kuriera: ul. Jasna 1, Ryn – ustalenie
   z kierowcą InPost, bo API Apaczki nie ma osobnego adresu odbioru; nowy kierowca → poinformować), tel. 797878356,
-  sklep@pbfish.pl, konto pobrań Alior; zawartość = „PB Fish – zamówienie nr X” (filtr numeru tylko dla Alsendo, mu-plugin). shipping.php przypisuje usługi: paczkomat = 41 InPost Paczkomat + mapa INPOST, kurier i pobranie
+  sklep@pbfish.pl, konto pobrań Alior; zawartość = „PB Fish – zamówienie nr X” (filtr numeru tylko dla Alsendo, mu-plugin).
+  Domyślna paczka: 20×10×10 cm 0,5 kg; zamówienie z wędką: 80×8×8 cm 0,5 kg (pre_option w mu-plugin). Masowe wysyłanie
+  w Alsendo zaokrągla wagę do liczby całkowitej (0,5 → 0) – wysyłać z formularza zamówienia. shipping.php przypisuje usługi: paczkomat = 41 InPost Paczkomat + mapa INPOST, kurier i pobranie
      = 42 InPost Kurier (kwota pobrania = suma zamówienia). Mapa działa w blokowym checkoucie (sprawdzone).
    - Przelewy24: wtyczka woo-przelewy24 1.2.1 wgrana, ale test połączenia = 401 „Incorrect authentication” (serwer i IP OK).
      Konta P24: 167407, 169238, 169239 (june.pl, molly.pl, wolne – kolejność do potwierdzenia!). Właściciel użył 169238 i

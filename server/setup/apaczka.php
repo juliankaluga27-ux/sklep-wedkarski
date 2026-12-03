@@ -25,6 +25,11 @@ $NADAWCA = array(
 	'sender_bank_account_number' => '74249000050000450079460961', // Alior - zwrot pobrań (to samo konto co przelewy)
 	'package_contents'           => 'order_id',                   // + dopisek „PB Fish – zamówienie nr” w mu-plugin
 	'declared_content_auto'      => 'yes',                        // deklarowana wartość = suma zamówienia
+	// Domyślna paczka (przynęty i drobne): 20 x 10 x 10 cm, 0,5 kg. Zamówienie z wędką: 80 x 8 x 8 cm (mu-plugin).
+	'package_length'             => '20',
+	'package_width'              => '10',
+	'package_height'             => '10',
+	'package_weight'             => '0.5',
 );
 foreach ( $NADAWCA as $k => $v ) update_option( 'alsendo_connect_settings_general_' . $k, $v );
 WP_CLI::success( 'Apaczka: dane nadawcy, konto do pobrań i zawartość przesyłki ustawione.' );
