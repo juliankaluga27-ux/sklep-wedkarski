@@ -396,3 +396,17 @@ add_action( 'woocommerce_process_shop_order_meta', function ( $id ) {
 	$o->save();
 	if ( 'odbior' !== $nowa ) pbfish_zam_apaczka( $o->get_id() );
 }, 60 ); // po zapisie danych zamówienia przez WooCommerce (40), żeby nie nadpisało adresu
+
+// Apaczka (Alsendo 1.1.9) przy „Aktualizuj” zapisuje tylko ustawienia paczki – zmienione dane ODBIORCY (miasto, telefon…)
+// wracały po odświeżeniu. Zapisujemy je z formularza ramki do meta alsendo_connect_wc_order[receiver].
+add_action( 'woocommerce_process_shop_order_meta', function ( $id ) {
+	if ( empty( $_POST['_apaczka']['receiver'] ) || ! is_array( $_POST['_apaczka']['receiver'] ) ) return;
+	if ( empty( $_POST['alsendo_connect_order_metabox_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['alsendo_connect_order_metabox_nonce'] ) ), 'alsendo_connect_order_metabox' ) ) return;
+	if ( ! empty( $_POST['pb_dost_nowa'] ) ) return; // zmiana dostawy buduje dane odbiorcy od nowa
+	$o = wc_get_order( $id ); if ( ! $o ) return;
+	$m = $o->get_meta( 'alsendo_connect_wc_order' ); if ( ! is_array( $m ) ) return;
+	$r = map_deep( wp_unslash( $_POST['_apaczka']['receiver'] ), 'sanitize_text_field' );
+	$m['receiver'] = array_merge( (array) ( $m['receiver'] ?? array() ), $r );
+	$o->update_meta_data( 'alsendo_connect_wc_order', $m );
+	$o->save();
+}, 70 );

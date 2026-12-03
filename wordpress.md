@@ -189,6 +189,8 @@ Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w p
   pustego nadawcę w meta alsendo_connect_wc_order – wtedy usunąć klucz sender (zrobione dla #591–593).
   Zawartość: pole w formularzu jest zablokowane i nie jest wysyłane – mu-plugin (wp_ajax_alsendo_connect, priorytet 1)
   wpisuje „PB Fish – zamówienie nr X” do POST alsendo_connect_create[package_properties][package_contents].
+  Dane ODBIORCY w ramce Apaczki: Alsendo przy „Aktualizuj” ich nie zapisuje – mu-plugin (pbfish-zamowienia.php) zapisuje
+  _apaczka[receiver] do meta alsendo_connect_wc_order (2026-12-03).
   Deklarowana wartość: 0 zł (declared_content_auto=no) – deklaracja = ubezpieczenie, droższa wycena (15,26 vs 13,21 zł);
   przy pobraniu wtyczka sama bierze sumę zamówienia.
   Paczki wędek (meta _pb_paczka, shipping.php $WEDKI_PACZKOMAT): Ice Doctor, Ice Compact, Multi Ice Hard = 50×8×8 (mieszczą się
