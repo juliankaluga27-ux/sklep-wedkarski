@@ -174,6 +174,9 @@ foreach ( array( 'logo' => array( 'pbfish-logo.png', 'PB Fish – sklep wędkars
 }
 update_option( 'pbfish_brand', $brand );
 if ( ! empty( $brand['ikona']['id'] ) ) update_option( 'site_icon', $brand['ikona']['id'] );
+// Favicon: pliki PNG/ICO w katalogu głównym (Google i iPhone nie lubią ikon WebP); znaczniki w <head> - mu-plugin.
+foreach ( glob( '/setup/brand/ikony/*' ) as $f ) copy( $f, ABSPATH . basename( $f ) );
+pb( 'favicon: favicon.ico + PNG 32/48/180/192/512 w katalogu głównym' );
 
 // ---------- 7. Strony ----------
 WP_CLI::log( '== Strony' );

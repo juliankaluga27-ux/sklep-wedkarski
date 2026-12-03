@@ -588,3 +588,13 @@ add_action( 'wp_footer', function () {
 // Opisy kategorii i tagów: dozwolony pełny HTML wpisów (nagłówki H2/H3, listy, linki) zamiast okrojonego filtra WordPressa.
 remove_filter( 'pre_term_description', 'wp_filter_kses' );
 add_filter( 'pre_term_description', 'wp_kses_post' );
+
+// Favicon: własne pliki PNG/ICO z katalogu głównego zamiast ikon WordPressa (po przejściu na WebP były w WebP).
+add_action( 'init', function () { remove_action( 'wp_head', 'wp_site_icon', 99 ); remove_action( 'login_head', 'wp_site_icon', 99 ); } );
+add_action( 'wp_head', function () {
+	$u = home_url( '/' );
+	echo '<link rel="icon" href="' . $u . 'favicon.ico" sizes="48x48">' . "\n";
+	echo '<link rel="icon" type="image/png" href="' . $u . 'favicon-32.png" sizes="32x32">' . "\n";
+	echo '<link rel="icon" type="image/png" href="' . $u . 'favicon-192.png" sizes="192x192">' . "\n";
+	echo '<link rel="apple-touch-icon" href="' . $u . 'favicon-180.png" sizes="180x180">' . "\n";
+}, 2 );

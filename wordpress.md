@@ -167,6 +167,8 @@ Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w p
    - Zrobione 2026-12-01: wysyłka (server/setup/shipping.php, strefa Polska): InPost Paczkomat 15 zł, Kurier InPost 17 zł,
      Kurier za pobraniem 20 zł (koszty netto w WooCommerce, klient widzi brutto); pobranie tylko z tym kurierem i wtedy tylko COD
      (mu-plugin). Sprzedaż tylko PL. Przelew tradycyjny włączony (Alior, $KONTO w shipping.php).
+   - Favicon (2026-12-03): server/setup/brand/ikony → favicon.ico (16/32/48) + PNG 32/48/180/192/512 w katalogu głównym
+     (design.php kopiuje), znaczniki w mu-plugin zamiast wp_site_icon (ikony WP po przejściu na WebP były WebP).
    - Logo: wariant C „pbfish.pl” z balansówką + podpis „PRIVATE BEST” (PB = Private Best, 2026-12-01) (wybór właściciela 2026-12-01): server/setup/brand/ (PNG + źródło HTML/SVG),
      design.php wgrywa logo i ikonę strony (ponownie, gdy plik się zmieni).
    - Wysyłka przez apaczka.pl (decyzja właściciela): zainstalowane wtyczki alsendo-connect (zamówienia/etykiety) i
