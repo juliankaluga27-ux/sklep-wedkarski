@@ -19,7 +19,10 @@ $KONTO = array(
 	'account_number' => '74 2490 0005 0000 4500 7946 0961',
 );
 $VAT = 1.23;
-$DARMOWA_OD = 99; // zł brutto (koszyk po rabatach) - Paczkomat i Kurier gratis, pobranie płatne // WooCommerce: koszty wysyłki wpisuje się netto
+$DARMOWA_OD = 99;
+// Wędki mieszczące się w Paczkomacie (dwuczęściowe, paczka 50 x 8 x 8 cm). Pozostałe wędki: paczka 80 x 8 x 8 cm,
+// tylko kurier (największa skrytka Paczkomatu ma 64 cm). Decyzja właściciela 2026-12-03.
+$WEDKI_PACZKOMAT = array( 'SWD-2627551' /* Ice Doctor */, 'MEZ-IWC2460ML' /* Ice Compact */, 'MEZ-MUL75H' /* Multi Ice Hard */ ); // zł brutto (koszyk po rabatach) - Paczkomat i Kurier gratis, pobranie płatne // WooCommerce: koszty wysyłki wpisuje się netto
 
 function pbs( $msg ) { WP_CLI::log( '  ' . $msg ); }
 
@@ -91,6 +94,13 @@ WC_Cache_Helper::get_transient_version( 'shipping', true );
 update_option( 'pbfish_shipping_ids', $ids, false );
 update_option( 'pbfish_darmowa_od', $DARMOWA_OD, false );
 pbs( "darmowa dostawa (Paczkomat, Kurier) od $DARMOWA_OD zł" );
+
+// Wymiary paczki dla wędek (meta _pb_paczka; mu-plugin: Apaczka i blokada Paczkomatu w koszyku)
+foreach ( wc_get_products( array( 'limit' => -1, 'category' => array( 'wedki-podlodowe' ), 'status' => array( 'publish', 'draft' ) ) ) as $p ) {
+	$wym = in_array( $p->get_sku(), $WEDKI_PACZKOMAT, true ) ? '50x8x8' : '80x8x8';
+	if ( $p->get_meta( '_pb_paczka' ) !== $wym ) { $p->update_meta_data( '_pb_paczka', $wym ); $p->save(); }
+}
+pbs( 'wędki w Paczkomacie (50x8x8): ' . implode( ', ', $WEDKI_PACZKOMAT ) . '; pozostałe 80x8x8 - tylko kurier' );
 
 // ---------- Płatności ----------
 WP_CLI::log( '== Płatności' );

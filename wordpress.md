@@ -184,7 +184,10 @@ Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w p
   wpisuje „PB Fish – zamówienie nr X” do POST alsendo_connect_create[package_properties][package_contents].
   Deklarowana wartość: 0 zł (declared_content_auto=no) – deklaracja = ubezpieczenie, droższa wycena (15,26 vs 13,21 zł);
   przy pobraniu wtyczka sama bierze sumę zamówienia.
-  Domyślna paczka: 20×10×10 cm, zamówienie z wędką 80×8×8 cm (pre_option w mu-plugin); waga 1 kg – pole wagi Alsendo
+  Paczki wędek (meta _pb_paczka, shipping.php $WEDKI_PACZKOMAT): Ice Doctor, Ice Compact, Multi Ice Hard = 50×8×8 (mieszczą się
+  w Paczkomacie); pozostałe 80×8×8 – w koszyku bez Paczkomatu (skrytka max 64 cm), na karcie „tylko kurier”. Do decyzji: Larus
+  Ice Bee i Winter Catch (2-częściowe 60 cm) – na razie jako długie. Apaczka: domyślnie nadanie POINT, punkt nadawczy ANY.
+  Domyślna paczka (przynęty): 20×10×10 cm (pre_option w mu-plugin); waga 1 kg – pole wagi Alsendo
   przyjmuje tylko pełne kg (0,5 blokowało zapis zamówienia w panelu, 2026-12-03). shipping.php przypisuje usługi: paczkomat = 41 InPost Paczkomat + mapa INPOST, kurier i pobranie
      = 42 InPost Kurier (kwota pobrania = suma zamówienia). Mapa działa w blokowym checkoucie (sprawdzone).
    - Przelewy24: wtyczka woo-przelewy24 1.2.1 wgrana, ale test połączenia = 401 „Incorrect authentication” (serwer i IP OK).

@@ -129,6 +129,7 @@ add_action( 'wp_head', function () {
 		.product-info form.variations_form .woocommerce-variation-add-to-cart { display:flex; gap:10px; }
 		/* Przyklejony pasek „Dodaj do koszyka”: tylko na telefonie i tablecie (na komputerze przycisk jest zawsze pod ręką) */
 		@media (min-width:850px){ .sticky-add-to-cart-wrapper .sticky-add-to-cart, .sticky-add-to-cart--active { position:static !important; transform:none !important; box-shadow:none !important; background:transparent !important; padding:0 !important; } .sticky-add-to-cart__product { display:none !important; } }
+		.pb-tylko-kurier { font-size:13px; color:#6b7c85; margin:0 0 8px; }
 		/* GPSR */
 		.pb-gpsr { font-size:14px; } .pb-gpsr th { width:32%; text-align:left; vertical-align:top; color:#6b7c85; font-weight:600; padding-right:14px; }
 		/* Opis kategorii pod produktami i „Pasuje do tego produktu” */
@@ -320,6 +321,7 @@ function pbfish_product_specs() {
 
 function pbfish_product_trust() {
 	global $product;
+	if ( (int) $product->get_meta( '_pb_paczka' ) > 64 ) echo '<p class="pb-tylko-kurier">Ta wędka nie mieści się w Paczkomacie – wysyłamy ją Kurierem InPost.</p>';
 	echo '<ul class="pb-trust">'
 		. '<li><b>Darmowa dostawa od ' . (int) get_option( 'pbfish_darmowa_od', 99 ) . ' zł</b> (Paczkomat, Kurier)</li>'
 		. '<li>Paczkomat 15 zł · Kurier 17 zł · Pobranie 20 zł</li>'
@@ -607,22 +609,42 @@ add_filter( 'woocommerce_order_number', function ( $nr ) {
 	return $nr;
 }, 99 );
 
-// Apaczka: zamówienie z wędką → domyślna paczka 80 x 8 x 8 cm, 1 kg (zamiast 20 x 10 x 10 cm dla przynęt).
-// Działa w formularzu przesyłki w zamówieniu; inne wymiary można zawsze wpisać ręcznie.
-function pbfish_apaczka_zam_z_wedka() {
-	static $wynik = null;
-	if ( $wynik !== null ) return $wynik;
+// Wymiary paczki wg zawartości: wędka „długa” (meta _pb_paczka 80x8x8) > wędka dwuczęściowa (50x8x8) > przynęty (20x10x10, ustawienia).
+function pbfish_paczka_dla_produktow( $product_ids ) {
+	$naj = null;
+	foreach ( $product_ids as $pid ) {
+		$w = (string) get_post_meta( $pid, '_pb_paczka', true );
+		if ( $w && ( ! $naj || (int) $w > (int) $naj ) ) $naj = $w; // porównanie po długości
+	}
+	return $naj; // np. '80x8x8' albo null (brak wędki)
+}
+function pbfish_apaczka_wymiary_zam() {
+	static $wynik = false;
+	if ( $wynik !== false ) return $wynik;
 	$id = absint( $_REQUEST['order_id'] ?? ( $_REQUEST['id'] ?? ( $_REQUEST['post'] ?? 0 ) ) );
 	$o  = $id ? wc_get_order( $id ) : null;
-	$wynik = false;
-	if ( $o ) foreach ( $o->get_items() as $it ) if ( has_term( 'wedki-podlodowe', 'product_cat', $it->get_product_id() ) ) { $wynik = true; break; }
+	$wynik = $o ? pbfish_paczka_dla_produktow( array_map( function ( $it ) { return $it->get_product_id(); }, array_values( $o->get_items() ) ) ) : null;
 	return $wynik;
 }
-foreach ( array( 'package_length' => '80', 'package_width' => '8', 'package_height' => '8', 'package_weight' => '1' ) as $pole => $wartosc ) {
-	add_filter( 'pre_option_alsendo_connect_settings_general_' . $pole, function ( $v ) use ( $wartosc ) {
-		return ( is_admin() && function_exists( 'wc_get_order' ) && pbfish_apaczka_zam_z_wedka() ) ? $wartosc : $v;
+foreach ( array( 'package_length' => 0, 'package_width' => 1, 'package_height' => 2 ) as $pole => $i ) {
+	add_filter( 'pre_option_alsendo_connect_settings_general_' . $pole, function ( $v ) use ( $i ) {
+		if ( ! is_admin() || ! function_exists( 'wc_get_order' ) ) return $v;
+		$w = pbfish_apaczka_wymiary_zam();
+		return $w ? explode( 'x', $w )[ $i ] : $v;
 	} );
 }
+
+// Koszyk: długa wędka (paczka > 64 cm) nie mieści się w Paczkomacie - ukrywamy tę metodę dostawy.
+add_filter( 'woocommerce_package_rates', function ( $rates, $package ) {
+	$ids = array();
+	foreach ( $package['contents'] ?? array() as $it ) $ids[] = $it['product_id'];
+	$w = pbfish_paczka_dla_produktow( $ids );
+	if ( $w && (int) $w > 64 ) {
+		$pacz = 'flat_rate:' . ( get_option( 'pbfish_shipping_ids', array() )['paczkomat'] ?? 0 );
+		unset( $rates[ $pacz ] );
+	}
+	return $rates;
+}, 30, 2 );
 
 // Apaczka: pole „Zawartość przesyłki” w formularzu zamówienia jest zablokowane (przeglądarka go nie wysyła), więc
 // przed „Wyślij paczkę” uzupełniamy pustą zawartość tekstem „PB Fish – zamówienie nr X” (priorytet 1 = przed wtyczką).
