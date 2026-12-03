@@ -19,7 +19,7 @@ $KONTO = array(
 	'account_number' => '74 2490 0005 0000 4500 7946 0961',
 );
 $VAT = 1.23;
-$DARMOWA_OD = 99;
+$DARMOWA_OD = 199; // od 2026-12-03 (wcześniej 99) – zachęta do dokładania przynęt do wędek
 // Wędki mieszczące się w Paczkomacie (dwuczęściowe, paczka 50 x 8 x 8 cm). Pozostałe wędki: paczka 80 x 8 x 8 cm,
 // tylko kurier (największa skrytka Paczkomatu ma 64 cm). Decyzja właściciela 2026-12-03.
 $WEDKI_PACZKOMAT = array( 'SWD-2627551' /* Ice Doctor */, 'MEZ-IWC2460ML' /* Ice Compact */, 'MEZ-MUL75H' /* Multi Ice Hard */ ); // zł brutto (koszyk po rabatach) - Paczkomat i Kurier gratis, pobranie płatne // WooCommerce: koszty wysyłki wpisuje się netto

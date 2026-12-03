@@ -43,7 +43,7 @@ if ( defined( 'RANK_MATH_VERSION' ) ) {
 $front = (int) get_option( 'page_on_front' );
 if ( $front ) {
 	update_post_meta( $front, 'rank_math_title', 'PB Fish – przynęty i wędki podlodowe na okonia | Sklep wędkarski' );
-	update_post_meta( $front, 'rank_math_description', 'Sklep wędkarski PB Fish: balansówki, blachy podlodowe, cykady VIB i wędki podlodowe Iron Wolf na okonia. Wysyłka w 24 h, darmowa dostawa od 99 zł.' );
+	update_post_meta( $front, 'rank_math_description', 'Sklep wędkarski PB Fish: balansówki, blachy podlodowe, cykady VIB i wędki podlodowe Iron Wolf na okonia. Wysyłka w 24 h, darmowa dostawa od 199 zł.' );
 	update_post_meta( $front, 'rank_math_focus_keyword', 'przynęty podlodowe' );
 	pbs2( 'strona główna: tytuł i opis SEO' );
 }

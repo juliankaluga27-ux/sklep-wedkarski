@@ -262,7 +262,7 @@ $mods = array(
 	'topbar_elements_center'        => array(),
 	'topbar_elements_right'         => array( 'html-2' ),
 	// Belka: ceny dostaw (nie powtarza paska zalet pod banerem) + telefon
-	'topbar_left'                   => '<span class="pb-top">Darmowa dostawa od <b>99 zł</b><i>·</i>Paczkomat <b>15 zł</b><i>·</i>Kurier <b>17 zł</b></span>',
+	'topbar_left'                   => '<span class="pb-top">Darmowa dostawa od <b>199 zł</b><i>·</i>Paczkomat <b>15 zł</b><i>·</i>Kurier <b>17 zł</b></span>',
 	'topbar_right'                  => '<span class="pb-top">Pomoc: <a href="tel:' . $C['TEL_LINK'] . '">' . $C['TEL'] . '</a> <span class="pb-hide-sm">(pon.–pt. ' . $C['GODZINY'] . ')</span></span>',
 	'header_elements_left'          => array( 'search-form' ),
 	'header_elements_right'         => array( 'account', 'divider', 'cart' ),

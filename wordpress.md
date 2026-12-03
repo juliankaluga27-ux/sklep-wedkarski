@@ -90,7 +90,7 @@ Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w p
   14184 Avižieniai (ulicę przyjęto jak w adresie Straideris – właściciel podał „g. 2”), kontakt: sprzedawca; ostrzeżenia wg kategorii.
   E-mail producenta: info@straideris.lt. Zakładka „Informacje o bezpieczeństwie” jako ostatnia (właściciel nie chce eksponować
   producenta – konkurencja). Pudełka DEZ = Iron Wolf. Feed: g:identifier_exists=no (brak EAN; Allegro wystawione bez EAN).
-- Darmowa dostawa od 99 zł (koszyk brutto po rabatach): Paczkomat i Kurier 0 zł, pobranie płatne ($DARMOWA_OD w shipping.php).
+- Darmowa dostawa od 199 zł (zmiana z 99 zł 2026-12-03, by kupujący dokładali przynęty do wędek) (koszyk brutto po rabatach): Paczkomat i Kurier 0 zł, pobranie płatne ($DARMOWA_OD w shipping.php).
 - Linki wewnętrzne (mu-plugin): sekcja „Pasuje do tego produktu” pod opisem – przynęta → wędki z pasującym pa_metoda + kołowrotek,
   wędka → balansówki/blachy wg pa_metoda + kołowrotek, kołowrotek → wędki; frazy w opisach → link (np. „Iron Wolf Ultra 800”).
   S2-Spot: metoda = balansówki, blaszki, mormyszka, beznasadki.
@@ -116,6 +116,8 @@ Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w p
 - Statusy zamówień (nazwy wbudowanych, logika WooCommerce bez zmian): on-hold = „Nowe – czeka na płatność” (przelew),
   processing = „Do realizacji” (opłacone/pobranie – do wysłania), completed = „Wysłane / zrealizowane”. Lista do wysłania:
   /wp-admin/admin.php?page=wc-orders&status=wc-processing (HPOS włączone). Szybkie zamówienie: status domyślny wg płatności.
+- Zamówienie w panelu: ramka „Do kasy fiskalnej – ceny brutto” (2026-12-03) – miniatura, nazwa, waga, kod, ilość szt., cena brutto/szt.
+  i wartość, dostawa z kodem Paczkomatu, razem + płatność (pracownik nabija na kasę fiskalną bez przeliczania netto).
 - Produkty → Stany magazynowe: wszystkie SKU z ilościami (druk). Lista produktów bez kolumn Rank Math.
 
 ## Feed dla narzędzia Allegro (2026-12-01)

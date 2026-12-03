@@ -189,3 +189,55 @@ function pbfish_zam_paczkomat( $order, $kod ) {
 		'apm_street' => '', 'apm_city' => '', 'apm_postal_code' => '', 'apm_country_code' => 'PL',
 	) );
 }
+
+// ===== Zamówienie w panelu: ramka „Do kasy fiskalnej – ceny brutto” (WooCommerce pokazuje pozycje netto) =====
+function pbfish_zam_brutto_html( $order ) {
+	$h = '<table class="pb-brutto"><thead><tr><th colspan="2">Co wysłać</th><th>Ilość</th><th>Cena brutto / szt.</th><th>Wartość brutto</th></tr></thead><tbody>';
+	foreach ( $order->get_items() as $it ) {
+		$p = $it->get_product(); $ile = max( 1, (int) $it->get_quantity() );
+		$wart = (float) $it->get_total() + (float) $it->get_total_tax();
+		$img  = $p ? $p->get_image( array( 72, 72 ) ) : '';
+		$war  = $p && $p->is_type( 'variation' ) ? ' <span class="pb-b-war">' . esc_html( $p->get_meta( '_pb_waga' ) ) . '</span>' : '';
+		$h .= '<tr><td class="pb-b-img">' . $img . '</td><td><div class="pb-b-nazwa">' . esc_html( preg_split( '/\s+[–-]\s+/u', $it->get_name(), 2 )[0] ) . $war . '</div>'
+			. ( $p && $p->get_sku() ? '<div class="pb-b-kod">kod: ' . esc_html( $p->get_sku() ) . '</div>' : '' ) . '</td>'
+			. '<td><span class="pb-b-ile">' . $ile . ' szt.</span></td><td class="pb-b-cena">' . wc_price( $wart / $ile ) . '</td><td class="pb-b-cena"><b>' . wc_price( $wart ) . '</b></td></tr>';
+	}
+	foreach ( $order->get_items( 'shipping' ) as $s ) {
+		$v = (float) $s->get_total() + (float) $s->get_total_tax();
+		$pk = $order->get_meta( '_pb_paczkomat' ) ?: ( $order->get_meta( 'apaczka_delivery_point' )['apm_foreign_access_point_id'] ?? '' );
+		$h .= '<tr class="pb-b-dod"><td></td><td>Dostawa: <b>' . esc_html( $s->get_method_title() ) . '</b>' . ( $pk ? ' – Paczkomat <b>' . esc_html( $pk ) . '</b>' : '' ) . '</td><td></td><td></td><td class="pb-b-cena">' . wc_price( $v ) . '</td></tr>';
+	}
+	foreach ( $order->get_items( 'fee' ) as $f ) {
+		$v = (float) $f->get_total() + (float) $f->get_total_tax();
+		$h .= '<tr class="pb-b-dod"><td></td><td>' . esc_html( $f->get_name() ) . '</td><td></td><td></td><td class="pb-b-cena">' . wc_price( $v ) . '</td></tr>';
+	}
+	$rabat = (float) $order->get_discount_total() + (float) $order->get_discount_tax();
+	if ( $rabat > 0 ) $h .= '<tr class="pb-b-dod"><td></td><td>Rabat</td><td></td><td></td><td class="pb-b-cena">−' . wc_price( $rabat ) . '</td></tr>';
+	$h .= '</tbody><tfoot><tr><th colspan="4">RAZEM DO ZAPŁATY (brutto) · ' . esc_html( $order->get_payment_method_title() ) . '</th><th class="pb-b-cena">' . wc_price( $order->get_total() ) . '</th></tr></tfoot></table>';
+	return $h;
+}
+add_action( 'add_meta_boxes', function () {
+	foreach ( array( 'shop_order', 'woocommerce_page_wc-orders' ) as $ekran ) {
+		add_meta_box( 'pb-brutto', 'Do kasy fiskalnej – ceny brutto', function ( $obj ) {
+			$o = $obj instanceof WC_Order ? $obj : wc_get_order( $obj->ID );
+			if ( $o ) echo pbfish_zam_brutto_html( $o );
+		}, $ekran, 'normal', 'high' );
+	}
+} );
+add_action( 'admin_head', function () { ?>
+<style>
+#pb-brutto .inside { padding:0 12px 12px; }
+#pb-brutto .pb-brutto { width:100%; border-collapse:collapse; }
+#pb-brutto .pb-brutto th, #pb-brutto .pb-brutto td { padding:10px; border-bottom:1px solid #e3e9ee; text-align:left; vertical-align:middle; }
+#pb-brutto thead th { font-size:12px; text-transform:uppercase; letter-spacing:.5px; color:#646970; }
+#pb-brutto .pb-b-img { width:76px; } #pb-brutto .pb-b-img img { width:72px; height:72px; object-fit:contain; background:#f3f6f8; border-radius:6px; display:block; }
+#pb-brutto .pb-b-nazwa { font-size:16px; font-weight:700; color:#13303d; line-height:1.3; }
+#pb-brutto .pb-b-war { display:inline-block; margin-left:6px; padding:1px 8px; background:#e07a1f; color:#fff; border-radius:4px; font-size:14px; }
+#pb-brutto .pb-b-kod { font-size:12px; color:#646970; margin-top:3px; }
+#pb-brutto .pb-b-ile { display:inline-block; min-width:64px; text-align:center; padding:8px 10px; background:#0b4f6c; color:#fff; border-radius:6px; font-size:18px; font-weight:700; }
+#pb-brutto .pb-brutto .pb-b-cena { font-size:16px; text-align:right; white-space:nowrap; }
+#pb-brutto th:nth-child(n+3) { text-align:right; } #pb-brutto thead th:nth-child(2) { text-align:center; }
+#pb-brutto .pb-b-dod td { font-size:14px; color:#3c434a; }
+#pb-brutto tfoot th { font-size:17px; background:#f4f7f9; color:#13303d; }
+</style>
+<?php } );
