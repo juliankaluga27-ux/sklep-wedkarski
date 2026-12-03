@@ -598,3 +598,11 @@ add_action( 'wp_head', function () {
 	echo '<link rel="icon" type="image/png" href="' . $u . 'favicon-192.png" sizes="192x192">' . "\n";
 	echo '<link rel="apple-touch-icon" href="' . $u . 'favicon-180.png" sizes="180x180">' . "\n";
 }, 2 );
+
+// Apaczka (Alsendo Connect): zawartość przesyłki = „PB Fish – zamówienie nr 123” (tylko gdy numer pobiera wtyczka Apaczki).
+add_filter( 'woocommerce_order_number', function ( $nr ) {
+	foreach ( debug_backtrace( DEBUG_BACKTRACE_IGNORE_ARGS, 8 ) as $f ) {
+		if ( ( $f['function'] ?? '' ) === 'get_parcel_content' && strpos( $f['class'] ?? '', 'Alsendo' ) !== false ) return 'PB Fish – zamówienie nr ' . $nr;
+	}
+	return $nr;
+}, 99 );

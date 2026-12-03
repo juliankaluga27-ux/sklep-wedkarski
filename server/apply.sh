@@ -24,6 +24,7 @@ $WP eval-file /setup/magazyn.php
 
 echo "== Wysyłka i płatności"
 $WP eval-file /setup/shipping.php
+$WP eval-file /setup/apaczka.php
 
 echo "== Miniatury bez przycinania (przeliczanie zdjęć, kilka minut)"
 $WP media regenerate --yes 2>&1 | tail -n 2

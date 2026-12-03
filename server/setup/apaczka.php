@@ -1,0 +1,27 @@
+<?php
+/**
+ * Apaczka.pl (wtyczka Alsendo Connect): dane nadawcy, konto do zwrotu pobrań, zawartość przesyłki.
+ * Uruchamiane przez server/apply.sh:  wp eval-file /setup/apaczka.php   (klucze API wpisuje właściciel w panelu - tu ich nie ma)
+ * Zawartość przesyłki: numer zamówienia; mu-plugin dopisuje przed nim „PB Fish – zamówienie nr” (tylko dla Apaczki).
+ */
+$NADAWCA = array(
+	'sender_company_name'        => 'Online Trade Services Kamil Kaluga',
+	'sender_first_name'          => 'Kamil',
+	'sender_last_name'           => 'Kaluga',
+	'sender_contact_person'      => 'Kamil Kaluga',
+	'sender_street'              => 'Konrada Wallenroda',
+	'sender_building_number'     => '10',
+	'sender_apartment_number'    => '01/24',
+	'sender_postal_code'         => '11-520',
+	'sender_city'                => 'Ryn',
+	'sender_province'            => 'warmińsko-mazurskie',
+	'sender_country'             => 'PL',
+	'sender_phone'               => '797878356',
+	'sender_email'               => 'sklep@pbfish.pl',
+	'sender_is_residential'      => 'no',
+	'sender_bank_account_number' => '74249000050000450079460961', // Alior - zwrot pobrań (to samo konto co przelewy)
+	'package_contents'           => 'order_id',                   // + dopisek „PB Fish – zamówienie nr” w mu-plugin
+	'declared_content_auto'      => 'yes',                        // deklarowana wartość = suma zamówienia
+);
+foreach ( $NADAWCA as $k => $v ) update_option( 'alsendo_connect_settings_general_' . $k, $v );
+WP_CLI::success( 'Apaczka: dane nadawcy, konto do pobrań i zawartość przesyłki ustawione.' );
