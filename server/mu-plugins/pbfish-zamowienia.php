@@ -325,6 +325,15 @@ function pbfish_zam_apaczka( $order_id ) {
 	if ( ! function_exists( 'alsendo_connect' ) ) return;
 	$m = alsendo_connect()->shipping_methods['alsendo_connect'] ?? null;
 	if ( $m && method_exists( $m, 'woocommerce_checkout_update_order_meta' ) ) $m->woocommerce_checkout_update_order_meta( $order_id );
+	pbfish_apaczka_wymiary_fix( $order_id );
+}
+// Wymiary paczki w danych Apaczki wg produktów (wędki 50x8x8 / 80x8x8) – poza ekranem zamówienia wtyczka zapisuje 20x10x10.
+function pbfish_apaczka_wymiary_fix( $order_id ) {
+	$o = wc_get_order( $order_id ); $d = $o ? $o->get_meta( 'alsendo_connect_wc_order' ) : null;
+	if ( is_array( $d ) && function_exists( 'pbfish_paczka_dla_produktow' ) ) {
+		$w = pbfish_paczka_dla_produktow( array_map( fn( $it ) => $it->get_product_id(), array_values( $o->get_items() ) ) );
+		if ( $w ) { list( $d['package_properties']['package_length'], $d['package_properties']['package_width'], $d['package_properties']['package_height'] ) = array_map( 'intval', explode( 'x', $w ) ); $o->update_meta_data( 'alsendo_connect_wc_order', $d ); $o->save(); }
+	}
 }
 
 /* ---------- Zmiana sposobu dostawy w istniejącym zamówieniu (boczna ramka) ----------
@@ -581,3 +590,7 @@ jQuery( function ( $ ) {
 } );
 </script>
 <?php } );
+
+// zamówienia ze sklepu: po zapisaniu danych przez Apaczkę (koszyk blokowy i klasyczny)
+add_action( 'woocommerce_store_api_checkout_order_processed', function ( $order ) { pbfish_apaczka_wymiary_fix( $order->get_id() ); }, 50 );
+add_action( 'woocommerce_checkout_order_processed', function ( $order_id ) { pbfish_apaczka_wymiary_fix( $order_id ); }, 50 );

@@ -239,6 +239,8 @@ Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w p
   UWAGA: Alsendo 1.1.9 bierze nadawcę z SZABLONU NADAWCY (option alsendo_connect_sender_templates), nie z pól sender_* –
   apaczka.php tworzy szablon „PB Fish” (slug pb-fish) i ustawia jako domyślny. Zamówienie otwarte przed konfiguracją zapisuje
   pustego nadawcę w meta alsendo_connect_wc_order – wtedy usunąć klucz sender (zrobione dla #591–593).
+  Wymiary w meta alsendo_connect_wc_order: przy zamówieniu ze sklepu Alsendo zapisuje 20x10x10 – mu-plugin poprawia wg _pb_paczka
+  (pbfish_apaczka_wymiary_fix: po checkoucie i przy każdej przebudowie danych; poprawione #691–697, 2026-12-04).
   Zawartość: pole w formularzu jest zablokowane i nie jest wysyłane – mu-plugin (wp_ajax_alsendo_connect, priorytet 1)
   wpisuje „PB Fish – zamówienie nr X” do POST alsendo_connect_create[package_properties][package_contents].
   Dane ODBIORCY w ramce Apaczki: Alsendo przy „Aktualizuj” ich nie zapisuje – mu-plugin (pbfish-zamowienia.php) zapisuje
