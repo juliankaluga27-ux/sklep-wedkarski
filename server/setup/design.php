@@ -139,6 +139,20 @@ update_option( 'woocommerce_stock_format', 'no_amount' ); // bez liczby sztuk na
 update_option( 'woocommerce_checkout_phone_field', 'required' ); // telefon obowiązkowy (kurier/Paczkomat potrzebują numeru)
 update_option( 'woocommerce_email_from_name', 'PB Fish' );  // nadawca maili sklepu (Brevo przez FluentSMTP)
 update_option( 'woocommerce_email_from_address', $C['EMAIL'] );
+// Wygląd maili do klientów (2026-12-04): logo PNG (nie WebP – nie każda skrzynka je pokazuje), kolory sklepu, stopka z danymi
+update_option( 'woocommerce_email_header_image', home_url( '/pbfish-logo-email.png' ) );
+update_option( 'woocommerce_email_header_image_width', '220' );
+update_option( 'woocommerce_email_header_alignment', 'center' );
+update_option( 'woocommerce_email_base_color', '#0b4f6c' );
+update_option( 'woocommerce_email_background_color', '#eef3f6' );
+update_option( 'woocommerce_email_body_background_color', '#ffffff' );
+update_option( 'woocommerce_email_text_color', '#2b3a42' );
+update_option( 'woocommerce_email_footer_text_color', '#5d6f78' );
+update_option( 'woocommerce_email_font_family', 'Helvetica' );
+update_option( 'woocommerce_email_footer_text', 'PB Fish – przynęty i wędki podlodowe na okonia<br>tel. ' . $C['TEL'] . ' (pon.–pt. ' . $C['GODZINY'] . ') · <a href="mailto:' . $C['EMAIL'] . '">' . $C['EMAIL'] . '</a> · <a href="' . home_url( '/' ) . '">pbfish.pl</a><br>' . $C['FIRMA'] . ', ' . $C['ADRES_SIEDZIBY'] );
+$cn = (array) get_option( 'woocommerce_customer_note_settings', array() );
+$cn = array_merge( array( 'enabled' => 'yes', 'email_type' => 'html' ), $cn, array( 'subject' => 'Wiadomość od PB Fish – zamówienie nr {order_number}', 'heading' => 'Wiadomość od PB Fish' ) );
+update_option( 'woocommerce_customer_note_settings', $cn );
 update_option( 'woocommerce_thumbnail_cropping', 'uncropped' );
 update_option( 'woocommerce_catalog_columns', 4 );
 update_option( 'woocommerce_catalog_rows', 6 );
@@ -177,6 +191,7 @@ update_option( 'pbfish_brand', $brand );
 if ( ! empty( $brand['ikona']['id'] ) ) update_option( 'site_icon', $brand['ikona']['id'] );
 // Favicon: pliki PNG/ICO w katalogu głównym (Google i iPhone nie lubią ikon WebP); znaczniki w <head> - mu-plugin.
 foreach ( glob( '/setup/brand/ikony/*' ) as $f ) copy( $f, ABSPATH . basename( $f ) );
+copy( '/setup/brand/pbfish-logo.png', ABSPATH . 'pbfish-logo-email.png' ); // logo w mailach (PNG)
 pb( 'favicon: favicon.ico + PNG 32/48/180/192/512 w katalogu głównym' );
 
 // ---------- 7. Strony ----------

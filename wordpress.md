@@ -118,6 +118,12 @@ Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w p
 - Karta produktu: opis na pełnej szerokości; tabela specyfikacji jako karta (parametr szary, wartość pogrubiona).
   Larus: wiersze specyfikacji poprawione jednorazowo (setup/jednorazowe/larus-specyfikacja-2026-12-03.php).
 
+## Maile do klientów (2026-12-04)
+- Szablon WooCommerce (tabele + style inline): logo PNG /pbfish-logo-email.png (z setup/brand, kopiuje design.php), granat #0b4f6c,
+  tło #eef3f6, stopka: hasło, telefon, e-mail, adres firmy. Ustawienia w design.php (woocommerce_email_*).
+- Wiadomość do klienta: ramka pod listą produktów w zamówieniu → e-mail customer_note („Wiadomość od PB Fish – zamówienie nr X”),
+  zapis w notatkach, historia wysłanych w ramce (pbfish-zamowienia.php).
+
 ## Łączenie zamówień (2026-12-04, server/mu-plugins/pbfish-scalanie.php)
 - Lista zamówień → zaznacz 2+ → Działania masowe „Połącz zaznaczone (jedna dostawa)”. Cel = najstarsze; pozostałe anulowane bez maili.
 - Warunki: niewysłane (pending/on-hold/processing, bez przesyłki), ten sam klient (e-mail/telefon), ta sama płatność i stan opłacenia,

@@ -466,3 +466,68 @@ td.column-alsendo_connect_shipping_statuses select#alsendo-connect-bulk-template
 .column-alsendo_connect_shipping_statuses .alsendo-connect-status-inside-td a, .column-alsendo_connect_shipping_statuses .alsendo_connect_order_list_status_error { font-size:12px; }
 </style>
 <?php } );
+
+/* ---------- Wiadomość do klienta z zamówienia (e-mail z sklep@pbfish.pl, szablon sklepu) ----------
+ * Ramka pod listą produktów. Wysyła WooCommerce „Notatka dla klienta” (customer_note) – temat „Wiadomość od PB Fish –
+ * zamówienie nr X”, treść w szablonie maili sklepu; wiadomość zapisuje się w notatkach zamówienia. */
+add_action( 'add_meta_boxes', function () {
+	foreach ( array( 'shop_order', 'woocommerce_page_wc-orders' ) as $ekran ) {
+		add_meta_box( 'pb-wiadomosc', 'Wiadomość do klienta (e-mail z sklep@pbfish.pl)', function ( $obj ) {
+			$o = $obj instanceof WC_Order ? $obj : wc_get_order( $obj->ID );
+			if ( ! $o || ! $o->get_id() ) return;
+			$mail = $o->get_billing_email();
+			if ( ! is_email( $mail ) ) { echo '<p>Zamówienie nie ma adresu e-mail klienta – dopisz go w „Dane do faktury”, aby wysłać wiadomość.</p>'; return; }
+			echo '<p class="pb-w-do">Do: <b>' . esc_html( $o->get_formatted_billing_full_name() ) . '</b> &lt;' . esc_html( $mail ) . '&gt; · temat: „Wiadomość od PB Fish – zamówienie nr ' . esc_html( $o->get_order_number() ) . '”</p>';
+			echo '<textarea id="pb-w-tresc" rows="5" placeholder="Dzień dobry, …"></textarea>';
+			echo '<p><button type="button" class="button button-primary" id="pb-w-wyslij" data-id="' . (int) $o->get_id() . '" data-nonce="' . esc_attr( wp_create_nonce( 'pb_w_' . $o->get_id() ) ) . '">Wyślij do klienta</button> <span id="pb-w-stan"></span></p>';
+			$hist = wc_get_order_notes( array( 'order_id' => $o->get_id(), 'type' => 'customer' ) );
+			if ( $hist ) {
+				echo '<div class="pb-w-hist"><b>Wysłane wiadomości:</b>';
+				foreach ( $hist as $n ) echo '<div class="pb-w-n"><time>' . esc_html( $n->date_created->date_i18n( 'j.m.Y H:i' ) ) . '</time>' . wpautop( wp_kses_post( $n->content ) ) . '</div>';
+				echo '</div>';
+			}
+		}, $ekran, 'normal', 'high' );
+	}
+} );
+add_action( 'wp_ajax_pbfish_wiadomosc', function () {
+	$id = (int) ( $_POST['id'] ?? 0 );
+	if ( ! current_user_can( 'edit_shop_orders' ) || ! wp_verify_nonce( $_POST['nonce'] ?? '', 'pb_w_' . $id ) ) wp_send_json_error( 'Brak uprawnień.' );
+	$o = wc_get_order( $id );
+	$t = trim( sanitize_textarea_field( wp_unslash( $_POST['tresc'] ?? '' ) ) );
+	if ( ! $o || '' === $t ) wp_send_json_error( 'Wpisz treść wiadomości.' );
+	if ( ! is_email( $o->get_billing_email() ) ) wp_send_json_error( 'Brak adresu e-mail klienta.' );
+	$o->add_order_note( $t, 1, true ); // 1 = notatka dla klienta → e-mail customer_note
+	wp_send_json_success( 'Wysłano.' );
+} );
+add_action( 'admin_footer', function () {
+	$ekran = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+	if ( ! $ekran || ! in_array( $ekran->id, array( 'shop_order', 'woocommerce_page_wc-orders' ), true ) ) return; ?>
+<style>
+#pb-wiadomosc textarea { width:100%; font-size:14px; }
+#pb-wiadomosc .pb-w-do { color:#50575e; margin-top:0; }
+#pb-wiadomosc .pb-w-hist { margin-top:10px; border-top:1px solid #e3e9ee; padding-top:8px; }
+#pb-wiadomosc .pb-w-n { background:#f4f7f9; border-left:3px solid #0b4f6c; padding:6px 10px; margin:6px 0; }
+#pb-wiadomosc .pb-w-n time { font-size:12px; color:#646970; } #pb-wiadomosc .pb-w-n p { margin:4px 0; }
+</style>
+<script>
+jQuery( function ( $ ) {
+	var w = $( '#pb-wiadomosc' ), poz = $( '#woocommerce-order-items' );
+	if ( w.length && poz.length ) poz.after( w ); // pod listą produktów
+	$( '#pb-w-wyslij' ).on( 'click', function () {
+		var b = $( this ), t = $.trim( $( '#pb-w-tresc' ).val() );
+		if ( ! t ) { $( '#pb-w-stan' ).text( 'Wpisz treść.' ); return; }
+		b.prop( 'disabled', true ); $( '#pb-w-stan' ).text( 'Wysyłam…' );
+		$.post( ajaxurl, { action: 'pbfish_wiadomosc', id: b.data( 'id' ), nonce: b.data( 'nonce' ), tresc: t } ).done( function ( r ) {
+			if ( r && r.success ) { $( '#pb-w-stan' ).css( 'color', '#14692b' ).text( '✓ Wysłano do klienta.' ); setTimeout( function () { location.reload(); }, 900 ); }
+			else { $( '#pb-w-stan' ).css( 'color', '#b11d1d' ).text( ( r && r.data ) || 'Błąd wysyłki.' ); b.prop( 'disabled', false ); }
+		} ).fail( function () { $( '#pb-w-stan' ).css( 'color', '#b11d1d' ).text( 'Błąd połączenia.' ); b.prop( 'disabled', false ); } );
+	} );
+} );
+</script>
+<?php } );
+// Mail „Wiadomość od PB Fish”: zamiast technicznego „Do zamówienia dodano notatkę:”
+add_filter( 'gettext_woocommerce', function ( $t, $orig ) {
+	if ( 'The following note has been added to your order:' === $orig ) return 'Przesyłamy wiadomość w sprawie Twojego zamówienia:';
+	if ( 'As a reminder, here are your order details:' === $orig ) return 'Szczegóły zamówienia:';
+	return $t;
+}, 10, 2 );
