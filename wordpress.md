@@ -121,6 +121,12 @@ Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w p
 ## Maile do klientów (2026-12-04)
 - Szablon WooCommerce (tabele + style inline): logo PNG /pbfish-logo-email.png (z setup/brand, kopiuje design.php), granat #0b4f6c,
   tło #eef3f6, stopka: hasło, telefon, e-mail, adres firmy. Ustawienia w design.php (woocommerce_email_*).
+- Treści zależne od płatności (mu-plugins/pbfish-maile.php): przelew/P24 → „Otrzymaliśmy twoje zamówienie nr X - PB Fish” +
+  „oczekujemy na zaksięgowanie płatności”, po wpłacie „Zamówienie nr X przyjęte do realizacji - PB Fish” („otrzymaliśmy płatność…
+  wyślemy do 24 h od otrzymania płatności”); pobranie → jeden mail „Otrzymaliśmy… zabieramy się za pakowanie… do 24 h”.
+  Przycisk „Opłać zamówienie” (wstrzymane + Szczegóły zamówienia) pojawi się sam po włączeniu P24 (wtedy on-hold można opłacić).
+- Edycja tematów/nagłówków w panelu: WooCommerce → Ustawienia → E-maile – ALE tematy/nagłówki maili wstrzymane i w realizacji
+  nadpisuje pbfish-maile.php (zmiany przez repo).
 - Wiadomość do klienta: ramka pod listą produktów w zamówieniu → e-mail customer_note („Wiadomość od PB Fish – zamówienie nr X”),
   zapis w notatkach, historia wysłanych w ramce (pbfish-zamowienia.php).
 
