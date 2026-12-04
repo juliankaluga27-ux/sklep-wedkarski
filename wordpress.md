@@ -118,6 +118,14 @@ Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w p
 - Karta produktu: opis na pełnej szerokości; tabela specyfikacji jako karta (parametr szary, wartość pogrubiona).
   Larus: wiersze specyfikacji poprawione jednorazowo (setup/jednorazowe/larus-specyfikacja-2026-12-03.php).
 
+## Łączenie zamówień (2026-12-04, server/mu-plugins/pbfish-scalanie.php)
+- Lista zamówień → zaznacz 2+ → Działania masowe „Połącz zaznaczone (jedna dostawa)”. Cel = najstarsze; pozostałe anulowane bez maili.
+- Warunki: niewysłane (pending/on-hold/processing, bez przesyłki), ten sam klient (e-mail/telefon), ta sama płatność i stan opłacenia,
+  bez kuponów. Dostawa: pobranie → pobranie; inaczej tańsza z użytych (Paczkomat tylko gdy wszystko się mieści); 0 zł od progu.
+  Opłacone przelewem → notatka „DO ZWROTU KLIENTOWI X zł”. Stan magazynu bez zmian (zdjęty raz, w docelowym).
+- UWAGA przy testach: zmiana statusu zamówienia zdejmuje stan, a usunięcie zamówienia go nie oddaje – testy tylko z zapisem
+  i odtworzeniem stanów (wc_update_product_stock 'set') i z wyłączonymi mailami (także low/no stock – woocommerce_notify_*).
+
 ## Opinie (2026-12-03, server/mu-plugins/pbfish-opinie.php)
 - Tylko zweryfikowani kupujący: osobisty link z podpisem (zamówienie+produkt, HMAC) w e-mailu; zwykły formularz komentarzy zamknięty.
 - E-mail z prośbą: 5 dni po „Wysłane / zrealizowane”, TYLKO gdy klient zaznaczył zgodę przy zamówieniu (pole pbfish/opinia – RODO);
