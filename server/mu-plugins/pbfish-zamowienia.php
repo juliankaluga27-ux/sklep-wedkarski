@@ -193,6 +193,9 @@ function pbfish_zam_paczkomat( $order, $kod ) {
 
 // ===== Zamówienie w panelu: ramka „Do kasy fiskalnej – ceny brutto” (WooCommerce pokazuje pozycje netto) =====
 function pbfish_zam_brutto_html( $order ) {
+	$m = $order->get_meta( 'alsendo_connect_wc_order' );
+	$edycja = ! $order->has_status( array( 'completed', 'cancelled', 'refunded', 'failed' ) ) && empty( $m['package_send'] ) && ! $order->get_meta( '_pb_nr_nadania' );
+	$nonce  = wp_create_nonce( 'pb_cena_' . $order->get_id() );
 	$h = '<table class="pb-brutto"><thead><tr><th colspan="2">Co wysłać</th><th>Ilość</th><th>Cena brutto / szt.</th><th>Wartość brutto</th></tr></thead><tbody>';
 	foreach ( $order->get_items() as $it ) {
 		$p = $it->get_product(); $ile = max( 1, (int) $it->get_quantity() );
@@ -201,7 +204,8 @@ function pbfish_zam_brutto_html( $order ) {
 		$war  = $p && $p->is_type( 'variation' ) ? ' <span class="pb-b-war">' . esc_html( $p->get_meta( '_pb_waga' ) ) . '</span>' : '';
 		$h .= '<tr><td class="pb-b-img">' . $img . '</td><td><div class="pb-b-nazwa">' . esc_html( preg_split( '/\s+[–-]\s+/u', $it->get_name(), 2 )[0] ) . $war . '</div>'
 			. ( $p && $p->get_sku() ? '<div class="pb-b-kod">kod: ' . esc_html( $p->get_sku() ) . '</div>' : '' ) . '</td>'
-			. '<td><span class="pb-b-ile">' . $ile . ' szt.</span></td><td class="pb-b-cena">' . wc_price( $wart / $ile ) . '</td><td class="pb-b-cena"><b>' . wc_price( $wart ) . '</b></td></tr>';
+			. '<td><span class="pb-b-ile">' . $ile . ' szt.</span></td><td class="pb-b-cena">' . wc_price( $wart / $ile )
+				. ( $edycja ? '<div class="pb-b-zm"><a href="#" class="pb-b-zm-l">zmień cenę</a><span class="pb-b-zm-f" hidden><input type="text" inputmode="decimal" value="' . esc_attr( wc_format_localized_decimal( round( $wart / $ile, 2 ) ) ) . '"> zł <button type="button" class="button button-small pb-b-zm-z" data-item="' . (int) $it->get_id() . '" data-order="' . (int) $order->get_id() . '" data-nonce="' . esc_attr( $nonce ) . '">Zapisz</button></span></div>' : '' ) . '</td><td class="pb-b-cena"><b>' . wc_price( $wart ) . '</b></td></tr>';
 	}
 	foreach ( $order->get_items( 'shipping' ) as $s ) {
 		$v = (float) $s->get_total() + (float) $s->get_total_tax();
@@ -531,3 +535,49 @@ add_filter( 'gettext_woocommerce', function ( $t, $orig ) {
 	if ( 'As a reminder, here are your order details:' === $orig ) return 'Szczegóły zamówienia:';
 	return $t;
 }, 10, 2 );
+
+
+// Zmiana ceny brutto pozycji z ramki „Do kasy” (zamiast pól netto WooCommerce). Bez maila do klienta.
+add_action( 'wp_ajax_pbfish_cena', function () {
+	$oid = (int) ( $_POST['order'] ?? 0 ); $iid = (int) ( $_POST['item'] ?? 0 );
+	if ( ! current_user_can( 'edit_shop_orders' ) || ! wp_verify_nonce( $_POST['nonce'] ?? '', 'pb_cena_' . $oid ) ) wp_send_json_error( 'Brak uprawnień.' );
+	$o = wc_get_order( $oid ); $it = $o ? $o->get_item( $iid ) : null;
+	if ( ! $it || ! $it instanceof WC_Order_Item_Product ) wp_send_json_error( 'Nie znaleziono pozycji.' );
+	$m = $o->get_meta( 'alsendo_connect_wc_order' );
+	if ( ! empty( $m['package_send'] ) || $o->get_meta( '_pb_nr_nadania' ) ) wp_send_json_error( 'Paczka już nadana – ceny nie zmieniamy.' );
+	$cena = (float) str_replace( array( ' ', ',' ), array( '', '.' ), wp_unslash( $_POST['cena'] ?? '' ) );
+	if ( $cena <= 0 || $cena > 100000 ) wp_send_json_error( 'Podaj prawidłową cenę brutto, np. 149,90.' );
+	$q = max( 1, (int) $it->get_quantity() );
+	$stara = round( ( (float) $it->get_total() + (float) $it->get_total_tax() ) / $q, 2 );
+	$st = (float) $it->get_total() > 0 ? ( (float) $it->get_total_tax() / (float) $it->get_total() ) : 0.23; // stawka VAT pozycji
+	if ( $st <= 0 ) $st = 0.23;
+	$netto = round( $cena * $q / ( 1 + $st ), 6 );
+	$it->set_subtotal( $netto ); $it->set_total( $netto ); $it->save();
+	$o->calculate_totals( true );
+	$o->add_order_note( 'Cena ' . preg_split( '/\s+[–-]\s+/u', $it->get_name(), 2 )[0] . ': ' . number_format( $stara, 2, ',', ' ' ) . ' → ' . number_format( $cena, 2, ',', ' ' ) . ' zł brutto/szt. (zmiana w panelu przez ' . wp_get_current_user()->display_name . '). Razem: ' . number_format( (float) $o->get_total(), 2, ',', ' ' ) . ' zł.' );
+	if ( is_array( $m ) && 'cod' === $o->get_payment_method() ) { $o->delete_meta_data( 'alsendo_connect_wc_order' ); $o->save(); if ( function_exists( 'pbfish_zam_apaczka' ) ) pbfish_zam_apaczka( $oid ); } // nowa kwota pobrania
+	else $o->save();
+	wp_send_json_success( 'Zapisano. Razem: ' . number_format( (float) $o->get_total(), 2, ',', ' ' ) . ' zł.' );
+} );
+add_action( 'admin_footer', function () {
+	$ekran = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+	if ( ! $ekran || ! in_array( $ekran->id, array( 'shop_order', 'woocommerce_page_wc-orders' ), true ) ) return; ?>
+<style>
+#pb-brutto .pb-b-zm { font-size:12px; margin-top:2px; } #pb-brutto .pb-b-zm input { width:80px; text-align:right; font-size:14px; }
+#pb-brutto .pb-b-zm-f { display:inline-flex; gap:4px; align-items:center; justify-content:flex-end; } #pb-brutto .pb-b-zm-f[hidden] { display:none; }
+</style>
+<script>
+jQuery( function ( $ ) {
+	$( document ).on( 'click', '.pb-b-zm-l', function ( e ) { e.preventDefault(); $( this ).hide().next().prop( 'hidden', false ).find( 'input' ).focus().select(); } );
+	$( document ).on( 'keydown', '.pb-b-zm input', function ( e ) { if ( e.key === 'Enter' ) { e.preventDefault(); $( this ).siblings( '.pb-b-zm-z' ).click(); } } );
+	$( document ).on( 'click', '.pb-b-zm-z', function () {
+		var b = $( this ), v = b.siblings( 'input' ).val();
+		b.prop( 'disabled', true ).text( '…' );
+		$.post( ajaxurl, { action: 'pbfish_cena', order: b.data( 'order' ), item: b.data( 'item' ), nonce: b.data( 'nonce' ), cena: v } ).done( function ( r ) {
+			if ( r && r.success ) { b.text( '✓' ); location.reload(); }
+			else { alert( ( r && r.data ) || 'Błąd zapisu.' ); b.prop( 'disabled', false ).text( 'Zapisz' ); }
+		} ).fail( function () { b.prop( 'disabled', false ).text( 'Zapisz' ); } );
+	} );
+} );
+</script>
+<?php } );

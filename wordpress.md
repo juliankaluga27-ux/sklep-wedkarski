@@ -129,6 +129,8 @@ Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w p
   nadpisuje pbfish-maile.php (zmiany przez repo).
 - Wiadomość do klienta: ramka pod listą produktów w zamówieniu → e-mail customer_note („Wiadomość od PB Fish – zamówienie nr X”),
   zapis w notatkach, historia wysłanych w ramce (pbfish-zamowienia.php).
+- Zmiana ceny w zamówieniu: ramka „Do kasy fiskalnej” → „zmień cenę” przy pozycji (brutto/szt.; netto i VAT wg stawki pozycji),
+  przeliczenie sumy i kwoty pobrania Apaczki, notatka, bez maila; zablokowane po nadaniu paczki. Dostawy nie zmienia (próg 199 zł!).
 
 ## Łączenie zamówień (2026-12-04, server/mu-plugins/pbfish-scalanie.php)
 - Lista zamówień → zaznacz 2+ → Działania masowe „Połącz zaznaczone (jedna dostawa)”. Cel = najstarsze; pozostałe anulowane bez maili.
