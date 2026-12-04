@@ -64,6 +64,7 @@ add_action( 'woocommerce_after_single_product_summary', function () {
 	$pid   = $product->get_id();
 	$lista = get_comments( array( 'post_id' => $pid, 'type' => 'review', 'status' => 'approve', 'orderby' => 'comment_date_gmt', 'order' => 'DESC' ) );
 	$n     = count( $lista );
+	if ( ! $n && empty( $_GET['pb_opinia'] ) && ! isset( $_GET['pb_opinia_ok'] ) && ! isset( $_GET['pb_opinia_blad'] ) ) return; // bez opinii – bez sekcji
 	echo '<section id="opinie" class="pb-opinie"><h2>Opinie klientów' . ( $n ? ' <span>(' . $n . ')</span>' : '' ) . '</h2>';
 
 	// komunikaty po wysłaniu / formularz z linku e-mail
@@ -97,7 +98,7 @@ add_action( 'woocommerce_after_single_product_summary', function () {
 		echo '</div></div><ul class="pb-op-lista">';
 		foreach ( $lista as $c ) {
 			$o = (int) get_comment_meta( $c->comment_ID, 'rating', true );
-			echo '<li><div class="pb-op-gl">' . pbfish_gwiazdki( $o, 15 ) . ' <b>' . esc_html( $c->comment_author ) . '</b>' . ( get_comment_meta( $c->comment_ID, 'verified', true ) ? ' <span class="pb-op-zw">✓ Zweryfikowany zakup</span>' : '' ) . ' <time>' . esc_html( date_i18n( 'j.m.Y', strtotime( $c->comment_date ) ) ) . '</time></div><div class="pb-op-t">' . wpautop( esc_html( $c->comment_content ) ) . '</div>';
+			echo '<li><div class="pb-op-gl">' . pbfish_gwiazdki( $o, 15 ) . ' <b>' . esc_html( $c->comment_author ) . '</b>' . ( get_comment_meta( $c->comment_ID, 'verified', true ) ? ' <span class="pb-op-zw">✓ ' . ( 'allegro' === get_comment_meta( $c->comment_ID, '_pb_zrodlo', true ) ? 'Zakup w PB Fish na Allegro' : 'Zweryfikowany zakup' ) . '</span>' : '' ) . ' <time>' . esc_html( date_i18n( 'j.m.Y', strtotime( $c->comment_date ) ) ) . '</time></div><div class="pb-op-t">' . wpautop( esc_html( $c->comment_content ) ) . '</div>';
 			$odp = get_comments( array( 'parent' => $c->comment_ID, 'status' => 'approve' ) );
 			foreach ( $odp as $r ) echo '<div class="pb-op-odp"><b>Odpowiedź PB Fish:</b> ' . esc_html( $r->comment_content ) . '</div>';
 			echo '</li>';
@@ -106,7 +107,7 @@ add_action( 'woocommerce_after_single_product_summary', function () {
 	} else {
 		echo '<p class="pb-op-brak">Ten produkt nie ma jeszcze opinii.</p>';
 	}
-	echo '<p class="pb-op-zasady">Opinie mogą wystawiać wyłącznie klienci, którzy kupili produkt w naszym sklepie – przez osobisty link wysyłany e-mailem po realizacji zamówienia. Publikujemy wszystkie opinie, pozytywne i negatywne; usuwamy jedynie treści obraźliwe lub niezwiązane z produktem.</p>';
+	echo '<p class="pb-op-zasady">Opinie pochodzą wyłącznie od klientów, którzy kupili produkt u nas: w tym sklepie (przez osobisty link wysyłany e-mailem po realizacji zamówienia) lub w naszej ofercie na Allegro (przeniesione bez zmian treści i oceny, z oznaczeniem „Zakup w PB Fish na Allegro”). Publikujemy wszystkie opinie, pozytywne i negatywne; usuwamy jedynie treści obraźliwe lub niezwiązane z produktem.</p>';
 	echo '</section>';
 }, 15 );
 
@@ -236,3 +237,35 @@ add_action( 'wp_head', function () {
 
 // Bez drugiego (standardowego) rzędu gwiazdek WooCommerce – mamy własny pod nazwą.
 add_action( 'wp', function () { remove_action( 'woocommerce_single_product_summary', 'woocommerce_template_single_rating', 10 ); } );
+
+
+// ---------- Panel produktu: dodanie opinii z Allegro (zakup w naszej ofercie na Allegro) ----------
+add_action( 'add_meta_boxes_product', function () {
+	add_meta_box( 'pb-opinia-allegro', 'Dodaj opinię klienta z Allegro', function ( $post ) {
+		$n = get_comments( array( 'post_id' => $post->ID, 'type' => 'review', 'status' => 'all', 'count' => true ) );
+		echo '<p class="description">Tylko opinie z <b>naszych</b> sprzedaży tego produktu na Allegro. Przepisz treść i ocenę <b>bez zmian</b>, podpis = nick z Allegro. Opinia od razu jest widoczna z oznaczeniem „Zakup w PB Fish na Allegro”.</p>';
+		echo '<p><label>Nick z Allegro<br><input type="text" name="pb_al_nick" style="width:100%" maxlength="40"></label></p>';
+		echo '<p><label>Ocena<br><select name="pb_al_ocena"><option value="5">★★★★★ 5</option><option value="4">★★★★ 4</option><option value="3">★★★ 3</option><option value="2">★★ 2</option><option value="1">★ 1</option></select></label></p>';
+		echo '<p><label>Treść opinii<br><textarea name="pb_al_tresc" rows="4" style="width:100%"></textarea></label></p>';
+		echo '<p><label>Data opinii na Allegro<br><input type="date" name="pb_al_data" value="' . esc_attr( current_time( 'Y-m-d' ) ) . '"></label></p>';
+		echo '<p class="description">Kliknij <b>Aktualizuj</b> produkt, aby dodać. Każda opinia osobno. Opinie tego produktu: <b>' . (int) $n . '</b> – <a href="' . esc_url( admin_url( 'edit.php?post_type=product&page=product-reviews' ) ) . '">edytuj / usuń w Produkty → Opinie</a>.</p>';
+		wp_nonce_field( 'pb_al_' . $post->ID, 'pb_al_nonce' );
+	}, 'product', 'side', 'low' );
+} );
+add_action( 'save_post_product', function ( $pid ) {
+	if ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) return;
+	if ( empty( $_POST['pb_al_nonce'] ) || ! wp_verify_nonce( $_POST['pb_al_nonce'], 'pb_al_' . $pid ) || ! current_user_can( 'edit_post', $pid ) ) return;
+	$tresc = trim( sanitize_textarea_field( wp_unslash( $_POST['pb_al_tresc'] ?? '' ) ) );
+	if ( '' === $tresc ) return;
+	$ocena = max( 1, min( 5, (int) ( $_POST['pb_al_ocena'] ?? 5 ) ) );
+	$nick  = trim( sanitize_text_field( wp_unslash( $_POST['pb_al_nick'] ?? '' ) ) ) ?: 'Klient Allegro';
+	$data  = preg_match( '/^\d{4}-\d{2}-\d{2}$/', $_POST['pb_al_data'] ?? '' ) ? $_POST['pb_al_data'] . ' 12:00:00' : current_time( 'mysql' );
+	$id = wp_insert_comment( array( 'comment_post_ID' => $pid, 'comment_author' => mb_substr( $nick, 0, 40 ), 'comment_author_email' => '', 'comment_content' => $tresc,
+		'comment_type' => 'review', 'comment_approved' => 1, 'comment_date' => $data, 'comment_date_gmt' => get_gmt_from_date( $data ), 'user_id' => 0 ) );
+	if ( $id ) {
+		add_comment_meta( $id, 'rating', $ocena, true );
+		add_comment_meta( $id, 'verified', 1, true );
+		add_comment_meta( $id, '_pb_zrodlo', 'allegro', true );
+		if ( class_exists( 'WC_Comments' ) ) WC_Comments::clear_transients( $pid );
+	}
+}, 20 );

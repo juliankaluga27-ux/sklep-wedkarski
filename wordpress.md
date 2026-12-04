@@ -132,7 +132,9 @@ Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w p
   w zamówieniu (pod adresem wysyłki) status prośby + „wyślij teraz” (np. zgoda telefoniczna). Jedna prośba na zamówienie.
 - Moderacja: nowe opinie czekają w Produkty → Opinie (mail do admina); publikujemy wszystkie (Omnibus – informacja pod opiniami),
   odpowiedź sklepu = odpowiedź na opinię w panelu. Gwiazdki pod nazwą (gdy są opinie), sekcja „Opinie klientów” pod opisem.
-  aggregateRating/review w danych Google dodaje Rank Math automatycznie.
+  aggregateRating/review w danych Google dodaje Rank Math automatycznie. Sekcja ukryta, gdy brak opinii.
+- Opinie z Allegro (nasze sprzedaże): ramka „Dodaj opinię klienta z Allegro” w edycji produktu (nick, ocena, treść bez zmian, data);
+  od razu opublikowana, oznaczenie „Zakup w PB Fish na Allegro” (meta _pb_zrodlo=allegro), informacja o źródłach pod opiniami.
 
 ## Zamówienia ręczne (2026-12-02)
 - server/mu-plugins/pbfish-zamowienia.php: WooCommerce → Szybkie zamówienie (telefon/OLX/FB/osobiście): produkty po SKU/nazwie
