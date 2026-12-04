@@ -26,6 +26,8 @@ Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w p
   Adresy sklepu: caddy/sklep.caddy (patrz sekcja Domena).
 - Kod sklepu: github.com/juliankaluga27-ux/sklep-wedkarski. Na serwerze: pull przez HTTPS, push przez SSH (alias `github-sklep`,
   klucz ~/.ssh/github_sklep = deploy key z zapisem w tym repo). Klucz ~/.ssh/github_deploy (host github.com) należy do molly-allegro – nie ruszać. Repozytorium molly-allegro (konto syna) służy TYLKO do Allegro.
+- Claude Remote Control: tmux „claude” w /opt/sklep, start sam po restarcie serwera i strażnik co 5 min (crontab deploy →
+  /home/deploy/claude-rc-start.sh, log ~/claude-rc.log; 2026-12-04). Logowanie w ~/.claude/.credentials.json – ponowne tylko gdy wygaśnie.
 - Hosting Grand Media (94.152.148.35) porzucony; pokiju.molly.pl przekierowana na VPS Allegro.
 
 ## Wdrażanie zmian na serwerze
