@@ -131,6 +131,8 @@ Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w p
   zapis w notatkach, historia wysłanych w ramce (pbfish-zamowienia.php).
 - Zmiana ceny w zamówieniu: ramka „Do kasy fiskalnej” → „zmień cenę” przy pozycji (brutto/szt.; netto i VAT wg stawki pozycji),
   przeliczenie sumy i kwoty pobrania Apaczki, notatka, bez maila; zablokowane po nadaniu paczki. Dostawy nie zmienia (próg 199 zł!).
+- Tamże „zamień” / „usuń” przy pozycji i „+ dodaj produkt” (lista SKU ze stanem): stan +/− tylko gdy zamówienie już zdjęło stan
+  (get_stock_reduced), pytanie przy braku na stanie, przebudowa danych Apaczki, podpowiedzi: Paczkomat vs długa wędka, próg 199 zł.
 
 ## Łączenie zamówień (2026-12-04, server/mu-plugins/pbfish-scalanie.php)
 - Lista zamówień → zaznacz 2+ → Działania masowe „Połącz zaznaczone (jedna dostawa)”. Cel = najstarsze; pozostałe anulowane bez maili.

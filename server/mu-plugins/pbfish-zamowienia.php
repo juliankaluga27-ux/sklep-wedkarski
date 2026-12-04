@@ -205,7 +205,7 @@ function pbfish_zam_brutto_html( $order ) {
 		$h .= '<tr><td class="pb-b-img">' . $img . '</td><td><div class="pb-b-nazwa">' . esc_html( preg_split( '/\s+[–-]\s+/u', $it->get_name(), 2 )[0] ) . $war . '</div>'
 			. ( $p && $p->get_sku() ? '<div class="pb-b-kod">kod: ' . esc_html( $p->get_sku() ) . '</div>' : '' ) . '</td>'
 			. '<td><span class="pb-b-ile">' . $ile . ' szt.</span></td><td class="pb-b-cena">' . wc_price( $wart / $ile )
-				. ( $edycja ? '<div class="pb-b-zm"><a href="#" class="pb-b-zm-l">zmień cenę</a><span class="pb-b-zm-f" hidden><input type="text" inputmode="decimal" value="' . esc_attr( wc_format_localized_decimal( round( $wart / $ile, 2 ) ) ) . '"> zł <button type="button" class="button button-small pb-b-zm-z" data-item="' . (int) $it->get_id() . '" data-order="' . (int) $order->get_id() . '" data-nonce="' . esc_attr( $nonce ) . '">Zapisz</button></span></div>' : '' ) . '</td><td class="pb-b-cena"><b>' . wc_price( $wart ) . '</b></td></tr>';
+				. ( $edycja ? '<div class="pb-b-zm"><a href="#" class="pb-b-zm-l">zmień cenę</a> · <a href="#" class="pb-b-zam" data-item="' . (int) $it->get_id() . '" data-nazwa="' . esc_attr( preg_split( '/\s+[–-]\s+/u', $it->get_name(), 2 )[0] ) . '">zamień</a> · <a href="#" class="pb-b-usun" data-item="' . (int) $it->get_id() . '">usuń</a><span class="pb-b-zm-f" hidden><input type="text" inputmode="decimal" value="' . esc_attr( wc_format_localized_decimal( round( $wart / $ile, 2 ) ) ) . '"> zł <button type="button" class="button button-small pb-b-zm-z" data-item="' . (int) $it->get_id() . '" data-order="' . (int) $order->get_id() . '" data-nonce="' . esc_attr( $nonce ) . '">Zapisz</button></span></div>' : '' ) . '</td><td class="pb-b-cena"><b>' . wc_price( $wart ) . '</b></td></tr>';
 	}
 	foreach ( $order->get_items( 'shipping' ) as $s ) {
 		$v = (float) $s->get_total() + (float) $s->get_total_tax();
@@ -218,7 +218,18 @@ function pbfish_zam_brutto_html( $order ) {
 	}
 	$rabat = (float) $order->get_discount_total() + (float) $order->get_discount_tax();
 	if ( $rabat > 0 ) $h .= '<tr class="pb-b-dod"><td></td><td>Rabat</td><td></td><td></td><td class="pb-b-cena">−' . wc_price( $rabat ) . '</td></tr>';
+	if ( $edycja ) {
+		$h .= '<tr class="pb-b-dodaj"><td></td><td colspan="4"><a href="#" class="pb-b-dodaj-l">+ dodaj produkt</a>'
+			. '<div class="pb-b-dodaj-f" hidden data-order="' . (int) $order->get_id() . '" data-nonce="' . esc_attr( $nonce ) . '"><div class="pb-b-dodaj-t"></div>'
+			. '<input type="text" class="pb-b-dodaj-p" list="pb-b-sku" placeholder="Kod lub nazwa produktu…"> <input type="number" class="pb-b-dodaj-q" value="1" min="1" style="width:60px"> szt. '
+			. '<button type="button" class="button button-primary button-small pb-b-dodaj-z">Dodaj</button> <a href="#" class="pb-b-dodaj-x">anuluj</a></div></td></tr>';
+	}
 	$h .= '</tbody><tfoot><tr><th colspan="4">RAZEM DO ZAPŁATY (brutto) · ' . esc_html( $order->get_payment_method_title() ) . ( function_exists( 'pbfish_dokument' ) ? ' · <span class="pb-b-dok">' . esc_html( pbfish_dokument( $order ) ) . '</span>' : '' ) . '</th><th class="pb-b-cena">' . wc_price( $order->get_total() ) . '</th></tr></tfoot></table>';
+	if ( $edycja ) {
+		$h .= '<datalist id="pb-b-sku">';
+		foreach ( pbfish_zam_pozycje() as $sku => $x ) $h .= '<option value="' . esc_attr( $sku . ' — ' . $x['nazwa'] . ' — ' . wc_format_localized_price( $x['cena'] ) . ' zł — stan: ' . ( null === $x['stan'] ? '-' : (int) $x['stan'] ) ) . '">';
+		$h .= '</datalist>';
+	}
 	return $h;
 }
 add_action( 'add_meta_boxes', function () {
@@ -594,3 +605,85 @@ jQuery( function ( $ ) {
 // zamówienia ze sklepu: po zapisaniu danych przez Apaczkę (koszyk blokowy i klasyczny)
 add_action( 'woocommerce_store_api_checkout_order_processed', function ( $order ) { pbfish_apaczka_wymiary_fix( $order->get_id() ); }, 50 );
 add_action( 'woocommerce_checkout_order_processed', function ( $order_id ) { pbfish_apaczka_wymiary_fix( $order_id ); }, 50 );
+
+
+// Dodanie / usunięcie / zamiana produktu w zamówieniu (ramka „Do kasy”), ze stanem magazynu. Bez maila do klienta.
+add_action( 'wp_ajax_pbfish_pozycja', function () {
+	$oid = (int) ( $_POST['order'] ?? 0 );
+	if ( ! current_user_can( 'edit_shop_orders' ) || ! wp_verify_nonce( $_POST['nonce'] ?? '', 'pb_cena_' . $oid ) ) wp_send_json_error( 'Brak uprawnień.' );
+	$o = wc_get_order( $oid ); if ( ! $o ) wp_send_json_error( 'Brak zamówienia.' );
+	$m = $o->get_meta( 'alsendo_connect_wc_order' );
+	if ( ! empty( $m['package_send'] ) || $o->get_meta( '_pb_nr_nadania' ) || $o->has_status( array( 'completed', 'cancelled', 'refunded' ) ) ) wp_send_json_error( 'Paczka już nadana albo zamówienie zamknięte – nie zmieniamy produktów.' );
+	$zdejmuj = (bool) $o->get_data_store()->get_stock_reduced( $oid ); // stan zdejmujemy tylko, gdy zamówienie już go zdjęło
+	$op = sanitize_key( $_POST['op'] ?? '' ); $iid = (int) ( $_POST['item'] ?? 0 );
+	$notatki = array();
+	$usun = function ( $iid ) use ( $o, &$notatki ) {
+		$it = $o->get_item( $iid );
+		if ( ! $it instanceof WC_Order_Item_Product ) return false;
+		$r = (int) $it->get_meta( '_reduced_stock' ); $p = $it->get_product();
+		if ( $r && $p && $p->managing_stock() ) wc_update_product_stock( $p, $r, 'increase' );
+		$notatki[] = 'usunięto: ' . $it->get_quantity() . '× ' . preg_split( '/\s+[–-]\s+/u', $it->get_name(), 2 )[0] . ( $r ? ' (stan +' . $r . ')' : '' );
+		$o->remove_item( $iid ); return true;
+	};
+	if ( 'usun' === $op ) {
+		if ( count( $o->get_items() ) < 2 ) wp_send_json_error( 'To jedyny produkt w zamówieniu – użyj „zamień” albo anuluj zamówienie.' );
+		if ( ! $usun( $iid ) ) wp_send_json_error( 'Nie znaleziono pozycji.' );
+	} elseif ( in_array( $op, array( 'dodaj', 'zamien' ), true ) ) {
+		$sku = trim( explode( ' — ', (string) wp_unslash( $_POST['produkt'] ?? '' ) )[0] );
+		$pid = $sku ? wc_get_product_id_by_sku( $sku ) : 0; $p = $pid ? wc_get_product( $pid ) : null;
+		if ( ! $p || $p->is_type( 'variable' ) ) wp_send_json_error( 'Wybierz produkt z listy (kod SKU).' );
+		$q = max( 1, (int) ( $_POST['ile'] ?? 1 ) );
+		if ( $p->managing_stock() && $q > (int) $p->get_stock_quantity() && empty( $_POST['mimo'] ) ) wp_send_json_error( array( 'brak' => 1, 'msg' => 'Na stanie jest tylko ' . (int) $p->get_stock_quantity() . ' szt. ' . $p->get_name() . '. Dodać mimo to?' ) );
+		if ( 'zamien' === $op && ! $usun( $iid ) ) wp_send_json_error( 'Nie znaleziono pozycji do zamiany.' );
+		$nid = $o->add_product( $p, $q ); $nit = $o->get_item( $nid );
+		if ( $zdejmuj && $p->managing_stock() ) { wc_update_product_stock( $p, $q, 'decrease' ); $nit->add_meta_data( '_reduced_stock', $q, true ); $nit->save(); }
+		$notatki[] = 'dodano: ' . $q . '× ' . preg_split( '/\s+[–-]\s+/u', $p->get_name(), 2 )[0] . ' (' . number_format( (float) wc_get_price_including_tax( $p ), 2, ',', ' ' ) . ' zł/szt.' . ( $zdejmuj && $p->managing_stock() ? ', stan −' . $q : '' ) . ')';
+	} else wp_send_json_error( 'Nieznana operacja.' );
+	$o->calculate_totals( true );
+	$o->add_order_note( 'Zmiana produktów (' . wp_get_current_user()->display_name . '): ' . implode( '; ', $notatki ) . '. Razem: ' . number_format( (float) $o->get_total(), 2, ',', ' ' ) . ' zł.' );
+	$o->save();
+	if ( is_array( $m ) ) { $o->delete_meta_data( 'alsendo_connect_wc_order' ); $o->save(); if ( function_exists( 'pbfish_zam_apaczka' ) ) pbfish_zam_apaczka( $oid ); } // nowa kwota pobrania i wymiary paczki
+	// podpowiedzi: Paczkomat a długa wędka, próg darmowej dostawy
+	$uw = array(); list( $typ, $sh ) = pbfish_dostawa_obecna( $o );
+	$w = function_exists( 'pbfish_paczka_dla_produktow' ) ? pbfish_paczka_dla_produktow( array_map( fn( $it ) => $it->get_product_id(), array_values( $o->get_items() ) ) ) : null;
+	if ( 'paczkomat' === $typ && $w && (int) $w > 64 ) $uw[] = 'UWAGA: w zamówieniu jest długa wędka, która nie mieści się w Paczkomacie – zmień dostawę na kuriera (ramka „Zmiana dostawy”).';
+	$prod = 0; foreach ( $o->get_items() as $it ) $prod += (float) $it->get_total() + (float) $it->get_total_tax();
+	$prog = (float) get_option( 'pbfish_darmowa_od', 199 ); $kd = $sh ? (float) $sh->get_total() + (float) $sh->get_total_tax() : 0;
+	if ( in_array( $typ, array( 'paczkomat', 'kurier' ), true ) && $prod >= $prog && $kd > 0 ) $uw[] = 'Produkty za ' . number_format( $prod, 2, ',', ' ' ) . ' zł – przysługuje darmowa dostawa (od ' . (int) $prog . ' zł). Ustaw koszt 0 w ramce „Zmiana dostawy”.';
+	if ( in_array( $typ, array( 'paczkomat', 'kurier' ), true ) && $prod < $prog && 0.0 === $kd ) $uw[] = 'Produkty za ' . number_format( $prod, 2, ',', ' ' ) . ' zł – poniżej progu darmowej dostawy. Jeśli doliczasz dostawę, zmień koszt w ramce „Zmiana dostawy”.';
+	wp_send_json_success( implode( "\n", $uw ) );
+} );
+add_action( 'admin_footer', function () {
+	$ekran = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+	if ( ! $ekran || ! in_array( $ekran->id, array( 'shop_order', 'woocommerce_page_wc-orders' ), true ) ) return; ?>
+<style>
+#pb-brutto .pb-b-dodaj td { border-bottom:0; } #pb-brutto .pb-b-dodaj-f { margin-top:6px; } #pb-brutto .pb-b-dodaj-p { width:min(520px,60%); }
+#pb-brutto .pb-b-dodaj-t { font-weight:600; margin-bottom:4px; color:#e07a1f; } #pb-brutto .pb-b-usun { color:#b11d1d; }
+</style>
+<script>
+jQuery( function ( $ ) {
+	var f = function () { return $( '#pb-brutto .pb-b-dodaj-f' ); };
+	function wyslij( dane, cb ) {
+		var x = f(); dane.action = 'pbfish_pozycja'; dane.order = x.data( 'order' ); dane.nonce = x.data( 'nonce' );
+		$.post( ajaxurl, dane ).done( function ( r ) {
+			if ( r && r.success ) { if ( r.data ) alert( r.data ); location.reload(); return; }
+			if ( r && r.data && r.data.brak ) { if ( confirm( r.data.msg ) ) { dane.mimo = 1; wyslij( dane, cb ); } else cb(); return; }
+			alert( ( r && r.data ) || 'Błąd zapisu.' ); cb();
+		} ).fail( function () { alert( 'Błąd połączenia.' ); cb(); } );
+	}
+	$( document ).on( 'click', '.pb-b-dodaj-l', function ( e ) { e.preventDefault(); var x = f(); x.data( 'op', 'dodaj' ).data( 'item', 0 ).prop( 'hidden', false ).find( '.pb-b-dodaj-t' ).text( '' ); x.find( '.pb-b-dodaj-z' ).text( 'Dodaj' ); x.find( '.pb-b-dodaj-p' ).val( '' ).focus(); } );
+	$( document ).on( 'click', '.pb-b-zam', function ( e ) { e.preventDefault(); var x = f(); x.data( 'op', 'zamien' ).data( 'item', $( this ).data( 'item' ) ).prop( 'hidden', false ).find( '.pb-b-dodaj-t' ).text( 'Zamień „' + $( this ).data( 'nazwa' ) + '” na:' ); x.find( '.pb-b-dodaj-z' ).text( 'Zamień' ); x.find( '.pb-b-dodaj-p' ).val( '' ).focus(); $( 'html,body' ).animate( { scrollTop: x.offset().top - 120 }, 200 ); } );
+	$( document ).on( 'click', '.pb-b-dodaj-x', function ( e ) { e.preventDefault(); f().prop( 'hidden', true ); } );
+	$( document ).on( 'keydown', '.pb-b-dodaj-p, .pb-b-dodaj-q', function ( e ) { if ( e.key === 'Enter' ) { e.preventDefault(); f().find( '.pb-b-dodaj-z' ).click(); } } );
+	$( document ).on( 'click', '.pb-b-dodaj-z', function () {
+		var x = f(), b = $( this ); b.prop( 'disabled', true );
+		wyslij( { op: x.data( 'op' ) || 'dodaj', item: x.data( 'item' ) || 0, produkt: x.find( '.pb-b-dodaj-p' ).val(), ile: x.find( '.pb-b-dodaj-q' ).val() }, function () { b.prop( 'disabled', false ); } );
+	} );
+	$( document ).on( 'click', '.pb-b-usun', function ( e ) {
+		e.preventDefault(); var a = $( this );
+		if ( ! confirm( 'Usunąć ten produkt z zamówienia? Sztuki wrócą na stan.' ) ) return;
+		wyslij( { op: 'usun', item: a.data( 'item' ) }, function () {} );
+	} );
+} );
+</script>
+<?php } );
