@@ -8,7 +8,7 @@ unikalność), dodaje linki, zdjęcie, SEO i publikuje. Status: do zrobienia / z
 |---|---|---|---|---|---|
 | – | przynęty podlodowe na okonia | najlepsze przynęty podlodowe na okonia | poradnik | przynęty | opublikowane /przynety-podlodowe-na-okonia/ |
 | – | gdzie szukać okoni zimą | okonie spod lodu gdzie szukać, gdzie łowić okonie zimą | poradnik | przynęty, wędki | opublikowane /gdzie-szukac-okoni-zima/ |
-| 1 | jak łowić okonie spod lodu | łowienie okoni spod lodu, na co łowić okonie spod lodu, jak łowić okonie na lodzie, łowienie okoni z lodu | filar (przewodnik) | wszystko | zlecone 2026-12-05 |
+| 1 | jak łowić okonie spod lodu | łowienie okoni spod lodu, na co łowić okonie spod lodu, jak łowić okonie na lodzie, łowienie okoni z lodu | filar (przewodnik) | wszystko | opublikowane 2026-12-06 /jak-lowic-okonie-spod-lodu/ |
 | 2 | balansówki na okonia | jak łowić na balansówkę, balansówki podlodowe na okonia, balansówka podlodowa, przynęta balansówka | poradnik + zakupowy | balansówki, wędki | do zrobienia |
 | 3 | blachy podlodowe na okonia | błystka podlodowa na okonia, błystka podlodowa, jak łowić na blachę spod lodu | poradnik + zakupowy | blachy, wędki | do zrobienia |
 | 4 | jaka wędka podlodowa | wędka podlodowa na okonia, wędka podlodowa jaka długość, wędka podlodowa na blaszkę / do błystki / na mormyszkę | zakupowy | wędki, marki | do zrobienia |

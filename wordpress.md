@@ -127,6 +127,9 @@ Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w p
   zlecenia dla GPT w setup/poradnik/zlecenia/ (wzór: 01-jak-lowic-okonie-spod-lodu.md). Zaplanowane zadanie „Poradnik” (dawniej „Zlecenie artykułu
   do poradnika PB Fish”, trig_01CMVKyfESfXYrDCEhnz6U3N) co 2 dni o 8:23 (Warszawa) wysyła kolejne zlecenie do tej sesji.
   Właściciel zleca tekst w GPT → wkleja → Claude sprawdza i publikuje.
+- Poradnik: 3. artykuł „Jak łowić okonie spod lodu?” (/jak-lowic-okonie-spod-lodu/, #735; tekst z GPT wg zlecenia 01, zdjęcie właściciela).
+  Karty produktów w artykułach: shortcode [pb_produkt sku="…"] / [pb_produkt id="…"] (mu-plugins/pbfish-poradnik.php) – zdjęcie,
+  nazwa, AKTUALNA cena, „chwilowo niedostępny”; 3–4 karty na artykuł przy akapitach o danej przynęcie/wędce.
 - Poradnik: strona /poradnik/ (lista wpisów), kategoria Poradnik; w menu i stopce pojawi się, gdy będzie pierwszy opublikowany wpis.
 
 ## Zamówienie w sklepie (2026-12-03)

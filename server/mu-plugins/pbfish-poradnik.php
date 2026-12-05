@@ -79,3 +79,30 @@ add_action( 'wp_head', function () {
 @media (max-width:549px){ .pb-por-c { display:none; } }
 </style>
 <?php } );
+
+// ---------- Karta produktu w artykule: [pb_produkt id="103"] lub [pb_produkt sku="BL-TA07SR"] ----------
+// Zdjęcie, krótka nazwa, aktualna cena i przycisk – zawsze aktualne (cena/stan z bazy).
+add_shortcode( 'pb_produkt', function ( $a ) {
+	$a = shortcode_atts( array( 'id' => 0, 'sku' => '' ), $a );
+	$id = $a['sku'] ? wc_get_product_id_by_sku( $a['sku'] ) : (int) $a['id'];
+	$p = $id ? wc_get_product( $id ) : null;
+	if ( ! $p || 'publish' !== $p->get_status() ) return '';
+	$url   = $p->get_permalink();
+	$nazwa = preg_split( '/\s+[–-]\s+/u', $p->get_name(), 2 )[0];
+	$img   = $p->get_image( 'woocommerce_thumbnail', array( 'loading' => 'lazy', 'alt' => $nazwa ) );
+	$cena  = $p->is_type( 'variable' ) ? 'od ' . wc_price( $p->get_variation_price( 'min', true ) ) : wc_price( wc_get_price_to_display( $p ) );
+	$stan  = $p->is_in_stock() ? '' : ' <span class="pb-pa-brak">chwilowo niedostępny</span>';
+	return '<figure class="pb-pa"><a class="pb-pa-i" href="' . esc_url( $url ) . '">' . $img . '</a><figcaption><a class="pb-pa-n" href="' . esc_url( $url ) . '">' . esc_html( $nazwa ) . '</a>'
+		. '<span class="pb-pa-c">' . $cena . $stan . '</span><a class="pb-pa-b" href="' . esc_url( $url ) . '">Zobacz w sklepie →</a></figcaption></figure>';
+} );
+add_action( 'wp_head', function () {
+	if ( ! is_singular( 'post' ) ) return; ?>
+<style>
+.pb-pa { display:flex; align-items:center; gap:16px; max-width:560px; margin:18px 0 26px; padding:12px; border:1px solid #e3e9ee; border-radius:10px; background:#f8fafb; }
+.pb-pa-i img { width:110px; height:110px; object-fit:contain; background:#fff; border-radius:8px; display:block; }
+.pb-pa figcaption { display:flex; flex-direction:column; gap:4px; font-size:15px; }
+.pb-pa-n { font-weight:700; color:#13303d; line-height:1.3; } .pb-pa-c { color:#13303d; font-weight:600; } .pb-pa-brak { color:#b11d1d; font-weight:400; font-size:13px; }
+.pb-pa-b { color:#e07a1f; font-weight:600; font-size:14px; }
+@media (max-width:549px){ .pb-pa-i img { width:84px; height:84px; } }
+</style>
+<?php } );
