@@ -6,6 +6,7 @@
 if ( ! class_exists( 'CMPLZ_COOKIEBANNER' ) ) { WP_CLI::log( 'Complianz nieaktywny – pomijam' ); return; }
 // Complianz zapisuje baner tylko jako administrator
 $adm = get_users( array( 'role' => 'administrator', 'number' => 1 ) ); if ( $adm ) wp_set_current_user( $adm[0]->ID );
+if ( function_exists( 'cmplz_update_option' ) ) cmplz_update_option( 'uses_ad_cookies', 'yes' ); // kategoria Marketing (Meta Pixel, 2026-12-05)
 $b = new CMPLZ_COOKIEBANNER( 1 );
 $b->title = 'Baner PB Fish';
 $b->header = array( 'text' => 'Pliki cookie', 'show' => 1 );

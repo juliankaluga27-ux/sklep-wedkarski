@@ -183,7 +183,11 @@ Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w p
 ## Meta / Facebook (2026-12-05)
 - Wtyczka Facebook for WooCommerce 3.7.9 (katalog + Pixel + Conversions API). Połączenie z kontem Meta (portfolio firmowe, strona
   PB Fish, konto reklamowe, Pixel, katalog) robi właściciel: WooCommerce → Facebook → Połącz (OAuth).
-- Pixel = marketing → tylko po zgodzie (Complianz, kategoria Marketing) – do skonfigurowania po połączeniu; mapa Paczkomatów musi działać.
+- Połączone 2026-12-05 (Pixel „PB Fish”, nowy katalog). Pełna synchronizacja: 45 SKU wysłanych (batch API, bez błędów w logu).
+- Pixel + Conversions API tylko po zgodzie „Marketing” (mu-plugins/pbfish-meta.php, filtr facebook_for_woocommerce_integration_pixel_enabled
+  – blokuje też zdarzenia z serwera); kategoria Marketing w banerze (uses_ad_cookies, zgody.php). Sprawdzone: przed zgodą 0 zapytań do Meta,
+  po zgodzie fbevents + PageView/ViewContent; mapa Paczkomatów działa. Blokada skryptów Complianz nadal wyłączona.
+  Uwaga: przeglądarka testowa (headless) nie wysyła zdarzeń /tr – weryfikacja w Menedżerze zdarzeń → Testuj zdarzenia.
 - Domena pbfish.pl do potwierdzenia w Meta (TXT w home.pl albo znacznik meta).
 - wp-cli: php-uploads.ini (memory_limit 256M) podpięty też do kontenera cli (z wtyczką Meta 128M nie wystarczało).
 
