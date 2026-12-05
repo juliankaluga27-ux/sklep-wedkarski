@@ -115,6 +115,9 @@ Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w p
   opisy właściciela (Larus: „Frost” → Winter Catch – takiego modelu nie mamy), tytuły/opisy Rank Math, mapa strony. Produkty przypisane wg pa_marka.
   Wygląd jak kategoria (H1, sortowanie, opis pod produktami). Marka nad nazwą produktu = link; pierwsza wzmianka marki w opisach kategorii
   i artykułach = link (pbfish_linkuj_marki); stopka: „Marki: Iron Wolf · Larus”.
+- Poradnik: 2. artykuł 2026-12-05 „Gdzie szukać okoni zimą?” (/gdzie-szukac-okoni-zima/, #730, tekst właściciela + uzupełnienia:
+  fraza „łowisko podlodowe”, pierwszy/ostatni lód, przepisy PL (otwory do 20 cm, zimowiska), sekcja „Jaka przynęta w którym miejscu?” z linkami).
+  Źródło HTML: server/setup/poradnik/ (linki zewnętrzne nofollow). Obrazek: baner jezioro (jak 1. artykuł) – docelowo inne zdjęcie CC0.
 - Poradnik: strona /poradnik/ (lista wpisów), kategoria Poradnik; w menu i stopce pojawi się, gdy będzie pierwszy opublikowany wpis.
 
 ## Zamówienie w sklepie (2026-12-03)
