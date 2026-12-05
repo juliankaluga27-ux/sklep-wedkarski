@@ -188,7 +188,7 @@ Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w p
   – blokuje też zdarzenia z serwera); kategoria Marketing w banerze (uses_ad_cookies, zgody.php). Sprawdzone: przed zgodą 0 zapytań do Meta,
   po zgodzie fbevents + PageView/ViewContent; mapa Paczkomatów działa. Blokada skryptów Complianz nadal wyłączona.
   Uwaga: przeglądarka testowa (headless) nie wysyła zdarzeń /tr – weryfikacja w Menedżerze zdarzeń → Testuj zdarzenia.
-- Domena pbfish.pl do potwierdzenia w Meta (TXT w home.pl albo znacznik meta).
+- Domena pbfish.pl potwierdzona w Meta 2026-12-05 (TXT facebook-domain-verification w home.pl – NIE usuwać; obok SPF, Google, Brevo).
 - wp-cli: php-uploads.ini (memory_limit 256M) podpięty też do kontenera cli (z wtyczką Meta 128M nie wystarczało).
 
 ## Feed dla narzędzia Allegro (2026-12-01)
