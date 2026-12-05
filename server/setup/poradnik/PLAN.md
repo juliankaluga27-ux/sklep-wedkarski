@@ -1,0 +1,25 @@
+# Plan artykułów poradnika PB Fish (research: podpowiedzi Google PL, 2026-12-05)
+
+Zasady: tylko okoń (bez innych gatunków), po polsku, bez wymyślania parametrów produktów, linki wewnętrzne [LINK: …].
+Proces: Claude co 2 dni wysyła zlecenie (brief) → właściciel zleca tekst w GPT → wkleja → Claude sprawdza (merytoryka, frazy,
+unikalność), dodaje linki, zdjęcie, SEO i publikuje. Status: do zrobienia / zlecone RRRR-MM-DD / opublikowane (adres).
+
+| # | Fraza główna | Frazy dodatkowe (z podpowiedzi Google) | Typ | Linki do | Status |
+|---|---|---|---|---|---|
+| – | przynęty podlodowe na okonia | najlepsze przynęty podlodowe na okonia | poradnik | przynęty | opublikowane /przynety-podlodowe-na-okonia/ |
+| – | gdzie szukać okoni zimą | okonie spod lodu gdzie szukać, gdzie łowić okonie zimą | poradnik | przynęty, wędki | opublikowane /gdzie-szukac-okoni-zima/ |
+| 1 | jak łowić okonie spod lodu | łowienie okoni spod lodu, na co łowić okonie spod lodu, jak łowić okonie na lodzie, łowienie okoni z lodu | filar (przewodnik) | wszystko | zlecone 2026-12-05 |
+| 2 | balansówki na okonia | jak łowić na balansówkę, balansówki podlodowe na okonia, balansówka podlodowa, przynęta balansówka | poradnik + zakupowy | balansówki, wędki | do zrobienia |
+| 3 | blachy podlodowe na okonia | błystka podlodowa na okonia, błystka podlodowa, jak łowić na blachę spod lodu | poradnik + zakupowy | blachy, wędki | do zrobienia |
+| 4 | jaka wędka podlodowa | wędka podlodowa na okonia, wędka podlodowa jaka długość, wędka podlodowa na blaszkę / do błystki / na mormyszkę | zakupowy | wędki, marki | do zrobienia |
+| 5 | mormyszka na okonia | jaka mormyszka na okonia, mormyszka jak łowić, mormyszka podlodowa, mormyszka bez ochotki | poradnik | wędki (Muikko, Bałałajka, Snowflake) | do zrobienia |
+| 6 | jaka żyłka na okonie spod lodu | żyłka podlodowa, plecionka spod lodu, fluorocarbon | poradnik | wędki, przynęty | do zrobienia |
+| 7 | kołowrotek podlodowy | jaki kołowrotek podlodowy, najlepszy kołowrotek podlodowy, kołowrotek podlodowy z ruchomą szpulą | zakupowy | kołowrotek, wędki | do zrobienia |
+| 8 | wędka podlodowa z kiwokiem | kiwok, wędka podlodowa na kiwok, płaska szczytówka | poradnik | wędki | do zrobienia |
+| 9 | cykada podlodowa | cykada podlodowa na okonia, VIB spod lodu, jak łowić na cykadę | poradnik | przynęty VIB | do zrobienia |
+| 10 | wędkarstwo podlodowe sprzęt | sprzęt podlodowy dla początkujących, co zabrać na ryby pod lód | zakupowy (lista) | wszystko, pudełka | do zrobienia |
+| 11 | mormyszka czy blaszka | czym łowić okonie spod lodu, beznasadki, żuczki, diabełki | porównanie | przynęty, wędki | do zrobienia |
+| 12 | duże okonie spod lodu | garbusy spod lodu, jak złowić dużego okonia zimą | poradnik | balansówki, VIB | do zrobienia |
+| 13 | okonie na pierwszym lodzie | jak łowić okonie w grudniu, pierwszy lód okonie | sezonowy | przynęty | do zrobienia |
+| 14 | bezpieczeństwo na lodzie dla wędkarza | grubość lodu, kolce asekuracyjne, jak wejść na lód | zaufanie | – | do zrobienia |
+| 15 | okonie na ostatnim lodzie | okonie w marcu spod lodu, ostatni lód | sezonowy | przynęty | do zrobienia |
