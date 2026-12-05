@@ -118,6 +118,11 @@ Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w p
 - Poradnik: 2. artykuł 2026-12-05 „Gdzie szukać okoni zimą?” (/gdzie-szukac-okoni-zima/, #730, tekst właściciela + uzupełnienia:
   fraza „łowisko podlodowe”, pierwszy/ostatni lód, przepisy PL (otwory do 20 cm, zimowiska), sekcja „Jaka przynęta w którym miejscu?” z linkami).
   Źródło HTML: server/setup/poradnik/ (linki zewnętrzne nofollow). Obrazek: zdjęcie od właściciela (wędkarze na lodzie przy trzcinach, #731).
+- Ramka „Z poradnika” (2026-12-05, mu-plugins/pbfish-poradnik.php): artykuł tylko przy kategoriach zaznaczonych w jego edycji
+  (ramka „Pokaż przy kategoriach produktów”, meta _pb_kategorie_produktow); produkt max 2, kategoria/marka max 3, pod opisem.
+  Przypisane: „Przynęty podlodowe” → balansówki/blachy/VIB; „Gdzie szukać okoni” → przynęty + wędki.
+- Strona sklepu WooCommerce „Shop” /shop/ → „Sklep” /sklep/ (seo.php, polski tytuł/opis), 301 z /shop/… w mu-plugin (pbfish.php).
+  Moduł przekierowań Rank Math włączony, ale BEZ tabeli wp_rank_math_redirections – przekierowania robimy w mu-plugin.
 - Poradnik: strona /poradnik/ (lista wpisów), kategoria Poradnik; w menu i stopce pojawi się, gdy będzie pierwszy opublikowany wpis.
 
 ## Zamówienie w sklepie (2026-12-03)

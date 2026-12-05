@@ -48,6 +48,18 @@ if ( $front ) {
 	pbs2( 'strona główna: tytuł i opis SEO' );
 }
 
+// Strona sklepu (wszystkie produkty): WooCommerce utworzył ją po angielsku jako „Shop” /shop/ – polska nazwa, adres /sklep/ + 301.
+$shop = wc_get_page_id( 'shop' );
+if ( $shop > 0 ) {
+	if ( 'sklep' !== get_post_field( 'post_name', $shop ) ) {
+		wp_update_post( array( 'ID' => $shop, 'post_title' => 'Sklep', 'post_name' => 'sklep' ) );
+		pbs2( 'strona sklepu: /shop/ → /sklep/' );
+	}
+	update_post_meta( $shop, 'rank_math_title', 'Sklep wędkarski PB Fish – przynęty i wędki podlodowe na okonia' );
+	update_post_meta( $shop, 'rank_math_description', 'Wszystkie produkty PB Fish: balansówki, blachy podlodowe, cykady VIB, wędki i kołowrotki podlodowe Iron Wolf i Larus. Wysyłka w 24 h, darmowa dostawa od 199 zł.' );
+	// przekierowanie 301 /shop/ → /sklep/: mu-plugins/pbfish.php (tabela przekierowań Rank Math nie istnieje)
+}
+
 // Poradnik: kategoria wpisów i strona z listą wpisów (artykuły pisze właściciel).
 WP_CLI::log( '== Poradnik' );
 $kat = get_term_by( 'slug', 'poradnik', 'category' );

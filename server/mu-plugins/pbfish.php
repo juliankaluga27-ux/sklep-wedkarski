@@ -780,3 +780,14 @@ add_filter( 'the_content', function ( $html ) {
 }, 25 );
 // Na karcie produktu WooCommerce Marki dopisuje „Marka: …” w metadanych – marka jest już nad nazwą.
 add_action( 'wp', function () { if ( function_exists( 'is_product' ) && is_product() ) { global $wp_filter; remove_action( 'woocommerce_product_meta_end', array( $GLOBALS['WC_Brands'] ?? null, 'show_brand' ) ); } } );
+
+
+// Stary adres strony sklepu (WooCommerce „Shop” /shop/, był w Google) → /sklep/ (301), z zachowaniem dalszej części adresu.
+add_action( 'template_redirect', function () {
+	$sciezka = (string) parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH );
+	if ( preg_match( '#^/shop(/.*)?$#', $sciezka, $m ) ) {
+		$q = (string) parse_url( $_SERVER['REQUEST_URI'], PHP_URL_QUERY );
+		wp_redirect( home_url( '/sklep' . ( $m[1] ?? '/' ) ) . ( $q ? '?' . $q : '' ), 301 );
+		exit;
+	}
+}, 1 );
