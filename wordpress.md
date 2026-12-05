@@ -124,8 +124,8 @@ Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w p
 - Strona sklepu WooCommerce „Shop” /shop/ → „Sklep” /sklep/ (seo.php, polski tytuł/opis), 301 z /shop/… w mu-plugin (pbfish.php).
   Moduł przekierowań Rank Math włączony, ale BEZ tabeli wp_rank_math_redirections – przekierowania robimy w mu-plugin.
 - Zlecenia artykułów (2026-12-05): plan 15 tematów z researchu podpowiedzi Google (server/setup/poradnik/PLAN.md, skrypt frazy.py),
-  zlecenia dla GPT w setup/poradnik/zlecenia/ (wzór: 01-jak-lowic-okonie-spod-lodu.md). Zaplanowane zadanie „Zlecenie artykułu
-  do poradnika PB Fish” (trig_01CMVKyfESfXYrDCEhnz6U3N) co 2 dni o 8:23 (Warszawa) wysyła kolejne zlecenie do tej sesji.
+  zlecenia dla GPT w setup/poradnik/zlecenia/ (wzór: 01-jak-lowic-okonie-spod-lodu.md). Zaplanowane zadanie „Poradnik” (dawniej „Zlecenie artykułu
+  do poradnika PB Fish”, trig_01CMVKyfESfXYrDCEhnz6U3N) co 2 dni o 8:23 (Warszawa) wysyła kolejne zlecenie do tej sesji.
   Właściciel zleca tekst w GPT → wkleja → Claude sprawdza i publikuje.
 - Poradnik: strona /poradnik/ (lista wpisów), kategoria Poradnik; w menu i stopce pojawi się, gdy będzie pierwszy opublikowany wpis.
 
