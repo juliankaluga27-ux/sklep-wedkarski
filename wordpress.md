@@ -180,6 +180,13 @@ Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w p
 - Baner: polskie teksty i kolory sklepu (server/setup/zgody.php, w apply.sh; zapis jako administrator), wymiary CSS w mu-plugin;
   blokada skryptów Complianz WYŁĄCZONA (mapa Paczkomatów), GA4 przez Consent Mode (przed zgodą gcs=G100, bez _ga).
 
+## Meta / Facebook (2026-12-05)
+- Wtyczka Facebook for WooCommerce 3.7.9 (katalog + Pixel + Conversions API). Połączenie z kontem Meta (portfolio firmowe, strona
+  PB Fish, konto reklamowe, Pixel, katalog) robi właściciel: WooCommerce → Facebook → Połącz (OAuth).
+- Pixel = marketing → tylko po zgodzie (Complianz, kategoria Marketing) – do skonfigurowania po połączeniu; mapa Paczkomatów musi działać.
+- Domena pbfish.pl do potwierdzenia w Meta (TXT w home.pl albo znacznik meta).
+- wp-cli: php-uploads.ini (memory_limit 256M) podpięty też do kontenera cli (z wtyczką Meta 128M nie wystarczało).
+
 ## Feed dla narzędzia Allegro (2026-12-01)
 - Google Merchant Center: https://pbfish.pl/feed-google-<token>.xml (ten sam token; opis tekstem, bez pustego GTIN; 2026-12-03).
 - server/mu-plugins/pbfish-feed.php: https://pbfish.pl/feed-allegro-<token>.xml (token w opcji WP pbfish_feed_token – NIE w repo;

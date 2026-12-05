@@ -58,6 +58,7 @@ services:
       - ./mu-plugins:/var/www/html/wp-content/mu-plugins:ro
       - ./setup:/setup:ro
       - ../feed:/feed:ro
+      - ./php-uploads.ini:/usr/local/etc/php/conf.d/uploads.ini:ro  # 256M jak strona (wtyczka Meta nie mieści się w 128M)
 
 volumes:
   dbdata:
