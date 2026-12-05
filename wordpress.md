@@ -111,6 +111,10 @@ Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w p
   feedu i trybu „Już wkrótce”). Caddy: Cache-Control 30 dni dla plików statycznych, kompresja zstd/gzip.
 - Poradnik: 1. artykuł 2026-12-02 „Przynęty podlodowe na okonia” (/przynety-podlodowe-na-okonia/, tekst właściciela, [LINK:] → linki
   do kategorii/kołowrotka, obrazek: baner jezioro CC0). Artykuły bez paska bocznego, tekst 780 px.
+- Strony marek (2026-12-05, setup/marki.php w apply.sh): WooCommerce Marki (product_brand), adresy /marka/iron-wolf/ (36) i /marka/larus/ (4),
+  opisy właściciela (Larus: „Frost” → Winter Catch – takiego modelu nie mamy), tytuły/opisy Rank Math, mapa strony. Produkty przypisane wg pa_marka.
+  Wygląd jak kategoria (H1, sortowanie, opis pod produktami). Marka nad nazwą produktu = link; pierwsza wzmianka marki w opisach kategorii
+  i artykułach = link (pbfish_linkuj_marki); stopka: „Marki: Iron Wolf · Larus”.
 - Poradnik: strona /poradnik/ (lista wpisów), kategoria Poradnik; w menu i stopce pojawi się, gdy będzie pierwszy opublikowany wpis.
 
 ## Zamówienie w sklepie (2026-12-03)

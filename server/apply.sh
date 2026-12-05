@@ -18,6 +18,7 @@ $WP eval-file /setup/tresci.php
 
 echo "== SEO i poradnik"
 $WP eval-file /setup/seo.php
+$WP eval-file /setup/marki.php
 $WP eval-file /setup/zgody.php
 
 echo "== Magazyn (stany, wagi, feed Allegro)"

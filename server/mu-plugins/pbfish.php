@@ -167,7 +167,7 @@ add_action( 'wp_head', function () {
 		.pb-crumbs .sep { margin:0 .45em; opacity:.6; }
 		.product-main { padding-top:16px; }
 		.product-info { max-width:none; padding-left:clamp(16px,3vw,48px); }
-		.pb-brand { font-size:12px; font-weight:700; letter-spacing:1.2px; text-transform:uppercase; color:#e07a1f; margin-bottom:4px; }
+		.pb-brand { font-size:12px; font-weight:700; letter-spacing:1.2px; text-transform:uppercase; color:#e07a1f; margin-bottom:4px; } .pb-brand a { color:inherit; } .pb-brand a:hover { text-decoration:underline; }
 		.product-info .product-title { font-size:26px; line-height:1.25; font-weight:700; color:#13303d; margin-bottom:16px; }
 		.product-info .product-title + .pb-subtitle { margin-top:-12px; }
 		.pb-subtitle { font-size:15px; color:#6b7c85; margin:0 0 16px; }
@@ -265,7 +265,7 @@ add_filter( 'woocommerce_available_payment_gateways', function ( $gateways ) {
 // Strona kategorii: wyraźny tytuł (H1) pod okruszkami zamiast samych dużych okruszków.
 // Nagłówek kategorii: okruszki w nagłówku (lewa), tytuł i sortowanie nad siatką produktów (tytuł wyśrodkowany względem kolumn).
 add_action( 'wp', function () {
-	if ( ! function_exists( 'is_product_category' ) || ! ( is_product_category() || is_shop() ) ) return;
+	if ( ! function_exists( 'is_product_category' ) || ! ( is_product_category() || is_shop() || is_tax( 'product_brand' ) ) ) return;
 	remove_action( 'flatsome_category_title_alt', 'flatsome_woocommerce_catalog_ordering', 30 );
 	add_action( 'woocommerce_before_shop_loop', function () {
 		echo '<div class="pb-lista-gora"><span class="pb-lista-l"></span><h1 class="pb-cat-title">' . esc_html( woocommerce_page_title( false ) ) . '</h1><div class="pb-lista-p"><label class="pb-sort-l" for="pb-sort">Sortuj:</label>';
@@ -326,7 +326,7 @@ function pbfish_product_title() {
 	$name  = get_the_title();
 	$parts = preg_split( '/\s+[–-]\s+/u', $name, 2 );
 	$brand = pbfish_attr( $product, 'pa_marka' );
-	if ( $brand ) echo '<div class="pb-brand">' . esc_html( $brand ) . '</div>';
+	if ( $brand ) { $bt = get_term_by( 'name', $brand, 'product_brand' ); echo '<div class="pb-brand">' . ( $bt ? '<a href="' . esc_url( get_term_link( $bt ) ) . '">' . esc_html( $brand ) . '</a>' : esc_html( $brand ) ) . '</div>'; }
 	echo '<h1 class="product-title product_title entry-title">' . esc_html( $parts[0] ) . '</h1>';
 	// Podtytuł: pole „Podtytuł” w edycji produktu; puste = część nazwy po „ – ”; „-” = bez podtytułu.
 	$sub = trim( (string) get_post_meta( $product->get_id(), '_pb_podtytul', true ) );
@@ -500,12 +500,13 @@ add_filter( 'woocommerce_package_rates', function ( $rates ) {
 
 // ===== Opis kategorii: pod produktami, w ramce (teksty SEO pisze właściciel: Produkty → Kategorie → Opis) =====
 add_action( 'wp', function () {
-	if ( ! function_exists( 'is_product_category' ) || ! is_product_category() ) return;
+	if ( ! function_exists( 'is_product_category' ) || ! ( is_product_category() || is_tax( 'product_brand' ) ) ) return;
 	remove_action( 'woocommerce_archive_description', 'woocommerce_taxonomy_archive_description', 10 );
+	remove_action( 'woocommerce_archive_description', 'wc_brands_archive_description', 10 ); // opis marki też pod produktami
 	add_action( 'woocommerce_after_shop_loop', function () {
 		$t = get_queried_object();
 		if ( $t && trim( wp_strip_all_tags( $t->description ) ) !== '' && mb_strlen( wp_strip_all_tags( $t->description ) ) > 60 ) {
-			echo '<section class="pb-cat-opis">' . wp_kses_post( wpautop( $t->description ) ) . '</section>';
+			echo '<section class="pb-cat-opis">' . pbfish_linkuj_marki( wp_kses_post( wpautop( $t->description ) ) ) . '</section>';
 		}
 	}, 30 );
 } );
@@ -608,7 +609,7 @@ add_filter( 'image_editor_output_format', function ( $f ) {
 
 // Opis kategorii: dłuższy tekst zwinięty do pierwszego akapitu z przyciskiem „Czytaj więcej” (cały tekst jest w kodzie - Google go czyta).
 add_action( 'wp_footer', function () {
-	if ( ! function_exists( 'is_product_category' ) || ! is_product_category() ) return; ?>
+	if ( ! function_exists( 'is_product_category' ) || ! ( is_product_category() || is_tax( 'product_brand' ) ) ) return; ?>
 <script>
 (function(){ var o=document.querySelector('.pb-cat-opis'); if(!o||o.scrollHeight<320) return;
 	o.classList.add('pb-zwiniety'); var b=document.createElement('button'); b.type='button'; b.className='pb-wiecej'; b.textContent='Czytaj więcej'; b.setAttribute('aria-expanded','false');
@@ -760,3 +761,22 @@ function pbfish_dokument( $o ) {
 	$a = trim( (string) $o->get_meta( '_wc_other/pbfish/adres_faktury' ) );
 	return $a ? $t . ', ' . $a : $t;
 }
+
+
+// ===== Marki (strony /marka/…/, setup/marki.php): link przy pierwszej wzmiance o marce w opisach kategorii i artykułach =====
+function pbfish_linkuj_marki( $html ) {
+	if ( ! taxonomy_exists( 'product_brand' ) ) return $html;
+	$teraz = is_tax( 'product_brand' ) ? get_queried_object_id() : 0;
+	foreach ( get_terms( array( 'taxonomy' => 'product_brand', 'hide_empty' => true ) ) as $t ) {
+		if ( (int) $t->term_id === (int) $teraz ) continue;
+		$url = get_term_link( $t ); if ( is_wp_error( $url ) || strpos( $html, $url ) !== false ) continue; // już jest link do marki
+		// pierwsze wystąpienie poza linkami i nagłówkami
+		$html = preg_replace( '/(?<![\w>\/-])(' . preg_quote( $t->name, '/' ) . ')(?![\w-])(?![^<]*<\/(a|h1|h2|h3|h4)>)/u', '<a href="' . esc_url( $url ) . '">$1</a>', $html, 1 );
+	}
+	return $html;
+}
+add_filter( 'the_content', function ( $html ) {
+	return ( is_singular( 'post' ) && in_the_loop() ) ? pbfish_linkuj_marki( $html ) : $html;
+}, 25 );
+// Na karcie produktu WooCommerce Marki dopisuje „Marka: …” w metadanych – marka jest już nad nazwą.
+add_action( 'wp', function () { if ( function_exists( 'is_product' ) && is_product() ) { global $wp_filter; remove_action( 'woocommerce_product_meta_end', array( $GLOBALS['WC_Brands'] ?? null, 'show_brand' ) ); } } );
