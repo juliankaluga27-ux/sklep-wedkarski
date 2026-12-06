@@ -215,6 +215,8 @@ add_action( 'wp_head', function () {
 		.cmplz-cookiebanner .cmplz-buttons .cmplz-btn { height:36px !important; min-height:0 !important; padding:4px 10px !important; font-size:13px !important; font-weight:600 !important; text-transform:none !important; letter-spacing:0 !important; }
 		.cmplz-cookiebanner .cmplz-documents, .cmplz-cookiebanner .cmplz-links { font-size:12px; margin:0 !important; }
 		@media (max-width:768px){ .cmplz-cookiebanner { padding:12px !important; } .cmplz-cookiebanner .cmplz-message { font-size:12px; } .cmplz-cookiebanner .cmplz-buttons { flex-direction:row !important; flex-wrap:nowrap !important; } .cmplz-cookiebanner .cmplz-buttons .cmplz-btn { flex:1 1 0 !important; width:auto !important; min-width:0 !important; margin:0 !important; padding:4px 6px !important; } }
+		/* Strona główna: na telefonie 4 produkty na sekcję (2 × 2) + przycisk „Zobacz wszystkie”; komputer i tablet 4 × 2 */
+		@media (max-width:549px){ .pb-home-prod > .col:nth-child(n+5) { display:none !important; } .pb-home-wiecej { display:block !important; width:calc(100% - 20px) !important; margin:4px 10px 26px !important; } }
 		/* Koszyk i zamówienie: większa, czytelniejsza czcionka */
 		.wc-block-checkout, .wc-block-cart { font-size:16px; }
 		.wc-block-checkout .wc-block-components-text-input input, .wc-block-checkout .wc-block-components-combobox input, .wc-block-checkout select, .wc-block-checkout textarea { font-size:17px !important; }
