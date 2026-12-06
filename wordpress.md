@@ -28,6 +28,9 @@ Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w p
   klucz ~/.ssh/github_sklep = deploy key z zapisem w tym repo). Klucz ~/.ssh/github_deploy (host github.com) należy do molly-allegro – nie ruszać. Repozytorium molly-allegro (konto syna) służy TYLKO do Allegro.
 - Claude Remote Control: tmux „claude” w /opt/sklep, start sam po restarcie serwera i strażnik co 5 min (crontab deploy →
   /home/deploy/claude-rc-start.sh, log ~/claude-rc.log; 2026-12-04). Logowanie w ~/.claude/.credentials.json – ponowne tylko gdy wygaśnie.
+- Przypomnienia dla właściciela (2026-12-06): mail „PB Fish – do zrobienia (N)” co 2 dni o 6:00 na Gmail właściciela, przez sklep (Brevo).
+  Lista: /home/deploy/przypomnienia/lista.md (POZA repo; „# sekcja”, „- punkt”) – zmienia Claude na prośbę („dodaj do listy…”, „zrobione…”).
+  Skrypt: server/przypomnienie.sh → setup/przypomnienie.php (cron 0 6 * * *, co 2 dni wg parzystości dnia; „test” = wyślij teraz).
 - Hosting Grand Media (94.152.148.35) porzucony; pokiju.molly.pl przekierowana na VPS Allegro.
 
 ## Wdrażanie zmian na serwerze
