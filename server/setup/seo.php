@@ -30,6 +30,7 @@ if ( defined( 'RANK_MATH_VERSION' ) ) {
 	$t['noindex_empty_taxonomies']     = 'on';
 	$t['tax_product_tag_robots']       = array( 'noindex' );
 	$t['tax_product_tag_custom_robots']= 'on';
+	$t['social_url_facebook']          = 'https://www.facebook.com/pbfishpl'; // profil firmy w danych dla Google (sameAs) i og:article:publisher
 	update_option( 'rank-math-options-titles', $t );
 
 	$s = get_option( 'rank-math-options-sitemap', array() );

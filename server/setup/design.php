@@ -334,6 +334,11 @@ $mods = array(
 	'product_info_meta'             => 0,       // kod produktu wyświetla mu-plugin, kategoria jest w okruszkach
 	'product_info_share'            => 1,
 	'social_icons'                  => array( 'facebook' ),
+	// ikony „obserwuj” (menu boczne na telefonie): tylko Facebook PB Fish; puste = ikona ukryta (były wzorcowe http://url)
+	'follow_facebook'               => 'https://www.facebook.com/pbfishpl',
+	'follow_instagram'              => '',
+	'follow_twitter'                => '',
+	'follow_email'                  => '',
 	'product_sticky_cart'           => 1,
 	// Podobne produkty: siatka 4 produktów (bez karuzeli - strzałki nachodziły na produkty), na telefonie 2 w rzędzie
 	'related_products'              => 'grid',

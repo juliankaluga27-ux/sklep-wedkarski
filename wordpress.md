@@ -87,6 +87,8 @@ Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w p
 - Strona główna (2026-12-06): kafelki kategorii – 6 stałych (Wędki, Balansówki, Blachy, VIB, Kołowrotki, Pudełka; {{KAT_KAFELKI}} w design.php),
   6 w rzędzie / 3+3 / 3+3; sekcje Wędki i kołowrotki / Balansówki / Blachy – po 8 produktów (losowo, bez brakujących na stanie),
   komputer i tablet 4 × 2, telefon 2 × 2 (CSS .pb-home-prod) + przycisk „Zobacz wszystkie …” tylko na telefonie.
+- Facebook PB Fish (2026-12-06): https://www.facebook.com/pbfishpl – tylko w istniejących miejscach: ikony „obserwuj” szablonu (menu boczne
+  na telefonie; wzorcowe Twitter/Instagram/e-mail wyczyszczone, design.php) i Rank Math social_url_facebook (sameAs, article:publisher; seo.php).
 - Decyzje 2026-11-30: „balansówki” zamiast „balansery” wszędzie; bez znaczników (tagów); bez opinii i zakładki Informacje dodatkowe;
   kategorie w menu pod nagłówkiem; tryb „Już wkrótce” WooCommerce włączony do startu (podgląd: link woo-share).
 
