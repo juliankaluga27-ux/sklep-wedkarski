@@ -81,7 +81,8 @@ Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w p
   H1 = nazwa do „ – ”, podtytuł = pole „Podtytuł na karcie produktu” (_pb_podtytul) albo reszta nazwy, „-” = brak; bez krótkiego opisu; cena → dostępność → parametry
   (model/waga/długość/kolor/metoda) → koszyk → dostawa/zwroty → kod produktu; udostępnianie tylko Facebook; układ bez paska
   bocznego; przyklejony przycisk koszyka; w opisie ukryty powtórzony H2.
-- Strona główna (2026-12-06): sekcje Wędki i kołowrotki / Balansówki / Blachy – po 8 produktów (losowo, bez brakujących na stanie),
+- Strona główna (2026-12-06): kafelki kategorii – 6 stałych (Wędki, Balansówki, Blachy, VIB, Kołowrotki, Pudełka; {{KAT_KAFELKI}} w design.php),
+  6 w rzędzie / 3+3 / 3+3; sekcje Wędki i kołowrotki / Balansówki / Blachy – po 8 produktów (losowo, bez brakujących na stanie),
   komputer i tablet 4 × 2, telefon 2 × 2 (CSS .pb-home-prod) + przycisk „Zobacz wszystkie …” tylko na telefonie.
 - Decyzje 2026-11-30: „balansówki” zamiast „balansery” wszędzie; bez znaczników (tagów); bez opinii i zakładki Informacje dodatkowe;
   kategorie w menu pod nagłówkiem; tryb „Już wkrótce” WooCommerce włączony do startu (podgląd: link woo-share).

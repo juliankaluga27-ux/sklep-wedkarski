@@ -196,7 +196,10 @@ pb( 'favicon: favicon.ico + PNG 32/48/180/192/512 w katalogu głównym' );
 
 // ---------- 7. Strony ----------
 WP_CLI::log( '== Strony' );
-$vars = $C + $ids + array( 'KAT_PODLODOWE' => $podlodowe ? $podlodowe->term_id : '' );
+// Kafelki kategorii na stronie głównej: stała kolejność, 6 sztuk (równe rzędy: 6 / 3+3 / 3+3)
+$kafelki = array();
+foreach ( array( 'wedki-podlodowe', 'balansowki', 'blachy-podlodowe', 'przynety-vib', 'kolowrotki-podlodowe', 'pudelka-wedkarskie' ) as $ks ) { $kt = get_term_by( 'slug', $ks, 'product_cat' ); if ( $kt ) $kafelki[] = $kt->term_id; }
+$vars = $C + $ids + array( 'KAT_PODLODOWE' => $podlodowe ? $podlodowe->term_id : '', 'KAT_KAFELKI' => implode( ',', $kafelki ) );
 $pages = array(
 	'strona-glowna'       => array( 'Strona główna', 'page-blank.php' ),
 	'regulamin'           => array( 'Regulamin', '' ),
