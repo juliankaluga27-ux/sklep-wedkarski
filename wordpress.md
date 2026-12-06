@@ -115,6 +115,8 @@ Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w p
   opisy właściciela (Larus: „Frost” → Winter Catch – takiego modelu nie mamy), tytuły/opisy Rank Math, mapa strony. Produkty przypisane wg pa_marka.
   Wygląd jak kategoria (H1, sortowanie, opis pod produktami). Marka nad nazwą produktu = link; pierwsza wzmianka marki w opisach kategorii
   i artykułach = link (pbfish_linkuj_marki); stopka: „Marki: Iron Wolf · Larus”.
+  Dane strukturalne list (marki/kategorie): Rank Math dokładał produkty bez offers → błąd krytyczny GSC; filtr rank_math/json_ld (999)
+  usuwa węzły Product bez oferty poza kartą produktu (2026-12-06).
 - Poradnik: 2. artykuł 2026-12-05 „Gdzie szukać okoni zimą?” (/gdzie-szukac-okoni-zima/, #730, tekst właściciela + uzupełnienia:
   fraza „łowisko podlodowe”, pierwszy/ostatni lód, przepisy PL (otwory do 20 cm, zimowiska), sekcja „Jaka przynęta w którym miejscu?” z linkami).
   Źródło HTML: server/setup/poradnik/ (linki zewnętrzne nofollow). Obrazek: zdjęcie od właściciela (wędkarze na lodzie przy trzcinach, #731).

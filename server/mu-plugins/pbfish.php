@@ -791,3 +791,24 @@ add_action( 'template_redirect', function () {
 		exit;
 	}
 }, 1 );
+
+// Listy produktów (strony marek / kategorii): Rank Math dokłada zagnieżdżoną listę produktów BEZ ceny – Search Console zgłasza
+// błąd krytyczny „Należy określić offers, review lub aggregateRating”. Pełne dane produktu (z ceną) są na kartach produktów,
+// więc z list usuwamy węzły Product bez oferty.
+function pbfish_jsonld_bez_pustych_produktow( $o ) {
+	if ( ! is_array( $o ) ) return $o;
+	$out = array();
+	foreach ( $o as $k => $v ) {
+		if ( is_array( $v ) ) {
+			$t = $v['@type'] ?? null; $t = is_array( $t ) ? $t : array( $t );
+			if ( ( in_array( 'Product', $t, true ) || in_array( 'ProductGroup', $t, true ) ) && empty( $v['offers'] ) && empty( $v['review'] ) && empty( $v['aggregateRating'] ) ) continue;
+			$v = pbfish_jsonld_bez_pustych_produktow( $v );
+			if ( isset( $v['@graph'] ) && is_array( $v['@graph'] ) && ! $v['@graph'] ) continue; // pusta zagnieżdżona lista
+		}
+		$out[ $k ] = $v;
+	}
+	return array_is_list( $o ) ? array_values( $out ) : $out;
+}
+add_filter( 'rank_math/json_ld', function ( $data ) {
+	return is_singular( 'product' ) ? $data : pbfish_jsonld_bez_pustych_produktow( $data );
+}, 999 );
