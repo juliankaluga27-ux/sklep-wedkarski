@@ -92,7 +92,7 @@ Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w p
 - Akcesoria (2026-12-07): kategoria „Akcesoria wędkarskie” przemianowana na „Akcesoria” (adres bez zmian /kategoria/akcesoria-wedkarskie/),
   podkategorie Pudełka wędkarskie + Noże do świdrów (noze-do-swidrow); w menu i kafelkach strony głównej „Akcesoria” zamiast „Pudełka”.
   Noże 130 mm lewe BF-S-130L (#853, szkic → do akceptacji): marka Fish2Fish (na blistrze – NIE oryginalne Akara; nazwa/opis: „pasują do Akara, Tonar
-  i innych lewoskrętnych”, rozstaw 16 mm), EAN 4750701804761, zdjęcia z oferty Allegro 18343681465, GPSR: ostrzeżenie o ostrzach; producent Fish2Fish – adresu brak (nie ma go w sieci; sprawdzić blister/fakturę/dostawcę), w GPSR kontakt = sprzedawca.
+  i innych lewoskrętnych”, rozstaw 16 mm), EAN 4750701804761, zdjęcia z oferty Allegro 18343681465, GPSR: ostrzeżenie o ostrzach; producent Fish2Fish, 139 Wilbraham Road, M14 7DS Manchester, Wielka Brytania (dane od właściciela 2026-12-07, $PRODUCENCI w pbfish_gpsr).
 - Decyzje 2026-11-30: „balansówki” zamiast „balansery” wszędzie; bez znaczników (tagów); bez opinii i zakładki Informacje dodatkowe;
   kategorie w menu pod nagłówkiem; tryb „Już wkrótce” WooCommerce włączony do startu (podgląd: link woo-share).
 
