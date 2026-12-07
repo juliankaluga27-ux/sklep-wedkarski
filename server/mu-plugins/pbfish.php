@@ -829,3 +829,20 @@ function pbfish_jsonld_bez_pustych_produktow( $o ) {
 add_filter( 'rank_math/json_ld', function ( $data ) {
 	return is_singular( 'product' ) ? $data : pbfish_jsonld_bez_pustych_produktow( $data );
 }, 999 );
+
+// ===== Kanały RSS i strona autora (2026-12-07): bez indeksowania kanałów, bez linków do kanałów kategorii/autora/komentarzy,
+// strona autora (ujawnia login) → 301 na stronę główną. Główny /feed/ działa dalej (poradnik), ale z noindex.
+add_action( 'template_redirect', function () {
+	if ( is_author() ) { wp_safe_redirect( home_url( '/' ), 301 ); exit; }
+	if ( is_feed() ) {
+		if ( is_author() || is_comment_feed() || is_tax() || is_category() || is_post_type_archive() ) { wp_safe_redirect( home_url( '/' ), 301 ); exit; }
+		header( 'X-Robots-Tag: noindex, follow', true );
+	}
+}, 1 );
+remove_action( 'wp_head', 'feed_links_extra', 3 );
+add_filter( 'feed_links_show_comments_feed', '__return_false' );
+// API użytkowników bez logowania nie ujawnia loginów (/wp-json/wp/v2/users)
+add_filter( 'rest_endpoints', function ( $e ) {
+	if ( ! is_user_logged_in() ) { unset( $e['/wp/v2/users'], $e['/wp/v2/users/(?P<id>[\d]+)'] ); }
+	return $e;
+} );

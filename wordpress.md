@@ -137,6 +137,8 @@ Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w p
 - Ramka „Z poradnika” (2026-12-05, mu-plugins/pbfish-poradnik.php): artykuł tylko przy kategoriach zaznaczonych w jego edycji
   (ramka „Pokaż przy kategoriach produktów”, meta _pb_kategorie_produktow); produkt max 2, kategoria/marka max 3, pod opisem.
   Przypisane: „Przynęty podlodowe” → balansówki/blachy/VIB; „Gdzie szukać okoni” → przynęty + wędki.
+- Kanały RSS (2026-12-07, pbfish.php): kanały kategorii/autora/komentarzy → 301 na główną, główny /feed/ z X-Robots-Tag noindex; strona autora
+  (/author/admin/, ?author=1) → 301 (login ukryty), /wp-json/wp/v2/users tylko po zalogowaniu. Indeksowane: /sklep/, strony /page/N/.
 - Strona sklepu WooCommerce „Shop” /shop/ → „Sklep” /sklep/ (seo.php, polski tytuł/opis), 301 z /shop/… w mu-plugin (pbfish.php).
   Moduł przekierowań Rank Math włączony, ale BEZ tabeli wp_rank_math_redirections – przekierowania robimy w mu-plugin.
 - Zlecenia artykułów (2026-12-05): plan 15 tematów z researchu podpowiedzi Google (server/setup/poradnik/PLAN.md, skrypt frazy.py),
