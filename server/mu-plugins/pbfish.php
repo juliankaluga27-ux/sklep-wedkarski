@@ -344,8 +344,9 @@ function pbfish_product_specs() {
 		$v = pbfish_attr( $product, $tax );
 		if ( $v ) $rows[] = '<li><span>' . $label . '</span><strong data-pb="' . $tax . '" data-pb-all="' . esc_attr( $v ) . '">' . esc_html( $v ) . '</strong></li>';
 	}
+	$przed = function_exists( 'pbfish_przed_dni' ) ? pbfish_przed_dni( $product ) : 0;
 	$stock = $product->is_in_stock()
-		? '<p class="pb-stock in">● Dostępny – wysyłka w 24 h</p>'
+		? ( $przed ? '<p class="pb-stock pre">● ' . esc_html( pbfish_przed_tekst( $przed ) ) . '</p>' : '<p class="pb-stock in">● Dostępny – wysyłka w 24 h</p>' )
 		: '<p class="pb-stock out">● Chwilowo niedostępny</p>';
 	echo $stock;
 	if ( $rows ) echo '<ul class="pb-specs">' . implode( '', $rows ) . '</ul>';
@@ -357,7 +358,7 @@ function pbfish_product_trust() {
 	echo '<ul class="pb-trust">'
 		. '<li><b>Darmowa dostawa od ' . (int) get_option( 'pbfish_darmowa_od', 199 ) . ' zł</b> (Paczkomat, Kurier)</li>'
 		. '<li>Paczkomat 15 zł · Kurier 17 zł · Pobranie 20 zł</li>'
-		. '<li><b>Wysyłka w 24 h</b> w dni robocze</li>'
+		. ( function_exists( 'pbfish_przed_dni' ) && pbfish_przed_dni( $product ) ? '<li><b>Wysyłka do ' . pbfish_przed_dni( $product ) . ' dni</b> (przedsprzedaż – towar w drodze)</li>' : '<li><b>Wysyłka w 24 h</b> w dni robocze</li>' )
 		. '<li><b>14 dni na zwrot</b> bez podawania przyczyny</li>'
 		. '</ul>';
 	// Produkt z wariantami: kod wybranej wagi (podmieniany skryptem po wyborze wariantu)

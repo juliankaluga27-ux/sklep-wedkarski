@@ -162,6 +162,12 @@ Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w p
   kwoty; „+ Dodaj” (proste, Store API) lub „Wybierz wagę” (warianty). Odświeżanie przy zmianie koszyka (admin-ajax pbfish_dobierz).
 - „Pasuje do tego produktu” na karcie: miniatury + nazwa + cena, BEZ przycisku koszyka (decyzja: klient ogląda produkt przed zakupem).
 
+## Przedsprzedaż (2026-12-07, server/mu-plugins/pbfish-przedsprzedaz.php)
+- Pole „Czas wysyłki” w edycji produktu (Magazyn): 24 h albo przedsprzedaż 3/6/10/14 dni (meta _pb_wysylka_dni na produkcie-rodzicu).
+  Karta: „● Przedsprzedaż – wysyłka do N dni” + punkt w ramce zaufania; koszyk i pozycja zamówienia „Wysyłka: przedsprzedaż – do N dni”;
+  mail „w realizacji” z czasem przedsprzedaży; handlingTime w danych Google; lista produktów w panelu – oznaczenie.
+  Właściciel po przyjeździe towaru ustawia „24 h”. Dostawa z faktur STR 20262226 + 20262259 (wyjazd z Litwy 2026-12-08): przedsprzedaż 6 dni.
+
 ## Omnibus (2026-12-07, server/mu-plugins/pbfish-omnibus.php)
 - Historia cen każdego produktu/wariantu w meta _pb_ceny (zapis przy każdej zmianie ceny; start historii 2026-12-07 dla 47 pozycji).
 - Cena promocyjna → w dniu startu (_pb_promo_od) liczona najniższa cena z 30 dni PRZED obniżką (_pb_omnibus, stała do końca promocji),

@@ -41,6 +41,10 @@ add_filter( 'gettext_woocommerce', function ( $t, $orig ) {
 		return 'Otrzymaliśmy twoje zamówienie i oczekujemy na zaksięgowanie płatności.';
 	}
 	if ( 'customer_processing_order' === $id && 'Just to let you know &mdash; we’ve received your order, and it is now being processed.' === $orig ) {
+		$przed = function_exists( 'pbfish_przed_zamowienie' ) ? pbfish_przed_zamowienie( $order ) : 0;
+		if ( $przed ) return pbfish_mail_cod( $order )
+			? 'Otrzymaliśmy twoje zamówienie. Zamówienie zawiera produkt w przedsprzedaży – wyślemy je maksymalnie do ' . $przed . ' dni (roboczych).'
+			: 'Informujemy, że otrzymaliśmy płatność za twoje zamówienie. Zamówienie zawiera produkt w przedsprzedaży – wyślemy je maksymalnie do ' . $przed . ' dni (roboczych) od momentu otrzymania płatności.';
 		return pbfish_mail_cod( $order )
 			? 'Otrzymaliśmy twoje zamówienie i zabieramy się za pakowanie. Zamówienie wyślemy maksymalnie do 24 h (dni robocze).'
 			: 'Informujemy, że otrzymaliśmy płatność za twoje zamówienie. Zamówienie wyślemy maksymalnie do 24 h (dni robocze) od momentu otrzymania płatności.';
