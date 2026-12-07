@@ -89,6 +89,10 @@ Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w p
   komputer i tablet 4 × 2, telefon 2 × 2 (CSS .pb-home-prod) + przycisk „Zobacz wszystkie …” tylko na telefonie.
 - Facebook PB Fish (2026-12-06): https://www.facebook.com/pbfishpl – tylko w istniejących miejscach: ikony „obserwuj” szablonu (menu boczne
   na telefonie; wzorcowe Twitter/Instagram/e-mail wyczyszczone, design.php) i Rank Math social_url_facebook (sameAs, article:publisher; seo.php).
+- Akcesoria (2026-12-07): kategoria „Akcesoria wędkarskie” przemianowana na „Akcesoria” (adres bez zmian /kategoria/akcesoria-wedkarskie/),
+  podkategorie Pudełka wędkarskie + Noże do świdrów (noze-do-swidrow); w menu i kafelkach strony głównej „Akcesoria” zamiast „Pudełka”.
+  Noże 130 mm lewe BF-S-130L (#853, szkic → do akceptacji): marka Fish2Fish (na blistrze – NIE oryginalne Akara, tylko pasujące do
+  Akara/Tonar/Nero), EAN 4750701804761, zdjęcia z oferty Allegro 18343681465, GPSR: ostrzeżenie o ostrzach; producent Fish2Fish – do potwierdzenia.
 - Decyzje 2026-11-30: „balansówki” zamiast „balansery” wszędzie; bez znaczników (tagów); bez opinii i zakładki Informacje dodatkowe;
   kategorie w menu pod nagłówkiem; tryb „Już wkrótce” WooCommerce włączony do startu (podgląd: link woo-share).
 

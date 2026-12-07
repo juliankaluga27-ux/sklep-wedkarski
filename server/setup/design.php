@@ -74,7 +74,7 @@ if ( $old && ! $new ) {
 	pb( 'usunięto starą kategorię Balansery' );
 }
 // kolejność kategorii w menu i na stronie głównej
-$order = array( 'balansowki' => 1, 'blachy-podlodowe' => 2, 'przynety-vib' => 3, 'wedki-podlodowe' => 4, 'kolowrotki-podlodowe' => 5, 'pudelka-wedkarskie' => 6 );
+$order = array( 'balansowki' => 1, 'blachy-podlodowe' => 2, 'przynety-vib' => 3, 'wedki-podlodowe' => 4, 'kolowrotki-podlodowe' => 5, 'pudelka-wedkarskie' => 6, 'akcesoria-wedkarskie' => 6, 'noze-do-swidrow' => 7 );
 foreach ( $order as $slug => $o ) { $t = pb_cat( $slug ); if ( $t ) update_term_meta( $t->term_id, 'order', $o ); }
 // miniatury kategorii = zdjęcie pierwszego produktu
 foreach ( get_terms( array( 'taxonomy' => 'product_cat', 'hide_empty' => false ) ) as $t ) {
@@ -198,7 +198,7 @@ pb( 'favicon: favicon.ico + PNG 32/48/180/192/512 w katalogu głównym' );
 WP_CLI::log( '== Strony' );
 // Kafelki kategorii na stronie głównej: stała kolejność, 6 sztuk (równe rzędy: 6 / 3+3 / 3+3)
 $kafelki = array();
-foreach ( array( 'wedki-podlodowe', 'balansowki', 'blachy-podlodowe', 'przynety-vib', 'kolowrotki-podlodowe', 'pudelka-wedkarskie' ) as $ks ) { $kt = get_term_by( 'slug', $ks, 'product_cat' ); if ( $kt ) $kafelki[] = $kt->term_id; }
+foreach ( array( 'wedki-podlodowe', 'balansowki', 'blachy-podlodowe', 'przynety-vib', 'kolowrotki-podlodowe', 'akcesoria-wedkarskie' ) as $ks ) { $kt = get_term_by( 'slug', $ks, 'product_cat' ); if ( $kt ) $kafelki[] = $kt->term_id; }
 $vars = $C + $ids + array( 'KAT_PODLODOWE' => $podlodowe ? $podlodowe->term_id : '', 'KAT_KAFELKI' => implode( ',', $kafelki ) );
 $pages = array(
 	'strona-glowna'       => array( 'Strona główna', 'page-blank.php' ),
@@ -255,7 +255,7 @@ $m_kat = pb_menu( 'Kategorie', array(
 	array( 'cat', 'wedki-podlodowe' ), // bez podmenu marek (decyzja 2026-12-01) - marka w filtrach
 
 	array( 'cat', 'balansowki' ), array( 'cat', 'blachy-podlodowe' ), array( 'cat', 'przynety-vib', 'Cykady VIB' ),
-	array( 'cat', 'kolowrotki-podlodowe' ), array( 'cat', 'pudelka-wedkarskie' ),
+	array( 'cat', 'kolowrotki-podlodowe' ), array( 'cat', 'akcesoria-wedkarskie' ),
 ) );
 if ( wp_count_posts()->publish && ( $pp = get_page_by_path( 'poradnik' ) ) ) { // Poradnik w menu, gdy są artykuły
 	wp_update_nav_menu_item( $m_kat, 0, array( 'menu-item-status' => 'publish', 'menu-item-type' => 'post_type', 'menu-item-object' => 'page', 'menu-item-object-id' => $pp->ID, 'menu-item-title' => 'Poradnik' ) );

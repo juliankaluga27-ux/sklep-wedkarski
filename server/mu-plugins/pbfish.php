@@ -466,6 +466,7 @@ function pbfish_gpsr( $product ) {
 		'przynety-vib'         => 'Produkt zawiera ostre haki. Zachowaj ostrożność przy zakładaniu, zdejmowaniu i przechowywaniu przynęty.',
 		'wedki-podlodowe'      => 'Wędka z włókna węglowego przewodzi prąd – nie używaj jej w pobliżu linii energetycznych ani podczas burzy.',
 		'kolowrotki-podlodowe' => 'Zawiera małe elementy, które mogą zostać połknięte.',
+		'noze-do-swidrow'      => 'Ostrza są bardzo ostre – montuj, ostrz i przechowuj je w rękawicach ochronnych, z założoną osłoną. Zawiera małe elementy (śruby), które mogą zostać połknięte.',
 	);
 	$marka = $product->get_attribute( 'pa_marka' );
 	$ostrz = array();
