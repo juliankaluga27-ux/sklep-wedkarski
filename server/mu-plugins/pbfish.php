@@ -459,6 +459,7 @@ function pbfish_gpsr( $product ) {
 	$PRODUCENCI = array(
 		'Iron Wolf' => 'UAB Iron Wolf, Gėlių g. 2, 14184 Avižieniai, rej. wileński, Litwa, e-mail: info@straideris.lt',
 		'Larus'     => 'UAB „Caputis”, V. Maciulevičiaus g. 51, 04310 Wilno, Litwa, tel. +370 607 59189, e-mail: info@larus.lt',
+		'Fish2Fish' => 'Fish2Fish, 139 Wilbraham Road, M14 7DS Manchester, Wielka Brytania',
 	);
 	$OSTRZEZENIA = array(
 		'balansowki'           => 'Produkt zawiera ostre haki. Zachowaj ostrożność przy zakładaniu, zdejmowaniu i przechowywaniu przynęty.',
