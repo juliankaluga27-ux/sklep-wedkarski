@@ -88,8 +88,13 @@ function pbfish_feed_xml( $google = false ) {
 			$x[] = '<item>';
 			$x[] = '<g:id>' . pbfish_feed_x( $i->get_sku() ) . '</g:id>';
 			$x[] = '<g:item_group_id>' . pbfish_feed_x( $grupa ) . '</g:item_group_id>';
+			// Allegro: unikalny tytuł i opis (meta _pb_allegro_*, setup/allegro/import-opisow.php) zamiast nazwy i opisu ze sklepu
+			$al_t = $google ? '' : (string) get_post_meta( $p->get_id(), '_pb_allegro_tytul', true );
+			$al_o = $google ? '' : (string) get_post_meta( $p->get_id(), '_pb_allegro_opis', true );
+			if ( $al_t ) $tytul = $wariant ? trim( $al_t . ' ' . ( $cechy['pa_waga'] ?? '' ) ) : $al_t;
 			$x[] = '<title>' . pbfish_feed_x( $tytul ) . '</title>';
-			$x[] = '<description>' . pbfish_feed_cdata( $google ? mb_substr( trim( preg_replace( '/\s+/u', ' ', html_entity_decode( wp_strip_all_tags( str_replace( array( '</p>', '</li>', '</h2>', '</h3>', '<br>', '</tr>' ), array( '</p> ', '</li>; ', '</h2>. ', '</h3>: ', ' ', '</tr>; ' ), $p->get_description() ) ), ENT_QUOTES, 'UTF-8' ) ) ), 0, 4900 ) : $p->get_description() ) . '</description>';
+			$x[] = '<description>' . pbfish_feed_cdata( $google ? mb_substr( trim( preg_replace( '/\s+/u', ' ', html_entity_decode( wp_strip_all_tags( str_replace( array( '</p>', '</li>', '</h2>', '</h3>', '<br>', '</tr>' ), array( '</p> ', '</li>; ', '</h2>. ', '</h3>: ', ' ', '</tr>; ' ), $p->get_description() ) ), ENT_QUOTES, 'UTF-8' ) ) ), 0, 4900 ) : ( $al_o ?: $p->get_description() ) ) . '</description>';
+			if ( ! $google ) $x[] = '<opis_zrodlo>' . ( $al_o ? 'allegro' : 'sklep' ) . '</opis_zrodlo>';
 			$x[] = '<link>' . pbfish_feed_x( $i->get_permalink() ) . '</link>';
 			if ( $zdjecia ) {
 				$x[] = '<g:image_link>' . pbfish_feed_x( array_shift( $zdjecia ) ) . '</g:image_link>';

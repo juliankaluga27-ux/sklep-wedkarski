@@ -185,6 +185,9 @@ Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w p
 - „Zander Master” usunięte z nazw (zasada tylko okoń): model w atrybucie = „VIB 63 mm” (slug zander-master bez zmian → item_group_id w feedzie stały).
   Metoda „Na cykady VIB” (pa_metoda): cykady ↔ wędki Ice Pulse, Ice VIB, S-Spot-C, Multi Ice Hard.
 - Feed: g:max_handling_time (1 lub dni przedsprzedaży) + w feedzie Allegro <przedsprzedaz_dni>.
+- Unikalne opisy Allegro (2026-12-07, teksty z GPT): meta _pb_allegro_tytul / _pb_allegro_opis (HTML); feed Allegro bierze je zamiast nazwy
+  i opisu sklepu + <opis_zrodlo>allegro|sklep</opis_zrodlo>. Import: wp eval-file /setup/allegro/import-opisow.php /setup/allegro/<plik>.md
+  (sekcje „## SKU — tytuł” + <![CDATA[HTML]]>). Pierwsze: 10 produktów z dostawy (bez Microlite, Muikko, Ultra 800 – mają opisy na Allegro).
 
 ## Omnibus (2026-12-07, server/mu-plugins/pbfish-omnibus.php)
 - Historia cen każdego produktu/wariantu w meta _pb_ceny (zapis przy każdej zmianie ceny; start historii 2026-12-07 dla 47 pozycji).
