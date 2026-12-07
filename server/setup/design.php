@@ -256,7 +256,7 @@ $m_kat = pb_menu( 'Kategorie', array(
 
 	array( 'cat', 'balansowki' ), array( 'cat', 'blachy-podlodowe' ), array( 'cat', 'przynety-vib', 'Cykady VIB' ),
 	array( 'cat', 'kolowrotki-podlodowe' ),
-	array( 'cat', 'akcesoria-wedkarskie', null, array( array( 'cat', 'pudelka-wedkarskie' ), array( 'cat', 'noze-do-swidrow' ) ) ), // podmenu (2026-12-07)
+	array( 'cat', 'akcesoria-wedkarskie', null, array( array( 'cat', 'pudelka-wedkarskie' ), array( 'cat', 'noze-do-swidrow' ), array( 'cat', 'torby-wedkarskie' ) ) ), // podmenu (2026-12-07)
 ) );
 if ( wp_count_posts()->publish && ( $pp = get_page_by_path( 'poradnik' ) ) ) { // Poradnik w menu, gdy są artykuły
 	wp_update_nav_menu_item( $m_kat, 0, array( 'menu-item-status' => 'publish', 'menu-item-type' => 'post_type', 'menu-item-object' => 'page', 'menu-item-object-id' => $pp->ID, 'menu-item-title' => 'Poradnik' ) );

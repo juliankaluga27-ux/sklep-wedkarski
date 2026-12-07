@@ -91,7 +91,7 @@ Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w p
   na telefonie; wzorcowe Twitter/Instagram/e-mail wyczyszczone, design.php) i Rank Math social_url_facebook (sameAs, article:publisher; seo.php).
 - Akcesoria (2026-12-07): kategoria „Akcesoria wędkarskie” przemianowana na „Akcesoria” (adres bez zmian /kategoria/akcesoria-wedkarskie/),
   podkategorie Pudełka wędkarskie + Noże do świdrów (noze-do-swidrow); w menu i kafelkach strony głównej „Akcesoria” zamiast „Pudełka”.
-  Menu: Akcesoria rozwija się na Pudełka wędkarskie + Noże do świdrów. Pudełka zachowują zaindeksowany adres /kategoria/pudelka-wedkarskie/
+  Menu: Akcesoria rozwija się na Pudełka wędkarskie + Noże do świdrów + Torby wędkarskie. Pudełka zachowują zaindeksowany adres /kategoria/pudelka-wedkarskie/
   (filtr term_link w pbfish.php; wersja /kategoria/akcesoria-wedkarskie/pudelka-wedkarskie/ → 301).
   Noże 130 mm lewe BF-S-130L (#853, opublikowane 2026-12-07): marka Fish2Fish (na blistrze – NIE oryginalne Akara; nazwa/opis: „pasują do Akara, Tonar
   i innych lewoskrętnych”, rozstaw 16 mm), EAN 4750701804761, zdjęcia z oferty Allegro 18343681465, GPSR: ostrzeżenie o ostrzach; producent Fish2Fish, 139 Wilbraham Road, M14 7DS Manchester, Wielka Brytania (dane od właściciela 2026-12-07, $PRODUCENCI w pbfish_gpsr).
@@ -169,7 +169,7 @@ Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w p
   Właściciel po przyjeździe towaru ustawia „24 h”. Dostawa z faktur STR 20262226 + 20262259 (wyjazd z Litwy 2026-12-08): przedsprzedaż 6 dni.
 
 ## Dostawa z faktur STR 20262226 + STR 20262259 (2026-12-07, setup/jednorazowe/nowe-produkty-2026-12-07.php)
-- Szkice (przedsprzedaż 6 dni, stan z faktury, ceny wg wzoru, cykady 39,90): #887 Multi Ice Light 75 (MEZ-MUL75L), #888 Ice Doctor Light 45 cm
+- OPUBLIKOWANE 2026-12-07 (przedsprzedaż 6 dni, stan z faktury, ceny wg wzoru, cykady 39,90): #887 Multi Ice Light 75 (MEZ-MUL75L), #888 Ice Doctor Light 45 cm
   (SWD-2627451, 50 szt., zdjęcia wspólne z #103), #889 Ice Pulse Hard 73 (MEZ-IWP29730H), #890 Ice VIB 64 (MEZ-VIB64), #891 Kolibri Ice 100 cm 1–11 g
   (SWD-275010X; u dostawcy Siweida – wg właściciela Iron Wolf; spod lodu i z łodzi), #892 Microlite 800 (RT-ML800), #893 Torba EVA 24×16×13
   (KRE-241613, nowa kategoria Akcesoria → Torby wędkarskie), #894–897 cykady VIB 63 mm 9,5 g A/AA/CC/E. Paczki 80×8×8 (Pulse, VIB 64, Kolibri) –
