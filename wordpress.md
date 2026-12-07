@@ -140,6 +140,7 @@ Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w p
 - Poradnik: 3. artykuł „Jak łowić okonie spod lodu?” (/jak-lowic-okonie-spod-lodu/, #735; tekst z GPT wg zlecenia 01, zdjęcie właściciela).
   Karty produktów w artykułach: shortcode [pb_produkt sku="…"] / [pb_produkt id="…"] (mu-plugins/pbfish-poradnik.php) – zdjęcie,
   nazwa, AKTUALNA cena, „chwilowo niedostępny”; 3–4 karty na artykuł przy akapitach o danej przynęcie/wędce.
+- Poradnik: 4. artykuł „Balansówki na okonia” (/balansowki-na-okonia/, #851; zlecenie 02 z frazami „poziomka”; obrazek = zdjęcie balansówki ze sklepu).
 - Poradnik: strona /poradnik/ (lista wpisów), kategoria Poradnik; w menu i stopce pojawi się, gdy będzie pierwszy opublikowany wpis.
 
 ## Darmowa dostawa – zachęta (2026-12-07, server/mu-plugins/pbfish-koszyk.php)
