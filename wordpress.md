@@ -147,6 +147,8 @@ Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w p
   Karty produktów w artykułach: shortcode [pb_produkt sku="…"] / [pb_produkt id="…"] (mu-plugins/pbfish-poradnik.php) – zdjęcie,
   nazwa, AKTUALNA cena, „chwilowo niedostępny”; 3–4 karty na artykuł przy akapitach o danej przynęcie/wędce.
 - Poradnik: 4. artykuł „Balansówki na okonia” (/balansowki-na-okonia/, #851; zlecenie 02 z frazami „poziomka”; obrazek = zdjęcie balansówki ze sklepu).
+- Filmy w artykułach (2026-12-07): shortcode [pb_wideo id=… tytul=… opis=… data=… czas=PT1M17S]podpis[/pb_wideo] (pbfish-poradnik.php) –
+  pionowy YouTube 9:16 max 360 px + VideoObject w danych Rank Math. Pierwszy: Shorts tteXSTCE-KI w „Balansówki na okonia” po akapicie o poziomce/ósemce.
 - Poradnik: strona /poradnik/ (lista wpisów), kategoria Poradnik; w menu i stopce pojawi się, gdy będzie pierwszy opublikowany wpis.
 
 ## Darmowa dostawa – zachęta (2026-12-07, server/mu-plugins/pbfish-koszyk.php)

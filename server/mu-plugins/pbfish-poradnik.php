@@ -106,3 +106,43 @@ add_action( 'wp_head', function () {
 @media (max-width:549px){ .pb-pa-i img { width:84px; height:84px; } }
 </style>
 <?php } );
+
+// ===== Film YouTube w artykule (2026-12-07) =====
+// [pb_wideo id="ID_YT" tytul="…" opis="…" data="RRRR-MM-DD" czas="PT1M17S"]podpis HTML[/pb_wideo]
+// Pionowy odtwarzacz 9:16 (max 360 px) + dane VideoObject dla Google (filtr rank_math/json_ld, z treści wpisu).
+function pbfish_wideo_atrybuty( $a ) {
+	return shortcode_atts( array( 'id' => '', 'tytul' => '', 'opis' => '', 'data' => '', 'czas' => '' ), $a );
+}
+add_shortcode( 'pb_wideo', function ( $a, $podpis = '' ) {
+	$a = pbfish_wideo_atrybuty( $a );
+	if ( ! preg_match( '/^[\w-]{6,20}$/', $a['id'] ) ) return '';
+	return '<figure class="pb-wideo"><div class="pb-wideo-r"><iframe src="https://www.youtube.com/embed/' . esc_attr( $a['id'] ) . '" title="' . esc_attr( $a['tytul'] ) . '" loading="lazy"'
+		. ' allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>'
+		. ( $podpis ? '<figcaption>' . wp_kses_post( do_shortcode( $podpis ) ) . '</figcaption>' : '' ) . '</figure>';
+} );
+add_filter( 'rank_math/json_ld', function ( $data ) {
+	if ( ! is_singular( 'post' ) ) return $data;
+	$tresc = get_post_field( 'post_content', get_queried_object_id() );
+	if ( ! preg_match_all( '/\[pb_wideo\s([^\]]*)\]/', $tresc, $m ) ) return $data;
+	foreach ( $m[1] as $n => $atr ) {
+		$a = pbfish_wideo_atrybuty( shortcode_parse_atts( $atr ) );
+		if ( ! $a['id'] ) continue;
+		$v = array( '@type' => 'VideoObject', '@id' => get_permalink() . '#wideo-' . $a['id'], 'name' => $a['tytul'], 'description' => $a['opis'] ?: $a['tytul'],
+			'thumbnailUrl' => array( 'https://i.ytimg.com/vi/' . $a['id'] . '/hqdefault.jpg' ), 'uploadDate' => $a['data'] ? $a['data'] . 'T12:00:00+01:00' : get_the_date( 'c' ),
+			'embedUrl' => 'https://www.youtube.com/embed/' . $a['id'], 'contentUrl' => 'https://www.youtube.com/shorts/' . $a['id'], 'inLanguage' => 'pl-PL',
+			'isPartOf' => array( '@id' => get_permalink() . '#webpage' ) );
+		if ( $a['czas'] ) $v['duration'] = $a['czas'];
+		$data[ 'pbWideo' . $n ] = $v;
+	}
+	return $data;
+}, 20 );
+add_action( 'wp_head', function () {
+	if ( ! is_singular( 'post' ) || ! has_shortcode( get_post_field( 'post_content', get_queried_object_id() ), 'pb_wideo' ) ) return; ?>
+<style>
+.pb-wideo { max-width:360px; margin:22px auto 28px; text-align:center; }
+.pb-wideo-r { position:relative; width:100%; aspect-ratio:9/16; border-radius:12px; overflow:hidden; background:#0b4f6c; }
+.pb-wideo-r iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+.pb-wideo figcaption { font-size:14px; line-height:1.5; color:#5d6f78; margin-top:10px; }
+.pb-wideo figcaption a { color:#0b4f6c; font-weight:600; }
+</style>
+<?php } );
