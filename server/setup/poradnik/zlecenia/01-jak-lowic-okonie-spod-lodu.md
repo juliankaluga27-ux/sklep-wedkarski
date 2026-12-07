@@ -41,6 +41,7 @@ Każdy znacznik tylko raz.
 ## Zasady (ważne)
 - Tylko okoń. Nie wspominaj o innych rybach (sandacz, szczupak, leszcz, płoć, sieja itp.) – także w przykładach i FAQ.
 - Nie podawaj nazw innych marek ani sklepów. Marki sklepu (Iron Wolf, Larus) możesz wymienić najwyżej 1–2 razy, bez reklamowania.
+- Nie przytaczaj badań ani opinii podważających cechy przynęt ze sklepu (np. powłoka UV, luminofor, brokat). Opisuj te cechy uczciwie – jako lepszą widoczność/kontrast w określonych warunkach – bez obietnic, że „zwiększają liczbę brań”.
 - Nie wymyślaj liczb ani „badań”. Jeśli podajesz zakres (gramatura, średnica żyłki, głębokość), zaznacz, że jest orientacyjny.
 - Język: naturalna polszczyzna, forma „ty”, krótkie akapity (2–4 zdania), konkretne porady zamiast ogólników. Unikaj zwrotów typu „w dzisiejszym artykule”, „podsumowując”, „warto zaznaczyć”, „kluczowe jest”.
 - Długość: 1500–2200 słów.
