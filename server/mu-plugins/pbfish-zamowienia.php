@@ -687,3 +687,29 @@ jQuery( function ( $ ) {
 } );
 </script>
 <?php } );
+
+// Lista zamówień, kolumna „Pochodzenie”: wyraźne oznaczenie zamówień z Facebooka.
+// Płatna reklama (utm_medium=paid, źródło fb/ig) → „FB Ads” + numer kampanii; wejście z posta/rolki (referrer facebook) → „FB – post/rolka”.
+function pbfish_lista_fb( $column, $order ) {
+	if ( 'origin' !== $column ) return;
+	$o = $order instanceof WC_Order ? $order : wc_get_order( $order );
+	if ( ! $o ) return;
+	$g = fn( $k ) => strtolower( (string) $o->get_meta( '_wc_order_attribution_' . $k ) );
+	$zr = $g( 'utm_source' ); $med = $g( 'utm_medium' ); $ref = $g( 'referrer' );
+	$fb = in_array( $zr, array( 'fb', 'facebook', 'ig', 'instagram', 'an', 'msg', 'meta' ), true );
+	if ( $fb && in_array( $med, array( 'paid', 'cpc', 'ppc', 'paid_social' ), true ) ) {
+		$kamp = trim( (string) $o->get_meta( '_wc_order_attribution_utm_campaign' ) ) ?: trim( (string) $o->get_meta( '_wc_order_attribution_utm_id' ) );
+		echo '<div class="pb-fb pb-fb-ads">FB Ads' . ( in_array( $zr, array( 'ig', 'instagram' ), true ) ? ' (Instagram)' : '' ) . '</div>' . ( $kamp ? '<div class="pb-fb-k">kampania ' . esc_html( $kamp ) . '</div>' : '' );
+	} elseif ( $fb || preg_match( '#(^|//)(l\.|m\.|www\.|lm\.)?facebook\.com|instagram\.com#', $ref ) || false !== strpos( $g( 'session_entry' ), 'fbclid=' ) ) { // fbclid = kliknięcie z Facebooka
+		echo '<div class="pb-fb pb-fb-org">FB – post / rolka</div>';
+	}
+}
+add_action( 'manage_woocommerce_page_wc-orders_custom_column', 'pbfish_lista_fb', 5, 2 );
+add_action( 'manage_shop_order_posts_custom_column', 'pbfish_lista_fb', 5, 2 );
+add_action( 'admin_head', function () { ?>
+<style>
+.pb-fb { display:inline-block; padding:3px 8px; border-radius:4px; font-size:12px; font-weight:700; margin-bottom:3px; }
+.pb-fb-ads { background:#1877f2; color:#fff; } .pb-fb-org { background:#e7f0fd; color:#1459b8; }
+.pb-fb-k { font-size:11px; color:#50575e; margin-bottom:4px; word-break:break-all; }
+</style>
+<?php } );

@@ -200,6 +200,8 @@ Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w p
   koszt brutto; z Paczkomatu na kuriera adres wysyłki = adres płatnika; pobranie → płatność COD; dane Apaczki budowane od nowa.
 - Lista zamówień (2026-12-03): kolumna „Wysyłka / płatność” – Paczkomat / Kurier / !POBRANIE! i OPŁACONE (zielone) / NIEOPŁACONE
   (czerwone; przy pobraniu tylko !POBRANIE!, bez oznaczenia płatności); ukryte „Jeszcze nie utworzono” i wybór sposobu nadania Alsendo (zostaje domyślny „w punkcie”).
+- Lista zamówień, kolumna „Pochodzenie” (2026-12-07): „FB Ads” + numer kampanii (utm_medium=paid, źródło fb/ig) albo „FB – post / rolka”
+  (referrer facebook/instagram lub fbclid w adresie wejścia).
 - Produkty → Stany magazynowe: wszystkie SKU z ilościami (druk). Lista produktów bez kolumn Rank Math.
 
 ## Analityka (2026-12-03)
