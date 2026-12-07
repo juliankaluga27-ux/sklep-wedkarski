@@ -174,7 +174,7 @@ Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w p
   (SWD-275010X; u dostawcy Siweida – wg właściciela Iron Wolf; spod lodu i z łodzi), #892 Microlite 800 (RT-ML800), #893 Torba EVA 24×16×13
   (KRE-241613, nowa kategoria Akcesoria → Torby wędkarskie), #894–897 cykady VIB 63 mm 9,5 g A/AA/CC/E. Paczki 80×8×8 (Pulse, VIB 64, Kolibri) –
   do sprawdzenia po przyjeździe (czy mieszczą się w Paczkomacie). Ice VIB 64 = 1 część, cykady 15–25 g (azukle.lt); Kolibri 2 części, transport 73 cm (zuklys.lt).
-- Zdjęcia przygotowuje właściciel (GPT): bez napisów ZANDER MASTER / szczupaków itd.; nazwy plików z SKU.
+- Zdjęcia (GPT, oczyszczone) wgrane 2026-12-07 z polskimi nazwami i altami (#898–914); Ice Doctor 45 ma własne 2 zdjęcia. Microlite: szpula PE 0,6 / 100 m (napis na szpuli).
 - #103 SWD-2627551 to Ice Doctor Light 55 cm (zmienione z 45; stary adres → 301). Dostawy do istniejących: Muikko +10, Ultra 800 +2 (przedsprzedaż 6),
   Ice Loke 12 g TN +5 (bez przedsprzedaży – są na stanie).
 - „Zander Master” usunięte z nazw (zasada tylko okoń): model w atrybucie = „VIB 63 mm” (slug zander-master bez zmian → item_group_id w feedzie stały).
