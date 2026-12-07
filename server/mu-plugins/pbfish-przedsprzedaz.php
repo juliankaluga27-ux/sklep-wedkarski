@@ -71,3 +71,13 @@ add_action( 'wp_head', function () {
 	if ( ! function_exists( 'is_product' ) || ! is_product() ) return; ?>
 <style>.pb-stock.pre { color:#e07a1f; font-weight:600; }</style>
 <?php } );
+
+// ---------- Lista produktów: produkt z wariantami nie ma własnego SKU – pokaż kody wariantów (2026-12-07) ----------
+add_action( 'manage_product_posts_custom_column', function ( $kol, $id ) {
+	if ( 'sku' !== $kol ) return;
+	$p = wc_get_product( $id );
+	if ( ! $p || ! $p->is_type( 'variable' ) || $p->get_sku() ) return;
+	$k = array();
+	foreach ( $p->get_children() as $c ) { $v = wc_get_product( $c ); if ( $v && $v->get_sku() ) $k[] = esc_html( $v->get_sku() ) . ( $v->get_meta( '_pb_waga' ) ? ' <small>(' . esc_html( $v->get_meta( '_pb_waga' ) ) . ')</small>' : '' ); }
+	if ( $k ) echo '<div style="font-size:12px;line-height:1.5;color:#2b3a42">' . implode( '<br>', $k ) . '</div>';
+}, 20, 2 );
