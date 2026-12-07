@@ -49,6 +49,19 @@ if ( $front ) {
 	pbs2( 'strona główna: tytuł i opis SEO' );
 }
 
+// Kategorie bez własnego opisu (2026-12-07): tytuł i opis w Google (domyślnie opis = opis kategorii, tu go brak)
+foreach ( array(
+	'akcesoria-wedkarskie' => array( 'Akcesoria do wędkowania podlodowego – pudełka, noże do świdrów | PB Fish',
+		'Akcesoria podlodowe PB Fish: pudełka na balansówki, blachy i mormyszki oraz noże do świdrów 130 mm. Wysyłka w 24 h, darmowa dostawa od 199 zł.' ),
+	'noze-do-swidrow'      => array( 'Noże do świdrów wędkarskich 130 mm – zapasowe ostrza | PB Fish',
+		'Zapasowe noże do świdrów wędkarskich 130 mm, pasujące do Akara, Tonar i innych. Stal 55–60 HRC, śruby w zestawie. Wysyłka w 24 h.' ),
+) as $slug => $seo ) {
+	$t = get_term_by( 'slug', $slug, 'product_cat' ); if ( ! $t ) continue;
+	update_term_meta( $t->term_id, 'rank_math_title', $seo[0] );
+	update_term_meta( $t->term_id, 'rank_math_description', $seo[1] );
+}
+pbs2( 'kategorie Akcesoria i Noże do świdrów: tytuł i opis SEO' );
+
 // Strona sklepu (wszystkie produkty): WooCommerce utworzył ją po angielsku jako „Shop” /shop/ – polska nazwa, adres /sklep/ + 301.
 $shop = wc_get_page_id( 'shop' );
 if ( $shop > 0 ) {
