@@ -453,6 +453,16 @@ function pbfish_url_filtra() {
 add_filter( 'rank_math/frontend/robots', function ( $r ) { if ( pbfish_url_filtra() ) { $r['index'] = 'noindex'; $r['follow'] = 'follow'; } return $r; } );
 add_filter( 'wp_robots', function ( $r ) { if ( pbfish_url_filtra() ) { $r['noindex'] = true; $r['follow'] = true; unset( $r['index'] ); } return $r; } );
 
+// ===== Pudełka: stały adres /kategoria/pudelka-wedkarskie/ (zaindeksowany przed przeniesieniem pod Akcesoria, 2026-12-07) =====
+add_filter( 'term_link', function ( $url, $term, $tax ) {
+	return ( 'product_cat' === $tax && 'pudelka-wedkarskie' === $term->slug ) ? home_url( '/kategoria/pudelka-wedkarskie/' ) : $url;
+}, 10, 3 );
+add_action( 'template_redirect', function () { // wersja z rodzicem → 301 na stały adres
+	if ( strpos( $_SERVER['REQUEST_URI'] ?? '', '/kategoria/akcesoria-wedkarskie/pudelka-wedkarskie/' ) === 0 ) {
+		wp_safe_redirect( home_url( '/kategoria' . substr( $_SERVER['REQUEST_URI'], strlen( '/kategoria/akcesoria-wedkarskie' ) ) ), 301 ); exit;
+	}
+} );
+
 // ===== GPSR: zakładka „Bezpieczeństwo produktu” (rozporządzenie UE 2023/988) =====
 // Producent wg marki (pa_marka). Ostrzeżenia wg kategorii. Kontakt w sprawach bezpieczeństwa: sprzedawca.
 function pbfish_gpsr( $product ) {
