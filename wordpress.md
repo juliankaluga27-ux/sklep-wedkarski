@@ -144,7 +144,7 @@ Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w p
 
 ## Darmowa dostawa – zachęta (2026-12-07, server/mu-plugins/pbfish-koszyk.php)
 - Pasek „Dorzuć jeszcze X zł, a dostawa będzie gratis” / „✓ Masz darmową dostawę – Paczkomat i Kurier za 0 zł”: koszyk (nad produktami),
-  zamówienie (nad podsumowaniem), mini-koszyk w nagłówku; na karcie produktu „Z tym produktem do darmowej dostawy zabraknie X zł”.
+  zamówienie (nad podsumowaniem), mini-koszyk w nagłówku. NA KARCIE PRODUKTU BEZ komunikatu (usunięty 2026-12-07 – mógł zniechęcać).
   Bez wzmianki o pobraniu (decyzja właściciela). Suma = produkty brutto po rabatach, jak w filtrze darmowej dostawy.
 - Koszyk: „Dobierz do darmowej dostawy” (pod progiem) / „Pasuje do Twojego koszyka” – 4 produkty na stanie, dobrane do koszyka
   (wędka → przynęty wg pa_metoda + pudełka; przynęty → przynęty + pudełka; kołowrotek → wędki; Bałałajka bez kołowrotka) i do brakującej
@@ -289,7 +289,7 @@ Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w p
      (mu-plugin). Sprzedaż tylko PL. Przelew tradycyjny włączony (Alior, $KONTO w shipping.php).
    - Favicon (2026-12-03): server/setup/brand/ikony → favicon.ico (16/32/48) + PNG 32/48/180/192/512 w katalogu głównym
      (design.php kopiuje), znaczniki w mu-plugin zamiast wp_site_icon (ikony WP po przejściu na WebP były WebP).
-   - Logo: wariant C „pbfish.pl” z balansówką + podpis „PRIVATE BEST” (PB = Private Best, 2026-12-01) (wybór właściciela 2026-12-01): server/setup/brand/ (PNG + źródło HTML/SVG),
+   - Logo: wariant C „pbfish.pl” z balansówką + podpis „PERSONAL BEST” (PB = Personal Best; 2026-12-07 poprawione z błędnego „Private Best”, plik brand/pbfish-logo-personal-best.png, logo w mailach /pbfish-logo-email-2.png) (wybór właściciela 2026-12-01): server/setup/brand/ (PNG + źródło HTML/SVG),
      design.php wgrywa logo i ikonę strony (ponownie, gdy plik się zmieni).
    - Wysyłka przez apaczka.pl (decyzja właściciela): zainstalowane wtyczki alsendo-connect (zamówienia/etykiety) i
      apaczka-pl-mapa-punktow (mapa paczkomatów). Klucze App ID/Secret z panelu apaczka (Integracje API) wpisuje właściciel w WP.

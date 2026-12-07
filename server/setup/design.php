@@ -140,7 +140,7 @@ update_option( 'woocommerce_checkout_phone_field', 'required' ); // telefon obow
 update_option( 'woocommerce_email_from_name', 'PB Fish' );  // nadawca maili sklepu (Brevo przez FluentSMTP)
 update_option( 'woocommerce_email_from_address', $C['EMAIL'] );
 // Wygląd maili do klientów (2026-12-04): logo PNG (nie WebP – nie każda skrzynka je pokazuje), kolory sklepu, stopka z danymi
-update_option( 'woocommerce_email_header_image', home_url( '/pbfish-logo-email.png' ) );
+update_option( 'woocommerce_email_header_image', home_url( '/pbfish-logo-email-2.png' ) );
 update_option( 'woocommerce_email_header_image_width', '220' );
 update_option( 'woocommerce_email_header_alignment', 'center' );
 update_option( 'woocommerce_email_base_color', '#0b4f6c' );
@@ -175,23 +175,23 @@ update_option( 'pbfish_banner_ids', $ids );
 // ---------- 6b. Logo i ikona strony (server/setup/brand, źródło: zrodlo-logo.html) ----------
 WP_CLI::log( '== Logo' );
 $brand = get_option( 'pbfish_brand', array() );
-foreach ( array( 'logo' => array( 'pbfish-logo.png', 'PB Fish – sklep wędkarski' ), 'ikona' => array( 'pbfish-ikona.png', 'PB Fish' ) ) as $key => list( $file, $alt ) ) {
+foreach ( array( 'logo' => array( 'pbfish-logo-personal-best.png', 'PB Fish – sklep wędkarski' ), 'ikona' => array( 'pbfish-ikona.png', 'PB Fish' ) ) as $key => list( $file, $alt ) ) {
 	$src = '/setup/brand/' . $file;
 	$md5 = md5_file( $src );
-	if ( ! empty( $brand[ $key ]['id'] ) && get_post( $brand[ $key ]['id'] ) && $brand[ $key ]['md5'] === $md5 ) continue;
+	if ( ! empty( $brand[ $key ]['id'] ) && get_post( $brand[ $key ]['id'] ) && $brand[ $key ]['md5'] === $md5 && ( $brand[ $key ]['plik'] ?? '' ) === $file ) continue; // nowa nazwa pliku też wymusza wgranie (pamięć przeglądarek)
 	if ( ! empty( $brand[ $key ]['id'] ) ) wp_delete_attachment( $brand[ $key ]['id'], true );
 	$tmp = wp_tempnam( $file ); copy( $src, $tmp );
 	$id = media_handle_sideload( array( 'name' => $file, 'tmp_name' => $tmp ), 0, $alt );
 	if ( is_wp_error( $id ) ) { WP_CLI::warning( "błąd $file: " . $id->get_error_message() ); continue; }
 	update_post_meta( $id, '_wp_attachment_image_alt', $alt );
-	$brand[ $key ] = array( 'id' => $id, 'md5' => $md5 );
+	$brand[ $key ] = array( 'id' => $id, 'md5' => $md5, 'plik' => $file );
 	pb( "wgrano $file (#$id)" );
 }
 update_option( 'pbfish_brand', $brand );
 if ( ! empty( $brand['ikona']['id'] ) ) update_option( 'site_icon', $brand['ikona']['id'] );
 // Favicon: pliki PNG/ICO w katalogu głównym (Google i iPhone nie lubią ikon WebP); znaczniki w <head> - mu-plugin.
 foreach ( glob( '/setup/brand/ikony/*' ) as $f ) copy( $f, ABSPATH . basename( $f ) );
-copy( '/setup/brand/pbfish-logo.png', ABSPATH . 'pbfish-logo-email.png' ); // logo w mailach (PNG)
+copy( '/setup/brand/pbfish-logo-personal-best.png', ABSPATH . 'pbfish-logo-email-2.png' ); // logo w mailach (PNG; nowa nazwa pliku po zmianie podpisu na PERSONAL BEST – stare kopie w pamięci skrzynek)
 pb( 'favicon: favicon.ico + PNG 32/48/180/192/512 w katalogu głównym' );
 
 // ---------- 7. Strony ----------

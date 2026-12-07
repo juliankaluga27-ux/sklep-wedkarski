@@ -4,7 +4,7 @@ Użycie: python3 -I frazy.py "jak łowić okonie spod lodu" [więcej fraz...]
 Odrzuca frazy o innych rybach niż okoń (zasada sklepu: tylko okoń) i nazwy sklepów/marek obcych."""
 import sys, json, time, urllib.request, urllib.parse
 SUF = ["", " ", " a", " b", " c", " d", " g", " j", " k", " m", " n", " o", " p", " s", " w", " z", " jak", " jaka", " jaki", " na", " czy", " ile", " kiedy", " gdzie"]
-ZLE = ("allegro", "olx", "decathlon", "aliexpress", "mikado", "jaxon", "robinson", "dragon", "lucky john", "rapala", "salmo", "spinmad",
+ZLE = ("allegro", "olx", "decathlon", "aliexpress", "mikado", "jaxon", "robinson", "dragon", "lucky john", "rapala", "salmo", "spinmad", "york",
        "szczupak", "sandacz", "leszcz", "płoć", "ploc", "sieja", "sielaw", "karp", "pstrąg", "nas", "tb", "hdd", "anime", "minecraft")
 wynik = {}
 for s in sys.argv[1:]:

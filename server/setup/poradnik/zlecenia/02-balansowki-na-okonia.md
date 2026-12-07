@@ -7,6 +7,8 @@ Balansówki na okonia – jak dobrać wagę i kolor, jak prowadzić balansówkę
 - Fraza główna (w tytule, w pierwszym akapicie, w jednym nagłówku H2): **balansówki na okonia**
 - Frazy dodatkowe (każdą użyj naturalnie 1–2 razy, mogą być w nagłówkach lub FAQ):
   balansówki podlodowe na okonia · balansówka podlodowa · przynęta balansówka · błystka podlodowa balansówka · balansówki podlodowe zestaw · jak łowić na balansówkę
+- Frazy potoczne – „poziomka” (tak wędkarze nazywają balansówkę, bo pracuje w poziomie, a nie tylko góra–dół jak blacha); użyj naturalnie 3–4 z nich:
+  poziomka na okonia · balansówka poziomka · poziomka podlodowa · przynęta podlodowa poziomka · błystka podlodowa poziomka · poziomka wędkarska
 - Nie upychaj fraz na siłę – tekst ma brzmieć naturalnie.
 
 ## Czytelnik i cel
@@ -14,7 +16,7 @@ Wędkarz z Polski, który łowi okonie spod lodu albo chce zacząć łowić na b
 
 ## Struktura (H2 – możesz lekko zmienić kolejność i brzmienie)
 1. Wstęp: w 2–3 zdaniach odpowiedz wprost, dlaczego balansówki na okonia działają (ruch na boki, powrót pod otwór, przyciąganie stada).
-2. Czym jest balansówka podlodowa – budowa (ciężki korpus, płetwa ogonowa, haki z przodu i z tyłu, kotwiczka pod spodem), jak pracuje po podbiciu; czym różni się od blachy (błystki pionowej) i mormyszki. Wyjaśnij, skąd potoczne „błystka podlodowa balansówka”.
+2. Czym jest balansówka podlodowa – budowa (ciężki korpus, płetwa ogonowa, haki z przodu i z tyłu, kotwiczka pod spodem), jak pracuje po podbiciu; czym różni się od blachy (błystki pionowej) i mormyszki. Wyjaśnij potoczne nazwy: „poziomka” (pracuje w poziomie – po podbiciu odpływa na bok i zatacza łuk, w przeciwieństwie do blachy pracującej głównie góra–dół) oraz „błystka podlodowa balansówka”. Dodaj nagłówek H3 „Dlaczego balansówkę nazywa się poziomką?”.
 3. Jaka waga balansówki na okonia – orientacyjnie: lżejsze ok. 4–7 g na płytszą wodę i aktywnego okonia, cięższe ok. 11–12 g na głębsze stoki i silniejszy uciąg; dopasowanie do wędki. Zaznacz, że zakresy są orientacyjne.
 4. Jaki kolor balansówki – jasne/naturalne przy czystej wodzie i słońcu, kontrastowe i z UV/luminoforem przy słabym świetle, mętnej wodzie i pod grubym lodem ze śniegiem; zasada „zmieniaj, gdy przestają brać”. Bez wymyślonych statystyk.
 5. Jak łowić na balansówkę – krok po kroku: opuszczenie do dna, uniesienie, podbicie (krótkie, zdecydowane), opad na napiętej żyłce, pauza; obserwacja szczytówki; różne wysokości; ile czasu w jednym otworze.
@@ -27,6 +29,7 @@ Wędkarz z Polski, który łowi okonie spod lodu albo chce zacząć łowić na b
     - Jak długo robić pauzę po podbiciu balansówki?
     - Balansówka czy blacha – co wybrać na okonia spod lodu?
     - Czy balansówki podlodowe nadają się na płytką wodę?
+    - Poziomka a balansówka – czy to ta sama przynęta?
 11. Podsumowanie (3–4 zdania).
 
 ## Linki wewnętrzne
@@ -40,7 +43,7 @@ Każdy znacznik tylko raz.
 
 ## Zasady (ważne)
 - Tylko okoń. Nie wspominaj o innych rybach (sandacz, szczupak, leszcz, płoć, sieja itp.) – także w przykładach i FAQ.
-- Nie podawaj nazw innych marek, modeli ani sklepów (także nazw własnych balansówek innych producentów). Marki sklepu (Iron Wolf, Larus) możesz wymienić najwyżej 1–2 razy, bez reklamowania.
+- Nie podawaj nazw innych marek, modeli ani sklepów (także nazw własnych balansówek innych producentów). „Poziomka” to potoczna nazwa przynęty – używaj jej jako synonimu balansówki, nie jako nazwy produktu. Marki sklepu (Iron Wolf, Larus) możesz wymienić najwyżej 1–2 razy, bez reklamowania.
 - Nie wymyślaj liczb ani „badań”. Jeśli podajesz zakres (waga, średnica żyłki, głębokość, długość pauzy), zaznacz, że jest orientacyjny.
 - Język: naturalna polszczyzna, forma „ty”, krótkie akapity (2–4 zdania), konkretne porady zamiast ogólników. Unikaj zwrotów typu „w dzisiejszym artykule”, „podsumowując”, „warto zaznaczyć”, „kluczowe jest”.
 - Długość: 1500–2000 słów.

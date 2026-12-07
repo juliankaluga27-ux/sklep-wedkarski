@@ -28,19 +28,7 @@ add_action( 'woocommerce_before_mini_cart_contents', function () {
 	if ( WC()->cart && ! WC()->cart->is_empty() ) echo pbfish_kosz_pasek( pbfish_kosz_suma(), true );
 } );
 
-// ---------- Karta produktu: pod przyciskiem „Dodaj do koszyka” ----------
-add_action( 'woocommerce_after_add_to_cart_form', function () {
-	global $product; static $byl = false;
-	$prog = pbfish_kosz_prog();
-	if ( $byl || ! $product || $prog <= 0 || ! $product->is_in_stock() ) return; // raz (przyklejony pasek koszyka powtarza formularz)
-	$byl = true;
-	$cena = $product->is_type( 'variable' ) ? (float) $product->get_variation_price( 'min', true ) : (float) wc_get_price_to_display( $product );
-	$teraz = pbfish_kosz_suma(); $po = $teraz + $cena;
-	if ( $teraz >= $prog ) $t = '✓ Masz już darmową dostawę – ten produkt też wyślemy gratis.';
-	elseif ( $po >= $prog ) $t = '🚚 Z tym produktem masz <b>darmową dostawę</b>.';
-	else $t = '🚚 Z tym produktem do darmowej dostawy zabraknie <b>' . wc_price( $prog - $po ) . '</b>.';
-	echo '<p class="pb-dd-prod">' . $t . '</p>';
-}, 15 );
+// Karta produktu: BEZ komunikatu o brakującej kwocie (decyzja 2026-12-07 – mógł zniechęcać przed decyzją; pasek dopiero w koszyku i mini-koszyku).
 
 // ---------- Propozycje do koszyka ----------
 function pbfish_kosz_propozycje( $ile = 4 ) {
