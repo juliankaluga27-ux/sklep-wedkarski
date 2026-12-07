@@ -146,3 +146,60 @@ add_action( 'wp_head', function () {
 .pb-wideo figcaption a { color:#0b4f6c; font-weight:600; }
 </style>
 <?php } );
+
+// ===== Film na kartach produktów wg kategorii (2026-12-07, próba) =====
+// Zwarta ramka pod opisem (przed „Pasuje do tego produktu”): miniatura + tytuł; odtwarzacz YouTube ładuje się dopiero po kliknięciu.
+function pbfish_wideo_produktu( $product ) {
+	$FILMY = array(
+		'balansowki' => array( 'id' => 'tteXSTCE-KI', 'tytul' => 'Jak łowić na balansówkę – film (77 s)', 'czas' => 'PT1M16S', 'data' => '2026-12-07',
+			'nazwa' => 'Balansówki na okonia – jak łowić spod lodu? Poradnik w 77 sekund',
+			'opis' => 'Animowany poradnik: budowa balansówki, praca po łuku i ósemce, dobór lżejszej balansówki przy spadzie dna, prowadzenie szczytówką i sprawdzanie coraz wyższych partii wody.',
+			'artykul' => '/balansowki-na-okonia/' ),
+	);
+	foreach ( $FILMY as $kat => $f ) if ( has_term( $kat, 'product_cat', $product->get_id() ) ) return $f;
+	return null;
+}
+add_filter( 'the_content', function ( $html ) {
+	if ( ! function_exists( 'is_product' ) || ! is_product() || ! in_the_loop() ) return $html;
+	global $product;
+	if ( ! $product instanceof WC_Product || ! ( $f = pbfish_wideo_produktu( $product ) ) ) return $html;
+	$id = esc_attr( $f['id'] );
+	return $html . '<section class="pb-pwid"><button type="button" class="pb-pwid-b" data-yt="' . $id . '" aria-label="Odtwórz film: ' . esc_attr( $f['tytul'] ) . '">'
+		. '<span class="pb-pwid-m"><img src="https://i.ytimg.com/vi/' . $id . '/hqdefault.jpg" alt="" loading="lazy" width="90" height="160"><span class="pb-pwid-p">▶</span></span>'
+		. '<span class="pb-pwid-t"><strong>' . esc_html( $f['tytul'] ) . '</strong><span>Praca po łuku i ósemce, prowadzenie szczytówką. Kliknij, aby obejrzeć.</span></span></button>'
+		. '<a class="pb-pwid-a" href="' . esc_url( home_url( $f['artykul'] ) ) . '">Cały poradnik: balansówki na okonia →</a></section>';
+}, 9 );
+add_filter( 'rank_math/json_ld', function ( $data ) {
+	if ( ! function_exists( 'is_product' ) || ! is_product() ) return $data;
+	$p = wc_get_product( get_queried_object_id() );
+	if ( ! $p || ! ( $f = pbfish_wideo_produktu( $p ) ) ) return $data;
+	$data['pbWideoProdukt'] = array( '@type' => 'VideoObject', '@id' => get_permalink( $p->get_id() ) . '#wideo-' . $f['id'], 'name' => $f['nazwa'], 'description' => $f['opis'],
+		'thumbnailUrl' => array( 'https://i.ytimg.com/vi/' . $f['id'] . '/hqdefault.jpg' ), 'uploadDate' => $f['data'] . 'T12:00:00+01:00', 'duration' => $f['czas'],
+		'embedUrl' => 'https://www.youtube.com/embed/' . $f['id'], 'contentUrl' => 'https://www.youtube.com/shorts/' . $f['id'], 'inLanguage' => 'pl-PL' );
+	return $data;
+}, 20 );
+add_action( 'wp_footer', function () {
+	if ( ! function_exists( 'is_product' ) || ! is_product() ) return;
+	$p = wc_get_product( get_queried_object_id() );
+	if ( ! $p || ! pbfish_wideo_produktu( $p ) ) return; ?>
+<style>
+.pb-pwid { max-width:560px; margin:22px 0; }
+.pb-pwid-b { display:flex; align-items:center; gap:14px; width:100%; padding:10px; margin:0; border:1px solid #e3e9ee; border-radius:10px; background:#f8fafb; text-align:left; cursor:pointer; text-transform:none; letter-spacing:0; font-weight:400; line-height:1.4; min-height:0; }
+.pb-pwid-b:hover { border-color:#0b4f6c; }
+.pb-pwid-m { position:relative; flex:0 0 72px; width:72px; height:128px; border-radius:8px; overflow:hidden; background:#0b4f6c; }
+.pb-pwid-m img { width:100%; height:100%; object-fit:cover; display:block; }
+.pb-pwid-p { position:absolute; inset:0; margin:auto; width:34px; height:34px; border-radius:50%; background:rgba(224,122,31,.95); color:#fff; font-size:15px; line-height:34px; text-align:center; padding-left:3px; }
+.pb-pwid-t { display:flex; flex-direction:column; gap:4px; font-size:14px; color:#5d6f78; } .pb-pwid-t strong { font-size:16px; color:#13303d; }
+.pb-pwid-a { display:inline-block; margin-top:8px; font-size:14px; font-weight:600; color:#0b4f6c; }
+.pb-pwid-v { position:relative; width:100%; max-width:320px; aspect-ratio:9/16; margin:0 auto; border-radius:12px; overflow:hidden; background:#000; }
+.pb-pwid-v iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+</style>
+<script>
+document.addEventListener('click', function (e) {
+	var b = e.target.closest && e.target.closest('.pb-pwid-b'); if (!b) return;
+	var v = document.createElement('div'); v.className = 'pb-pwid-v';
+	v.innerHTML = '<iframe src="https://www.youtube.com/embed/' + b.getAttribute('data-yt') + '?autoplay=1&playsinline=1" title="Film" allow="autoplay; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe>';
+	b.replaceWith(v);
+});
+</script>
+<?php } );
