@@ -151,6 +151,12 @@ Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w p
   kwoty; „+ Dodaj” (proste, Store API) lub „Wybierz wagę” (warianty). Odświeżanie przy zmianie koszyka (admin-ajax pbfish_dobierz).
 - „Pasuje do tego produktu” na karcie: miniatury + nazwa + cena, BEZ przycisku koszyka (decyzja: klient ogląda produkt przed zakupem).
 
+## Omnibus (2026-12-07, server/mu-plugins/pbfish-omnibus.php)
+- Historia cen każdego produktu/wariantu w meta _pb_ceny (zapis przy każdej zmianie ceny; start historii 2026-12-07 dla 47 pozycji).
+- Cena promocyjna → w dniu startu (_pb_promo_od) liczona najniższa cena z 30 dni PRZED obniżką (_pb_omnibus, stała do końca promocji),
+  przy cenie: „Najniższa cena z 30 dni przed obniżką: X zł”; koniec promocji kasuje meta. Nowe produkty – najniższa od dodania.
+  Zwykła zmiana ceny bez przekreślenia nie wymaga informacji. Przetestowane na produkcie testowym (24,90 z okna 30 dni).
+
 ## Zamówienie w sklepie (2026-12-03)
 - Checkout blokowy: większa czcionka (CSS w mu-plugin), telefon obowiązkowy (woocommerce_checkout_phone_field=required, design.php).
 - Paragon domyślnie; pole „Chcę fakturę VAT zamiast paragonu” (additional checkout fields pbfish/faktura) odsłania Nazwa firmy + NIP
