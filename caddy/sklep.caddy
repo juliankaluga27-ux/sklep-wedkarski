@@ -5,6 +5,10 @@ pbfish.pl {
 	@static path *.css *.js *.jpg *.jpeg *.png *.webp *.gif *.svg *.ico *.woff *.woff2 *.ttf
 	header @static Cache-Control "public, max-age=2592000"
 
+	# Pliki zdradzające wersję WordPressa – niedostępne (2026-12-07)
+	@ukryte path /readme.html /license.txt /wp-config-sample.php /wp-admin/install.php
+	respond @ukryte 404
+
 	reverse_proxy sklep-wp:80
 }
 

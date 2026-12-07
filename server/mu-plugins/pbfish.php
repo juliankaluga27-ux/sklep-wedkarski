@@ -448,7 +448,7 @@ add_filter( 'flatsome_ajax_search_products_by_sku_search_meta_query_args', funct
 
 // ===== SEO: strony filtrów i sortowania bez indeksowania (noindex, follow) =====
 function pbfish_url_filtra() {
-	foreach ( array_keys( $_GET ) as $k ) if ( strpos( $k, 'filter_' ) === 0 || in_array( $k, array( 'min_price', 'max_price', 'orderby', 'query_type_waga', 'rating_filter' ), true ) ) return true;
+	foreach ( array_keys( $_GET ) as $k ) if ( strpos( $k, 'filter_' ) === 0 || strpos( $k, 'pa_' ) === 0 || in_array( $k, array( 'min_price', 'max_price', 'orderby', 'query_type_waga', 'rating_filter' ), true ) ) return true;
 	return false;
 }
 add_filter( 'rank_math/frontend/robots', function ( $r ) { if ( pbfish_url_filtra() ) { $r['index'] = 'noindex'; $r['follow'] = 'follow'; } return $r; } );
@@ -834,6 +834,10 @@ add_filter( 'rank_math/json_ld', function ( $data ) {
 // strona autora (ujawnia login) → 301 na stronę główną. Główny /feed/ działa dalej (poradnik), ale z noindex.
 add_action( 'template_redirect', function () {
 	if ( is_author() ) { wp_safe_redirect( home_url( '/' ), 301 ); exit; }
+	// strona główna (statyczna) nie ma kolejnych stron – /page/2/ to duplikat
+	if ( is_front_page() && max( (int) get_query_var( 'paged' ), (int) get_query_var( 'page' ) ) > 1 ) { wp_safe_redirect( home_url( '/' ), 301 ); exit; }
+	// wersje do osadzania (/embed/) – bez indeksowania
+	if ( is_embed() ) header( 'X-Robots-Tag: noindex, follow', true );
 	if ( is_feed() ) {
 		if ( is_author() || is_comment_feed() || is_tax() || is_category() || is_post_type_archive() ) { wp_safe_redirect( home_url( '/' ), 301 ); exit; }
 		header( 'X-Robots-Tag: noindex, follow', true );

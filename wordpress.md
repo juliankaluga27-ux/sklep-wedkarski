@@ -139,6 +139,9 @@ Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w p
   Przypisane: „Przynęty podlodowe” → balansówki/blachy/VIB; „Gdzie szukać okoni” → przynęty + wędki.
 - Kanały RSS (2026-12-07, pbfish.php): kanały kategorii/autora/komentarzy → 301 na główną, główny /feed/ z X-Robots-Tag noindex; strona autora
   (/author/admin/, ?author=1) → 301 (login ukryty), /wp-json/wp/v2/users tylko po zalogowaniu. Indeksowane: /sklep/, strony /page/N/.
+- Przegląd adresów (2026-12-07): ?pa_* → noindex (pbfish_url_filtra), /embed/ → X-Robots noindex, strona główna /page/N/ → 301 na /,
+  readme.html / license.txt / wp-config-sample.php / wp-admin/install.php → 404 (caddy/sklep.caddy). Reszta była poprawna (szukanie, koszyk,
+  konto, filtry, sortowanie = noindex; załączniki, daty, ?product_cat → 301; feedy z tokenem noindex,nofollow).
 - Strona sklepu WooCommerce „Shop” /shop/ → „Sklep” /sklep/ (seo.php, polski tytuł/opis), 301 z /shop/… w mu-plugin (pbfish.php).
   Moduł przekierowań Rank Math włączony, ale BEZ tabeli wp_rank_math_redirections – przekierowania robimy w mu-plugin.
 - Zlecenia artykułów (2026-12-05): plan 15 tematów z researchu podpowiedzi Google (server/setup/poradnik/PLAN.md, skrypt frazy.py),
