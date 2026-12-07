@@ -540,7 +540,7 @@ function pbfish_pasuje_do( $product ) {
 	$kat_link = function ( $slug ) { $t = get_term_by( 'slug', $slug, 'product_cat' ); return $t ? '<a href="' . esc_url( get_term_link( $t ) ) . '">' . esc_html( $t->name ) . '</a>' : ''; };
 	// miniatura + nazwa + cena (bez przycisku – klient wchodzi na kartę i ogląda produkt przed zakupem)
 	$lista = function ( $prods ) { return implode( '', array_map( function ( $p ) { $u = esc_url( $p->get_permalink() ); $cena = $p->is_type( 'variable' ) ? 'od ' . wc_price( $p->get_variation_price( 'min', true ) ) : wc_price( wc_get_price_to_display( $p ) ); return '<li><a class="pb-pz-i" href="' . $u . '">' . $p->get_image( array( 64, 64 ), array( 'loading' => 'lazy', 'alt' => '' ) ) . '</a><a class="pb-pz-n" href="' . $u . '">' . esc_html( preg_replace( '/\s(podlodowa|podlodowy|podlodowe)\b/u', '', preg_split( '/\s+[–-]\s+/u', $p->get_name(), 2 )[0] ) ) . '</a> <span>' . $cena . '</span></li>'; }, $prods ) ); };
-	$PRZYNETY = array( 'balansowki' => 'Na balansówki', 'blachy-podlodowe' => 'Na blaszki', 'przynety-vib' => 'Na balansówki' );
+	$PRZYNETY = array( 'balansowki' => 'Na balansówki', 'blachy-podlodowe' => 'Na blaszki', 'przynety-vib' => 'Na cykady VIB' );
 	foreach ( $PRZYNETY as $slug => $metoda ) {
 		if ( ! has_term( $slug, 'product_cat', $id ) ) continue;
 		$t = get_term_by( 'name', $metoda, 'pa_metoda' );
@@ -551,7 +551,7 @@ function pbfish_pasuje_do( $product ) {
 	}
 	if ( has_term( 'wedki-podlodowe', 'product_cat', $id ) ) {
 		$metody = $product->get_attribute( 'pa_metoda' );
-		foreach ( array( 'Na balansówki' => 'balansowki', 'Na blaszki' => 'blachy-podlodowe' ) as $m => $slug ) {
+		foreach ( array( 'Na balansówki' => 'balansowki', 'Na blaszki' => 'blachy-podlodowe', 'Na cykady VIB' => 'przynety-vib' ) as $m => $slug ) {
 			if ( strpos( $metody, $m ) === false ) continue;
 			$pr = pbfish_linki_produkty( array( 'category' => array( $slug ), 'limit' => 3 ) );
 			if ( $pr ) $sekcje[] = '<h4>' . $kat_link( $slug ) . ' do tej wędki</h4><ul>' . $lista( $pr ) . '</ul>';

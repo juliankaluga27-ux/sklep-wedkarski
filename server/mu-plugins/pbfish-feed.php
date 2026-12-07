@@ -98,6 +98,10 @@ function pbfish_feed_xml( $google = false ) {
 			$x[] = '<g:price>' . number_format( (float) wc_get_price_including_tax( $i ), 2, '.', '' ) . ' PLN</g:price>';
 			$x[] = '<g:quantity>' . $ilosc . '</g:quantity>';
 			$x[] = '<g:availability>' . ( $ilosc > 0 ? 'in stock' : 'out of stock' ) . '</g:availability>';
+			// przedsprzedaż (pbfish-przedsprzedaz.php): czas przygotowania wysyłki w dniach roboczych
+			$przed = function_exists( 'pbfish_przed_dni' ) ? pbfish_przed_dni( $p ) : 0;
+			$x[] = '<g:max_handling_time>' . ( $przed ?: 1 ) . '</g:max_handling_time>';
+			if ( $przed && ! $google ) $x[] = '<przedsprzedaz_dni>' . $przed . '</przedsprzedaz_dni>';
 			if ( ! $google || strlen( $ean ) >= 8 ) $x[] = '<g:gtin>' . pbfish_feed_x( strlen( $ean ) >= 8 ? $ean : '' ) . '</g:gtin>'; // EAN tylko gdy jest w sklepie
 			if ( strlen( $ean ) < 8 ) $x[] = '<g:identifier_exists>no</g:identifier_exists>'; // Google Merchant: produkt bez EAN
 			$x[] = '<g:brand>' . pbfish_feed_x( $cechy['pa_marka'] ?? '' ) . '</g:brand>';

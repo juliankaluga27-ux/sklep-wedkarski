@@ -168,6 +168,19 @@ Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w p
   mail „w realizacji” z czasem przedsprzedaży; handlingTime w danych Google; lista produktów w panelu – oznaczenie.
   Właściciel po przyjeździe towaru ustawia „24 h”. Dostawa z faktur STR 20262226 + 20262259 (wyjazd z Litwy 2026-12-08): przedsprzedaż 6 dni.
 
+## Dostawa z faktur STR 20262226 + STR 20262259 (2026-12-07, setup/jednorazowe/nowe-produkty-2026-12-07.php)
+- Szkice (przedsprzedaż 6 dni, stan z faktury, ceny wg wzoru, cykady 39,90): #887 Multi Ice Light 75 (MEZ-MUL75L), #888 Ice Doctor Light 45 cm
+  (SWD-2627451, 50 szt., zdjęcia wspólne z #103), #889 Ice Pulse Hard 73 (MEZ-IWP29730H), #890 Ice VIB 64 (MEZ-VIB64), #891 Kolibri Ice 100 cm 1–11 g
+  (SWD-275010X; u dostawcy Siweida – wg właściciela Iron Wolf; spod lodu i z łodzi), #892 Microlite 800 (RT-ML800), #893 Torba EVA 24×16×13
+  (KRE-241613, nowa kategoria Akcesoria → Torby wędkarskie), #894–897 cykady VIB 63 mm 9,5 g A/AA/CC/E. Paczki 80×8×8 (Pulse, VIB 64, Kolibri) –
+  do sprawdzenia po przyjeździe (czy mieszczą się w Paczkomacie).
+- Zdjęcia przygotowuje właściciel (GPT): bez napisów ZANDER MASTER / szczupaków itd.; nazwy plików z SKU.
+- #103 SWD-2627551 to Ice Doctor Light 55 cm (zmienione z 45; stary adres → 301). Dostawy do istniejących: Muikko +10, Ultra 800 +2 (przedsprzedaż 6),
+  Ice Loke 12 g TN +5 (bez przedsprzedaży – są na stanie).
+- „Zander Master” usunięte z nazw (zasada tylko okoń): model w atrybucie = „VIB 63 mm” (slug zander-master bez zmian → item_group_id w feedzie stały).
+  Metoda „Na cykady VIB” (pa_metoda): cykady ↔ wędki Ice Pulse, Ice VIB, S-Spot-C, Multi Ice Hard.
+- Feed: g:max_handling_time (1 lub dni przedsprzedaży) + w feedzie Allegro <przedsprzedaz_dni>.
+
 ## Omnibus (2026-12-07, server/mu-plugins/pbfish-omnibus.php)
 - Historia cen każdego produktu/wariantu w meta _pb_ceny (zapis przy każdej zmianie ceny; start historii 2026-12-07 dla 47 pozycji).
 - Cena promocyjna → w dniu startu (_pb_promo_od) liczona najniższa cena z 30 dni PRZED obniżką (_pb_omnibus, stała do końca promocji),
