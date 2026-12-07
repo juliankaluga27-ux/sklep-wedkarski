@@ -207,6 +207,7 @@ add_action( 'wp_head', function () {
 		.woocommerce-Tabs-panel--description table td:first-child strong { font-weight:400; }
 		.woocommerce-Tabs-panel--description table td:last-child:not(:first-child) { font-weight:600; }
 		.pb-pasuje { max-width:none; }
+		.pb-pasuje li { display:flex !important; align-items:center; gap:10px; } .pb-pasuje li .pb-pz-i img { width:56px; height:56px; object-fit:contain; background:#fff; border-radius:6px; display:block; } .pb-pasuje li .pb-pz-n { flex:1; } .pb-pasuje li > span { white-space:nowrap; }
 		/* Baner zgód (Complianz): mniejszy, zwarty */
 		.cmplz-cookiebanner { padding:14px 16px !important; grid-row-gap:8px !important; row-gap:8px !important; box-shadow:0 6px 24px rgba(11,79,108,.18) !important; }
 		.cmplz-cookiebanner .cmplz-header { font-size:14px; font-weight:700; }
@@ -524,7 +525,8 @@ function pbfish_bez_kolowrotka( $p ) { return $p && mb_stripos( $p->get_name(), 
 function pbfish_pasuje_do( $product ) {
 	$id = $product->get_id(); $sekcje = array();
 	$kat_link = function ( $slug ) { $t = get_term_by( 'slug', $slug, 'product_cat' ); return $t ? '<a href="' . esc_url( get_term_link( $t ) ) . '">' . esc_html( $t->name ) . '</a>' : ''; };
-	$lista = function ( $prods ) { return implode( '', array_map( function ( $p ) { return '<li><a href="' . esc_url( $p->get_permalink() ) . '">' . esc_html( preg_replace( '/\s(podlodowa|podlodowy|podlodowe)\b/u', '', preg_split( '/\s+[–-]\s+/u', $p->get_name(), 2 )[0] ) ) . '</a> <span>' . wc_price( wc_get_price_to_display( $p ) ) . '</span></li>'; }, $prods ) ); };
+	// miniatura + nazwa + cena (bez przycisku – klient wchodzi na kartę i ogląda produkt przed zakupem)
+	$lista = function ( $prods ) { return implode( '', array_map( function ( $p ) { $u = esc_url( $p->get_permalink() ); $cena = $p->is_type( 'variable' ) ? 'od ' . wc_price( $p->get_variation_price( 'min', true ) ) : wc_price( wc_get_price_to_display( $p ) ); return '<li><a class="pb-pz-i" href="' . $u . '">' . $p->get_image( array( 64, 64 ), array( 'loading' => 'lazy', 'alt' => '' ) ) . '</a><a class="pb-pz-n" href="' . $u . '">' . esc_html( preg_replace( '/\s(podlodowa|podlodowy|podlodowe)\b/u', '', preg_split( '/\s+[–-]\s+/u', $p->get_name(), 2 )[0] ) ) . '</a> <span>' . $cena . '</span></li>'; }, $prods ) ); };
 	$PRZYNETY = array( 'balansowki' => 'Na balansówki', 'blachy-podlodowe' => 'Na blaszki', 'przynety-vib' => 'Na balansówki' );
 	foreach ( $PRZYNETY as $slug => $metoda ) {
 		if ( ! has_term( $slug, 'product_cat', $id ) ) continue;

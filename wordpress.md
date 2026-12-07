@@ -142,6 +142,15 @@ Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w p
   nazwa, AKTUALNA cena, „chwilowo niedostępny”; 3–4 karty na artykuł przy akapitach o danej przynęcie/wędce.
 - Poradnik: strona /poradnik/ (lista wpisów), kategoria Poradnik; w menu i stopce pojawi się, gdy będzie pierwszy opublikowany wpis.
 
+## Darmowa dostawa – zachęta (2026-12-07, server/mu-plugins/pbfish-koszyk.php)
+- Pasek „Dorzuć jeszcze X zł, a dostawa będzie gratis” / „✓ Masz darmową dostawę – Paczkomat i Kurier za 0 zł”: koszyk (nad produktami),
+  zamówienie (nad podsumowaniem), mini-koszyk w nagłówku; na karcie produktu „Z tym produktem do darmowej dostawy zabraknie X zł”.
+  Bez wzmianki o pobraniu (decyzja właściciela). Suma = produkty brutto po rabatach, jak w filtrze darmowej dostawy.
+- Koszyk: „Dobierz do darmowej dostawy” (pod progiem) / „Pasuje do Twojego koszyka” – 4 produkty na stanie, dobrane do koszyka
+  (wędka → przynęty wg pa_metoda + pudełka; przynęty → przynęty + pudełka; kołowrotek → wędki; Bałałajka bez kołowrotka) i do brakującej
+  kwoty; „+ Dodaj” (proste, Store API) lub „Wybierz wagę” (warianty). Odświeżanie przy zmianie koszyka (admin-ajax pbfish_dobierz).
+- „Pasuje do tego produktu” na karcie: miniatury + nazwa + cena, BEZ przycisku koszyka (decyzja: klient ogląda produkt przed zakupem).
+
 ## Zamówienie w sklepie (2026-12-03)
 - Checkout blokowy: większa czcionka (CSS w mu-plugin), telefon obowiązkowy (woocommerce_checkout_phone_field=required, design.php).
 - Paragon domyślnie; pole „Chcę fakturę VAT zamiast paragonu” (additional checkout fields pbfish/faktura) odsłania Nazwa firmy + NIP
