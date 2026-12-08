@@ -102,6 +102,11 @@ function pbfish_feed_xml( $google = false ) {
 			}
 			$x[] = '<g:price>' . number_format( (float) wc_get_price_including_tax( $i ), 2, '.', '' ) . ' PLN</g:price>';
 			$x[] = '<g:quantity>' . $ilosc . '</g:quantity>';
+			// Google: długie wędki (paczka > 64 cm) tylko Kurier InPost 17 zł (0 zł od progu) – nadpisuje stawkę z Merchant Center (15 zł)
+			if ( $google && preg_match( '/^(\d+)/', (string) $p->get_meta( '_pb_paczka' ), $pk ) && (int) $pk[1] > 64 ) {
+				$cena_b = (float) wc_get_price_including_tax( $i ); $prog_g = (float) get_option( 'pbfish_darmowa_od', 199 );
+				$x[] = '<g:shipping><g:country>PL</g:country><g:service>Kurier InPost</g:service><g:price>' . ( $cena_b >= $prog_g ? '0.00' : '17.00' ) . ' PLN</g:price></g:shipping>';
+			}
 			$przed_g = function_exists( 'pbfish_przed_dni' ) ? pbfish_przed_dni( $p ) : 0;
 			if ( $google && $przed_g && $ilosc > 0 ) { // przedsprzedaż: Google wymaga „preorder” + data dostępności (zgodnie z kartą produktu)
 				$x[] = '<g:availability>preorder</g:availability>';

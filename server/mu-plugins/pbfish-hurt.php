@@ -20,6 +20,8 @@ const PBH_GRUPY  = [ // [od strony, do strony, nazwa] – strony katalogu 2027
 	[ 292, 297, 'Świdry' ], [ 298, 316, 'Odzież zimowa' ], [ 317, 324, 'Bielizna termiczna' ], [ 325, 332, 'Czapki i rękawice' ],
 	[ 333, 338, 'Skarpety' ], [ 339, 342, 'Buty zimowe' ], [ 343, 346, 'Namioty' ], [ 347, 349, 'Ogrzewacze' ],
 ];
+const PBH_PRZYNETY = [ 'Mormyszki', 'Balansówki', 'VIB i blachy pionowe', 'Przynęty gumowe' ];
+const PBH_Z_WAGA   = [ 'Mormyszki', 'Balansówki', 'VIB i blachy pionowe', 'Przynęty gumowe', 'Wędki podlodowe', 'Kołowrotki' ];
 const PBH_CSV = 'https://salmo.lv/Photo/SalmoCatalogEU.csv';
 
 function pbh_dir() {
@@ -119,7 +121,8 @@ function pbh_odswiez_csv() {
 		if ( $kod === '' ) continue;
 		$zd = [];
 		foreach ( $fot as $k ) { $u = trim( $w[ $k ] ?? '' ); if ( preg_match( '#^https://#', $u ) ) $zd[] = $u; }
-		$kody[ $kod ] = [ 'm' => strtoupper( trim( $w[ $i['BrandName'] ] ?? '' ) ), 'z' => $zd ];
+		$num = function ( $k ) use ( $w, $i ) { $v = str_replace( ',', '.', trim( $w[ $i[ $k ] ?? -1 ] ?? '' ) ); return is_numeric( $v ) && (float) $v > 0 ? (float) $v : null; };
+		$kody[ $kod ] = [ 'm' => strtoupper( trim( $w[ $i['BrandName'] ] ?? '' ) ), 'z' => $zd, 'w' => $num( 'Weight' ), 'l' => $num( 'Length1' ) ]; // Weight = g, Length1 = mm (przynęty)
 		if ( ( $e = trim( $w[ $i['EAN'] ] ?? '' ) ) !== '' ) $eany[ $e ] = $kod;
 	}
 	fclose( $f );
@@ -194,6 +197,9 @@ function pbh_zbuduj() {
 			'c' => $netto, 'cb' => $cena, 'rb' => $rabat, 'rrp' => (float) ( $w[ $kol['rrp'] ?? '' ] ?? 0 ),
 			'st' => (int) ( $w[ $kol['stan'] ?? '' ] ?? 0 ), 'd' => $dost, 'z' => $c['z'] ?? [],
 			'ps' => pbh_cena_sklepu( $netto ),
+			// waga (g) przy przynętach, wędkach i kołowrotkach; długość (mm) tylko przy przynętach – przy odzieży jednostki niepewne
+			'w' => in_array( $grupa, PBH_Z_WAGA, true ) ? ( $c['w'] ?? null ) : null,
+			'l' => in_array( $grupa, PBH_PRZYNETY, true ) ? ( $c['l'] ?? null ) : null,
 		];
 	}
 	$d = [
@@ -356,6 +362,7 @@ main{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:
 .o{padding:8px 10px;display:flex;flex-direction:column;gap:4px;flex:1}
 .m{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--s)}.n{font-weight:600}
 .kd{font-size:11px;color:var(--s);word-break:break-all}
+.wg{font-size:13px}.wg b{color:var(--g)}
 .al{display:flex;gap:10px;font-size:12px}.al a{color:var(--o);font-weight:600;text-decoration:none}.al a:hover{text-decoration:underline}
 .st{font-size:12px}.st b.ok{color:var(--ok)}.st b.no{color:var(--no)}
 .c{display:grid;grid-template-columns:1fr auto;gap:0 8px;font-size:12px;margin-top:auto;border-top:1px dashed var(--b);padding-top:6px}
@@ -411,7 +418,7 @@ function karta(p){const j=JED[(p.j||'').toLowerCase()]||p.j||'szt.';const q=W[p.
  const im=p.t.length?`<img loading="lazy" src="${esc(p.t[0])}" alt="">`+(p.t.length>1?`<span class="lz">${p.t.length} zdj.</span>`:''):'<span class="nz">brak zdjęcia</span>';
  const mz=p.rrp>0?`<span>Marża przy RRP</span><b class="mz${p.mz<30?' zl':''}">${zl(p.rrp/1.23-p.c)} (${Math.round(p.mz)}%)</b>`:'';
  return `<div class="k${q?' wyb':''}" data-k="${esc(p.kod)}"><div class="im">${im}<div class="bd">${bd}</div></div><div class="o">
- <div class="m">${esc(p.m)} · ${esc(p.g)} · str. ${p.s}</div><div class="n">${esc(p.n)}</div><div class="kd">${esc(p.kod)}${p.e?' · EAN '+esc(p.e):''}</div><div class="al"><a href="https://allegro.pl/listing?string=${encodeURIComponent(p.e||p.m+' '+p.n)}&order=p" target="_blank" rel="noopener noreferrer">Allegro ↗</a><a href="https://www.ceneo.pl/;szukaj-${encodeURIComponent(p.e||p.m+' '+p.n)}" target="_blank" rel="noopener noreferrer">Ceneo ↗</a></div>
+ <div class="m">${esc(p.m)} · ${esc(p.g)} · str. ${p.s}</div><div class="n">${esc(p.n)}</div><div class="kd">${esc(p.kod)}${p.e?' · EAN '+esc(p.e):''}</div>${p.w||p.l?`<div class="wg">${p.w?'Waga: <b>'+String(p.w).replace('.',',')+' g</b>':''}${p.w&&p.l?' · ':''}${p.l?'dł. '+String(p.l).replace('.',',')+' mm':''}</div>`:''}<div class="al"><a href="https://allegro.pl/listing?string=${encodeURIComponent(p.e||p.m+' '+p.n)}&order=p" target="_blank" rel="noopener noreferrer">Allegro ↗</a><a href="https://www.ceneo.pl/;szukaj-${encodeURIComponent(p.e||p.m+' '+p.n)}" target="_blank" rel="noopener noreferrer">Ceneo ↗</a></div>
  <div class="st">Stan: ${p.st>0?'<b class="ok">'+p.st+' '+esc(j)+'</b>':'<b class="no">brak</b>'}${esc(dost)}</div>
  <div class="c"><span>Zakup netto po rabacie / ${esc(j)}</span><b class="zk">${zl(p.c)}</b><span>RRP (brutto)</span><b>${p.rrp?zl(p.rrp):'–'}</b><span>Nasza cena (×2)</span><b>${zl(p.ps)}</b>${mz}</div>
  <div class="q"><button data-a="-1" aria-label="mniej">−</button><input type="number" min="0" step="1" value="${q||''}" placeholder="0" inputmode="numeric"><button data-a="1" aria-label="więcej">+</button></div></div></div>`}
