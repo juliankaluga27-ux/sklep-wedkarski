@@ -207,6 +207,7 @@ $pages = array(
 	'zwroty-i-reklamacje' => array( 'Zwroty i reklamacje', '' ),
 	'dostawa-i-platnosci' => array( 'Dostawa i płatności', '' ),
 	'kontakt'             => array( 'Kontakt', '' ),
+	'o-nas'               => array( 'O nas', '' ), // 2026-12-08 (Merchant Center: informacje o sprzedawcy)
 );
 $page_ids = array();
 foreach ( $pages as $slug => list( $title, $tpl ) ) {
@@ -263,7 +264,7 @@ if ( wp_count_posts()->publish && ( $pp = get_page_by_path( 'poradnik' ) ) ) { /
 }
 $m_info = pb_menu( 'Informacje', array(
 	array( 'page', $page_ids['dostawa-i-platnosci'] ), array( 'page', $page_ids['zwroty-i-reklamacje'] ),
-	array( 'page', $page_ids['regulamin'] ), array( 'page', $page_ids['polityka-prywatnosci'] ), array( 'page', $page_ids['kontakt'] ),
+	array( 'page', $page_ids['regulamin'] ), array( 'page', $page_ids['polityka-prywatnosci'] ), array( 'page', $page_ids['o-nas'] ), array( 'page', $page_ids['kontakt'] ),
 ) );
 $loc = get_theme_mod( 'nav_menu_locations', array() );
 $loc['primary'] = $m_kat; $loc['primary_mobile'] = $m_kat; $loc['footer'] = 0; // linki są w kolumnie Informacje
@@ -304,7 +305,8 @@ $mods = array(
 	'footer_left_text'              => '© [ux_current_year] ' . $C['SKLEP'],
 	// Własne oznaczenia płatności zamiast przykładowych ikon Flatsome (Stripe/PayPal - nie mamy)
 	'footer_right_text'             => '<ul class="pb-pay" aria-label="Metody płatności i dostawy">' . ( $p24 ? '<li>BLIK</li><li>Przelewy24</li><li>Karta</li>' : '' ) . '<li>Przelew</li><li>Pobranie</li><li>InPost</li></ul>',
-	'payment_icons_placement'       => array( 'cart' ),
+	'payment_icons_placement'       => array(), // bez ikon Visa/PayPal/Stripe szablonu – nie obsługujemy tych płatności (Merchant Center, 2026-12-08)
+	'payment_icons'                 => array(),
 	'category_sidebar'              => 'left-sidebar',
 	'products_pr_page'              => 24,
 	'category_row_count'            => 3,
@@ -368,7 +370,7 @@ pb( 'ustawiono ' . count( $mods ) . ' opcji' );
 WP_CLI::log( '== Stopka' );
 $html = array(
 	array( 'PB Fish', '<p>Sklep z przynętami i sprzętem do wędkarstwa podlodowego: balansówki, blachy, cykady VIB, wędki i kołowrotki.</p><p>Wysyłka w ' . $C['CZAS_WYSYLKI'] . ' w dni robocze.</p>' . ( taxonomy_exists( 'product_brand' ) && get_term_by( 'slug', 'iron-wolf', 'product_brand' ) ? '<p>Marki: <a href="/marka/iron-wolf/">Iron Wolf</a> · <a href="/marka/larus/">Larus</a></p>' : '' ) ),
-	array( 'Informacje', '<ul class="pb-links"><li><a href="/dostawa-i-platnosci/">Dostawa i płatności</a></li><li><a href="/zwroty-i-reklamacje/">Zwroty i reklamacje</a></li><li><a href="/regulamin/">Regulamin</a></li><li><a href="/polityka-prywatnosci/">Polityka prywatności</a></li><li><a href="/kontakt/">Kontakt</a></li>' . ( wp_count_posts()->publish ? '<li><a href="/poradnik/">Poradnik</a></li>' : '' ) . '</ul>' ),
+	array( 'Informacje', '<ul class="pb-links"><li><a href="/dostawa-i-platnosci/">Dostawa i płatności</a></li><li><a href="/zwroty-i-reklamacje/">Zwroty i reklamacje</a></li><li><a href="/o-nas/">O nas</a></li><li><a href="/regulamin/">Regulamin</a></li><li><a href="/polityka-prywatnosci/">Polityka prywatności</a></li><li><a href="/kontakt/">Kontakt</a></li>' . ( wp_count_posts()->publish ? '<li><a href="/poradnik/">Poradnik</a></li>' : '' ) . '</ul>' ),
 	array( 'Kontakt', '<ul class="pb-links"><li><a href="tel:' . $C['TEL_LINK'] . '">' . $C['TEL'] . '</a></li><li><a href="mailto:' . $C['EMAIL'] . '">' . $C['EMAIL'] . '</a></li><li class="pb-muted">pon.–pt. ' . $C['GODZINY'] . '</li></ul>' ),
 	array( 'Dane firmy', '<p>' . $C['FIRMA'] . '<br>' . $C['ADRES_SIEDZIBY'] . '<br>NIP ' . $C['NIP'] . ' · REGON ' . $C['REGON'] . '</p><p><span class="pb-muted">Adres do zwrotów:</span><br>' . $C['ADRES_KORESPONDENCJI'] . '</p>' ),
 );

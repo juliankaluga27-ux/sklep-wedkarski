@@ -102,7 +102,11 @@ function pbfish_feed_xml( $google = false ) {
 			}
 			$x[] = '<g:price>' . number_format( (float) wc_get_price_including_tax( $i ), 2, '.', '' ) . ' PLN</g:price>';
 			$x[] = '<g:quantity>' . $ilosc . '</g:quantity>';
-			$x[] = '<g:availability>' . ( $ilosc > 0 ? 'in stock' : 'out of stock' ) . '</g:availability>';
+			$przed_g = function_exists( 'pbfish_przed_dni' ) ? pbfish_przed_dni( $p ) : 0;
+			if ( $google && $przed_g && $ilosc > 0 ) { // przedsprzedaż: Google wymaga „preorder” + data dostępności (zgodnie z kartą produktu)
+				$x[] = '<g:availability>preorder</g:availability>';
+				$x[] = '<g:availability_date>' . gmdate( 'Y-m-d\\TH:i\\Z', time() + $przed_g * DAY_IN_SECONDS ) . '</g:availability_date>';
+			} else $x[] = '<g:availability>' . ( $ilosc > 0 ? 'in stock' : 'out of stock' ) . '</g:availability>';
 			// przedsprzedaż (pbfish-przedsprzedaz.php): czas przygotowania wysyłki w dniach roboczych
 			$przed = function_exists( 'pbfish_przed_dni' ) ? pbfish_przed_dni( $p ) : 0;
 			$x[] = '<g:max_handling_time>' . ( $przed ?: 1 ) . '</g:max_handling_time>';

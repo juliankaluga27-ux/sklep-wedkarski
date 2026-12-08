@@ -99,6 +99,9 @@ Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w p
   kategorie w menu pod nagłówkiem; tryb „Już wkrótce” WooCommerce włączony do startu (podgląd: link woo-share).
 
 ## SEO, GPSR, dostawa (2026-12-02)
+- Merchant Center „wprowadzanie w błąd” (2026-12-08): usunięte ikony płatności szablonu (Visa/PayPal/Stripe/MasterCard/COD w mini-koszyku –
+  nie obsługujemy; payment_icons_placement = []), nowa strona „O nas” (setup/pages/o-nas.html, link w stopce), feed Google: przedsprzedaż =
+  availability preorder + availability_date. Konto Merchant 5923665162 – po poprawkach właściciel prosi o weryfikację (może być wymagany dowód).
 - Dane strukturalne oferty (mu-plugin, filtr rank_math/json_ld, 2026-12-03): shippingDetails (15 zł, długie wędki 17 zł, 0 od progu; 0–1 + 1–2 dni),
   hasMerchantReturnPolicy (14 dni, zwrot pocztą na koszt klienta), validFrom, logo sprzedawcy. Opinii brak (celowo).
 - Rank Math (server/setup/seo.php): moduły sitemap, rich-snippet (Product z marką pa_marka, BreadcrumbList), woocommerce,

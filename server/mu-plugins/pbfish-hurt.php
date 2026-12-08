@@ -356,6 +356,7 @@ main{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:
 .o{padding:8px 10px;display:flex;flex-direction:column;gap:4px;flex:1}
 .m{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--s)}.n{font-weight:600}
 .kd{font-size:11px;color:var(--s);word-break:break-all}
+.al{display:flex;gap:10px;font-size:12px}.al a{color:var(--o);font-weight:600;text-decoration:none}.al a:hover{text-decoration:underline}
 .st{font-size:12px}.st b.ok{color:var(--ok)}.st b.no{color:var(--no)}
 .c{display:grid;grid-template-columns:1fr auto;gap:0 8px;font-size:12px;margin-top:auto;border-top:1px dashed var(--b);padding-top:6px}
 .c b{text-align:right}.c .zk{font-size:15px;color:var(--g)}.c .mz{color:var(--ok)}.c .mz.zl{color:var(--no)}
@@ -410,7 +411,7 @@ function karta(p){const j=JED[(p.j||'').toLowerCase()]||p.j||'szt.';const q=W[p.
  const im=p.t.length?`<img loading="lazy" src="${esc(p.t[0])}" alt="">`+(p.t.length>1?`<span class="lz">${p.t.length} zdj.</span>`:''):'<span class="nz">brak zdjęcia</span>';
  const mz=p.rrp>0?`<span>Marża przy RRP</span><b class="mz${p.mz<30?' zl':''}">${zl(p.rrp/1.23-p.c)} (${Math.round(p.mz)}%)</b>`:'';
  return `<div class="k${q?' wyb':''}" data-k="${esc(p.kod)}"><div class="im">${im}<div class="bd">${bd}</div></div><div class="o">
- <div class="m">${esc(p.m)} · ${esc(p.g)} · str. ${p.s}</div><div class="n">${esc(p.n)}</div><div class="kd">${esc(p.kod)}${p.e?' · EAN '+esc(p.e):''}</div>
+ <div class="m">${esc(p.m)} · ${esc(p.g)} · str. ${p.s}</div><div class="n">${esc(p.n)}</div><div class="kd">${esc(p.kod)}${p.e?' · EAN '+esc(p.e):''}</div><div class="al"><a href="https://allegro.pl/listing?string=${encodeURIComponent(p.e||p.m+' '+p.n)}&order=p" target="_blank" rel="noopener noreferrer">Allegro ↗</a><a href="https://www.ceneo.pl/;szukaj-${encodeURIComponent(p.e||p.m+' '+p.n)}" target="_blank" rel="noopener noreferrer">Ceneo ↗</a></div>
  <div class="st">Stan: ${p.st>0?'<b class="ok">'+p.st+' '+esc(j)+'</b>':'<b class="no">brak</b>'}${esc(dost)}</div>
  <div class="c"><span>Zakup netto po rabacie / ${esc(j)}</span><b class="zk">${zl(p.c)}</b><span>RRP (brutto)</span><b>${p.rrp?zl(p.rrp):'–'}</b><span>Nasza cena (×2)</span><b>${zl(p.ps)}</b>${mz}</div>
  <div class="q"><button data-a="-1" aria-label="mniej">−</button><input type="number" min="0" step="1" value="${q||''}" placeholder="0" inputmode="numeric"><button data-a="1" aria-label="więcej">+</button></div></div></div>`}
