@@ -340,7 +340,8 @@ header{background:var(--g);color:#fff;padding:12px 16px}header h1{margin:0;font-
 .f{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--b);padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .f input[type=search]{flex:1 1 220px;padding:8px 10px;border:1px solid var(--b);border-radius:6px;font:inherit}
 .f select{padding:7px;border:1px solid var(--b);border-radius:6px;font:inherit;background:#fff}
-.f label{white-space:nowrap;font-size:13px}.chips{display:flex;flex-wrap:wrap;gap:6px;width:100%}
+.f label{white-space:nowrap;font-size:13px}
+.f .rb{background:#fff4e8;border:1px solid var(--o);border-radius:6px;padding:4px 8px;font-weight:600}.f .rb input{width:64px;padding:4px;border:1px solid var(--b);border-radius:4px;font:inherit;text-align:right}.chips{display:flex;flex-wrap:wrap;gap:6px;width:100%}
 .chip{border:1px solid var(--b);background:#fff;border-radius:16px;padding:4px 10px;cursor:pointer;font:inherit;font-size:13px;color:var(--t)}
 .chip.on{background:var(--g);border-color:var(--g);color:#fff}.chip small{opacity:.7}
 .ile{font-size:13px;color:var(--s);margin-left:auto}
@@ -371,6 +372,7 @@ main{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:
 </style></head><body>
 <header><h1>Lucky John / Norfin – oferta zimowa (hurt, ceny netto)</h1><p><?php echo esc_html( $info ); ?></p></header>
 <div class="f">
+	<label class="rb">Rabat dystrybutora <input type="number" id="rb" min="0" max="90" step="0.5" value="20"> %</label>
 	<input type="search" id="q" placeholder="Szukaj: nazwa, kod, EAN…">
 	<select id="mk"><option value="">Wszystkie marki</option><option>Lucky John</option><option>Norfin</option></select>
 	<select id="so"><option value="s">Kolejność katalogu</option><option value="c">Cena rosnąco</option><option value="-c">Cena malejąco</option><option value="-mz">Marża przy RRP</option><option value="-st">Największy stan</option></select>
@@ -390,8 +392,13 @@ const P=<?php echo wp_json_encode( $poz ); ?>, G=<?php echo wp_json_encode( $gru
 const zl=v=>v.toLocaleString('pl-PL',{minimumFractionDigits:2,maximumFractionDigits:2})+' zł';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const JED={'pcs.':'szt.','pcs':'szt.','pack':'opak.','pack.':'opak.','set':'kpl.','pair':'para','pairs':'para'};
-P.forEach(p=>{p.mz=p.rrp>0?(p.rrp/1.23-p.c)/(p.rrp/1.23)*100:-999});
+// Rabat dystrybutora (domyślnie 20 %): obniża cenę zakupu z cennika; od niej liczone nasza cena i marża. Zapamiętany w przeglądarce.
+const cenaSklepu=n=>Math.max(5*Math.round((n*1.23*2+0.1)/5)-0.1,4.9);
+P.forEach(p=>{p.c0=p.c});
+function przelicz(){let r=parseFloat($('rb').value);if(!(r>=0&&r<=90))r=0;
+ P.forEach(p=>{p.c=Math.round(p.c0*(1-r/100)*100)/100;p.ps=cenaSklepu(p.c);p.mz=p.rrp>0?(p.rrp/1.23-p.c)/(p.rrp/1.23)*100:-999})}
 let W={};try{W=JSON.parse(localStorage.getItem('pbh_wybor')||'{}')||{}}catch(e){}
+try{const r=localStorage.getItem('pbh_rabat');if(r!==null)document.getElementById('rb').value=r}catch(e){}
 const zapisz=()=>{try{localStorage.setItem('pbh_wybor',JSON.stringify(W))}catch(e){}};
 let grp='';const $=id=>document.getElementById(id);
 function chips(){const c={};P.forEach(p=>c[p.g]=(c[p.g]||0)+1);
@@ -405,7 +412,7 @@ function karta(p){const j=JED[(p.j||'').toLowerCase()]||p.j||'szt.';const q=W[p.
  return `<div class="k${q?' wyb':''}" data-k="${esc(p.kod)}"><div class="im">${im}<div class="bd">${bd}</div></div><div class="o">
  <div class="m">${esc(p.m)} · ${esc(p.g)} · str. ${p.s}</div><div class="n">${esc(p.n)}</div><div class="kd">${esc(p.kod)}${p.e?' · EAN '+esc(p.e):''}</div>
  <div class="st">Stan: ${p.st>0?'<b class="ok">'+p.st+' '+esc(j)+'</b>':'<b class="no">brak</b>'}${esc(dost)}</div>
- <div class="c"><span>Zakup netto / ${esc(j)}</span><b class="zk">${zl(p.c)}</b><span>RRP (brutto)</span><b>${p.rrp?zl(p.rrp):'–'}</b><span>Nasza cena (×2)</span><b>${zl(p.ps)}</b>${mz}</div>
+ <div class="c"><span>Zakup netto po rabacie / ${esc(j)}</span><b class="zk">${zl(p.c)}</b><span>RRP (brutto)</span><b>${p.rrp?zl(p.rrp):'–'}</b><span>Nasza cena (×2)</span><b>${zl(p.ps)}</b>${mz}</div>
  <div class="q"><button data-a="-1" aria-label="mniej">−</button><input type="number" min="0" step="1" value="${q||''}" placeholder="0" inputmode="numeric"><button data-a="1" aria-label="więcej">+</button></div></div></div>`}
 function lista(){const t=$('q').value.trim().toLowerCase(),mk=$('mk').value,so=$('so').value;
  let r=P.filter(p=>(!grp||p.g===grp)&&(!mk||p.m===mk)&&(!$('fs').checked||p.st>0)&&(!$('fd').checked||p.d.length)&&(!$('fn').checked||p.i==='NEW')&&(!$('fw').checked||W[p.kod])
@@ -428,7 +435,8 @@ let LP=null;function lb(p,i){if(!p||!p.z.length)return;LP=p;$('lbi').src=p.z[i];
 $('lbm').onclick=e=>{if(e.target.dataset.i!==undefined)lb(LP,+e.target.dataset.i)};
 $('lbx').onclick=()=>$('lb').classList.remove('on');$('lb').onclick=e=>{if(e.target.id==='lb')$('lb').classList.remove('on')};
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('lb').classList.remove('on')});
-chips();pokaz();suma();
+$('rb').addEventListener('input',()=>{try{localStorage.setItem('pbh_rabat',$('rb').value)}catch(e){}przelicz();pokaz();suma()});
+przelicz();chips();pokaz();suma();
 </script>
 </body></html>
 	<?php
