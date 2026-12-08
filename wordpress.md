@@ -203,6 +203,7 @@ Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w p
   WooCommerce → Hurt LJ / Norfin; noindex). Ceny z cennika xlsx hurtownika (NETTO PLN; plik w uploads/pbfish-hurt/, z sieci 403 – NIE do repo),
   zdjęcia i marka z https://salmo.lv/Photo/SalmoCatalogEU.csv (po kodzie, zapasowo EAN; ceny z CSV pomijamy).
 - Zima = strony katalogu 264–347 (kolumna „cat. 2027”, grupy w PBH_GRUPY), tylko marki LUCKY JOHN + NORFIN (816 poz.; Rextor pominięty).
+  Waga (g, kolumna Weight z CSV) przy przynętach/wędkach/kołowrotkach, długość (mm, Length1) przy przynętach; OSSA 4/5/6 – brak w CSV, bez wagi.
   Karta: zakup netto, RRP (brutto), nasza cena (×1,23×2, x4,90/x9,90), marża przy RRP, stan, terminy dostaw, NEW/Final Catch.
 - Na górze „Rabat dystrybutora” (domyślnie 20 %, zapamiętany w przeglądarce): obniża zakup netto; od niego nasza cena, marża i suma na dole.
   Do xlsx rabat NIE jest wpisywany (kolumna discount zostaje pusta – wypełnia dystrybutor).
