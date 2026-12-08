@@ -362,6 +362,8 @@ main{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:
 .o{padding:8px 10px;display:flex;flex-direction:column;gap:4px;flex:1}
 .m{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--s)}.n{font-weight:600}
 .kd{font-size:11px;color:var(--s);word-break:break-all}
+.st .ds{color:var(--s);font-size:11px}.st .dn{color:var(--no);font-size:12px;font-weight:600}
+.ww{font-size:12px;color:var(--no);font-weight:600}.ww:empty{display:none}
 .wg{font-size:13px}.wg b{color:var(--g)}
 .al{display:flex;gap:10px;font-size:12px}.al a{color:var(--o);font-weight:600;text-decoration:none}.al a:hover{text-decoration:underline}
 .st{font-size:12px}.st b.ok{color:var(--ok)}.st b.no{color:var(--no)}
@@ -384,7 +386,7 @@ main{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:
 	<input type="search" id="q" placeholder="Szukaj: nazwa, kod, EAN…">
 	<select id="mk"><option value="">Wszystkie marki</option><option>Lucky John</option><option>Norfin</option></select>
 	<select id="so"><option value="s">Kolejność katalogu</option><option value="c">Cena rosnąco</option><option value="-c">Cena malejąco</option><option value="-mz">Marża przy RRP</option><option value="-st">Największy stan</option></select>
-	<label><input type="checkbox" id="fs"> na stanie</label>
+	<label class="rb"><input type="checkbox" id="fs"> ukryj braki (zamówienie na teraz)</label>
 	<label><input type="checkbox" id="fd"> z dostawą</label>
 	<label><input type="checkbox" id="fn"> NEW</label>
 	<label><input type="checkbox" id="fw"> tylko wybrane</label>
@@ -414,23 +416,27 @@ function chips(){const c={};P.forEach(p=>c[p.g]=(c[p.g]||0)+1);
 $('ch').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;grp=b.dataset.g;chips();pokaz()};
 function karta(p){const j=JED[(p.j||'').toLowerCase()]||p.j||'szt.';const q=W[p.kod]||0;
  const bd=[p.i==='NEW'?'<span>NEW</span>':'',p.i==='Final Catch'?'<span class="fc">Final Catch</span>':'',p.i==='Retail project'?'<span class="rp">Retail project</span>':''].join('');
- const dost=p.d.length?' · dostawa: '+p.d.map(x=>x[0]+' ('+x[1]+')').join(', '):'';
+ const dost=p.d.length?(p.st>0?'Kolejna dostawa: ':'Najbliższa dostawa: ')+p.d[0][0]+' ('+p.d[0][1]+' szt.)'+(p.d.length>1?', potem '+p.d.slice(1).map(x=>x[0]+' ('+x[1]+')').join(', '):''):(p.st>0?'':'Brak terminu dostawy w cenniku');
  const im=p.t.length?`<img loading="lazy" src="${esc(p.t[0])}" alt="">`+(p.t.length>1?`<span class="lz">${p.t.length} zdj.</span>`:''):'<span class="nz">brak zdjęcia</span>';
  const mz=p.rrp>0?`<span>Marża przy RRP</span><b class="mz${p.mz<30?' zl':''}">${zl(p.rrp/1.23-p.c)} (${Math.round(p.mz)}%)</b>`:'';
  return `<div class="k${q?' wyb':''}" data-k="${esc(p.kod)}"><div class="im">${im}<div class="bd">${bd}</div></div><div class="o">
  <div class="m">${esc(p.m)} · ${esc(p.g)} · str. ${p.s}</div><div class="n">${esc(p.n)}</div><div class="kd">${esc(p.kod)}${p.e?' · EAN '+esc(p.e):''}</div>${p.w||p.l?`<div class="wg">${p.w?'Waga: <b>'+String(p.w).replace('.',',')+' g</b>':''}${p.w&&p.l?' · ':''}${p.l?'dł. '+String(p.l).replace('.',',')+' mm':''}</div>`:''}<div class="al"><a href="https://allegro.pl/listing?string=${encodeURIComponent(p.e||p.m+' '+p.n)}&order=p" target="_blank" rel="noopener noreferrer">Allegro ↗</a><a href="https://www.ceneo.pl/;szukaj-${encodeURIComponent(p.e||p.m+' '+p.n)}" target="_blank" rel="noopener noreferrer">Ceneo ↗</a></div>
- <div class="st">Stan: ${p.st>0?'<b class="ok">'+p.st+' '+esc(j)+'</b>':'<b class="no">brak</b>'}${esc(dost)}</div>
+ <div class="st">Stan: ${p.st>0?'<b class="ok">'+p.st+' '+esc(j)+'</b>':'<b class="no">brak</b>'}${dost?`<div class="${p.st>0?'ds':'dn'}">${esc(dost)}</div>`:''}</div>
  <div class="c"><span>Zakup netto po rabacie / ${esc(j)}</span><b class="zk">${zl(p.c)}</b><span>RRP (brutto)</span><b>${p.rrp?zl(p.rrp):'–'}</b><span>Nasza cena (×2)</span><b>${zl(p.ps)}</b>${mz}</div>
- <div class="q"><button data-a="-1" aria-label="mniej">−</button><input type="number" min="0" step="1" value="${q||''}" placeholder="0" inputmode="numeric"><button data-a="1" aria-label="więcej">+</button></div></div></div>`}
+ <div class="q"><button data-a="-1" aria-label="mniej">−</button><input type="number" min="0" step="1" value="${q||''}" placeholder="0" inputmode="numeric"><button data-a="1" aria-label="więcej">+</button></div><div class="ww">${uwaga(p,q)}</div></div></div>`}
+// Ostrzeżenie, gdy zamawiana ilość przekracza stan dystrybutora (brakująca część przyjdzie z dostawy albo wcale).
+function uwaga(p,q){if(!q||q<=p.st)return'';const b=q-Math.max(p.st,0);
+ return '⚠ '+(p.st>0?`Na stanie tylko ${p.st} – brakuje ${b}. `:'Brak na stanie. ')+(p.d.length?'Najbliższa dostawa: '+p.d[0][0]+' ('+p.d[0][1]+' szt.)':'Brak terminu dostawy – może nie przyjść.')}
 function lista(){const t=$('q').value.trim().toLowerCase(),mk=$('mk').value,so=$('so').value;
  let r=P.filter(p=>(!grp||p.g===grp)&&(!mk||p.m===mk)&&(!$('fs').checked||p.st>0)&&(!$('fd').checked||p.d.length)&&(!$('fn').checked||p.i==='NEW')&&(!$('fw').checked||W[p.kod])
   &&(!t||(p.n+' '+p.kod+' '+p.e).toLowerCase().includes(t)));
  if(so!=='s'){const k=so.replace('-',''),d=so[0]==='-'?-1:1;r=r.slice().sort((a,b)=>(a[k]-b[k])*d)}return r}
 function pokaz(){const r=lista();$('ile').textContent=r.length+' poz.';$('lista').innerHTML=r.length?r.map(karta).join(''):'<div class="pusto">Brak pozycji dla wybranych filtrów.</div>'}
-function suma(){let n=0,s=0,w=0;for(const k in W){const p=P.find(x=>x.kod===k);if(!p){delete W[k];continue}n++;s+=W[k];w+=W[k]*p.c}
- $('sm').textContent=n?`Wybrane: ${n} poz., ${s} szt. · ${zl(w)} netto (${zl(w*1.23)} brutto)`:'Nic nie wybrano';$('go').disabled=!n}
+function suma(){let n=0,s=0,w=0,wb=0,nb=0;for(const k in W){const p=P.find(x=>x.kod===k);if(!p){delete W[k];continue}n++;s+=W[k];w+=W[k]*p.c;
+  const b=W[k]-Math.min(W[k],Math.max(p.st,0));if(b>0){nb++;wb+=b*p.c}}
+ $('sm').textContent=n?`Wybrane: ${n} poz., ${s} szt. · ${zl(w)} netto (${zl(w*1.23)} brutto)`+(nb?` · w tym brak na stanie: ${nb} poz. za ${zl(wb)} netto (dostępne teraz: ${zl(w-wb)})`:''):'Nic nie wybrano';$('go').disabled=!n}
 function ustaw(kod,q){q=Math.max(0,Math.min(100000,parseInt(q)||0));if(q)W[kod]=q;else delete W[kod];zapisz();suma();
- const k=document.querySelector(`.k[data-k="${CSS.escape(kod)}"]`);if(k){k.classList.toggle('wyb',!!q);k.querySelector('.q input').value=q||''}}
+ const k=document.querySelector(`.k[data-k="${CSS.escape(kod)}"]`);if(k){k.classList.toggle('wyb',!!q);k.querySelector('.q input').value=q||'';k.querySelector('.ww').innerHTML=uwaga(P.find(p=>p.kod===kod),q)}}
 $('lista').addEventListener('click',e=>{const k=e.target.closest('.k');if(!k)return;const kod=k.dataset.k;
  const b=e.target.closest('.q button');if(b){ustaw(kod,(W[kod]||0)+ +b.dataset.a);return}
  if(e.target.closest('.im'))lb(P.find(p=>p.kod===kod),0)});
