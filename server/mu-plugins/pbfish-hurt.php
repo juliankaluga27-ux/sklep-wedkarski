@@ -394,7 +394,7 @@ main{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:
 	<div class="chips" id="ch"></div>
 </div>
 <main id="lista"></main>
-<div class="bar"><div class="sm" id="sm">Nic nie wybrano</div><button class="cl" id="cl">Wyczyść</button><button class="go" id="go" disabled>Pobierz zamówienie (xlsx)</button></div>
+<div class="bar"><div class="sm" id="sm">Nic nie wybrano</div><button class="cl" id="ub" hidden>Usuń braki</button><button class="cl" id="cl">Wyczyść</button><button class="go" id="go" disabled>Pobierz zamówienie (xlsx)</button></div>
 <div class="lb" id="lb"><button class="x" id="lbx" aria-label="Zamknij">×</button><img id="lbi" alt=""><div class="mi" id="lbm"></div><p id="lbn"></p></div>
 <form id="fz" method="post" action="<?php echo esc_url( pbh_url( 'zamowienie' ) ); ?>" style="display:none"><input type="hidden" name="wybor" id="fzw"></form>
 <script>
@@ -434,7 +434,7 @@ function lista(){const t=$('q').value.trim().toLowerCase(),mk=$('mk').value,so=$
 function pokaz(){const r=lista();$('ile').textContent=r.length+' poz.';$('lista').innerHTML=r.length?r.map(karta).join(''):'<div class="pusto">Brak pozycji dla wybranych filtrów.</div>'}
 function suma(){let n=0,s=0,w=0,wb=0,nb=0;for(const k in W){const p=P.find(x=>x.kod===k);if(!p){delete W[k];continue}n++;s+=W[k];w+=W[k]*p.c;
   const b=W[k]-Math.min(W[k],Math.max(p.st,0));if(b>0){nb++;wb+=b*p.c}}
- $('sm').textContent=n?`Wybrane: ${n} poz., ${s} szt. · ${zl(w)} netto (${zl(w*1.23)} brutto)`+(nb?` · w tym brak na stanie: ${nb} poz. za ${zl(wb)} netto (dostępne teraz: ${zl(w-wb)})`:''):'Nic nie wybrano';$('go').disabled=!n}
+ $('sm').textContent=n?`Wybrane: ${n} poz., ${s} szt. · ${zl(w)} netto (${zl(w*1.23)} brutto)`+(nb?` · w tym brak na stanie: ${nb} poz. za ${zl(wb)} netto (dostępne teraz: ${zl(w-wb)})`:''):'Nic nie wybrano';$('go').disabled=!n;$('ub').hidden=!nb}
 function ustaw(kod,q){q=Math.max(0,Math.min(100000,parseInt(q)||0));if(q)W[kod]=q;else delete W[kod];zapisz();suma();
  const k=document.querySelector(`.k[data-k="${CSS.escape(kod)}"]`);if(k){k.classList.toggle('wyb',!!q);k.querySelector('.q input').value=q||'';k.querySelector('.ww').innerHTML=uwaga(P.find(p=>p.kod===kod),q)}}
 $('lista').addEventListener('click',e=>{const k=e.target.closest('.k');if(!k)return;const kod=k.dataset.k;
@@ -442,6 +442,10 @@ $('lista').addEventListener('click',e=>{const k=e.target.closest('.k');if(!k)ret
  if(e.target.closest('.im'))lb(P.find(p=>p.kod===kod),0)});
 $('lista').addEventListener('change',e=>{if(e.target.matches('.q input'))ustaw(e.target.closest('.k').dataset.k,e.target.value)});
 ['q','mk','so','fs','fd','fn','fw'].forEach(id=>$(id).addEventListener(id==='q'?'input':'change',pokaz));
+// Usuń braki: pozycje bez stanu znikają z zamówienia, ilości ponad stan są zmniejszane do stanu.
+$('ub').onclick=()=>{let u=0,z=0;for(const k in W){const p=P.find(x=>x.kod===k);if(!p)continue;if(p.st<=0){u++}else if(W[k]>p.st){z++}}
+ if(!confirm(`Usunąć ${u} poz. bez stanu`+(z?` i zmniejszyć ${z} poz. do ilości na stanie`:'')+'?'))return;
+ for(const k in W){const p=P.find(x=>x.kod===k);if(!p)continue;if(p.st<=0)delete W[k];else if(W[k]>p.st)W[k]=p.st}zapisz();suma();pokaz()};
 $('cl').onclick=()=>{if(confirm('Wyczyścić całe zamówienie?')){W={};zapisz();suma();pokaz()}};
 $('go').onclick=()=>{$('fzw').value=JSON.stringify(W);$('fz').submit()};
 let LP=null;function lb(p,i){if(!p||!p.z.length)return;LP=p;$('lbi').src=p.z[i];$('lbn').textContent=p.m+' '+p.n+' · '+p.kod;

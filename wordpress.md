@@ -210,7 +210,7 @@ Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w p
 - Ceny Allegro automatycznie niedostępne (/offers/listing = 403, aplikacja niezweryfikowana; prośba wysłana 2026-12-08, skrypt /home/deploy/hurt.py
   czeka w rozmowie o narzędziu Allegro). Na kafelkach linki „Allegro ↗” (szukaj po EAN, od najtańszych) i „Ceneo ↗” – sprawdzanie ręczne.
 - Braki: przy produkcie bez stanu „Najbliższa dostawa: data (szt.)” z kolumn dat cennika albo „Brak terminu dostawy”; przy ilości > stan
-  ostrzeżenie na kafelku, w sumie „w tym brak na stanie … (dostępne teraz …)”; filtr „ukryj braki (zamówienie na teraz)”.
+  ostrzeżenie na kafelku, w sumie „w tym brak na stanie … (dostępne teraz …)”; filtr „ukryj braki (zamówienie na teraz)”; przycisk „Usuń braki” na pasku (usuwa pozycje bez stanu, ilości ponad stan → stan).
 - „Pobierz zamówienie” = oryginalny xlsx z wypełnioną kolumną Order (+ Total, fullCalcOnLoad). Wybór zapamiętany w przeglądarce.
 - Nowy cennik: wgrywa właściciel w panelu (lub wp-cli: pbh_import). Miniatury WebP 360 px w uploads/pbfish-hurt-min/ robi kontener WWW
   przy pierwszym wyświetleniu (kontener cli nie ma WebP).
