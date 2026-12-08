@@ -195,6 +195,16 @@ Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w p
   przy cenie: „Najniższa cena z 30 dni przed obniżką: X zł”; koniec promocji kasuje meta. Nowe produkty – najniższa od dodania.
   Zwykła zmiana ceny bez przekreślenia nie wymaga informacji. Przetestowane na produkcie testowym (24,90 z okna 30 dni).
 
+## Hurt Lucky John / Norfin (2026-12-08, server/mu-plugins/pbfish-hurt.php)
+- Prywatna strona z ofertą zimową do zamawiania towaru: https://pbfish.pl/hurt-<token>/ (opcja pbfish_hurt_token; adres w panelu
+  WooCommerce → Hurt LJ / Norfin; noindex). Ceny z cennika xlsx hurtownika (NETTO PLN; plik w uploads/pbfish-hurt/, z sieci 403 – NIE do repo),
+  zdjęcia i marka z https://salmo.lv/Photo/SalmoCatalogEU.csv (po kodzie, zapasowo EAN; ceny z CSV pomijamy).
+- Zima = strony katalogu 264–347 (kolumna „cat. 2027”, grupy w PBH_GRUPY), tylko marki LUCKY JOHN + NORFIN (816 poz.; Rextor pominięty).
+  Karta: zakup netto, RRP (brutto), nasza cena (×1,23×2, x4,90/x9,90), marża przy RRP, stan, terminy dostaw, NEW/Final Catch.
+- „Pobierz zamówienie” = oryginalny xlsx z wypełnioną kolumną Order (+ Total, fullCalcOnLoad). Wybór zapamiętany w przeglądarce.
+- Nowy cennik: wgrywa właściciel w panelu (lub wp-cli: pbh_import). Miniatury WebP 360 px w uploads/pbfish-hurt-min/ robi kontener WWW
+  przy pierwszym wyświetleniu (kontener cli nie ma WebP).
+
 ## Zamówienie w sklepie (2026-12-03)
 - Checkout blokowy: większa czcionka (CSS w mu-plugin), telefon obowiązkowy (woocommerce_checkout_phone_field=required, design.php).
 - Paragon domyślnie; pole „Chcę fakturę VAT zamiast paragonu” (additional checkout fields pbfish/faktura) odsłania Nazwa firmy + NIP
