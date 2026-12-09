@@ -1,0 +1,11 @@
+# Sklep june.pl – wersja testowa (kontenery w /opt/june, repo sklep-june). Hasło: /opt/june/server/.env (TEST_PASSWORD), login: june
+june.pbfish.pl {
+	encode zstd gzip
+	basic_auth {
+		june $2a$14$qPV7uP/BwJDI4fRlQknKr.BzVdms2mxTrjXhAX9bQbQGIyEm/SIMy
+	}
+	header X-Robots-Tag "noindex, nofollow"
+	@ukryte path /readme.html /license.txt /wp-config-sample.php /wp-admin/install.php
+	respond @ukryte 404
+	reverse_proxy june-wp:80
+}
