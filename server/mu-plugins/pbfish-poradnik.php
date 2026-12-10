@@ -154,7 +154,11 @@ function pbfish_wideo_produktu( $product ) {
 		'balansowki' => array( 'id' => 'tteXSTCE-KI', 'tytul' => 'Jak łowić na balansówkę – film (77 s)', 'czas' => 'PT1M16S', 'data' => '2026-12-07',
 			'nazwa' => 'Balansówki na okonia – jak łowić spod lodu? Poradnik w 77 sekund',
 			'opis' => 'Animowany poradnik: budowa balansówki, praca po łuku i ósemce, dobór lżejszej balansówki przy spadzie dna, prowadzenie szczytówką i sprawdzanie coraz wyższych partii wody.',
-			'artykul' => '/balansowki-na-okonia/' ),
+			'artykul' => '/balansowki-na-okonia/', 'krotko' => 'Praca po łuku i ósemce, prowadzenie szczytówką.', 'link' => 'Cały poradnik: balansówki na okonia →' ),
+		'blachy-podlodowe' => array( 'id' => 'c3l66cfP5ls', 'tytul' => 'Jak łowić na blachę – film (70 s)', 'czas' => 'PT1M10S', 'data' => '2026-12-10',
+			'nazwa' => 'Blachy podlodowe na okonia – jak łowić spod lodu? Poradnik w 70 sekund',
+			'opis' => 'Animowany poradnik: różnica między blachą a balansówką, wpływ kształtu na opad, kolory srebro–złoto–miedź, prowadzenie podbicie–opad–pauza, branie i zacięcie, sprawdzanie wyższych partii wody.',
+			'artykul' => '/blachy-podlodowe-na-okonia/', 'krotko' => 'Kształt a opad, podbicie – opad – pauza, kiedy zacinać.', 'link' => 'Cały poradnik: blachy podlodowe na okonia →' ),
 	);
 	foreach ( $FILMY as $kat => $f ) if ( has_term( $kat, 'product_cat', $product->get_id() ) ) return $f;
 	return null;
@@ -166,8 +170,8 @@ add_filter( 'the_content', function ( $html ) {
 	$id = esc_attr( $f['id'] );
 	return $html . '<section class="pb-pwid"><button type="button" class="pb-pwid-b" data-yt="' . $id . '" aria-label="Odtwórz film: ' . esc_attr( $f['tytul'] ) . '">'
 		. '<span class="pb-pwid-m"><img src="https://i.ytimg.com/vi/' . $id . '/hqdefault.jpg" alt="" loading="lazy" width="90" height="160"><span class="pb-pwid-p">▶</span></span>'
-		. '<span class="pb-pwid-t"><strong>' . esc_html( $f['tytul'] ) . '</strong><span>Praca po łuku i ósemce, prowadzenie szczytówką. Kliknij, aby obejrzeć.</span></span></button>'
-		. '<a class="pb-pwid-a" href="' . esc_url( home_url( $f['artykul'] ) ) . '">Cały poradnik: balansówki na okonia →</a></section>';
+		. '<span class="pb-pwid-t"><strong>' . esc_html( $f['tytul'] ) . '</strong><span>' . esc_html( $f['krotko'] ?? '' ) . ' Kliknij, aby obejrzeć.</span></span></button>'
+		. '<a class="pb-pwid-a" href="' . esc_url( home_url( $f['artykul'] ) ) . '">' . esc_html( $f['link'] ?? 'Cały poradnik →' ) . '</a></section>';
 }, 9 );
 add_filter( 'rank_math/json_ld', function ( $data ) {
 	if ( ! function_exists( 'is_product' ) || ! is_product() ) return $data;

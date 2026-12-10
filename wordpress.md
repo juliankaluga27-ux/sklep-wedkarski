@@ -165,6 +165,8 @@ Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w p
 - Poradnik: 4. artykuł „Balansówki na okonia” (/balansowki-na-okonia/, #851; zlecenie 02 z frazami „poziomka”; obrazek = zdjęcie balansówki ze sklepu).
 - Filmy w artykułach (2026-12-07): shortcode [pb_wideo id=… tytul=… opis=… data=… czas=PT1M17S]podpis[/pb_wideo] (pbfish-poradnik.php) –
   pionowy YouTube 9:16 max 360 px + VideoObject w danych Rank Math. Pierwszy: Shorts tteXSTCE-KI w „Balansówki na okonia” po akapicie o poziomce/ósemce.
+  Film 2 (2026-12-10): Shorts c3l66cfP5ls w „Blachy podlodowe na okonia” (po akapicie o balansówce vs blasze) + ramka na kartach wszystkich blach
+  ($FILMY 'blachy-podlodowe'; pola krotko/link per film).
   Ten sam film na kartach WSZYSTKICH balansówek (próba 2026-12-07, $FILMY w pbfish_wideo_produktu): zwarta ramka pod opisem przed „Pasuje…”,
   miniatura + ▶, iframe dopiero po kliknięciu (szybkość), VideoObject na karcie. Do cofnięcia, jeśli się nie sprawdzi.
 - Artykuły (2026-12-10): bez stopki „Ten wpis został opublikowany w…” (blog_single_footer_meta=0); ramka autora = „PB Fish” + favicon-192 + opis
