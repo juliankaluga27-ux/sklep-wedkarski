@@ -192,6 +192,14 @@ Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w p
   i opisu sklepu + <opis_zrodlo>allegro|sklep</opis_zrodlo>. Import: wp eval-file /setup/allegro/import-opisow.php /setup/allegro/<plik>.md
   (sekcje „## SKU — tytuł” + <![CDATA[HTML]]>). Pierwsze: 10 produktów z dostawy (bez Microlite, Muikko, Ultra 800 – mają opisy na Allegro).
 
+## Zestawy (2026-12-10, server/mu-plugins/pbfish-zestawy.php)
+- Produkt prosty z meta _pb_zestaw = {"SKU": ilość}; stan = liczba kompletów ze stanów składników (przeliczany przy zmianie stanu składnika);
+  sprzedaż zdejmuje składniki, anulowanie/zwrot oddaje (notatki w zamówieniu). Karta: ramka „W zestawie” + „Kupując osobno … oszczędzasz …”
+  (bez przekreślonej ceny – Omnibus). GPSR: marki i ostrzeżenia składników. Feed Allegro pomija zestawy, Google – zawiera.
+  UWAGA: „zamień/usuń” w ramce „Do kasy” nie obsługuje zestawów (stan składników poprawić ręcznie).
+- #972 ZES-SNOW-01 (SZKIC, do akceptacji): Larus Snowflake 70SUL + Ice Loke 7 g TB + Deep Luster 7 g TG + Salsa 6 g SRY = 199 zł
+  (osobno 214,60), kategoria „Zestawy na okonia” (zestawy-podlodowe), paczka 80×8×8. Pod reklamę FB (próg darmowej dostawy).
+
 ## Omnibus (2026-12-07, server/mu-plugins/pbfish-omnibus.php)
 - Historia cen każdego produktu/wariantu w meta _pb_ceny (zapis przy każdej zmianie ceny; start historii 2026-12-07 dla 47 pozycji).
 - Cena promocyjna → w dniu startu (_pb_promo_od) liczona najniższa cena z 30 dni PRZED obniżką (_pb_omnibus, stała do końca promocji),

@@ -487,9 +487,18 @@ function pbfish_gpsr( $product ) {
 	$ostrz = array();
 	foreach ( $OSTRZEZENIA as $slug => $t ) if ( has_term( $slug, 'product_cat', $product->get_id() ) ) $ostrz[] = $t;
 	$ostrz[] = 'Produkt nie jest zabawką. Przechowuj poza zasięgiem dzieci.';
+	$marki = array_filter( array_map( 'trim', explode( ',', (string) $marka ) ) );
+	if ( function_exists( 'pbfish_zestaw_skladniki' ) && ( $sk = pbfish_zestaw_skladniki( $product ) ) ) { // zestaw: marki i ostrzeżenia składników
+		foreach ( $sk as list( $s, $ile ) ) {
+			$pid = $s->is_type( 'variation' ) ? $s->get_parent_id() : $s->get_id(); $sp = wc_get_product( $pid );
+			if ( $sp && $sp->get_attribute( 'pa_marka' ) ) $marki[] = $sp->get_attribute( 'pa_marka' );
+			foreach ( $OSTRZEZENIA as $slug => $t ) if ( has_term( $slug, 'product_cat', $pid ) ) $ostrz[] = $t;
+		}
+	}
+	$marki = array_values( array_unique( $marki ) );
 	$h  = '<table class="pb-gpsr"><tbody>';
-	if ( $marka ) $h .= '<tr><th>Marka</th><td>' . esc_html( $marka ) . '</td></tr>';
-	if ( isset( $PRODUCENCI[ $marka ] ) ) $h .= '<tr><th>Producent</th><td>' . esc_html( $PRODUCENCI[ $marka ] ) . '</td></tr>';
+	if ( $marki ) $h .= '<tr><th>Marka</th><td>' . esc_html( implode( ', ', $marki ) ) . '</td></tr>';
+	foreach ( $marki as $m ) if ( isset( $PRODUCENCI[ $m ] ) ) $h .= '<tr><th>Producent' . ( count( $marki ) > 1 ? ' (' . esc_html( $m ) . ')' : '' ) . '</th><td>' . esc_html( $PRODUCENCI[ $m ] ) . '</td></tr>';
 	$h .= '<tr><th>Sprzedawca i kontakt w sprawach bezpieczeństwa</th><td>Online Trade Services Kamil Kaluga, Rybical 139, 11-520 Ryn, Polska<br>'
 		. 'tel. +48 797 878 356, e-mail: sklep@pbfish.pl' . '</td></tr>';
 	if ( $product->get_sku() || $product->is_type( 'variable' ) ) $h .= '<tr><th>Identyfikacja produktu</th><td>kod produktu (SKU) podany na karcie produktu i na opakowaniu</td></tr>';

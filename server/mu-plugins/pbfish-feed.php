@@ -53,6 +53,7 @@ function pbfish_feed_xml( $google = false ) {
 	$out[] = '<description>Feed produktów pbfish.pl dla Allegro (wygenerowano ' . gmdate( 'c' ) . ')</description>';
 
 	foreach ( wc_get_products( array( 'limit' => -1, 'status' => 'publish', 'type' => array( 'simple', 'variable' ), 'orderby' => 'ID', 'order' => 'ASC' ) ) as $p ) {
+		if ( ! $google && get_post_meta( $p->get_id(), '_pb_zestaw', true ) ) continue; // zestawy tylko w sklepie i Google (Allegro: stany po SKU składników)
 		$pozycje = $p->is_type( 'variable' ) ? array_filter( array_map( 'wc_get_product', $p->get_children() ) ) : array( $p );
 		$model   = wc_get_product_terms( $p->get_id(), 'pa_model' );
 		$grupa   = $model ? 'PBF-' . $model[0]->slug : 'PBF-' . $p->get_id(); // stałe: model (slug) albo ID produktu
