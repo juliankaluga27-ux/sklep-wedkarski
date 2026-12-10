@@ -84,6 +84,11 @@ Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w p
   H1 = nazwa do „ – ”, podtytuł = pole „Podtytuł na karcie produktu” (_pb_podtytul) albo reszta nazwy, „-” = brak; bez krótkiego opisu; cena → dostępność → parametry
   (model/waga/długość/kolor/metoda) → koszyk → dostawa/zwroty → kod produktu; udostępnianie tylko Facebook; układ bez paska
   bocznego; przyklejony przycisk koszyka; w opisie ukryty powtórzony H2.
+- Zmiany 2026-12-10 (po przeglądzie innego agenta): listy (sklep/kategorie/marki/szukanie) – dostępne przed wyprzedanymi (posts_clauses);
+  plakietka „Brak w magazynie” mała w rogu + przyciemnione zdjęcie; karta wyprzedanego: ramka „Zapytaj o dostawę” (tel, mail z tematem) + 3 dostępne
+  z tej samej kategorii (pbfish_wyprzedany_box). Strona główna: baner 1 „Dobierz przynętę na zimowe okonie”, przyciski Balansówki + Zestawy na start;
+  sekcja „Zestawy na start – wędka + przynęty” (4 losowe, przed Wędkami). DO ZROBIENIA: baner w kategorii Wędki „Dobierz wędkę do przynęty”
+  – gdy powstanie artykuł „Jaka wędka podlodowa” (plan poradnika, temat 4).
 - Strona główna (2026-12-06): kafelki kategorii – 6 stałych (Wędki, Balansówki, Blachy, VIB, Kołowrotki, Pudełka; {{KAT_KAFELKI}} w design.php),
   6 w rzędzie / 3+3 / 3+3; sekcje Wędki i kołowrotki / Balansówki / Blachy – po 8 produktów (losowo, bez brakujących na stanie),
   komputer i tablet 4 × 2, telefon 2 × 2 (CSS .pb-home-prod) + przycisk „Zobacz wszystkie …” tylko na telefonie.

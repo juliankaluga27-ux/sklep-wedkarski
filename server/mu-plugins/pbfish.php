@@ -357,7 +357,7 @@ function pbfish_product_specs() {
 	$przed = function_exists( 'pbfish_przed_dni' ) ? pbfish_przed_dni( $product ) : 0;
 	$stock = $product->is_in_stock()
 		? ( $przed ? '<p class="pb-stock pre">● ' . esc_html( pbfish_przed_tekst( $przed ) ) . '</p>' : '<p class="pb-stock in">● Dostępny – wysyłka w 24 h</p>' )
-		: '<p class="pb-stock out">● Chwilowo niedostępny</p>';
+		: '<p class="pb-stock out">● Chwilowo niedostępny</p>' . pbfish_wyprzedany_box( $product );
 	echo $stock;
 	if ( $rows ) echo '<ul class="pb-specs">' . implode( '', $rows ) . '</ul>';
 }
@@ -888,3 +888,45 @@ add_action( 'template_redirect', function () {
 	$q = (string) parse_url( $_SERVER['REQUEST_URI'], PHP_URL_QUERY );
 	wp_safe_redirect( get_permalink( $p ) . ( $q ? '?' . $q : '' ), 301 ); exit;
 } );
+
+// ===== Wyprzedane produkty (2026-12-10) =====
+// 1) Listy (sklep, kategorie, marki, szukanie): dostępne produkty przed wyprzedanymi – przy każdym sposobie sortowania.
+add_filter( 'posts_clauses', function ( $c, $q ) {
+	if ( is_admin() || ! $q->is_main_query() || ! function_exists( 'is_shop' ) ) return $c;
+	if ( ! ( is_shop() || is_product_taxonomy() || is_tax( 'product_brand' ) || ( $q->is_search() && 'product' === $q->get( 'post_type' ) ) ) ) return $c;
+	global $wpdb;
+	$c['join']   .= " LEFT JOIN {$wpdb->postmeta} pb_ss ON ( pb_ss.post_id = {$wpdb->posts}.ID AND pb_ss.meta_key = '_stock_status' )";
+	$c['orderby'] = "( CASE WHEN pb_ss.meta_value = 'outofstock' THEN 1 ELSE 0 END ) ASC" . ( $c['orderby'] ? ', ' . $c['orderby'] : '' );
+	return $c;
+}, 20, 2 );
+// 2) Karta wyprzedanego produktu: „Zapytaj o dostawę” (telefon, e-mail) + podobne dostępne produkty z tej samej kategorii.
+function pbfish_wyprzedany_box( $product ) {
+	if ( ! $product instanceof WC_Product || $product->is_in_stock() ) return '';
+	$nazwa = preg_split( '/\s+[–-]\s+/u', $product->get_name(), 2 )[0];
+	$mail  = 'mailto:sklep@pbfish.pl?subject=' . rawurlencode( 'Dostawa: ' . $nazwa ) . '&body=' . rawurlencode( 'Dzień dobry, kiedy będzie dostępny produkt ' . $nazwa . ' (' . $product->get_permalink() . ')?' );
+	$h = '<div class="pb-brak"><p class="pb-brak-t"><strong>Zapytaj o dostawę</strong> – sprawdzimy, kiedy produkt wróci, i damy znać.</p>'
+		. '<p class="pb-brak-k"><a href="tel:+48797878356">📞 797 878 356</a> <a href="' . esc_url( $mail ) . '">✉️ sklep@pbfish.pl</a></p>';
+	$kat = wc_get_product_term_ids( $product->get_id(), 'product_cat' );
+	$pod = $kat ? wc_get_products( array( 'limit' => 3, 'status' => 'publish', 'stock_status' => 'instock', 'category' => array_map( function ( $id ) { return get_term( $id )->slug; }, $kat ), 'exclude' => array( $product->get_id() ), 'orderby' => 'rand' ) ) : array();
+	if ( $pod ) {
+		$h .= '<p class="pb-brak-t" style="margin-top:10px"><strong>Dostępne od ręki:</strong></p><ul class="pb-brak-l">';
+		foreach ( $pod as $p ) {
+			$cena = $p->is_type( 'variable' ) ? 'od ' . wc_price( $p->get_variation_price( 'min', true ) ) : wc_price( wc_get_price_to_display( $p ) );
+			$h .= '<li><a href="' . esc_url( $p->get_permalink() ) . '">' . $p->get_image( array( 56, 56 ), array( 'loading' => 'lazy', 'alt' => '' ) ) . '<span>' . esc_html( preg_split( '/\s+[–-]\s+/u', $p->get_name(), 2 )[0] ) . '</span><b>' . $cena . '</b></a></li>';
+		}
+		$h .= '</ul>';
+	}
+	return $h . '</div>';
+}
+add_action( 'wp_head', function () { ?>
+<style>
+/* napis „Brak w magazynie” na kafelkach: mała plakietka w rogu zamiast pasa przez zdjęcie */
+.box-image .out-of-stock-label { top:8px !important; left:8px !important; right:auto !important; bottom:auto !important; width:auto !important; transform:none !important; padding:3px 8px !important; font-size:11px !important; line-height:1.3 !important; letter-spacing:0 !important; text-transform:none !important; background:rgba(255,255,255,.92) !important; color:#b11d1d !important; border:1px solid #f0c9c9; border-radius:4px; opacity:1 !important; }
+.product-small.out-of-stock .box-image img { opacity:.6; }
+.pb-home-zest-p { text-align:center; max-width:640px; margin:-6px auto 14px; color:#5d6f78; }
+.pb-brak { margin:10px 0 16px; padding:12px 14px; border:1px solid #f1d2b3; border-radius:10px; background:#fff8f1; font-size:15px; }
+.pb-brak p { margin:0 0 6px; } .pb-brak-k a { display:inline-block; margin-right:14px; font-weight:600; color:#0b4f6c; }
+.pb-brak ul.pb-brak-l { list-style:none; margin:0 !important; padding:0 !important; } .pb-brak-l .woocommerce-Price-currencySymbol { vertical-align:baseline !important; font-size:inherit !important; top:0 !important; } .pb-brak-l li { margin:0 0 6px; } .pb-brak-l a { display:flex; align-items:center; gap:10px; color:#13303d; }
+.pb-brak-l img { width:56px; height:56px; object-fit:contain; background:#fff; border-radius:6px; } .pb-brak-l span { flex:1; line-height:1.3; font-size:14px; } .pb-brak-l b { white-space:nowrap; font-size:14px; }
+</style>
+<?php } );
