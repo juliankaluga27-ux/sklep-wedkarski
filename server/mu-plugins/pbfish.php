@@ -857,3 +857,15 @@ add_filter( 'rest_endpoints', function ( $e ) {
 	if ( ! is_user_logged_in() ) { unset( $e['/wp/v2/users'], $e['/wp/v2/users/(?P<id>[\d]+)'] ); }
 	return $e;
 } );
+
+// ===== Zepsute linki do produktów (2026-12-10): /produkt/<slug>/<doklejony tekst> → 301 na produkt
+// (np. link w poście FB z doklejonym słowem: …/bez-przynety/Dla?fbclid=… dawał 404). Parametry (fbclid, utm) zostają.
+add_action( 'template_redirect', function () {
+	if ( ! is_404() ) return;
+	$sciezka = trim( (string) parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH ), '/' );
+	if ( ! preg_match( '#^produkt/([^/]+)/.+#', $sciezka, $m ) ) return;
+	$p = get_page_by_path( $m[1], OBJECT, 'product' );
+	if ( ! $p || 'publish' !== $p->post_status ) return;
+	$q = (string) parse_url( $_SERVER['REQUEST_URI'], PHP_URL_QUERY );
+	wp_safe_redirect( get_permalink( $p ) . ( $q ? '?' . $q : '' ), 301 ); exit;
+} );
