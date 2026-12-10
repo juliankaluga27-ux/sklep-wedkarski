@@ -419,6 +419,8 @@ add_action( 'woocommerce_process_shop_order_meta', function ( $id ) {
 	$o->add_order_note( 'Zmiana dostawy: ' . $stara . ' → ' . $s->get_method_title() . ( 'paczkomat' === $nowa ? ' ' . $pk : '' ) . ', koszt ' . wc_format_localized_price( $koszt ) . ' zł brutto, razem ' . wc_format_localized_price( $o->get_total() ) . ' zł.' . ( 'pobranie' === $stara && 'pobranie' !== $nowa ? ' UWAGA: sprawdź metodę płatności (była za pobraniem).' : '' ) );
 	$o->delete_meta_data( 'alsendo_connect_wc_order' ); // Apaczka zbuduje dane przesyłki od nowa (odbiorca, punkt, pobranie)
 	$o->save();
+	// pobranie = nie czekamy na wpłatę → z „Nowe – czeka na płatność” od razu „Do realizacji” (jak zamówienie złożone za pobraniem; 2026-12-10)
+	if ( 'pobranie' === $nowa && $o->has_status( array( 'on-hold', 'pending' ) ) ) $o->update_status( 'processing', 'Zmiana na pobranie – nie czekamy na płatność.' );
 	if ( 'odbior' !== $nowa ) pbfish_zam_apaczka( $o->get_id() );
 }, 60 ); // po zapisie danych zamówienia przez WooCommerce (40), żeby nie nadpisało adresu
 
