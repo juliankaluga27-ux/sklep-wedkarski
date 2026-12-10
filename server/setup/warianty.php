@@ -137,8 +137,21 @@ foreach ( $grupy as $klucz => $produkty ) {
 		$attrs[ $tax ] = $na;
 	}
 	$rodzic->set_attributes( $attrs );
-	$rodzic->update_meta_data( 'rank_math_title', $nazwa );
-	$rodzic->update_meta_data( 'rank_math_description', $krotki );
+	// Nowy rodzic przejmuje z pierwszego produktu: własne SEO (≤ 60 znaków, jeśli było), przedsprzedaż i podtytuł (2026-12-10).
+	// _pb_seo_wlasne = SEO nie jest potem nadpisywane nazwą przy kolejnych uruchomieniach.
+	if ( $nowy ) {
+		foreach ( array( '_pb_wysylka_dni', '_pb_podtytul', '_pb_paczka' ) as $mk ) if ( '' !== (string) $pierwszy->get_meta( $mk ) ) $rodzic->update_meta_data( $mk, $pierwszy->get_meta( $mk ) );
+		$st = (string) $pierwszy->get_meta( 'rank_math_title' );
+		if ( $st !== '' && $st !== $pierwszy->get_name() && mb_strlen( $st ) <= 60 ) {
+			$rodzic->update_meta_data( '_pb_seo_wlasne', 1 );
+			$rodzic->update_meta_data( 'rank_math_title', $st );
+			$rodzic->update_meta_data( 'rank_math_description', $pierwszy->get_meta( 'rank_math_description' ) );
+		}
+	}
+	if ( ! $rodzic->get_meta( '_pb_seo_wlasne' ) ) {
+		$rodzic->update_meta_data( 'rank_math_title', $nazwa );
+		$rodzic->update_meta_data( 'rank_math_description', $krotki );
+	}
 	$rodzic->update_meta_data( 'rank_math_focus_keyword', $pierwszy->get_meta( 'rank_math_focus_keyword' ) );
 	$rid = $rodzic->save();
 

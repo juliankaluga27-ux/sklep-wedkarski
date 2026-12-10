@@ -256,7 +256,10 @@ Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w p
   Fabryczne zestawy LJ114SET/LJ122SET w Zestawy podlodowe (ostrzeżenie o hakach dla kategorii).
 - Marki: product_brand lucky-john, norfin (opisy właściciela, setup/marki.php), logo w uploads/pbfish-hurt/logo-*.png (poza repo).
   GPSR: Lucky John = SIA „Lucky John Europe” (Salmo Group), Skandu iela 7, LV-1067 Ryga, salmo@salmo.lv; Norfin = ten sam podmiot jako dystrybutor w UE, info@norfin.eu (zatwierdzone).
-- PO PUBLIKACJI: bash server/apply.sh (warianty), dopisać Rękawice wędkarskie do podmenu Akcesoria (design.php) i marki do stopki „Marki:” (design.php).
+- OPUBLIKOWANE 2026-12-10: 26 produktów (25 Lucky John + rękawice Norfin); warianty wagi: Peip #1230, S-Z srebrna #1233 / złota #1236,
+  Classic 31RT #1239, Nordic 15HRT #1242 / 67H #1245 / 12HRT #1248. Rękawice wędkarskie w podmenu Akcesoria; stopka „Marki: … · Lucky John · Norfin”.
+- warianty.php (2026-12-10): NOWY rodzic przejmuje z pierwszego produktu _pb_wysylka_dni, _pb_podtytul, _pb_paczka i własne SEO (≤ 60 zn.;
+  meta _pb_seo_wlasne = SEO nie jest nadpisywane nazwą). Wcześniej rodzic tracił przedsprzedaż, a tresci.php wpisywał „Warstwa UV”.
 
 ## Zamówienie w sklepie (2026-12-03)
 - Checkout blokowy: większa czcionka (CSS w mu-plugin), telefon obowiązkowy (woocommerce_checkout_phone_field=required, design.php).

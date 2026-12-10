@@ -258,7 +258,7 @@ $m_kat = pb_menu( 'Kategorie', array(
 	array( 'cat', 'balansowki' ), array( 'cat', 'blachy-podlodowe' ), array( 'cat', 'przynety-vib', 'Cykady VIB' ),
 	array( 'cat', 'kolowrotki-podlodowe' ),
 	array( 'cat', 'zestawy-podlodowe', 'Zestawy' ),
-	array( 'cat', 'akcesoria-wedkarskie', null, array( array( 'cat', 'pudelka-wedkarskie' ), array( 'cat', 'noze-do-swidrow' ), array( 'cat', 'torby-wedkarskie' ) ) ), // podmenu (2026-12-07)
+	array( 'cat', 'akcesoria-wedkarskie', null, array( array( 'cat', 'pudelka-wedkarskie' ), array( 'cat', 'noze-do-swidrow' ), array( 'cat', 'torby-wedkarskie' ), array( 'cat', 'rekawice-wedkarskie' ) ) ), // podmenu (2026-12-07; rękawice 2026-12-10)
 ) );
 if ( wp_count_posts()->publish && ( $pp = get_page_by_path( 'poradnik' ) ) ) { // Poradnik w menu, gdy są artykuły
 	wp_update_nav_menu_item( $m_kat, 0, array( 'menu-item-status' => 'publish', 'menu-item-type' => 'post_type', 'menu-item-object' => 'page', 'menu-item-object-id' => $pp->ID, 'menu-item-title' => 'Poradnik' ) );
@@ -371,7 +371,7 @@ pb( 'ustawiono ' . count( $mods ) . ' opcji' );
 // ---------- 10. Widżety stopki ----------
 WP_CLI::log( '== Stopka' );
 $html = array(
-	array( 'PB Fish', '<p>Sklep z przynętami i sprzętem do wędkarstwa podlodowego: balansówki, blachy, cykady VIB, wędki i kołowrotki.</p><p>Wysyłka w ' . $C['CZAS_WYSYLKI'] . ' w dni robocze.</p>' . ( taxonomy_exists( 'product_brand' ) && get_term_by( 'slug', 'iron-wolf', 'product_brand' ) ? '<p>Marki: <a href="/marka/iron-wolf/">Iron Wolf</a> · <a href="/marka/larus/">Larus</a></p>' : '' ) ),
+	array( 'PB Fish', '<p>Sklep z przynętami i sprzętem do wędkarstwa podlodowego: balansówki, blachy, cykady VIB, wędki i kołowrotki.</p><p>Wysyłka w ' . $C['CZAS_WYSYLKI'] . ' w dni robocze.</p>' . ( taxonomy_exists( 'product_brand' ) && get_term_by( 'slug', 'iron-wolf', 'product_brand' ) ? '<p>Marki: <a href="/marka/iron-wolf/">Iron Wolf</a> · <a href="/marka/larus/">Larus</a> · <a href="/marka/lucky-john/">Lucky John</a> · <a href="/marka/norfin/">Norfin</a></p>' : '' ) ),
 	array( 'Informacje', '<ul class="pb-links"><li><a href="/dostawa-i-platnosci/">Dostawa i płatności</a></li><li><a href="/zwroty-i-reklamacje/">Zwroty i reklamacje</a></li><li><a href="/o-nas/">O nas</a></li><li><a href="/regulamin/">Regulamin</a></li><li><a href="/polityka-prywatnosci/">Polityka prywatności</a></li><li><a href="/kontakt/">Kontakt</a></li>' . ( wp_count_posts()->publish ? '<li><a href="/poradnik/">Poradnik</a></li>' : '' ) . '</ul>' ),
 	array( 'Kontakt', '<ul class="pb-links"><li><a href="tel:' . $C['TEL_LINK'] . '">' . $C['TEL'] . '</a></li><li><a href="mailto:' . $C['EMAIL'] . '">' . $C['EMAIL'] . '</a></li><li class="pb-muted">pon.–pt. ' . $C['GODZINY'] . '</li></ul>' ),
 	array( 'Dane firmy', '<p>' . $C['FIRMA'] . '<br>' . $C['ADRES_SIEDZIBY'] . '<br>NIP ' . $C['NIP'] . ' · REGON ' . $C['REGON'] . '</p><p><span class="pb-muted">Adres do zwrotów:</span><br>' . $C['ADRES_KORESPONDENCJI'] . '</p>' ),
