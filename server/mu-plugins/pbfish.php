@@ -707,6 +707,13 @@ add_action( 'wp_ajax_alsendo_connect', function () {
 		$_POST['alsendo_connect_create']['package_properties']['package_contents'] = $tekst;
 		unset( $_POST['alsendo_connect_create']['package_properties']['package_contents_tag'] );
 	}
+	// Pobranie: wtyczka liczy grosze z ucięciem (321,9 → 32189), a pobranie z zaokrągleniem (32190) – Apaczka odrzuca
+	// „wartość niższa niż pobranie”. Deklaracja = pobranie + 1 gr (2026-12-10).
+	$cod = (float) str_replace( ',', '.', (string) ( $_POST['alsendo_connect_create']['additional_options']['cod_amount'] ?? 0 ) );
+	if ( $cod > 0 ) {
+		$dek = (float) str_replace( ',', '.', (string) ( $_POST['alsendo_connect_create']['package_properties']['declared_content'] ?? 0 ) );
+		if ( $dek < $cod + 0.01 ) $_POST['alsendo_connect_create']['package_properties']['declared_content'] = number_format( $cod + 0.01, 2, '.', '' );
+	}
 }, 1 );
 
 // Dane strukturalne produktu (Search Console „Informacje o sprzedawcy”): koszt i czas dostawy, zasady zwrotu,
