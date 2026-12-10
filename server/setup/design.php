@@ -74,7 +74,7 @@ if ( $old && ! $new ) {
 	pb( 'usunięto starą kategorię Balansery' );
 }
 // kolejność kategorii w menu i na stronie głównej
-$order = array( 'balansowki' => 1, 'blachy-podlodowe' => 2, 'przynety-vib' => 3, 'wedki-podlodowe' => 4, 'kolowrotki-podlodowe' => 5, 'pudelka-wedkarskie' => 6, 'akcesoria-wedkarskie' => 6, 'noze-do-swidrow' => 7 );
+$order = array( 'balansowki' => 1, 'blachy-podlodowe' => 2, 'przynety-vib' => 3, 'wedki-podlodowe' => 4, 'kolowrotki-podlodowe' => 5, 'pudelka-wedkarskie' => 6, 'akcesoria-wedkarskie' => 6, 'noze-do-swidrow' => 7, 'zestawy-podlodowe' => 5 );
 foreach ( $order as $slug => $o ) { $t = pb_cat( $slug ); if ( $t ) update_term_meta( $t->term_id, 'order', $o ); }
 // miniatury kategorii = zdjęcie pierwszego produktu
 foreach ( get_terms( array( 'taxonomy' => 'product_cat', 'hide_empty' => false ) ) as $t ) {
@@ -257,6 +257,7 @@ $m_kat = pb_menu( 'Kategorie', array(
 
 	array( 'cat', 'balansowki' ), array( 'cat', 'blachy-podlodowe' ), array( 'cat', 'przynety-vib', 'Cykady VIB' ),
 	array( 'cat', 'kolowrotki-podlodowe' ),
+	array( 'cat', 'zestawy-podlodowe', 'Zestawy' ),
 	array( 'cat', 'akcesoria-wedkarskie', null, array( array( 'cat', 'pudelka-wedkarskie' ), array( 'cat', 'noze-do-swidrow' ), array( 'cat', 'torby-wedkarskie' ) ) ), // podmenu (2026-12-07)
 ) );
 if ( wp_count_posts()->publish && ( $pp = get_page_by_path( 'poradnik' ) ) ) { // Poradnik w menu, gdy są artykuły

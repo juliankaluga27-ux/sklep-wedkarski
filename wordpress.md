@@ -197,7 +197,9 @@ Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w p
   sprzedaż zdejmuje składniki, anulowanie/zwrot oddaje (notatki w zamówieniu). Karta: ramka „W zestawie” + „Kupując osobno … oszczędzasz …”
   (bez przekreślonej ceny – Omnibus). GPSR: marki i ostrzeżenia składników. Feed Allegro pomija zestawy, Google – zawiera.
   UWAGA: „zamień/usuń” w ramce „Do kasy” nie obsługuje zestawów (stan składników poprawić ręcznie).
-- #972 ZES-SNOW-01 (SZKIC, do akceptacji): Larus Snowflake 70SUL + Ice Loke 7 g TB + Deep Luster 7 g TG + Salsa 6 g SRY = 199 zł
+- OPUBLIKOWANE 2026-12-10 (5 zestawów). Kategoria „Zestawy podlodowe na okonia” /kategoria/wedkarstwo-podlodowe/zestawy-podlodowe/ (fraza „zestaw podlodowy na okonia”),
+  SEO w seo.php, w menu „Zestawy” (po Kołowrotkach), opis kategorii napisany przez Claude – do przejrzenia przez właściciela. Katalog FB: synchronizacja automatyczna.
+- #972 ZES-SNOW-01: Larus Snowflake 70SUL + Ice Loke 7 g TB + Deep Luster 7 g TG + Salsa 6 g SRY = 199 zł
   (osobno 214,60), kategoria „Zestawy na okonia” (zestawy-podlodowe), paczka 80×8×8. Pod reklamę FB (próg darmowej dostawy).
 - Ceny (2026-12-10, decyzja właściciela: oszczędność ok. 15 zł): SNOW 199,00; SPOTC 204,90; XUL 214,90; ICEBEE 204,90; MULTI 224,90 (wszystkie ≥199 → darmowa dostawa).
 - Kolejne szkice (setup/jednorazowe/zestawy-2026-12-10.php), pierwotnie po 199 zł: #976 S-Spot-C + Ice Loke 12 TN + Deep Luster 11 TGX (219,70);

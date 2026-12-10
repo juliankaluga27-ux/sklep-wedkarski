@@ -53,6 +53,8 @@ if ( $front ) {
 foreach ( array(
 	'akcesoria-wedkarskie' => array( 'Akcesoria do wędkowania podlodowego – pudełka, noże do świdrów | PB Fish',
 		'Akcesoria podlodowe PB Fish: pudełka na balansówki, blachy i mormyszki oraz noże do świdrów 130 mm. Wysyłka w 24 h, darmowa dostawa od 199 zł.' ),
+	'zestawy-podlodowe'    => array( 'Zestawy podlodowe na okonia – wędka + przynęty | PB Fish',
+		'Gotowe zestawy podlodowe na okonia: wędka Iron Wolf lub Larus z balansówkami, blachami i cykadą. Taniej niż osobno, darmowa dostawa.' ),
 	'noze-do-swidrow'      => array( 'Noże do świdrów wędkarskich 130 mm – zapasowe ostrza | PB Fish',
 		'Zapasowe noże do świdrów wędkarskich 130 mm, pasujące do Akara, Tonar i innych. Stal 55–60 HRC, śruby w zestawie. Wysyłka w 24 h.' ),
 ) as $slug => $seo ) {
