@@ -37,6 +37,25 @@ $MARKI = array(
 		'title' => 'Larus – wędki podlodowe i sprzęt zimowy | PB Fish',
 		'desc'  => 'Poznaj wędki podlodowe Larus: Ice Bee, Winter Catch i Snowflake. Wybierz sprzęt do lekkich przynęt, czułego łowienia i zimowych wypraw.',
 	),
+	// Lucky John i Norfin (2026-12-10): teksty właściciela; dystrybutor w UE – SIA Lucky John Europe (Salmo Group, Ryga)
+	'lucky-john' => array(
+		'nazwa' => 'Lucky John',
+		'opis'  => '<h2>Lucky John — sprzęt do wędkarstwa podlodowego</h2>'
+			. '<p><strong>Lucky John to łotewska marka sprzętu wędkarskiego, której oferta obejmuje również wyposażenie do łowienia spod lodu.</strong> Znajdziesz w niej zimowe wędki, kołowrotki, żyłki oraz przynęty, takie jak '
+			. $link_k( 'balansowki', 'balansówki' ) . '. Różne modele pozwalają skompletować zestaw do aktywnego łowienia i dopasować go do wybranej techniki oraz wielkości przynęty.</p>'
+			. '<p>Przy wyborze sprzętu zwróć uwagę na jego przeznaczenie i parametry. Lekka wędka ułatwia precyzyjne prowadzenie mniejszych przynęt, a mocniejszy model zapewnia większą kontrolę podczas łowienia cięższym zestawem. Balansówkę dobierz do głębokości i sposobu prowadzenia. Sprawdź ofertę Lucky John i skompletuj wyposażenie na zimowe wyprawy podlodowe.</p>',
+		'title' => 'Lucky John – sprzęt do wędkarstwa podlodowego | PB Fish',
+		'desc'  => 'Poznaj sprzęt Lucky John do łowienia spod lodu: zimowe wędki, kołowrotki, żyłki i balansówki. Dobierz zestaw do swojej metody.',
+	),
+	'norfin' => array(
+		'nazwa' => 'Norfin',
+		'opis'  => '<h2>Norfin — odzież i wyposażenie na zimowe wyprawy</h2>'
+			. '<p><strong>Norfin to marka kojarzona z odzieżą i wyposażeniem wędkarskim na chłodne, wymagające warunki.</strong> W ofercie znajdują się między innymi zimowe kombinezony, kurtki i spodnie, bielizna termoaktywna, obuwie oraz akcesoria, takie jak '
+			. $link_k( 'rekawice-wedkarskie', 'rękawice' ) . ' i czapki. Historia marki jest związana z rozwojem odzieży do wędkarstwa zimowego i wspieraniem łotewskiej reprezentacji w wędkarstwie podlodowym.</p>'
+			. '<p>Ubranie można skompletować warstwowo: bielizna termoaktywna pomaga odprowadzać wilgoć, warstwa ocieplająca zatrzymuje ciepło, a kurtka lub kombinezon chroni przed warunkami zewnętrznymi. Przy wyborze warto sprawdzić przeznaczenie konkretnego modelu, jego parametry oraz dopasowanie do poziomu aktywności. Norfin sprawdzi się podczas długich godzin nad przeręblem i innych zimowych wypraw na łowisko.</p>',
+		'title' => 'Norfin – odzież na wędkarstwo podlodowe i zimowe | PB Fish',
+		'desc'  => 'Odzież Norfin na zimowe wyprawy: kombinezony, kurtki, bielizna termoaktywna, obuwie i akcesoria. Dobierz ubranie do warunków na łowisku.',
+	),
 );
 
 foreach ( $MARKI as $slug => $m ) {

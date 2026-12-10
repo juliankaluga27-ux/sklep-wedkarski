@@ -240,6 +240,21 @@ Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w p
 - Nowy cennik: wgrywa właściciel w panelu (lub wp-cli: pbh_import). Miniatury WebP 360 px w uploads/pbfish-hurt-min/ robi kontener WWW
   przy pierwszym wyświetleniu (kontener cli nie ma WebP).
 
+## Lucky John / Norfin (2026-12-10, setup/jednorazowe/lucky-john-norfin-2026-12-10.php)
+- Proforma LJE260923 (Lucky John Europe, Ryga; ceny netto PLN, rabat 20 %, VAT 0 % – WNT). 34 SKU jako SZKICE (#1049–1209), przedsprzedaż 6 dni, stan z proformy.
+  Pominięta przez dostawcę: 61401-45H Baltic 10 g (3 szt.).
+- Ceny (decyzja właściciela): RRP zaokrąglone W GÓRĘ do x4,90/x9,90; wszystkie balansówki 29,90; S-Z 29,90; Peip 34,90; Mebaru 59,90; Maiko 174,90;
+  zestaw na balansówki 124,90; zestaw na mormyszkę 89,90; rękawice Aurora 99,90. Na Allegro właściciel podniesie ceny.
+- Balansówki LJ: podtytuł „Do połowu okoni. Bałtycka precyzja.” (NIE „Warstwa UV” – Lucky John bez UV). Kolory ze zdjęć (nazwa żeńska, atrybut „opis (KOD)”).
+  Wagi jednego koloru (Nordic 12HRT/67H/15HRT, Classic 31RT, S-Z G/S, Peip BI) połączy warianty.php po publikacji (apply.sh).
+- Zdjęcia: salmo.lv → JPG 1600 px → sklep WebP; główne zawsze CZYSTE (Google Merchant: bez doklejonego logo), zdjęcia z logo/linijką dalej w galerii.
+- Opisy: Sonnet (research + wytyczne), sprawdzone i poprawione (lucky-john-norfin-opisy-2026-12-10.json).
+- Nowa kategoria Akcesoria → Rękawice wędkarskie (rekawice-wedkarskie; SEO + opis). Rękawice Aurora: produkt z wariantem Rozmiar L/XL (atrybut lokalny).
+  Fabryczne zestawy LJ114SET/LJ122SET w Zestawy podlodowe (ostrzeżenie o hakach dla kategorii).
+- Marki: product_brand lucky-john, norfin (opisy właściciela, setup/marki.php), logo w uploads/pbfish-hurt/logo-*.png (poza repo).
+  GPSR: Lucky John = SIA „Lucky John Europe” (Salmo Group), Skandu iela 7, LV-1067 Ryga, salmo@salmo.lv; Norfin = ten sam podmiot jako dystrybutor w UE, info@norfin.eu (zatwierdzone).
+- PO PUBLIKACJI: bash server/apply.sh (warianty), dopisać Rękawice wędkarskie do podmenu Akcesoria (design.php) i marki do stopki „Marki:” (design.php).
+
 ## Zamówienie w sklepie (2026-12-03)
 - Checkout blokowy: większa czcionka (CSS w mu-plugin), telefon obowiązkowy (woocommerce_checkout_phone_field=required, design.php).
 - Paragon domyślnie; pole „Chcę fakturę VAT zamiast paragonu” (additional checkout fields pbfish/faktura) odsłania Nazwa firmy + NIP

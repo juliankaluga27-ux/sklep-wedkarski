@@ -481,6 +481,9 @@ function pbfish_gpsr( $product ) {
 		'Iron Wolf' => 'UAB Iron Wolf, Gėlių g. 2, 14184 Avižieniai, rej. wileński, Litwa, e-mail: info@straideris.lt',
 		'Larus'     => 'UAB „Caputis”, V. Maciulevičiaus g. 51, 04310 Wilno, Litwa, tel. +370 607 59189, e-mail: info@larus.lt',
 		'Fish2Fish' => 'Fish2Fish, 139 Wilbraham Road, M14 7DS Manchester, Wielka Brytania',
+		// 2026-12-10, zatwierdzone przez właściciela: Lucky John = marka Salmo Group; sprzedawca z proformy (także Norfin) – SIA Lucky John Europe
+		'Lucky John' => 'SIA „Lucky John Europe” (Salmo Group), Skandu iela 7, LV-1067 Ryga, Łotwa, e-mail: salmo@salmo.lv',
+		'Norfin'     => 'Dystrybutor w UE: SIA „Lucky John Europe” (Salmo Group), Skandu iela 7, LV-1067 Ryga, Łotwa, e-mail: info@norfin.eu',
 	);
 	$OSTRZEZENIA = array(
 		'balansowki'           => 'Produkt zawiera ostre haki. Zachowaj ostrożność przy zakładaniu, zdejmowaniu i przechowywaniu przynęty.',
@@ -488,6 +491,7 @@ function pbfish_gpsr( $product ) {
 		'przynety-vib'         => 'Produkt zawiera ostre haki. Zachowaj ostrożność przy zakładaniu, zdejmowaniu i przechowywaniu przynęty.',
 		'wedki-podlodowe'      => 'Wędka z włókna węglowego przewodzi prąd – nie używaj jej w pobliżu linii energetycznych ani podczas burzy.',
 		'kolowrotki-podlodowe' => 'Zawiera małe elementy, które mogą zostać połknięte.',
+		'zestawy-podlodowe'    => 'Produkt zawiera ostre haki. Zachowaj ostrożność przy zakładaniu, zdejmowaniu i przechowywaniu przynęty.', // fabryczne zestawy z przynętą (2026-12-10); ten sam tekst co przynęty – bez powtórzeń
 		'noze-do-swidrow'      => 'Ostrza są bardzo ostre – montuj, ostrz i przechowuj je w rękawicach ochronnych, z założoną osłoną. Zawiera małe elementy (śruby), które mogą zostać połknięte.',
 	);
 	$marka = $product->get_attribute( 'pa_marka' );
