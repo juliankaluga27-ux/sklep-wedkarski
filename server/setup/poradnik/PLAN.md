@@ -10,7 +10,7 @@ unikalność), dodaje linki, zdjęcie, SEO i publikuje. Status: do zrobienia / z
 | – | gdzie szukać okoni zimą | okonie spod lodu gdzie szukać, gdzie łowić okonie zimą | poradnik | przynęty, wędki | opublikowane /gdzie-szukac-okoni-zima/ |
 | 1 | jak łowić okonie spod lodu | łowienie okoni spod lodu, na co łowić okonie spod lodu, jak łowić okonie na lodzie, łowienie okoni z lodu | filar (przewodnik) | wszystko | opublikowane 2026-12-06 /jak-lowic-okonie-spod-lodu/ |
 | 2 | balansówki na okonia | jak łowić na balansówkę, balansówki podlodowe na okonia, balansówka podlodowa, przynęta balansówka | poradnik + zakupowy | balansówki, wędki | opublikowane 2026-12-07 /balansowki-na-okonia/ |
-| 3 | blachy podlodowe na okonia | błystka podlodowa na okonia, błystka podlodowa, jak łowić na blachę spod lodu | poradnik + zakupowy | blachy, wędki | zlecone 2026-12-09 |
+| 3 | blachy podlodowe na okonia | błystka podlodowa na okonia, błystka podlodowa, jak łowić na blachę spod lodu | poradnik + zakupowy | blachy, wędki | opublikowane 2026-12-10 /blachy-podlodowe-na-okonia/ |
 | 4 | jaka wędka podlodowa | wędka podlodowa na okonia, wędka podlodowa jaka długość, wędka podlodowa na blaszkę / do błystki / na mormyszkę | zakupowy | wędki, marki | do zrobienia |
 | 5 | mormyszka na okonia | jaka mormyszka na okonia, mormyszka jak łowić, mormyszka podlodowa, mormyszka bez ochotki | poradnik | wędki (Muikko, Bałałajka, Snowflake) | do zrobienia |
 | 6 | jaka żyłka na okonie spod lodu | żyłka podlodowa, plecionka spod lodu, fluorocarbon | poradnik | wędki, przynęty | do zrobienia |
