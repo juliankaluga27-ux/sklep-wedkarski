@@ -128,6 +128,9 @@ Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w p
   feedu i trybu „Już wkrótce”). Caddy: Cache-Control 30 dni dla plików statycznych, kompresja zstd/gzip.
 - Poradnik: 1. artykuł 2026-12-02 „Przynęty podlodowe na okonia” (/przynety-podlodowe-na-okonia/, tekst właściciela, [LINK:] → linki
   do kategorii/kołowrotka, obrazek: baner jezioro CC0). Artykuły bez paska bocznego, tekst 780 px.
+- Logo marek (2026-12-10): Produkty → Marki → obrazek (term meta thumbnail_id): Iron Wolf #1005 (wektoryzowane z grafiki producenta, PNG/WebP
+  z przezroczystością; SVG w scratchpadzie), Larus #1006 (161×107 od właściciela). Karta produktu: logo zamiast napisu marki nad nazwą (link do marki),
+  strona marki: logo nad H1 (pbfish.php). Pliki logo NIE w repo (znaki towarowe), są w mediach WP.
 - Strony marek (2026-12-05, setup/marki.php w apply.sh): WooCommerce Marki (product_brand), adresy /marka/iron-wolf/ (36) i /marka/larus/ (4),
   opisy właściciela (Larus: „Frost” → Winter Catch – takiego modelu nie mamy), tytuły/opisy Rank Math, mapa strony. Produkty przypisane wg pa_marka.
   Wygląd jak kategoria (H1, sortowanie, opis pod produktami). Marka nad nazwą produktu = link; pierwsza wzmianka marki w opisach kategorii

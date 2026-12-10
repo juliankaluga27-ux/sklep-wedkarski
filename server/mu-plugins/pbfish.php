@@ -167,6 +167,7 @@ add_action( 'wp_head', function () {
 		.pb-crumbs .sep { margin:0 .45em; opacity:.6; }
 		.product-main { padding-top:16px; }
 		.product-info { max-width:none; padding-left:clamp(16px,3vw,48px); }
+		.pb-brand-l { margin-bottom:6px; line-height:0; } .pb-brand-logo { height:38px !important; width:auto !important; max-width:150px; object-fit:contain; display:inline-block; } .pb-marka-logo { display:block; height:60px; width:auto; max-width:200px; margin:0 auto 6px; object-fit:contain; }
 		.pb-brand { font-size:12px; font-weight:700; letter-spacing:1.2px; text-transform:uppercase; color:#e07a1f; margin-bottom:4px; } .pb-brand a { color:inherit; } .pb-brand a:hover { text-decoration:underline; }
 		.product-info .product-title { font-size:26px; line-height:1.25; font-weight:700; color:#13303d; margin-bottom:16px; }
 		.product-info .product-title + .pb-subtitle { margin-top:-12px; }
@@ -274,7 +275,8 @@ add_action( 'wp', function () {
 	if ( ! function_exists( 'is_product_category' ) || ! ( is_product_category() || is_shop() || is_tax( 'product_brand' ) ) ) return;
 	remove_action( 'flatsome_category_title_alt', 'flatsome_woocommerce_catalog_ordering', 30 );
 	add_action( 'woocommerce_before_shop_loop', function () {
-		echo '<div class="pb-lista-gora"><span class="pb-lista-l"></span><h1 class="pb-cat-title">' . esc_html( woocommerce_page_title( false ) ) . '</h1><div class="pb-lista-p"><label class="pb-sort-l" for="pb-sort">Sortuj:</label>';
+		$logo = is_tax( 'product_brand' ) ? (int) get_term_meta( get_queried_object_id(), 'thumbnail_id', true ) : 0; // strona marki: logo nad tytułem
+		echo '<div class="pb-lista-gora"><span class="pb-lista-l"></span><h1 class="pb-cat-title">' . ( $logo ? wp_get_attachment_image( $logo, 'medium', false, array( 'class' => 'pb-marka-logo', 'alt' => woocommerce_page_title( false ), 'loading' => 'eager' ) ) : '' ) . esc_html( woocommerce_page_title( false ) ) . '</h1><div class="pb-lista-p"><label class="pb-sort-l" for="pb-sort">Sortuj:</label>';
 		woocommerce_catalog_ordering();
 		echo '</div></div>';
 	}, 5 );
@@ -332,7 +334,12 @@ function pbfish_product_title() {
 	$name  = get_the_title();
 	$parts = preg_split( '/\s+[–-]\s+/u', $name, 2 );
 	$brand = pbfish_attr( $product, 'pa_marka' );
-	if ( $brand ) { $bt = get_term_by( 'name', $brand, 'product_brand' ); echo '<div class="pb-brand">' . ( $bt ? '<a href="' . esc_url( get_term_link( $bt ) ) . '">' . esc_html( $brand ) . '</a>' : esc_html( $brand ) ) . '</div>'; }
+	if ( $brand ) {
+		$bt = get_term_by( 'name', $brand, 'product_brand' );
+		$logo = $bt ? (int) get_term_meta( $bt->term_id, 'thumbnail_id', true ) : 0; // logo marki (Produkty → Marki), 2026-12-10
+		$tresc = $logo ? wp_get_attachment_image( $logo, 'medium', false, array( 'class' => 'pb-brand-logo', 'alt' => $brand, 'loading' => 'eager' ) ) : esc_html( $brand );
+		echo '<div class="pb-brand' . ( $logo ? ' pb-brand-l' : '' ) . '">' . ( $bt ? '<a href="' . esc_url( get_term_link( $bt ) ) . '" title="Wszystkie produkty ' . esc_attr( $brand ) . '">' . $tresc . '</a>' : $tresc ) . '</div>';
+	}
 	echo '<h1 class="product-title product_title entry-title">' . esc_html( $parts[0] ) . '</h1>';
 	// Podtytuł: pole „Podtytuł” w edycji produktu; puste = część nazwy po „ – ”; „-” = bez podtytułu.
 	$sub = trim( (string) get_post_meta( $product->get_id(), '_pb_podtytul', true ) );
