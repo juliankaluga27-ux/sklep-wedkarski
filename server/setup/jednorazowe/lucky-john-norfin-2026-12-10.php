@@ -205,7 +205,16 @@ foreach ( preg_split( '/\R/', (string) file_get_contents( __DIR__ . '/lucky-john
 }
 
 foreach ( $P as $d ) {
-	if ( wc_get_product_id_by_sku( $d['sku'] ) ) { pbl( 'jest już: ' . $d['sku'] ); continue; }
+	if ( $jid = wc_get_product_id_by_sku( $d['sku'] ) ) { // istniejący SZKIC: odśwież tylko opis i SEO (ceny, zdjęcia, stany bez zmian)
+		$jp = wc_get_product( $jid );
+		if ( $jp && $jp->get_status() === 'draft' ) {
+			$jp->set_description( pbl_opis( $O, $d['mk'], $d['h2'], $d['wersja'], $d['tabela'] ) );
+			$jp->update_meta_data( 'rank_math_title', $O[ $d['mk'] ]['seo_title'] );
+			$jp->update_meta_data( 'rank_math_description', $O[ $d['mk'] ]['seo_desc'] );
+			$jp->save(); pbl( 'opis odświeżony: ' . $d['sku'] );
+		} else pbl( 'jest już: ' . $d['sku'] );
+		continue;
+	}
 	$p = new WC_Product_Simple();
 	$p->set_name( $d['nazwa'] );
 	$p->set_status( 'draft' );
