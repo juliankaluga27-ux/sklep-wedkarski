@@ -9,9 +9,9 @@ $adm = get_users( array( 'role' => 'administrator', 'number' => 1 ) ); if ( $adm
 if ( function_exists( 'cmplz_update_option' ) ) cmplz_update_option( 'uses_ad_cookies', 'yes' ); // kategoria Marketing (Meta Pixel, 2026-12-05)
 $b = new CMPLZ_COOKIEBANNER( 1 );
 $b->title = 'Baner PB Fish';
-$b->header = array( 'text' => 'Pliki cookie', 'show' => 1 );
-$b->message_optin = 'Używamy plików cookie, aby sklep działał poprawnie i aby (za Twoją zgodą) mierzyć ruch w Google Analytics. Zgodę możesz w każdej chwili zmienić.';
-$b->accept = 'Akceptuję';
+$b->header = array( 'text' => 'Dopasujemy sklep do Ciebie 🎣', 'show' => 1 );
+$b->message_optin = 'Używamy plików cookie, żeby sklep działał poprawnie, a za Twoją zgodą także do statystyk (Google Analytics) i dopasowania reklam (Meta). Dzięki temu pokazujemy Ci przynęty i sprzęt, które Cię interesują, zamiast przypadkowych ofert. Zgodę możesz zmienić w każdej chwili.';
+$b->accept = 'Akceptuję wszystkie';
 $b->dismiss = array( 'text' => 'Odrzuć', 'show' => 1 );
 $b->view_preferences = 'Ustawienia';
 $b->save_preferences = 'Zapisz wybór';

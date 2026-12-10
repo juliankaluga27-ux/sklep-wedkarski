@@ -283,6 +283,8 @@ Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w p
 - Atrybucja zamówień WooCommerce (źródło, strona wejścia) działa niezależnie – meta _wc_order_attribution_*.
 - Baner: polskie teksty i kolory sklepu (server/setup/zgody.php, w apply.sh; zapis jako administrator), wymiary CSS w mu-plugin;
   blokada skryptów Complianz WYŁĄCZONA (mapa Paczkomatów), GA4 przez Consent Mode (przed zgodą gcs=G100, bez _ga).
+- Baner (2026-12-10): „Akceptuję wszystkie” pierwszy, pełna szerokość na telefonie, pomarańczowy; „Odrzuć” i „Ustawienia” obok (RODO – pierwsza warstwa);
+  tekst z korzyścią i wzmianką o Meta. Powód: Pixel liczy tylko osoby ze zgodą (Meta 25 LPV przy ~1380 osobach z FB w logach serwera).
 
 ## Meta / Facebook (2026-12-05)
 - Wtyczka Facebook for WooCommerce 3.7.9 (katalog + Pixel + Conversions API). Połączenie z kontem Meta (portfolio firmowe, strona
