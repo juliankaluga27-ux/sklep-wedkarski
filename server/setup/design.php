@@ -306,6 +306,7 @@ $mods = array(
 	'footer_left_text'              => '© [ux_current_year] ' . $C['SKLEP'],
 	// Własne oznaczenia płatności zamiast przykładowych ikon Flatsome (Stripe/PayPal - nie mamy)
 	'footer_right_text'             => '<ul class="pb-pay" aria-label="Metody płatności i dostawy">' . ( $p24 ? '<li>BLIK</li><li>Przelewy24</li><li>Karta</li>' : '' ) . '<li>Przelew</li><li>Pobranie</li><li>InPost</li></ul>',
+	'blog_single_footer_meta'       => 0, // bez stopki „Ten wpis został opublikowany w… Dodaj do zakładek” (2026-12-10)
 	'payment_icons_placement'       => array(), // bez ikon Visa/PayPal/Stripe szablonu – nie obsługujemy tych płatności (Merchant Center, 2026-12-08)
 	'payment_icons'                 => array(),
 	'category_sidebar'              => 'left-sidebar',

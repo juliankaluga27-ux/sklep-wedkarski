@@ -203,3 +203,18 @@ document.addEventListener('click', function (e) {
 });
 </script>
 <?php } );
+
+// ===== Ramka autora pod artykułem (2026-12-10): „PB Fish” + ikona okonia (favicon) + krótki opis zamiast pustego autora
+// i szarej ikony z Gravatara (który przy okazji nie dostaje już zapytań – RODO). Stopka „Ten wpis został opublikowany w…” wyłączona (design.php).
+function pbfish_por_autor() { return is_singular( 'post' ) && ! is_admin(); }
+add_filter( 'the_author', function ( $n ) { return pbfish_por_autor() ? 'PB Fish' : $n; } );
+add_filter( 'get_the_author_display_name', function ( $n ) { return pbfish_por_autor() ? 'PB Fish' : $n; } );
+add_filter( 'get_the_author_description', function ( $d ) {
+	return pbfish_por_autor() ? 'Sklep z przynętami i sprzętem do wędkarstwa podlodowego na okonia – balansówki, blachy, cykady VIB i wędki Iron Wolf oraz Larus. Piszemy o tym, czym sami łowimy spod lodu. <a href="' . esc_url( home_url( '/poradnik/' ) ) . '">Więcej poradników</a> · <a href="' . esc_url( home_url( '/sklep/' ) ) . '">Sklep</a>' : $d;
+} );
+add_filter( 'pre_get_avatar_data', function ( $a ) {
+	if ( pbfish_por_autor() ) { $a['url'] = home_url( '/favicon-192.png' ); $a['found_avatar'] = true; }
+	return $a;
+} );
+add_filter( 'author_link', function ( $l ) { return pbfish_por_autor() ? home_url( '/o-nas/' ) : $l; } );
+add_action( 'wp_head', function () { if ( pbfish_por_autor() ) echo '<style>.entry-author .avatar{border-radius:50%;background:#fff;border:1px solid #e3e9ee;padding:4px}.entry-author .author-desc a{color:#0b4f6c;font-weight:600}</style>'; } );

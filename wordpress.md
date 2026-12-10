@@ -162,6 +162,8 @@ Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w p
   pionowy YouTube 9:16 max 360 px + VideoObject w danych Rank Math. Pierwszy: Shorts tteXSTCE-KI w „Balansówki na okonia” po akapicie o poziomce/ósemce.
   Ten sam film na kartach WSZYSTKICH balansówek (próba 2026-12-07, $FILMY w pbfish_wideo_produktu): zwarta ramka pod opisem przed „Pasuje…”,
   miniatura + ▶, iframe dopiero po kliknięciu (szybkość), VideoObject na karcie. Do cofnięcia, jeśli się nie sprawdzi.
+- Artykuły (2026-12-10): bez stopki „Ten wpis został opublikowany w…” (blog_single_footer_meta=0); ramka autora = „PB Fish” + favicon-192 + opis
+  sklepu z linkami (filtry w pbfish-poradnik.php, bez Gravatara). Poradnik 5: „Blachy podlodowe na okonia” #1007 (/blachy-podlodowe-na-okonia/).
 - Poradnik: strona /poradnik/ (lista wpisów), kategoria Poradnik; w menu i stopce pojawi się, gdy będzie pierwszy opublikowany wpis.
 
 ## Darmowa dostawa – zachęta (2026-12-07, server/mu-plugins/pbfish-koszyk.php)
