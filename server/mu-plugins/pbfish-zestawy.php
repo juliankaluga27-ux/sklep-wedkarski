@@ -82,7 +82,8 @@ add_filter( 'the_content', function ( $html ) {
 	$zest = (float) wc_get_price_to_display( $product );
 	$osz  = $suma - $zest;
 	return '<div class="pb-zestaw"><h3>W zestawie</h3><ul>' . $li . '</ul><p>Kupując osobno: <strong>' . wc_price( $suma ) . '</strong>'
-		. ( $osz > 0.5 ? ' · w zestawie oszczędzasz <strong class="pb-zestaw-osz">' . wc_price( $osz ) . '</strong>' : '' ) . '</p></div>' . $html;
+		. ( $osz > 0.5 ? ' · w zestawie oszczędzasz <strong class="pb-zestaw-osz">' . wc_price( $osz ) . '</strong>' : '' )
+		. ( $zest >= (float) get_option( 'pbfish_darmowa_od', 199 ) ? ' i masz <strong>darmową dostawę</strong> 🚚' : '' ) . '</p></div>' . $html;
 }, 8 );
 add_action( 'wp_head', function () {
 	if ( ! function_exists( 'is_product' ) || ! is_product() || ! pbfish_zestaw_skladniki( get_queried_object_id() ) ) return; ?>
