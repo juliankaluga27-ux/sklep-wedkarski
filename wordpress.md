@@ -279,6 +279,23 @@ Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w p
 - warianty.php (2026-12-10): NOWY rodzic przejmuje z pierwszego produktu _pb_wysylka_dni, _pb_podtytul, _pb_paczka i własne SEO (≤ 60 zn.;
   meta _pb_seo_wlasne = SEO nie jest nadpisywane nazwą). Wcześniej rodzic tracił przedsprzedaż, a tresci.php wpisywał „Warstwa UV”.
 
+## OTWARTE SPRAWY (stan 2026-12-11, z sesji katalogu hurtowego / Lucky John)
+Właściciel:
+- ~16.12 przyjazd Lucky John/Norfin (proforma LJE260923): sprawdzić z proformą, przestawić „Czas wysyłki” na 24 h w 26 produktach (warianty – produkt główny).
+- Baltic 10 g 45H (61401-45H, 3 szt.) pominięty na proformie – zapytać SALMO o dosłanie.
+- Rock 4 g (#34, #32): na zdjęciach drugi bok z napisem „7g” – sprawdzić, czy to zdjęcia wersji 4 g.
+- Opinie z Allegro – właściciel dodaje w edycji produktów (ramka „Dodaj opinię klienta z Allegro”).
+- Merchant Center w trakcie weryfikacji („Wprowadzanie w błąd”, /home/deploy/merchant-problem.md): bez masowych zmian cen/dostępności; „Pobierz teraz” feedu (EAN LJ).
+- Ceny Lucky John na Allegro – właściciel podnosi w narzędziu Allegro.
+Do decyzji:
+- Płatności online: P24 albo równolegle Tpay/PayU z BLIK (największy hamulec konwersji – teraz tylko przelew tradycyjny + pobranie).
+- Porzucone koszyki: własny kod (zgoda RODO przy e-mailu, 1 mail po ~2 h przez Brevo) – dopiero po uruchomieniu płatności online.
+- Analiza lejka GA4 (produkt → koszyk → kasa) przed kolejnymi zmianami.
+- „Wyślemy dziś”: pon–pt do 12:00 (PBFISH_WYSYLKA_DO) – potwierdzić soboty / godzinę.
+- Zip zdjęć LJ/Norfin: wp-content/uploads/pbfish-hurt-min/zdjecia-lucky-john-norfin-*.zip – usunąć, gdy właściciel pobierze.
+Czeka na innych:
+- Ceny konkurencji z Allegro w katalogu hurtowym: API /offers/listing = 403 (aplikacja niezweryfikowana; prośba wysłana, skrypt /home/deploy/hurt.py w sesji Allegro).
+
 ## Zamówienie w sklepie (2026-12-03)
 - Checkout blokowy: większa czcionka (CSS w mu-plugin), telefon obowiązkowy (woocommerce_checkout_phone_field=required, design.php).
 - Paragon domyślnie; pole „Chcę fakturę VAT zamiast paragonu” (additional checkout fields pbfish/faktura) odsłania Nazwa firmy + NIP
