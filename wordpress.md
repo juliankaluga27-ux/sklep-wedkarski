@@ -171,6 +171,11 @@ Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w p
   miniatura + ▶, iframe dopiero po kliknięciu (szybkość), VideoObject na karcie. Do cofnięcia, jeśli się nie sprawdzi.
 - Artykuły (2026-12-10): bez stopki „Ten wpis został opublikowany w…” (blog_single_footer_meta=0); ramka autora = „PB Fish” + favicon-192 + opis
   sklepu z linkami (filtry w pbfish-poradnik.php, bez Gravatara). Poradnik 5: „Blachy podlodowe na okonia” #1007 (/blachy-podlodowe-na-okonia/).
+- Ramka „Z poradnika” na karcie produktu (2026-12-11, właściciel: strona za długa): NIE przy produktach z filmem (balansówki, blachy – film ma już
+  link „Cały poradnik”), pozostałe produkty 1 artykuł (było 2). Kategorie/marki bez zmian (max 3).
+- Konwersja (2026-12-11, mu-plugins/pbfish-kontakt.php): „Zamów do 12:00 – wyślemy dziś (zostało X h Y min)” pod przyciskiem koszyka i w koszyku
+  (pon–pt bez świąt PL i Wigilii; po 12:00 „wyślemy jutro / w poniedziałek”; nie przy przedsprzedaży; dopisek o przelewie). Przycisk Messenger
+  (m.me/pbfishpl, zwykły link – bez skryptów FB) na karcie produktu i w koszyku; na telefonie nad przyklejonym paskiem koszyka.
 - Poradnik: strona /poradnik/ (lista wpisów), kategoria Poradnik; w menu i stopce pojawi się, gdy będzie pierwszy opublikowany wpis.
 
 ## Darmowa dostawa – zachęta (2026-12-07, server/mu-plugins/pbfish-koszyk.php)
