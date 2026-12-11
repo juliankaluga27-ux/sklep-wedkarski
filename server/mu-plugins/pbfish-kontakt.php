@@ -10,7 +10,7 @@
  */
 
 const PBFISH_WYSYLKA_DO = 12;
-const PBFISH_MESSENGER  = ''; // 2026-12-11: m.me/pbfishpl i m.me/1783096659429802 (ID strony) – na telefonie nie otwierają czatu; czeka na oficjalny link czatu z Meta Business Suite
+const PBFISH_MESSENGER  = 'https://m.me/pbfishpl'; // 2026-12-11: działa po włączeniu wiadomości na stronie (Ustawienia → Wiadomości; zmiana działa do 24 h)
 
 function pbfish_swieta( $rok ) {
 	static $c = array();
