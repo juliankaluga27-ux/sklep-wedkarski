@@ -264,7 +264,10 @@ Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w p
   pytanie o kolor w FAQ i własny tytuł/opis Google (Opus: research doboru kolorów + zdjęcia). Wcześniej opisy były wspólne dla modelu –
   11 kart Nordic z jednym tytułem Google. ZASADA: każdy kolor = osobna treść i osobny tytuł Google. Poprawione nazwy kolorów (miniatury myliły):
   114 = fioletowo-żółta w czarne pręgi, 62 = czerwona w białe pręgi, 31RT = seledynowa z czarnym grzbietem (stare adresy → 301).
-  Iron Wolf: tytuły unikalne, ale treść kolorów jednego modelu 92–98% wspólna (Ice Loke, Deep Luster, Swing, VIB 63, Salsa, Rock, Rumba, Tango – 28 prod.) – do decyzji.
+  Iron Wolf (2026-12-11, jednorazowe/iron-wolf-kolory-2026-12-11.php): to samo dla 28 kart (Ice Loke, Deep Luster, Swing, Salsa, Rock, Rumba,
+  Tango, VIB 63) – research: salmo.lt (Litwa), klikk.no, źródła USA. Podobieństwo opisów kolorów modelu 92–98% → 73–80%; 0 powtórzonych tytułów/opisów Google w sklepie.
+  Poprawione kolory (kolory.php): CG = miedziana w czerwone kropki (nie brokatowa; adres #49 bez zmian), SGR = czarno-złoty z czerwonym spodem.
+  Do sprawdzenia: zdjęcia Rock 4 g (#34, #32) – na drugim boku napis „7g” (zdjęcia wersji 7 g?).
 - warianty.php (2026-12-10): NOWY rodzic przejmuje z pierwszego produktu _pb_wysylka_dni, _pb_podtytul, _pb_paczka i własne SEO (≤ 60 zn.;
   meta _pb_seo_wlasne = SEO nie jest nadpisywane nazwą). Wcześniej rodzic tracił przedsprzedaż, a tresci.php wpisywał „Warstwa UV”.
 
