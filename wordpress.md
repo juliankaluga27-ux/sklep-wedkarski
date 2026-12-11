@@ -187,6 +187,12 @@ Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w p
   kwoty; „+ Dodaj” (proste, Store API) lub „Wybierz wagę” (warianty). Odświeżanie przy zmianie koszyka (admin-ajax pbfish_dobierz).
 - „Pasuje do tego produktu” na karcie: miniatury + nazwa + cena, BEZ przycisku koszyka (decyzja: klient ogląda produkt przed zakupem).
 
+## Dostawa Straideris przyjęta (2026-12-11)
+- Bez braków; Ice Doctor 45 cm × 50. Przedsprzedaż wyłączona (24 h) dla całej dostawy: #887–897, Muikko, Ultra 800 (stan 0 – sprzedane), Microlite.
+- Nadwyżka w paczce (poza fakturami – do wyjaśnienia ze Straideris): +5 BZ-4593TN (stan 20), 5 × BL-DL04TGX → #30 Deep Luster czarna
+  z czerwoną głową zamieniona na produkt z wariantami 4 g (19,90, #1252) / 11 g (#1253), ADRES BEZ ZMIAN (jednorazowe/deep-luster-tgx-4g-2026-12-11.php).
+- Usunięte wzmianki o uciągu/ruchu wody (zasada „jeziora”) z 9 opisów balansówek Iron Wolf, artykułów #851 i #1007 i z tresci.php.
+
 ## Przedsprzedaż (2026-12-07, server/mu-plugins/pbfish-przedsprzedaz.php)
 - Pole „Czas wysyłki” w edycji produktu (Magazyn): 24 h albo przedsprzedaż 3/6/10/14 dni (meta _pb_wysylka_dni na produkcie-rodzicu).
   Karta: „● Przedsprzedaż – wysyłka do N dni” + punkt w ramce zaufania; koszyk i pozycja zamówienia „Wysyłka: przedsprzedaż – do N dni”;
