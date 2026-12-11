@@ -10,7 +10,7 @@
  */
 
 const PBFISH_WYSYLKA_DO = 12;
-const PBFISH_MESSENGER  = ''; // 2026-12-11: m.me/pbfishpl = „This page isn't available” – przycisk ukryty do czasu podania ID strony (m.me/<ID>)
+const PBFISH_MESSENGER  = 'https://m.me/1783096659429802'; // ID strony PbFish.pl (m.me/pbfishpl nie działał, 2026-12-11)
 
 function pbfish_swieta( $rok ) {
 	static $c = array();

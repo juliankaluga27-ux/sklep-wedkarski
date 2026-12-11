@@ -175,7 +175,7 @@ Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w p
   link „Cały poradnik”), pozostałe produkty 1 artykuł (było 2). Kategorie/marki bez zmian (max 3).
 - Konwersja (2026-12-11, mu-plugins/pbfish-kontakt.php): „Zamów do 12:00 – wyślemy dziś (zostało X h Y min)” pod przyciskiem koszyka i w koszyku
   (pon–pt bez świąt PL i Wigilii; po 12:00 „wyślemy jutro / w poniedziałek”; nie przy przedsprzedaży; dopisek o przelewie). Przycisk Messenger
-  (m.me/pbfishpl, zwykły link – bez skryptów FB) na karcie produktu i w koszyku; na telefonie nad przyklejonym paskiem koszyka.
+  (m.me/1783096659429802 = ID strony PbFish.pl; m.me/pbfishpl NIE działa; zwykły link – bez skryptów FB) na karcie produktu i w koszyku; na telefonie nad przyklejonym paskiem koszyka.
 - Poradnik: strona /poradnik/ (lista wpisów), kategoria Poradnik; w menu i stopce pojawi się, gdy będzie pierwszy opublikowany wpis.
 
 ## Darmowa dostawa – zachęta (2026-12-07, server/mu-plugins/pbfish-koszyk.php)
