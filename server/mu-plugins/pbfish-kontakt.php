@@ -10,7 +10,7 @@
  */
 
 const PBFISH_WYSYLKA_DO = 12;
-const PBFISH_MESSENGER  = 'https://m.me/pbfishpl';
+const PBFISH_MESSENGER  = ''; // 2026-12-11: m.me/pbfishpl = „This page isn't available” – przycisk ukryty do czasu podania ID strony (m.me/<ID>)
 
 function pbfish_swieta( $rok ) {
 	static $c = array();
@@ -71,10 +71,10 @@ add_action( 'wp_footer', function () {
 	if ( ! $produkt && ! $koszyk ) return;
 	$kosz_html = ( $koszyk && WC()->cart && ! WC()->cart->is_empty() && ! pbfish_koszyk_przedsprzedaz() ) ? pbfish_wysylka_html( 'koszyk' ) : '';
 	?>
-<a class="pb-msg" href="<?php echo esc_url( PBFISH_MESSENGER ); ?>" target="_blank" rel="noopener" aria-label="Masz pytanie? Napisz do nas na Messengerze">
+<?php if ( PBFISH_MESSENGER ) : ?><a class="pb-msg" href="<?php echo esc_url( PBFISH_MESSENGER ); ?>" target="_blank" rel="noopener" aria-label="Masz pytanie? Napisz do nas na Messengerze">
 	<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="#fff" d="M12 2C6.36 2 2 6.13 2 11.7c0 2.91 1.19 5.44 3.14 7.17.16.14.26.35.27.57l.05 1.78c.02.57.6.94 1.12.71l1.99-.88c.17-.07.36-.09.53-.04.91.25 1.89.39 2.9.39 5.64 0 10-4.13 10-9.7C22 6.13 17.64 2 12 2zm6 7.46l-2.94 4.66c-.47.74-1.47.93-2.17.4l-2.34-1.75a.6.6 0 0 0-.72 0l-3.16 2.4c-.42.32-.97-.18-.69-.63l2.94-4.66c.47-.74 1.47-.93 2.17-.4l2.34 1.75c.21.16.51.16.72 0l3.16-2.4c.42-.32.97.18.69.63z"/></svg>
 	<span class="pb-msg-t">Masz pytanie? Napisz</span>
-</a>
+</a><?php endif; ?>
 <script>
 (function(){
 	function ile(){ document.querySelectorAll('.pb-dzis-ile[data-do]').forEach(function(el){
