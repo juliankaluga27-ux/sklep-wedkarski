@@ -258,6 +258,11 @@ Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w p
   GPSR: Lucky John = SIA „Lucky John Europe” (Salmo Group), Skandu iela 7, LV-1067 Ryga, salmo@salmo.lv; Norfin = ten sam podmiot jako dystrybutor w UE, info@norfin.eu (zatwierdzone).
 - OPUBLIKOWANE 2026-12-10: 26 produktów (25 Lucky John + rękawice Norfin); warianty wagi: Peip #1230, S-Z srebrna #1233 / złota #1236,
   Classic 31RT #1239, Nordic 15HRT #1242 / 67H #1245 / 12HRT #1248. Rękawice wędkarskie w podmenu Akcesoria; stopka „Marki: … · Lucky John · Norfin”.
+- Kolory (2026-12-11, jednorazowe/lucky-john-kolory-2026-12-11.php): 21 kart kolorów ma UNIKALNY akapit o kolorze (p.pb-kolor przed zaletami),
+  pytanie o kolor w FAQ i własny tytuł/opis Google (Opus: research doboru kolorów + zdjęcia). Wcześniej opisy były wspólne dla modelu –
+  11 kart Nordic z jednym tytułem Google. ZASADA: każdy kolor = osobna treść i osobny tytuł Google. Poprawione nazwy kolorów (miniatury myliły):
+  114 = fioletowo-żółta w czarne pręgi, 62 = czerwona w białe pręgi, 31RT = seledynowa z czarnym grzbietem (stare adresy → 301).
+  Iron Wolf: tytuły unikalne, ale treść kolorów jednego modelu 92–98% wspólna (Ice Loke, Deep Luster, Swing, VIB 63, Salsa, Rock, Rumba, Tango – 28 prod.) – do decyzji.
 - warianty.php (2026-12-10): NOWY rodzic przejmuje z pierwszego produktu _pb_wysylka_dni, _pb_podtytul, _pb_paczka i własne SEO (≤ 60 zn.;
   meta _pb_seo_wlasne = SEO nie jest nadpisywane nazwą). Wcześniej rodzic tracił przedsprzedaż, a tresci.php wpisywał „Warstwa UV”.
 
