@@ -293,6 +293,10 @@ function woocommerce_template_loop_product_title() {
 	$short = preg_replace( '/\s(podlodowa|podlodowy|podlodowe)\b/u', '', $short ); // kontekst daje kategoria
 	// kafelek: najpierw KOLOR, potem waga/długość – przy ucięciu do 2 linii kolor zostaje widoczny (2026-12-11)
 	$short = preg_replace( '/^(.+?)\s(\d+(?:,\d+)?\s?g(?:\s?\/\s?\d+(?:,\d+)?\s?mm)?)\s(\D.*)$/u', '$1 $3 $2', $short );
+	// marka jest już nad nazwą (pomarańczowy napis) – na kafelku jej nie powtarzamy, żeby zmieścił się kolor (2026-12-11)
+	global $product;
+	$marka = $product instanceof WC_Product ? trim( (string) $product->get_attribute( 'pa_marka' ) ) : '';
+	if ( $marka && false === strpos( $marka, ',' ) ) $short = trim( preg_replace( '/\s+/u', ' ', str_replace( ' ' . $marka . ' ', ' ', ' ' . $short . ' ' ) ) );
 	echo '<p class="name product-title woocommerce-loop-product__title">';
 	woocommerce_template_loop_product_link_open();
 	echo esc_html( $short );

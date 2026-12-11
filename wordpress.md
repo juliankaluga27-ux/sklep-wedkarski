@@ -187,6 +187,13 @@ Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w p
   kwoty; „+ Dodaj” (proste, Store API) lub „Wybierz wagę” (warianty). Odświeżanie przy zmianie koszyka (admin-ajax pbfish_dobierz).
 - „Pasuje do tego produktu” na karcie: miniatury + nazwa + cena, BEZ przycisku koszyka (decyzja: klient ogląda produkt przed zakupem).
 
+## Koszt zakupu (2026-12-11) – WooCommerce „Koszt towarów” (COGS)
+- Włączone (option woocommerce_feature_cost_of_goods_sold_enabled). Pole „Koszt” w edycji produktu/wariantu (tylko admin) = koszt zakupu BRUTTO PLN.
+  Uzupełnione wszystkie 99 SKU: Straideris EUR×4,5×1,23 (faktury N-STR 20262163, STR 20262226/20262259), Larus – oferta 30.11 (brutto),
+  Lucky John/Norfin – proforma LJE260923 (netto po rabacie 20 % ×1,23), noże Fish2Fish 28 zł, BL-DL04TGX jak DL04TG (nadwyżka – do wyjaśnienia),
+  zestawy = suma składników (stała; przy zmianie kosztów składników przeliczyć). Skrypt i ceny POZA repo (scratchpad/cogs). Nowe produkty → wpisać koszt.
+- Kafelki: bez nazwy marki w tytule (marka jest nad nazwą), kolor przed wagą.
+
 ## Przegląd Lucky John (2026-12-11) – poprawki
 - Dane strukturalne: przedsprzedaż → offers.availability = PreOrder (zgodnie z feedem Google „preorder”; pbfish-przedsprzedaz.php).
   GTIN: Rank Math sam podaje „gtin” z pola GTIN/EAN; filtr w pbfish.php dopisuje gtin13 tylko gdy brak.
