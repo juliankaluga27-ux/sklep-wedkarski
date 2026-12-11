@@ -60,6 +60,8 @@ add_filter( 'rank_math/json_ld', function ( $data ) {
 	$fix = function ( &$n ) use ( &$fix, $d ) {
 		if ( ! is_array( $n ) ) return;
 		if ( isset( $n['handlingTime']['maxValue'] ) ) $n['handlingTime']['maxValue'] = $d;
+		// dostępność zgodna z feedem Google (preorder) – 2026-12-11
+		if ( isset( $n['availability'] ) && false !== stripos( (string) $n['availability'], 'InStock' ) ) $n['availability'] = 'https://schema.org/PreOrder';
 		foreach ( $n as &$c ) $fix( $c );
 	};
 	$fix( $data );

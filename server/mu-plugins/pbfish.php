@@ -291,6 +291,8 @@ function woocommerce_template_loop_product_title() {
 	$full  = get_the_title();
 	$short = preg_split( '/\s+[–-]\s+/u', $full, 2 )[0];
 	$short = preg_replace( '/\s(podlodowa|podlodowy|podlodowe)\b/u', '', $short ); // kontekst daje kategoria
+	// kafelek: najpierw KOLOR, potem waga/długość – przy ucięciu do 2 linii kolor zostaje widoczny (2026-12-11)
+	$short = preg_replace( '/^(.+?)\s(\d+(?:,\d+)?\s?g(?:\s?\/\s?\d+(?:,\d+)?\s?mm)?)\s(\D.*)$/u', '$1 $3 $2', $short );
 	echo '<p class="name product-title woocommerce-loop-product__title">';
 	woocommerce_template_loop_product_link_open();
 	echo esc_html( $short );
@@ -934,3 +936,28 @@ add_action( 'wp_head', function () { ?>
 .pb-brak-l img { width:56px; height:56px; object-fit:contain; background:#fff; border-radius:6px; } .pb-brak-l span { flex:1; line-height:1.3; font-size:14px; } .pb-brak-l b { white-space:nowrap; font-size:14px; }
 </style>
 <?php } );
+
+// ===== Dane strukturalne produktu: GTIN (EAN) z pola WooCommerce „GTIN/EAN” (2026-12-11) – zgodnie z feedem Google =====
+add_filter( 'rank_math/json_ld', function ( $data ) {
+	if ( ! function_exists( 'is_product' ) || ! is_product() ) return $data;
+	$p = wc_get_product( get_queried_object_id() );
+	if ( ! $p || ! method_exists( $p, 'get_global_unique_id' ) ) return $data;
+	$gtin = preg_replace( '/\D/', '', (string) $p->get_global_unique_id() );
+	if ( strlen( $gtin ) < 8 ) return $data;
+	foreach ( $data as $k => $n ) {
+		if ( is_array( $n ) && isset( $n['@type'] ) && 'Product' === $n['@type'] && empty( $n['gtin13'] ) && empty( $n['gtin'] ) ) {
+			$data[ $k ][ 13 === strlen( $gtin ) ? 'gtin13' : 'gtin' ] = $gtin;
+		}
+	}
+	return $data;
+}, 1001 );
+
+// ===== Telefon: pływający przycisk Messengera chowa się, gdy na ekranie jest przycisk „Dodaj do koszyka” (2026-12-11) =====
+add_action( 'wp_footer', function () {
+	if ( ! function_exists( 'is_product' ) || ! is_product() ) return; ?>
+<style>@media (max-width:849px){ .pb-msg{ transition:opacity .2s, transform .2s; } .pb-msg.pb-msg-ukryj{ opacity:0; transform:translateY(12px); pointer-events:none; } }</style>
+<script>
+(function(){ var m=document.querySelector('.pb-msg'); var f=document.querySelector('form.cart .single_add_to_cart_button, form.cart'); if(!m||!f||!('IntersectionObserver' in window)) return;
+ new IntersectionObserver(function(e){ m.classList.toggle('pb-msg-ukryj', e[0].isIntersecting); },{rootMargin:'0px 0px -40px 0px'}).observe(f); })();
+</script>
+<?php }, 99 );

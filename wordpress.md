@@ -187,6 +187,12 @@ Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w p
   kwoty; „+ Dodaj” (proste, Store API) lub „Wybierz wagę” (warianty). Odświeżanie przy zmianie koszyka (admin-ajax pbfish_dobierz).
 - „Pasuje do tego produktu” na karcie: miniatury + nazwa + cena, BEZ przycisku koszyka (decyzja: klient ogląda produkt przed zakupem).
 
+## Przegląd Lucky John (2026-12-11) – poprawki
+- Dane strukturalne: przedsprzedaż → offers.availability = PreOrder (zgodnie z feedem Google „preorder”; pbfish-przedsprzedaz.php).
+  GTIN: Rank Math sam podaje „gtin” z pola GTIN/EAN; filtr w pbfish.php dopisuje gtin13 tylko gdy brak.
+- Telefon, karta produktu: przycisk Messengera (pbfish-kontakt.php) chowa się, gdy widać „Dodaj do koszyka” (IntersectionObserver, pbfish.php).
+- Kafelki: nazwa „model KOLOR waga/długość” (kolor przed wagą – przy ucięciu do 2 linii kolor widoczny), tylko wyświetlanie – nazwy produktów bez zmian.
+
 ## Dostawa Straideris przyjęta (2026-12-11)
 - Bez braków; Ice Doctor 45 cm × 50. Przedsprzedaż wyłączona (24 h) dla całej dostawy: #887–897, Muikko, Ultra 800 (stan 0 – sprzedane), Microlite.
 - Nadwyżka w paczce (poza fakturami – do wyjaśnienia ze Straideris): +5 BZ-4593TN (stan 20), 5 × BL-DL04TGX → #30 Deep Luster czarna
