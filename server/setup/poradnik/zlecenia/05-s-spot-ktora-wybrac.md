@@ -13,8 +13,8 @@ Wędkarz, który ogląda w sklepie trzy podobnie nazwane wędki Iron Wolf i nie 
 
 ## Dane wędek – TYLKO te fakty (nie dopisuj innych parametrów, nie zgaduj)
 1. **Iron Wolf S-Spot-C 60 cm Hi-Carbon** – https://pbfish.pl/produkt/wedka-podlodowa-iron-wolf-s-spot-c-60-cm-hi-carbon/
-   - długość 60 cm (24"), waga 35 g, akcja szybka (fast), blank: monolit 100% włókna węglowego (Hi-Carbon)
-   - zalecane przynęty: balansówki i blachy 2–5 cm, cykady VIB 5–10 g
+   - długość 60 cm (24"), waga 35 g, akcja: pełna parabola, blank: monolit 100% włókna węglowego (Hi-Carbon)
+   - przeznaczenie: blaszki, balansówki i cykady VIB 5–12 g
    - rękojeść wyprofilowana tak, że palec wskazujący dotyka blanku – lepiej czuć pracę przynęty i brania; bardzo czuła szczytówka
    - jedyna z trzech przeznaczona także do cykad VIB
 2. **Iron Wolf S-Spot 61 cm (24") Hi-Carbon Sensitive** – https://pbfish.pl/produkt/wedka-podlodowa-iron-wolf-s-spot-61-cm-24-hi-carbon-extremely-sensitive/
