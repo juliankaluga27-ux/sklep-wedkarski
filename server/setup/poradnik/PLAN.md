@@ -23,4 +23,4 @@ unikalność), dodaje linki, zdjęcie, SEO i publikuje. Status: do zrobienia / z
 | 13 | okonie na pierwszym lodzie | jak łowić okonie w grudniu, pierwszy lód okonie | sezonowy | przynęty | do zrobienia |
 | 14 | bezpieczeństwo na lodzie dla wędkarza | grubość lodu, kolce asekuracyjne, jak wejść na lód | zaufanie | – | do zrobienia |
 | 15 | okonie na ostatnim lodzie | okonie w marcu spod lodu, ostatni lód | sezonowy | przynęty | do zrobienia |
-| 16 | Iron Wolf S-Spot-C 60, S-Spot 61 czy S2-Spot 71 – którą wybrać | wędka podlodowa iron wolf, iron wolf s-spot, s2-spot | porównanie (GSC: karty S-Spot z kliknięciami) | wędki Iron Wolf | zlecone 2026-12-11 (zlecenia/05) + film |
+| 16 | Iron Wolf S-Spot-C 60, S-Spot 61 czy S2-Spot 71 – którą wybrać | wędka podlodowa iron wolf, iron wolf s-spot, s2-spot | porównanie (GSC: karty S-Spot z kliknięciami) | wędki Iron Wolf | opublikowane 2026-12-11 /wedka-podlodowa-iron-wolf-s-spot/ (+ film) |
