@@ -12,7 +12,7 @@ const PBFISH_PORADNIK_META = '_pb_kategorie_produktow';
 add_action( 'add_meta_boxes_post', function () {
 	add_meta_box( 'pb-poradnik-kat', 'Pokaż przy kategoriach produktów', function ( $post ) {
 		$wyb = array_map( 'intval', (array) get_post_meta( $post->ID, PBFISH_PORADNIK_META, true ) );
-		echo '<p class="description">Artykuł pojawi się w ramce „Z poradnika” na kartach produktów i stronach tych kategorii (max 2 artykuły na produkcie, 3 w kategorii – najnowsze). Nic nie zaznaczone = nigdzie.</p>';
+		echo '<p class="description">Artykuł pojawi się w ramce „Z poradnika” na kartach produktów i stronach tych kategorii (na produkcie 1 artykuł – nie przy produktach z filmem; w kategorii max 3 – najnowsze). Nic nie zaznaczone = nigdzie.</p>';
 		foreach ( get_terms( array( 'taxonomy' => 'product_cat', 'hide_empty' => false, 'parent' => 0 ) ) as $g ) {
 			if ( 'uncategorized' === $g->slug || 'bez-kategorii' === $g->slug ) continue;
 			echo '<p style="margin:8px 0 2px"><b>' . esc_html( $g->name ) . '</b></p>';
@@ -56,7 +56,9 @@ add_filter( 'the_content', function ( $html ) {
 	if ( ! function_exists( 'is_product' ) || ! is_product() || ! in_the_loop() ) return $html;
 	global $product;
 	if ( ! $product instanceof WC_Product ) return $html;
-	return $html . pbfish_poradnik_html( pbfish_poradnik_dla( $product->get_category_ids(), 2 ) );
+	// 2026-12-11 (właściciel: strona za długa): produkt z filmem ma już link „Cały poradnik” – bez ramki; bez filmu – 1 artykuł
+	if ( function_exists( 'pbfish_wideo_produktu' ) && pbfish_wideo_produktu( $product ) ) return $html;
+	return $html . pbfish_poradnik_html( pbfish_poradnik_dla( $product->get_category_ids(), 1 ) );
 }, 30 );
 
 // Kategoria / marka: nad opisem kategorii (pod produktami), max 3
