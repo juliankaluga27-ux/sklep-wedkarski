@@ -53,6 +53,14 @@ if ( $front ) {
 foreach ( array(
 	'akcesoria-wedkarskie' => array( 'Akcesoria do wędkowania podlodowego – pudełka, noże do świdrów | PB Fish',
 		'Akcesoria podlodowe PB Fish: pudełka na balansówki, blachy i mormyszki oraz noże do świdrów 130 mm. Wysyłka w 24 h, darmowa dostawa od 199 zł.' ),
+	// 2026-12-11 (analiza GSC): tytuły z frazą + marki; adresy bez zmian
+	'wedki-podlodowe'      => array( 'Wędki podlodowe na okonia – Larus i Iron Wolf | PB Fish',
+		'Wędki podlodowe na okonia litewskich marek Larus i Iron Wolf – do mormyszki, balansówek, blach i cykad. Wysyłka w 24 h, darmowa dostawa od 199 zł.' ),
+	'wedki-larus'          => array( 'Wędki podlodowe Larus – Snowflake, Ice Bee i Winter Catch | PB Fish',
+		'Litewskie wędki podlodowe Larus na okonia: Snowflake 70SUL i 70XUL, Ice Bee 60UL, Winter Catch 60UL. Czułe szczytówki, wysyłka w 24 h.' ),
+	'wedki-iron-wolf'      => array( 'Wędki podlodowe Iron Wolf na okonia | PB Fish',
+		'Litewskie wędki podlodowe Iron Wolf na okonia: S-Spot, S2-Spot, Multi Ice, Muikko, Ice Doctor i inne. Do każdej przynęty, wysyłka w 24 h.' ),
+	'balansowki'           => array( 'Balansówki na okonia – przynęty podlodowe | PB Fish', '' ),
 	'zestawy-podlodowe'    => array( 'Zestawy podlodowe na okonia – wędka + przynęty | PB Fish',
 		'Gotowe zestawy podlodowe na okonia: wędka Iron Wolf lub Larus z balansówkami, blachami i cykadą. Taniej niż osobno, darmowa dostawa.' ),
 	'noze-do-swidrow'      => array( 'Noże do świdrów wędkarskich 130 mm – zapasowe ostrza | PB Fish',
@@ -60,9 +68,15 @@ foreach ( array(
 ) as $slug => $seo ) {
 	$t = get_term_by( 'slug', $slug, 'product_cat' ); if ( ! $t ) continue;
 	update_term_meta( $t->term_id, 'rank_math_title', $seo[0] );
-	update_term_meta( $t->term_id, 'rank_math_description', $seo[1] );
+	if ( '' !== $seo[1] ) update_term_meta( $t->term_id, 'rank_math_description', $seo[1] );
 }
-pbs2( 'kategorie Akcesoria i Noże do świdrów: tytuł i opis SEO' );
+foreach ( array( 'wedki-larus' => array( 'Wędki podlodowe Larus', 'Larus', 'Snowflake, Ice Bee i Winter Catch – czułe szczytówki do blaszek, balansówek i delikatnych brań' ),
+	'wedki-iron-wolf' => array( 'Wędki podlodowe Iron Wolf', 'Iron Wolf', 'od krótkich wędek do mormyszki po sztywne wędki do balansówek i cykad VIB' ) ) as $slug => list( $nazwa, $marka, $zakres ) ) {
+	$t = get_term_by( 'slug', $slug, 'product_cat' ); if ( ! $t ) continue;
+	$opis = '<p>Litewskie wędki podlodowe ' . $marka . ' na okonia – ' . $zakres . '. Na Litwie łowi się spod lodu przez długie miesiące, a tamtejsze marki należą do najbardziej cenionych wśród wędkarzy podlodowych. Porównaj modele i wybierz wędkę do swojej przynęty – <a href="/kategoria/wedkarstwo-podlodowe/wedki-podlodowe/">wszystkie wędki podlodowe</a>, <a href="/marka/' . sanitize_title( $marka ) . '/">o marce ' . $marka . '</a>.</p>';
+	if ( $t->name !== $nazwa || mb_strlen( wp_strip_all_tags( $t->description ) ) < 60 ) wp_update_term( $t->term_id, 'product_cat', array( 'name' => $nazwa, 'description' => $opis ) );
+}
+pbs2( 'kategorie: tytuły i opisy SEO (Akcesoria, Noże, Wędki, podkategorie marek, Balansówki)' );
 
 // Strona sklepu (wszystkie produkty): WooCommerce utworzył ją po angielsku jako „Shop” /shop/ – polska nazwa, adres /sklep/ + 301.
 $shop = wc_get_page_id( 'shop' );

@@ -187,6 +187,17 @@ Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w p
   kwoty; „+ Dodaj” (proste, Store API) lub „Wybierz wagę” (warianty). Odświeżanie przy zmianie koszyka (admin-ajax pbfish_dobierz).
 - „Pasuje do tego produktu” na karcie: miniatury + nazwa + cena, BEZ przycisku koszyka (decyzja: klient ogląda produkt przed zakupem).
 
+## SEO z GSC (2026-12-11) – zmiany do porównania ok. 2027-01-08 (te same zapytania/adresy w GSC)
+- Tytuły SEO (seo.php): Wędki „Wędki podlodowe na okonia – Larus i Iron Wolf”, podkategorie wędek przemianowane na „Wędki podlodowe Larus /
+  Iron Wolf” (H1, tytuł, opis z frazą „litewskie wędki podlodowe”; adresy bez zmian), Balansówki „Balansówki na okonia – przynęty podlodowe” (H1 bez zmian).
+- Opis kategorii Wędki: śródtytuł „Litewskie wędki podlodowe Iron Wolf i Larus” + linki do podkategorii (opis w panelu, nie w repo).
+- Karty Snowflake 70SUL/70XUL: ramka „Snowflake 70SUL czy 70XUL?” (tabela różnic z danych producenta + link do drugiej wersji); właściciel może
+  nagrać film porównawczy (osadzić na obu kartach).
+- Strona główna: przy „Wędki i kołowrotki” linki „Wszystkie wędki · Wszystkie kołowrotki”.
+- Kontrola: feed Allegro bez zmian (product_type bez podkategorii marek), kody 200, kanoniczne bez zmian.
+- Frazy „litewskie wędki podlodowe”, „wędka podlodowa litewska” – są w podpowiedziach Google (mały ruch); „bałtyckie/z Łotwy/z Litwy” – brak.
+  Litwa/Bałtyk = mocny argument sprzedażowy (opinia właściciela), nie fraza SEO.
+
 ## Koszt zakupu (2026-12-11) – WooCommerce „Koszt towarów” (COGS)
 - Włączone (option woocommerce_feature_cost_of_goods_sold_enabled). Pole „Koszt” w edycji produktu/wariantu (tylko admin) = koszt zakupu BRUTTO PLN.
   Uzupełnione wszystkie 99 SKU: Straideris EUR×4,5×1,23 (faktury N-STR 20262163, STR 20262226/20262259), Larus – oferta 30.11 (brutto),
