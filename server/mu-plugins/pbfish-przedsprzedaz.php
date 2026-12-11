@@ -83,3 +83,15 @@ add_action( 'manage_product_posts_custom_column', function ( $kol, $id ) {
 	foreach ( $p->get_children() as $c ) { $v = wc_get_product( $c ); if ( $v && $v->get_sku() ) $k[] = esc_html( $v->get_sku() ) . ( $v->get_meta( '_pb_waga' ) ? ' <small>(' . esc_html( $v->get_meta( '_pb_waga' ) ) . ')</small>' : '' ); }
 	if ( $k ) echo '<div style="font-size:12px;line-height:1.5;color:#2b3a42">' . implode( '<br>', $k ) . '</div>';
 }, 20, 2 );
+
+// ---------- Edycja produktu: podsumowanie w zwiniętym wierszu wariantu – kod, cena, koszt, marża, stan (2026-12-11) ----------
+add_action( 'woocommerce_variation_header', function ( $variation ) {
+	$v = wc_get_product( $variation->ID ); if ( ! $v ) return;
+	$cena = (float) $v->get_price(); $koszt = method_exists( $v, 'get_cogs_value' ) ? (float) $v->get_cogs_value() : 0;
+	$m = ( $cena > 0 && $koszt > 0 ) ? round( 100 * ( 1 - $koszt / $cena ) ) : null;
+	echo '<span class="pb-war-info"><b>' . esc_html( $v->get_sku() ?: '—' ) . '</b> · cena ' . ( $cena ? wc_price( $cena ) : '—' )
+		. ' · koszt ' . ( $koszt ? wc_price( $koszt ) : '<span style="color:#b11d1d">brak</span>' )
+		. ( null !== $m ? ' · marża <b>' . $m . '%</b>' : '' )
+		. ' · stan <b>' . ( $v->managing_stock() ? (int) $v->get_stock_quantity() : '—' ) . '</b></span>';
+} );
+add_action( 'admin_head', function () { echo '<style>.pb-war-info{display:inline-block;margin-left:14px;font-size:13px;color:#2b3a42;vertical-align:middle}.pb-war-info .amount{font-weight:600}</style>'; } );
