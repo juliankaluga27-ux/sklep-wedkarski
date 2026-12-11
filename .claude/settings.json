@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(host *)",
+      "Bash(dig *)",
+      "Bash(crontab -l)",
+      "Bash(docker stats --no-stream *)",
+      "mcp__claude_ai_Google_Drive__search_files"
+    ]
+  }
+}
