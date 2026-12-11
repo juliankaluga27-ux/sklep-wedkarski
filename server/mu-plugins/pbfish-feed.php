@@ -83,6 +83,7 @@ function pbfish_feed_xml( $google = false ) {
 			$waga  = $i->get_weight() ?: $p->get_weight();
 			// rozmiar: wędki - długość, przynęty i reszta - gramatura (gdy brak, długość)
 			$rozmiar = has_term( 'wedki-podlodowe', 'product_cat', $p->get_id() ) ? ( $cechy['pa_dlugosc'] ?? '' ) : ( $cechy['pa_waga'] ?? ( $cechy['pa_dlugosc'] ?? '' ) );
+			if ( $rozmiar === '' && $i->is_type( 'variation' ) ) $rozmiar = (string) $i->get_attribute( 'rozmiar' ); // rękawice L/XL (atrybut lokalny) – Google: wariant musi różnić się atrybutem (2026-12-11)
 			$ean   = method_exists( $i, 'get_global_unique_id' ) ? preg_replace( '/\D/', '', (string) $i->get_global_unique_id() ) : '';
 
 			$x = array();

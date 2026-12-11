@@ -249,6 +249,9 @@ Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w p
   Wagi jednego koloru (Nordic 12HRT/67H/15HRT, Classic 31RT, S-Z G/S, Peip BI) połączy warianty.php po publikacji (apply.sh).
 - Zdjęcia: salmo.lv → JPG 1600 px → sklep WebP; główne zawsze CZYSTE (Google Merchant: bez doklejonego logo), zdjęcia z logo/linijką dalej w galerii.
 - Opisy: Sonnet (research + wytyczne), sprawdzone i poprawione (lucky-john-norfin-opisy-2026-12-10.json).
+- Merchant (2026-12-11): wpisane EAN z cennika (global_unique_id) do 34 SKU LJ/Norfin – wcześniej feed wysyłał identifier_exists=no mimo
+  prawdziwych EAN (Google zgłasza to przy znanych markach). Wariant Nordic 21 g (51501-15HRT) – czyste zdjęcie (było z doklejonym logo).
+  Feed: g:size z atrybutu lokalnego „rozmiar” (rękawice L/XL). Nowe produkty z EAN → ZAWSZE wpisać EAN w polu GTIN/EAN.
 - ZASADY OPISÓW (właściciel 2026-12-10, wszystkie produkty): sprzedajemy do łowienia w JEZIORACH – nic o prądzie, uciągu, rzekach;
   bez łowisk spoza Polski (np. Pejpus); bez wielkości okoni (chyba że przynęta na duże okonie). Można: „na Łotwie / w krajach bałtyckich
   jedna z najbardziej łownych / jeden z lepszych wyborów do łowienia okoni z pokrywy lodowej”.
