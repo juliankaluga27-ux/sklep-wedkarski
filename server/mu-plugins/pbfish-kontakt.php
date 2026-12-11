@@ -10,7 +10,7 @@
  */
 
 const PBFISH_WYSYLKA_DO = 12;
-const PBFISH_MESSENGER  = 'https://m.me/1783096659429802'; // ID strony PbFish.pl (m.me/pbfishpl nie działał, 2026-12-11)
+const PBFISH_MESSENGER  = ''; // 2026-12-11: m.me/pbfishpl i m.me/1783096659429802 (ID strony) – na telefonie nie otwierają czatu; czeka na oficjalny link czatu z Meta Business Suite
 
 function pbfish_swieta( $rok ) {
 	static $c = array();
