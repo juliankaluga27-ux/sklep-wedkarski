@@ -16,7 +16,27 @@ function pbfish_przed_dni( $p ) {
 	$id = $p->is_type( 'variation' ) ? $p->get_parent_id() : $p->get_id();
 	$d  = max( 0, (int) get_post_meta( $id, '_pb_wysylka_dni', true ) );
 	if ( ! $p->is_type( 'variable' ) && pbfish_w_drodze( $p ) > 0 && (int) $p->get_stock_quantity() <= 0 ) $d = max( $d, pbfish_w_drodze_dni( $p ) );
+	// Produkt z wariantami: przedsprzedaż, gdy WSZYSTKIE dostępne warianty są w drodze (bez stanu) – najkrótszy termin.
+	if ( ! $d && $p->is_type( 'variable' ) ) { $s = pbfish_warianty_przed( $p ); if ( $s['wszystkie'] ) $d = $s['min']; }
 	return $d;
+}
+/** Warianty w przedsprzedaży: ['wszystkie' => bool, 'jakies' => bool, 'min' => dni, 'max' => dni] (bez dni rodzica). */
+function pbfish_warianty_przed( $p ) {
+	static $c = array();
+	$id = $p->get_id();
+	if ( isset( $c[ $id ] ) ) return $c[ $id ];
+	$r = array( 'wszystkie' => false, 'jakies' => false, 'min' => 0, 'max' => 0 ); $n = 0; $pre = 0;
+	foreach ( $p->get_children() as $cid ) {
+		$v = wc_get_product( $cid );
+		if ( ! $v || ! $v->is_in_stock() || 'publish' !== $v->get_status() ) continue;
+		$n++;
+		if ( pbfish_w_drodze( $v ) > 0 && (int) $v->get_stock_quantity() <= 0 ) {
+			$pre++; $dd = pbfish_w_drodze_dni( $v );
+			$r['min'] = $r['min'] ? min( $r['min'], $dd ) : $dd; $r['max'] = max( $r['max'], $dd );
+		}
+	}
+	$r['jakies'] = $pre > 0; $r['wszystkie'] = $n > 0 && $pre === $n;
+	return $c[ $id ] = $r;
 }
 /** Ile sztuk jedzie w dostawie (dla SKU – produkt prosty albo wariant). */
 function pbfish_w_drodze( $p ) { return $p instanceof WC_Product ? max( 0, (int) $p->get_meta( '_pb_w_drodze' ) ) : 0; }

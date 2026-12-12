@@ -363,12 +363,22 @@ function pbfish_product_specs() {
 		$v = pbfish_attr( $product, $tax );
 		if ( $v ) $rows[] = '<li><span>' . $label . '</span><strong data-pb="' . $tax . '" data-pb-all="' . esc_attr( $v ) . '">' . esc_html( $v ) . '</strong></li>';
 	}
-	$przed = function_exists( 'pbfish_przed_dni' ) ? pbfish_przed_dni( $product ) : 0;
-	$stock = $product->is_in_stock()
-		? ( $przed ? '<p class="pb-stock pre">● ' . esc_html( pbfish_przed_tekst( $przed ) ) . '</p>' : '<p class="pb-stock in">● Dostępny – wysyłka w 24 h' . ( function_exists( 'pbfish_w_drodze' ) && pbfish_w_drodze( $product ) && $product->get_stock_quantity() > 0 ? ' <small style="font-weight:400;color:#5d6f78">(od ręki: ' . (int) $product->get_stock_quantity() . ' szt., kolejne w drodze)</small>' : '' ) . '</p>' )
-		: '<p class="pb-stock out">● Chwilowo niedostępny</p>' . pbfish_wyprzedany_box( $product );
-	echo $stock;
+	echo $product->is_in_stock() ? pbfish_stock_html( $product ) : '<p class="pb-stock out">● Chwilowo niedostępny</p>' . pbfish_wyprzedany_box( $product );
 	if ( $rows ) echo '<ul class="pb-specs">' . implode( '', $rows ) . '</ul>';
+}
+/** Komunikat dostępności (produkt dostępny) – karta i wybrany wariant (podmieniany skryptem). */
+function pbfish_stock_html( $p ) {
+	$przed = function_exists( 'pbfish_przed_dni' ) ? pbfish_przed_dni( $p ) : 0;
+	if ( $przed ) return '<p class="pb-stock pre">● ' . esc_html( pbfish_przed_tekst( $przed ) ) . '</p>';
+	$dop = '';
+	if ( function_exists( 'pbfish_w_drodze' ) && pbfish_w_drodze( $p ) && $p->get_stock_quantity() > 0 ) $dop = 'od ręki: ' . (int) $p->get_stock_quantity() . ' szt., kolejne w drodze';
+	elseif ( $p->is_type( 'variable' ) && function_exists( 'pbfish_warianty_przed' ) && ( $s = pbfish_warianty_przed( $p ) ) && $s['jakies'] ) $dop = 'niektóre wagi w drodze – wysyłka do ' . $s['max'] . ' dni';
+	return '<p class="pb-stock in">● Dostępny – wysyłka w 24 h' . ( $dop ? ' <small style="font-weight:400;color:#5d6f78">(' . $dop . ')</small>' : '' ) . '</p>';
+}
+/** Punkt o czasie wysyłki w ramce zaufania. */
+function pbfish_wysylka_li( $p ) {
+	$d = function_exists( 'pbfish_przed_dni' ) ? pbfish_przed_dni( $p ) : 0;
+	return $d ? '<li class="pb-wys"><b>Wysyłka do ' . $d . ' dni</b> (przedsprzedaż – towar w drodze)</li>' : '<li class="pb-wys"><b>Wysyłka w 24 h</b> w dni robocze</li>';
 }
 
 function pbfish_product_trust() {
@@ -377,7 +387,7 @@ function pbfish_product_trust() {
 	echo '<ul class="pb-trust">'
 		. '<li><b>Darmowa dostawa od ' . (int) get_option( 'pbfish_darmowa_od', 199 ) . ' zł</b> (Paczkomat, Kurier)</li>'
 		. '<li>Paczkomat 15 zł · Kurier 17 zł · Pobranie 20 zł</li>'
-		. ( function_exists( 'pbfish_przed_dni' ) && pbfish_przed_dni( $product ) ? '<li><b>Wysyłka do ' . pbfish_przed_dni( $product ) . ' dni</b> (przedsprzedaż – towar w drodze)</li>' : '<li><b>Wysyłka w 24 h</b> w dni robocze</li>' )
+		. pbfish_wysylka_li( $product )
 		. '<li><b>14 dni na zwrot</b> bez podawania przyczyny</li>'
 		. '</ul>';
 	// Produkt z wariantami: kod wybranej wagi (podmieniany skryptem po wyborze wariantu)
@@ -418,6 +428,8 @@ add_filter( 'woocommerce_variable_price_html', function ( $html, $product ) {
 add_filter( 'woocommerce_available_variation', function ( $data, $product, $variation ) {
 	$data['pb_waga']    = $variation->get_meta( '_pb_waga' );
 	$data['pb_dlugosc'] = $variation->get_meta( '_pb_dlugosc' );
+	if ( $variation->is_in_stock() ) { $data['pb_stock'] = pbfish_stock_html( $variation ); $data['pb_wys'] = pbfish_wysylka_li( $variation ); }
+	else $data['pb_stock'] = '<p class="pb-stock out">● Ta waga chwilowo niedostępna</p>';
 	return $data;
 }, 10, 3 );
 // Po wyborze wagi: cena u góry i parametry (waga, długość) pokazują wybrany wariant.
@@ -426,12 +438,17 @@ add_action( 'wp_footer', function () {
 <script>
 jQuery(function($){
 	var $price = $('.product-info .price-wrapper .price').first(), orig = $price.html();
+	var $st = $('.pb-stock').first(), st0 = $st.prop('outerHTML'), $wy = $('.pb-wys').first(), wy0 = $wy.prop('outerHTML');
+	function swap(v, h){ if (!h) return; var $n = $(h); v.replaceWith($n); return $n; }
 	function set(k, v){ var $c = $('[data-pb="'+k+'"]'); if ($c.length) $c.text(v || $c.data('pb-all')); }
 	$('form.variations_form').on('found_variation', function(e, v){
 		if (v.price_html) $price.html($(v.price_html).html() || v.price_html);
 		set('pa_waga', v.pb_waga); set('pa_dlugosc', v.pb_dlugosc);
 		if (v.sku) $('.pb-sku-val').text(v.sku);
-	}).on('reset_data', function(){ $price.html(orig); set('pa_waga'); set('pa_dlugosc'); });
+		if (v.pb_stock && $st.length) $st = swap($st, v.pb_stock);
+		if (v.pb_wys && $wy.length) $wy = swap($wy, v.pb_wys);
+	}).on('reset_data', function(){ $price.html(orig); set('pa_waga'); set('pa_dlugosc');
+		if ($st.length) $st = swap($st, st0); if ($wy.length) $wy = swap($wy, wy0); });
 });
 </script>
 <?php } );
