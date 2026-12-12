@@ -365,7 +365,7 @@ function pbfish_product_specs() {
 	}
 	$przed = function_exists( 'pbfish_przed_dni' ) ? pbfish_przed_dni( $product ) : 0;
 	$stock = $product->is_in_stock()
-		? ( $przed ? '<p class="pb-stock pre">● ' . esc_html( pbfish_przed_tekst( $przed ) ) . '</p>' : '<p class="pb-stock in">● Dostępny – wysyłka w 24 h</p>' )
+		? ( $przed ? '<p class="pb-stock pre">● ' . esc_html( pbfish_przed_tekst( $przed ) ) . '</p>' : '<p class="pb-stock in">● Dostępny – wysyłka w 24 h' . ( function_exists( 'pbfish_w_drodze' ) && pbfish_w_drodze( $product ) && $product->get_stock_quantity() > 0 ? ' <small style="font-weight:400;color:#5d6f78">(od ręki: ' . (int) $product->get_stock_quantity() . ' szt., kolejne w drodze)</small>' : '' ) . '</p>' )
 		: '<p class="pb-stock out">● Chwilowo niedostępny</p>' . pbfish_wyprzedany_box( $product );
 	echo $stock;
 	if ( $rows ) echo '<ul class="pb-specs">' . implode( '', $rows ) . '</ul>';

@@ -222,6 +222,14 @@ Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w p
   Karta: „● Przedsprzedaż – wysyłka do N dni” + punkt w ramce zaufania; koszyk i pozycja zamówienia „Wysyłka: przedsprzedaż – do N dni”;
   mail „w realizacji” z czasem przedsprzedaży; handlingTime w danych Google; lista produktów w panelu – oznaczenie.
   Właściciel po przyjeździe towaru ustawia „24 h”. Dostawa z faktur STR 20262226 + 20262259 (wyjazd z Litwy 2026-12-08): przedsprzedaż 6 dni.
+- „W drodze” (2026-12-12, „najpierw z półki, potem z dostawy”): meta _pb_w_drodze (szt.) + _pb_w_drodze_dni (domyślnie 7) na produkcie prostym/wariancie,
+  backorders = yes. Stan > 0: karta „Dostępny – 24 h (od ręki: N szt., kolejne w drodze)”, w koszyku „X od ręki, Y z dostawy – całość do N dni”;
+  stan 0 = przedsprzedaż. Limit ilości = stan + w drodze (pole ilości, Store API, kontrola koszyka). Feed: Google preorder gdy stan 0, ilość = stan + w drodze.
+  Przyjęcie dostawy: wp eval 'pbfish_w_drodze_przyjmij("SKU", ile);' (dodaje do stanu, kasuje meta, backorders = no). CENY i KOSZT (COGS) istniejących
+  produktów przy dostawie NIE są zmieniane (decyzja właściciela 2026-12-12).
+  Zamówienie Iron Wolf (przyjazd ok. 18.12): SWD-275010X 10, RIT-UL080 10, BZ-4492NA/BL-DL04TG/BL-RC04SG/BL-RC04CS/BL-SW07CG 5, VIB-042C 3,
+  BZ-4492TX/BL-RU07SC/MEZ-IWC2460ML 5 (stan 1), MEZ-IWP29730H 3, MEZ-S2SPOT28 3; nowe wagi jako warianty (jednorazowe/warianty-dostawa-2026-12-12.php):
+  Rock SG #34 4/7 g (BL-RC07SG 5), Deep Luster PMW #778 4/7/11 g (4 i 7 g po 5, 11 g 3). BZ-4492TX vs TB – przypomnienie 17.12.
 
 ## Dostawa z faktur STR 20262226 + STR 20262259 (2026-12-07, setup/jednorazowe/nowe-produkty-2026-12-07.php)
 - OPUBLIKOWANE 2026-12-07 (przedsprzedaż 6 dni, stan z faktury, ceny wg wzoru, cykady 39,90): #887 Multi Ice Light 75 (MEZ-MUL75L), #888 Ice Doctor Light 45 cm

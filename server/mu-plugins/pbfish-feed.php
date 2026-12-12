@@ -80,6 +80,7 @@ function pbfish_feed_xml( $google = false ) {
 			$zdjecia = array_values( array_unique( array_filter( array_merge( $zdjecia, $galeria ) ) ) );
 
 			$ilosc = $i->get_manage_stock() ? max( 0, (int) $i->get_stock_quantity() ) : ( $i->is_in_stock() ? 1 : 0 );
+			if ( function_exists( 'pbfish_w_drodze' ) && pbfish_w_drodze( $i ) && (int) $i->get_stock_quantity() <= 0 ) $ilosc = pbfish_w_drodze_max( $i ); // półka pusta – sprzedaż z dostawy (przedsprzedaż)
 			$waga  = $i->get_weight() ?: $p->get_weight();
 			// rozmiar: wędki - długość, przynęty i reszta - gramatura (gdy brak, długość)
 			$rozmiar = has_term( 'wedki-podlodowe', 'product_cat', $p->get_id() ) ? ( $cechy['pa_dlugosc'] ?? '' ) : ( $cechy['pa_waga'] ?? ( $cechy['pa_dlugosc'] ?? '' ) );
@@ -109,13 +110,13 @@ function pbfish_feed_xml( $google = false ) {
 				$cena_b = (float) wc_get_price_including_tax( $i ); $prog_g = (float) get_option( 'pbfish_darmowa_od', 199 );
 				$x[] = '<g:shipping><g:country>PL</g:country><g:service>Kurier InPost</g:service><g:price>' . ( $cena_b >= $prog_g ? '0.00' : '17.00' ) . ' PLN</g:price></g:shipping>';
 			}
-			$przed_g = function_exists( 'pbfish_przed_dni' ) ? pbfish_przed_dni( $p ) : 0;
+			$przed_g = function_exists( 'pbfish_przed_dni' ) ? max( pbfish_przed_dni( $p ), pbfish_przed_dni( $i ) ) : 0;
 			if ( $google && $przed_g && $ilosc > 0 ) { // przedsprzedaż: Google wymaga „preorder” + data dostępności (zgodnie z kartą produktu)
 				$x[] = '<g:availability>preorder</g:availability>';
 				$x[] = '<g:availability_date>' . gmdate( 'Y-m-d\\TH:i\\Z', time() + $przed_g * DAY_IN_SECONDS ) . '</g:availability_date>';
 			} else $x[] = '<g:availability>' . ( $ilosc > 0 ? 'in stock' : 'out of stock' ) . '</g:availability>';
 			// przedsprzedaż (pbfish-przedsprzedaz.php): czas przygotowania wysyłki w dniach roboczych
-			$przed = function_exists( 'pbfish_przed_dni' ) ? pbfish_przed_dni( $p ) : 0;
+			$przed = function_exists( 'pbfish_przed_dni' ) ? max( pbfish_przed_dni( $p ), pbfish_przed_dni( $i ) ) : 0;
 			$x[] = '<g:max_handling_time>' . ( $przed ?: 1 ) . '</g:max_handling_time>';
 			if ( $przed && ! $google ) $x[] = '<przedsprzedaz_dni>' . $przed . '</przedsprzedaz_dni>';
 			if ( ! $google || strlen( $ean ) >= 8 ) $x[] = '<g:gtin>' . pbfish_feed_x( strlen( $ean ) >= 8 ? $ean : '' ) . '</g:gtin>'; // EAN tylko gdy jest w sklepie

@@ -7,13 +7,24 @@
  */
 defined( 'ABSPATH' ) || exit;
 
-/** Dni przedsprzedaży produktu (wariant → rodzic); 0 = zwykła wysyłka 24 h. */
+/** Dni przedsprzedaży produktu (wariant → rodzic); 0 = zwykła wysyłka 24 h.
+ *  „W drodze” (2026-12-12): SKU z meta _pb_w_drodze > 0 – najpierw sprzedajemy sztuki z półki (24 h), a gdy stan <= 0,
+ *  przedsprzedaż do _pb_w_drodze_dni (domyślnie 7) – maksymalnie tyle, ile jedzie w dostawie. */
 function pbfish_przed_dni( $p ) {
 	if ( is_numeric( $p ) ) $p = wc_get_product( $p );
 	if ( ! $p instanceof WC_Product ) return 0;
 	$id = $p->is_type( 'variation' ) ? $p->get_parent_id() : $p->get_id();
-	return max( 0, (int) get_post_meta( $id, '_pb_wysylka_dni', true ) );
+	$d  = max( 0, (int) get_post_meta( $id, '_pb_wysylka_dni', true ) );
+	if ( ! $p->is_type( 'variable' ) && pbfish_w_drodze( $p ) > 0 && (int) $p->get_stock_quantity() <= 0 ) $d = max( $d, pbfish_w_drodze_dni( $p ) );
+	return $d;
 }
+/** Ile sztuk jedzie w dostawie (dla SKU – produkt prosty albo wariant). */
+function pbfish_w_drodze( $p ) { return $p instanceof WC_Product ? max( 0, (int) $p->get_meta( '_pb_w_drodze' ) ) : 0; }
+function pbfish_w_drodze_dni( $p ) { $d = (int) $p->get_meta( '_pb_w_drodze_dni' ); return $d > 0 ? $d : 7; }
+/** Ile jeszcze można kupić: półka + pozostała dostawa (sprzedaż „na dostawę” obniża stan poniżej zera). */
+function pbfish_w_drodze_max( $p ) { return max( 0, (int) $p->get_stock_quantity() + pbfish_w_drodze( $p ) ); }
+/** Ile sztuk z danej ilości pójdzie z dostawy (część ponad stan półki). */
+function pbfish_w_drodze_z_dostawy( $p, $ile ) { return pbfish_w_drodze( $p ) ? max( 0, (int) $ile - max( 0, (int) $p->get_stock_quantity() ) ) : 0; }
 function pbfish_przed_tekst( $dni ) { return 'Przedsprzedaż – wysyłka do ' . (int) $dni . ' dni'; }
 
 /** Najdłuższa przedsprzedaż w zamówieniu (z meta pozycji zapisanej przy zakupie). */
@@ -43,11 +54,23 @@ add_filter( 'woocommerce_admin_stock_html', function ( $html, $p ) {
 
 // ---------- Koszyk / zamówienie ----------
 add_filter( 'woocommerce_get_item_data', function ( $data, $item ) {
+	$pr = $item['data'] ?? null;
+	if ( $pr instanceof WC_Product && ! pbfish_przed_dni( $pr ) && ( $zd = pbfish_w_drodze_z_dostawy( $pr, $item['quantity'] ?? 1 ) ) > 0 ) {
+		$od = (int) $item['quantity'] - $zd;
+		$data[] = array( 'key' => 'Wysyłka', 'value' => $od . ' szt. od ręki, ' . $zd . ' szt. z dostawy – całość wyślemy do ' . pbfish_w_drodze_dni( $pr ) . ' dni', 'display' => $od . ' szt. od ręki, ' . $zd . ' szt. z dostawy – całość wyślemy do ' . pbfish_w_drodze_dni( $pr ) . ' dni' );
+		return $data;
+	}
 	$d = pbfish_przed_dni( $item['data'] ?? null );
 	if ( $d ) $data[] = array( 'key' => 'Wysyłka', 'value' => 'przedsprzedaż – do ' . $d . ' dni', 'display' => 'przedsprzedaż – do ' . $d . ' dni' );
 	return $data;
 }, 10, 2 );
 add_action( 'woocommerce_checkout_create_order_line_item', function ( $item, $key, $values ) {
+	$pr = $values['data'] ?? null;
+	if ( $pr instanceof WC_Product && ! pbfish_przed_dni( $pr ) && ( $zd = pbfish_w_drodze_z_dostawy( $pr, $values['quantity'] ?? 1 ) ) > 0 ) {
+		$dd = pbfish_w_drodze_dni( $pr );
+		$item->add_meta_data( 'Wysyłka', ( (int) $values['quantity'] - $zd ) . ' szt. od ręki, ' . $zd . ' szt. z dostawy – całość do ' . $dd . ' dni', true ); $item->add_meta_data( '_pb_wysylka_dni', $dd, true );
+		return;
+	}
 	$d = pbfish_przed_dni( $values['data'] ?? null );
 	if ( $d ) { $item->add_meta_data( 'Wysyłka', 'przedsprzedaż – do ' . $d . ' dni', true ); $item->add_meta_data( '_pb_wysylka_dni', $d, true ); }
 }, 10, 3 );
@@ -95,3 +118,31 @@ add_action( 'woocommerce_variation_header', function ( $variation ) {
 		. ' · stan <b>' . ( $v->managing_stock() ? (int) $v->get_stock_quantity() : '—' ) . '</b></span>';
 } );
 add_action( 'admin_head', function () { echo '<style>.pb-war-info{display:inline-block;margin-left:14px;font-size:13px;color:#2b3a42;vertical-align:middle}.pb-war-info .amount{font-weight:600}</style>'; } );
+
+
+// ---------- „W drodze”: limit zakupu = półka + dostawa (sklep klasyczny i Store API / koszyk blokowy) ----------
+add_filter( 'woocommerce_quantity_input_max', function ( $max, $p ) { return ( $p instanceof WC_Product && pbfish_w_drodze( $p ) ) ? pbfish_w_drodze_max( $p ) : $max; }, 20, 2 );
+add_filter( 'woocommerce_store_api_product_quantity_maximum', function ( $max, $p ) { return ( $p instanceof WC_Product && pbfish_w_drodze( $p ) ) ? min( (int) $max ?: 9999, pbfish_w_drodze_max( $p ) ) : $max; }, 20, 2 );
+add_action( 'woocommerce_check_cart_items', function () {
+	if ( ! WC()->cart ) return;
+	foreach ( WC()->cart->get_cart() as $ci ) {
+		$p = $ci['data'] ?? null;
+		if ( $p instanceof WC_Product && pbfish_w_drodze( $p ) && $ci['quantity'] > pbfish_w_drodze_max( $p ) ) {
+			wc_add_notice( sprintf( 'Produkt „%s” – dostępne jest jeszcze %d szt. (z półki i z najbliższej dostawy). Zmniejsz ilość w koszyku.', $p->get_name(), pbfish_w_drodze_max( $p ) ), 'error' );
+		}
+	}
+} );
+// Panel: lista produktów – informacja „w drodze”
+add_filter( 'woocommerce_admin_stock_html', function ( $html, $p ) {
+	$w = 0; foreach ( ( $p->is_type( 'variable' ) ? array_map( 'wc_get_product', $p->get_children() ) : array( $p ) ) as $i ) $w += $i ? pbfish_w_drodze( $i ) : 0;
+	return $w ? $html . '<br><span style="color:#0b4f6c;font-weight:600">w drodze: ' . $w . ' szt.</span>' : $html;
+}, 11, 2 );
+
+/** Przyjęcie dostawy „w drodze” dla SKU: stan += dostarczone, czyszczenie znaczników (wp eval: pbfish_w_drodze_przyjmij('SKU', ile)). */
+function pbfish_w_drodze_przyjmij( $sku, $ile = null ) {
+	$p = wc_get_product( wc_get_product_id_by_sku( $sku ) ); if ( ! $p ) return false;
+	$ile = null === $ile ? pbfish_w_drodze( $p ) : (int) $ile;
+	$n = wc_update_product_stock( $p, $ile, 'increase' );
+	$p = wc_get_product( $p->get_id() ); $p->delete_meta_data( '_pb_w_drodze' ); $p->delete_meta_data( '_pb_w_drodze_dni' ); $p->set_backorders( 'no' ); $p->save();
+	return $n;
+}
