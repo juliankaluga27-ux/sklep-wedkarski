@@ -182,6 +182,10 @@ właścicielowi też najpierw sprawdzić. To żywy sklep – błędy kosztują.
   (m.me/pbfishpl – działa od 2026-12-11 po włączeniu wiadomości na stronie FB; ID strony 1783096659429802; zwykły link – bez skryptów FB) na karcie produktu i w koszyku; na telefonie nad przyklejonym paskiem koszyka.
 - Poradnik: strona /poradnik/ (lista wpisów), kategoria Poradnik; w menu i stopce pojawi się, gdy będzie pierwszy opublikowany wpis.
 
+## Święta 2026 (2026-12-12, server/mu-plugins/pbfish-swieta.php – po świętach usunąć)
+- „🎄 Zamów do 21.12 – dostawa przed Wigilią” w górnym pasku i w ramce dostawy na karcie (do PBFISH_SWIETA_DO = 21.12 12:00, potem znika samo).
+  Na karcie przedsprzedaży tylko, gdy dziś + dni przedsprzedaży ≤ 21.12. Właściciel: dostawy dojadą przed 21.12, wysyłka 21.12 → dostawa 22.12.
+
 ## Darmowa dostawa – zachęta (2026-12-07, server/mu-plugins/pbfish-koszyk.php)
 - Pasek „Dorzuć jeszcze X zł, a dostawa będzie gratis” / „✓ Masz darmową dostawę – Paczkomat i Kurier za 0 zł”: koszyk (nad produktami),
   zamówienie (nad podsumowaniem), mini-koszyk w nagłówku. NA KARCIE PRODUKTU BEZ komunikatu (usunięty 2026-12-07 – mógł zniechęcać).

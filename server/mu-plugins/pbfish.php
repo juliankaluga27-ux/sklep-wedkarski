@@ -385,6 +385,7 @@ function pbfish_product_trust() {
 	global $product;
 	if ( (int) $product->get_meta( '_pb_paczka' ) > 64 ) echo '<p class="pb-tylko-kurier">Ta wędka nie mieści się w Paczkomacie – wysyłamy ją Kurierem InPost.</p>';
 	echo '<ul class="pb-trust">'
+		. ( function_exists( 'pbfish_swieta_li' ) ? pbfish_swieta_li( $product ) : '' )
 		. '<li><b>Darmowa dostawa od ' . (int) get_option( 'pbfish_darmowa_od', 199 ) . ' zł</b> (Paczkomat, Kurier)</li>'
 		. '<li>Paczkomat 15 zł · Kurier 17 zł · Pobranie 20 zł</li>'
 		. pbfish_wysylka_li( $product )
