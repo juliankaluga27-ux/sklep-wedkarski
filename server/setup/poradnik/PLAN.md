@@ -20,7 +20,7 @@ unikalność), dodaje linki, zdjęcie, SEO i publikuje. Status: do zrobienia / z
 | 10 | wędkarstwo podlodowe sprzęt | sprzęt podlodowy dla początkujących, co zabrać na ryby pod lód | zakupowy (lista) | wszystko, pudełka | do zrobienia |
 | 11 | mormyszka czy blaszka | czym łowić okonie spod lodu, beznasadki, żuczki, diabełki | porównanie | przynęty, wędki | do zrobienia |
 | 12 | duże okonie spod lodu | garbusy spod lodu, jak złowić dużego okonia zimą | poradnik | balansówki, VIB | do zrobienia |
-| 13 | okonie na pierwszym lodzie | jak łowić okonie w grudniu, pierwszy lód okonie | sezonowy | przynęty | do zrobienia |
+| 13 | okonie na pierwszym lodzie | jak łowić okonie w grudniu, pierwszy lód okonie | sezonowy | przynęty | zlecone 2026-12-12 (zlecenia/06) |
 | 14 | bezpieczeństwo na lodzie dla wędkarza | grubość lodu, kolce asekuracyjne, jak wejść na lód | zaufanie | – | do zrobienia |
 | 15 | okonie na ostatnim lodzie | okonie w marcu spod lodu, ostatni lód | sezonowy | przynęty | do zrobienia |
 | 16 | Iron Wolf S-Spot-C 60, S-Spot 61 czy S2-Spot 71 – którą wybrać | wędka podlodowa iron wolf, iron wolf s-spot, s2-spot | porównanie (GSC: karty S-Spot z kliknięciami) | wędki Iron Wolf | opublikowane 2026-12-11 /wedka-podlodowa-iron-wolf-s-spot/ (+ film) |
