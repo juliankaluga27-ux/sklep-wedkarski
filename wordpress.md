@@ -173,6 +173,8 @@ właścicielowi też najpierw sprawdzić. To żywy sklep – błędy kosztują.
   ($FILMY 'blachy-podlodowe'; pola krotko/link per film).
   Ten sam film na kartach WSZYSTKICH balansówek (próba 2026-12-07, $FILMY w pbfish_wideo_produktu): zwarta ramka pod opisem przed „Pasuje…”,
   miniatura + ▶, iframe dopiero po kliknięciu (szybkość), VideoObject na karcie. Do cofnięcia, jeśli się nie sprawdzi.
+- Film 3 (2026-12-12): Shorts v2rxAkSBf74 „3 wędki podlodowe Iron Wolf” w artykule S-Spot #1278 (po tabeli porównania). Na kartach wędek BEZ filmu
+  (decyzja właściciela) – karty S-Spot mają link do artykułu w ramce „Z poradnika”.
 - Artykuły (2026-12-10): bez stopki „Ten wpis został opublikowany w…” (blog_single_footer_meta=0); ramka autora = „PB Fish” + favicon-192 + opis
   sklepu z linkami (filtry w pbfish-poradnik.php, bez Gravatara). Poradnik 5: „Blachy podlodowe na okonia” #1007 (/blachy-podlodowe-na-okonia/).
 - Ramka „Z poradnika” na karcie produktu (2026-12-11, właściciel: strona za długa): NIE przy produktach z filmem (balansówki, blachy – film ma już
