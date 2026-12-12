@@ -185,6 +185,9 @@ właścicielowi też najpierw sprawdzić. To żywy sklep – błędy kosztują.
 ## Święta 2026 (2026-12-12, server/mu-plugins/pbfish-swieta.php – po świętach usunąć)
 - „🎄 Zamów do 21.12 – dostawa przed Wigilią” w górnym pasku i w ramce dostawy na karcie (do PBFISH_SWIETA_DO = 21.12 12:00, potem znika samo).
   Na karcie przedsprzedaży tylko, gdy dziś + dni przedsprzedaży ≤ 21.12. Właściciel: dostawy dojadą przed 21.12, wysyłka 21.12 → dostawa 22.12.
+- Kupon SWIETA10 (#1317, jednorazowe/kupon-swieta10-2026.php): −10%, do 31.12.2026 23:59, bez zestawów (kategoria + _pb_zestaw), darmowa dostawa
+  liczona PO rabacie (decyzja właściciela). Baner 1 na stronie głównej „Prezent dla wędkarza” (IMG_BANER6, Commons PD, jasny gradient .pb-baner-jasny)
+  w [pb_kupon_aktywny kod="SWIETA10"] – widoczny tylko, gdy kupon aktywny: skrócenie/kosz kuponu w panelu chowa baner. Przetestowane w koszyku.
 
 ## Darmowa dostawa – zachęta (2026-12-07, server/mu-plugins/pbfish-koszyk.php)
 - Pasek „Dorzuć jeszcze X zł, a dostawa będzie gratis” / „✓ Masz darmową dostawę – Paczkomat i Kurier za 0 zł”: koszyk (nad produktami),

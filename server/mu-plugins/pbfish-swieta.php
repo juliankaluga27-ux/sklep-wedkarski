@@ -38,3 +38,26 @@ add_action( 'wp_head', function () {
 <style>.pb-trust li.pb-xmas { color:#0b4f6c; } .pb-top-xmas b { color:#fff; }
 @media (max-width:849px){ .pb-top-xmas { white-space:normal; display:block; text-align:center; line-height:1.4; } .pb-top-xmas .pb-xm2 { display:block; } #top-bar .flex-left { white-space:normal; } }</style>
 <?php } );
+
+// ---------- Baner promocji na stronie głównej: widoczny tylko, gdy kupon jest aktywny (opublikowany, nie wygasł, limit nie wyczerpany) ----------
+// Skrócenie/wyłączenie promocji w panelu (Marketing → Kupony: data wygaśnięcia albo kosz) chowa też baner.
+function pbfish_kupon_aktywny( $kod ) {
+	$id = wc_get_coupon_id_by_code( $kod );
+	if ( ! $id || 'publish' !== get_post_status( $id ) ) return false;
+	$c = new WC_Coupon( $id );
+	if ( $c->get_date_expires() && time() > $c->get_date_expires()->getTimestamp() ) return false;
+	if ( $c->get_usage_limit() && $c->get_usage_count() >= $c->get_usage_limit() ) return false;
+	return true;
+}
+add_shortcode( 'pb_kupon_aktywny', function ( $a, $content = '' ) {
+	$a = shortcode_atts( array( 'kod' => '' ), $a );
+	return $a['kod'] && pbfish_kupon_aktywny( $a['kod'] ) ? do_shortcode( $content ) : '';
+} );
+add_action( 'wp_head', function () {
+	if ( ! is_front_page() ) return; ?>
+<style>
+.pb-baner-jasny .overlay { background-image:linear-gradient(90deg,rgba(255,255,255,.88) 0%,rgba(255,255,255,.7) 38%,rgba(255,255,255,0) 62%) !important; }
+@media (max-width:549px){ .pb-baner-jasny .overlay { background-image:linear-gradient(180deg,rgba(255,255,255,.82) 0%,rgba(255,255,255,.6) 75%,rgba(255,255,255,.25) 100%) !important; } }
+.pb-baner-jasny .button.primary.is-outline { color:#0b4f6c; border-color:#0b4f6c; }
+</style>
+<?php } );

@@ -36,6 +36,7 @@ $BANERY = array(
 	'IMG_BANER3' => array( 'https://images.unsplash.com/photo-1771596703839-f0cbdb32d65a?w=2000&q=80&fm=jpg', 'zamarzniete-jezioro-o-wschodzie.jpg', 'Zamarznięte jezioro o wschodzie słońca' ),
 	// Licencja CC0 (Wikimedia Commons: File:Jezioro_Pamiątkowskie_zima.jpg) - wybór właściciela 2026-12-01, 1. slajd
 	'IMG_BANER5' => array( 'https://upload.wikimedia.org/wikipedia/commons/8/8c/Jezioro_Pami%C4%85tkowskie_zima.jpg', 'jezioro-zima-szron-las.jpg', 'Zamarznięte jezioro w oszronionym lesie' ),
+	'IMG_BANER6' => array( 'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Snow_covers_Hyatt_Lake_%2854338664468%29.jpg/1920px-Snow_covers_Hyatt_Lake_%2854338664468%29.jpg', 'zasniezone-jezioro-las-zima.jpg', 'Zaśnieżone jezioro i las zimą' ), // Commons, domena publiczna (BLM Oregon & Washington) – baner świąteczny 2026
 	'IMG_BANER4' => array( 'https://images.unsplash.com/photo-1767450327248-004c05608993?w=2000&q=80&fm=jpg', 'jezioro-zima-mgla.jpg', 'Zimowe jezioro we mgle' ),
 );
 
