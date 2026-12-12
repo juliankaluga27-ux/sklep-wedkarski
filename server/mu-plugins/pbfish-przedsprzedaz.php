@@ -104,7 +104,8 @@ add_filter( 'rank_math/json_ld', function ( $data ) {
 		if ( ! is_array( $n ) ) return;
 		if ( isset( $n['handlingTime']['maxValue'] ) ) $n['handlingTime']['maxValue'] = $d;
 		// dostępność zgodna z feedem Google (preorder) – 2026-12-11
-		if ( isset( $n['availability'] ) && false !== stripos( (string) $n['availability'], 'InStock' ) ) $n['availability'] = 'https://schema.org/PreOrder';
+		// (towar „w drodze” ze stanem 0 = onbackorder → Rank Math daje BackOrder – też PreOrder, 2026-12-12)
+		if ( isset( $n['availability'] ) && preg_match( '/InStock|BackOrder/i', (string) $n['availability'] ) ) $n['availability'] = 'https://schema.org/PreOrder';
 		foreach ( $n as &$c ) $fix( $c );
 	};
 	$fix( $data );
