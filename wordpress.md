@@ -233,6 +233,7 @@ Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w p
   Nowe (SZKICE 2026-12-12, jednorazowe/nowe-iron-wolf-2026-12-12.php + .json, opisy GPT): #1290 multiplikator INLINE-X 70 mm RT-IN070 269,90 (w drodze 2),
   #1296 FREE BRAKE 70 mm RT-FB070 229,90 (2) – kategoria Kołowrotki; #1303 kiwok MAGNESIUM 120 mm – Akcesoria, warianty 0,4/0,7 g
   (SR-ME12004/12007), SPRZEDAŻ NA SZTUKI 9,90 (paczka 10 szt. = 10 w drodze); główne zdjęcie = 1 kiwok, paczka w galerii z dopiskiem „przedmiotem sprzedaży jest 1 sztuka”.
+  Ceny w zamówieniu wyższe niż COGS (np. Kolibri 15,70 vs 14,13 €) – NIE aktualizować kosztów: Straideris obniży ceny na proformie (właściciel 2026-12-12).
 
 ## Dostawa z faktur STR 20262226 + STR 20262259 (2026-12-07, setup/jednorazowe/nowe-produkty-2026-12-07.php)
 - OPUBLIKOWANE 2026-12-07 (przedsprzedaż 6 dni, stan z faktury, ceny wg wzoru, cykady 39,90): #887 Multi Ice Light 75 (MEZ-MUL75L), #888 Ice Doctor Light 45 cm
