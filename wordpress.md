@@ -231,6 +231,7 @@ właścicielowi też najpierw sprawdzić. To żywy sklep – błędy kosztują.
   stan 0 = przedsprzedaż. Limit ilości = stan + w drodze (pole ilości, Store API, kontrola koszyka). Feed: Google preorder gdy stan 0, ilość = stan + w drodze.
   Przyjęcie dostawy: wp eval 'pbfish_w_drodze_przyjmij("SKU", ile);' (dodaje do stanu, kasuje meta, backorders = no). CENY i KOSZT (COGS) istniejących
   produktów przy dostawie NIE są zmieniane (decyzja właściciela 2026-12-12).
+  Lista produktów w panelu: oba sposoby (czas wysyłki przy produkcie – Lucky John; „w drodze” – Iron Wolf) = „Przedsprzedaż N dni · w drodze: X szt.”.
   Zamówienie Iron Wolf (przyjazd ok. 18.12): SWD-275010X 10, RIT-UL080 10, BZ-4492NA/BL-DL04TG/BL-RC04SG/BL-RC04CS/BL-SW07CG 5, VIB-042C 3,
   BZ-4492TX/BL-RU07SC/MEZ-IWC2460ML 5 (stan 1), MEZ-IWP29730H 3, MEZ-S2SPOT28 3; nowe wagi jako warianty (jednorazowe/warianty-dostawa-2026-12-12.php):
   Rock SG #34 4/7 g (BL-RC07SG 5), Deep Luster PMW #778 4/7/11 g (4 i 7 g po 5, 11 g 3). BZ-4492TX vs TB – przypomnienie 17.12.

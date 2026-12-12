@@ -67,9 +67,17 @@ add_action( 'woocommerce_admin_process_product_object', function ( $p ) {
 	}
 } );
 // lista produktów w panelu: oznaczenie przy stanie
+// Lista produktów w panelu – jedno oznaczenie dla obu sposobów przedsprzedaży (2026-12-12):
+// „Przedsprzedaż N dni” + „w drodze: X szt.” zamiast „W magazynie” (czas wysyłki przy produkcie, stan = sztuki z dostawy)
+// albo „Na zamówienie (0)” (towar „w drodze”: stan 0 + _pb_w_drodze). Towar częściowo na półce: stan + „w drodze: X szt.”.
 add_filter( 'woocommerce_admin_stock_html', function ( $html, $p ) {
+	$el = $p->is_type( 'variable' ) ? array_filter( array_map( 'wc_get_product', $p->get_children() ) ) : array( $p );
+	$w = 0; $st = 0;
+	foreach ( $el as $i ) { $w += pbfish_w_drodze( $i ); $st += max( 0, (int) $i->get_stock_quantity() ); }
 	$d = pbfish_przed_dni( $p );
-	return $d ? $html . '<br><span style="color:#e07a1f;font-weight:600">Przedsprzedaż ' . $d . ' dni</span>' : $html;
+	$dr = function ( $x ) { return $x ? '<br><span style="color:#0b4f6c;font-weight:600">w drodze: ' . $x . ' szt.</span>' : ''; };
+	if ( $d ) return '<mark class="onbackorder" style="color:#e07a1f;font-weight:600;background:none">Przedsprzedaż ' . $d . ' dni</mark>' . $dr( $w ?: $st );
+	return $html . $dr( $w );
 }, 10, 2 );
 
 // ---------- Koszyk / zamówienie ----------
@@ -154,10 +162,7 @@ add_action( 'woocommerce_check_cart_items', function () {
 	}
 } );
 // Panel: lista produktów – informacja „w drodze”
-add_filter( 'woocommerce_admin_stock_html', function ( $html, $p ) {
-	$w = 0; foreach ( ( $p->is_type( 'variable' ) ? array_map( 'wc_get_product', $p->get_children() ) : array( $p ) ) as $i ) $w += $i ? pbfish_w_drodze( $i ) : 0;
-	return $w ? $html . '<br><span style="color:#0b4f6c;font-weight:600">w drodze: ' . $w . ' szt.</span>' : $html;
-}, 11, 2 );
+
 
 /** Przyjęcie dostawy „w drodze” dla SKU: stan += dostarczone, czyszczenie znaczników (wp eval: pbfish_w_drodze_przyjmij('SKU', ile)). */
 function pbfish_w_drodze_przyjmij( $sku, $ile = null ) {
