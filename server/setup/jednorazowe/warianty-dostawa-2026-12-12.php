@@ -12,7 +12,7 @@ function pbw_na_warianty( $id, $obecna, $nowe, $nazwa ) {
 	$wagi = array( $w0 ); $dl = array( $d0 ); foreach ( $nowe as $n ) { $wagi[] = $n[1]; $dl[] = $n[2]; }
 	$tw = array_map( function ( $x ) { $t = get_term_by( 'name', $x, 'pa_waga' ); if ( ! $t ) { $r = wp_insert_term( $x, 'pa_waga' ); $t = get_term( $r['term_id'] ); } return (int) $t->term_id; }, $wagi );
 	$td = array_map( function ( $x ) { $t = get_term_by( 'name', $x, 'pa_dlugosc' ); if ( ! $t ) { $r = wp_insert_term( $x, 'pa_dlugosc' ); $t = get_term( $r['term_id'] ); } return (int) $t->term_id; }, $dl );
-	$at = $v->get_attributes(); $at['pa_waga']->set_options( $tw ); $at['pa_waga']->set_variation( true ); $at['pa_dlugosc']->set_options( $td ); $v->set_attributes( $at );
+	$at = array_map( function ( $a ) { return clone $a; }, $v->get_attributes() ); /* kopie – inaczej WC nie widzi zmiany i nie zapisuje */ $at['pa_waga']->set_options( $tw ); $at['pa_waga']->set_variation( true ); $at['pa_dlugosc']->set_options( $td ); $v->set_attributes( $at );
 	$v->set_name( $nazwa ); $v->set_manage_stock( false ); $v->set_stock_quantity( null ); $v->save();
 	wp_set_object_terms( $id, $tw, 'pa_waga' ); wp_set_object_terms( $id, $td, 'pa_dlugosc' );
 	$lista = array_merge( array( array( $sku, $w0, $d0, $cena, $stan, $koszt, 0 ) ), $nowe );
