@@ -66,6 +66,51 @@ add_action( 'woocommerce_admin_process_product_object', function ( $p ) {
 		$d ? $p->update_meta_data( '_pb_wysylka_dni', $d ) : $p->delete_meta_data( '_pb_wysylka_dni' );
 	}
 } );
+
+// ---------- Panel: „W drodze” – pola przy produkcie prostym (Magazyn) i przy każdym wariancie (2026-12-12) ----------
+// W drodze (szt.) = ile jedzie w dostawie; Dni = przedsprzedaż, gdy półka pusta; „Towar dojechał” = dodaj do stanu i wyczyść.
+function pbfish_w_drodze_pola_html( $p, $sfx = '', $wariant = false ) {
+	$w = $p ? pbfish_w_drodze( $p ) : 0; $d = $p ? (int) $p->get_meta( '_pb_w_drodze_dni' ) : 0;
+	$f = function ( $id, $label, $val, $opis, $extra = '' ) use ( $sfx, $wariant ) {
+		$cls = $wariant ? 'form-row' : 'form-field';
+		return '<p class="' . $cls . ' ' . $id . '_field"><label for="' . $id . $sfx . '"' . ( $wariant ? ' style="display:block"' : '' ) . '>' . $label . '</label>'
+			. '<input type="number" min="0" step="1" class="short" style="width:80px" name="' . $id . $sfx . '" id="' . $id . $sfx . '" value="' . esc_attr( $val ) . '" ' . $extra . '>'
+			. ' <span class="description" style="display:block;color:#646970">' . $opis . '</span></p>';
+	};
+	echo '<div class="pb-w-drodze" style="border-left:3px solid #e07a1f;padding:4px 0 4px 8px;margin:6px 0;' . ( $wariant ? 'clear:both;' : '' ) . '">';
+	echo '<p style="margin:4px 0 2px;font-weight:600;color:#0b4f6c">Towar w drodze (najpierw z półki, potem z dostawy)</p>';
+	echo $f( '_pb_w_drodze', 'W drodze (szt.)', $w ?: '', 'Ile sztuk jedzie w dostawie. Puste/0 = nic nie jedzie.' );
+	echo $f( '_pb_w_drodze_dni', 'Dni wysyłki z dostawy', $d ?: '', 'Gdy półka pusta: „Przedsprzedaż – wysyłka do N dni”. Puste = 7.' );
+	if ( $w ) echo '<p class="' . ( $wariant ? 'form-row form-row-full' : 'form-field' ) . '"><label><input type="checkbox" name="_pb_w_drodze_przyjmij' . $sfx . '" value="1"> <b>Towar dojechał</b> – dodaj ' . $w . ' szt. do stanu i wyczyść „W drodze”</label></p>';
+	echo '<div style="clear:both"></div></div>';
+}
+/** Zapis pól z formularza; $sfx = '' (produkt) lub '[N]' (wariant). Zwraca true, gdy coś zmieniono. */
+function pbfish_w_drodze_zapisz( $p, $i = null ) {
+	$get = function ( $k ) use ( $i ) { if ( null === $i ) return isset( $_POST[ $k ] ) ? wp_unslash( $_POST[ $k ] ) : null; return isset( $_POST[ $k ][ $i ] ) ? wp_unslash( $_POST[ $k ][ $i ] ) : null; };
+	$w = $get( '_pb_w_drodze' ); if ( null === $w ) return; // pola nie było w formularzu – nic nie ruszamy
+	$w = max( 0, (int) $w ); $d = max( 0, (int) $get( '_pb_w_drodze_dni' ) ); $stare = pbfish_w_drodze( $p );
+	if ( $get( '_pb_w_drodze_przyjmij' ) && $stare ) { // towar dojechał: stan z formularza + dostawa
+		$p->set_stock_quantity( (int) $p->get_stock_quantity() + $stare );
+		$w = 0;
+	}
+	if ( $w ) {
+		$p->update_meta_data( '_pb_w_drodze', $w );
+		$d ? $p->update_meta_data( '_pb_w_drodze_dni', $d ) : $p->delete_meta_data( '_pb_w_drodze_dni' );
+		$p->set_manage_stock( true ); $p->set_backorders( 'yes' ); // sprzedaż ponad półkę (limit = stan + w drodze)
+	} elseif ( $stare ) {
+		$p->delete_meta_data( '_pb_w_drodze' ); $p->delete_meta_data( '_pb_w_drodze_dni' ); $p->set_backorders( 'no' );
+	}
+}
+add_action( 'woocommerce_product_options_stock_fields', function () {
+	global $product_object;
+	if ( $product_object instanceof WC_Product && ! $product_object->is_type( 'simple' ) ) return;
+	echo '<div class="show_if_simple">'; pbfish_w_drodze_pola_html( $product_object ); echo '</div>';
+} );
+add_action( 'woocommerce_admin_process_product_object', function ( $p ) { if ( $p->is_type( 'simple' ) ) pbfish_w_drodze_zapisz( $p ); }, 20 );
+add_action( 'woocommerce_variation_options_inventory', function ( $loop, $data, $variation ) {
+	pbfish_w_drodze_pola_html( wc_get_product( $variation->ID ), '[' . (int) $loop . ']', true );
+}, 10, 3 );
+add_action( 'woocommerce_admin_process_variation_object', function ( $v, $i ) { pbfish_w_drodze_zapisz( $v, (int) $i ); }, 10, 2 );
 // lista produktów w panelu: oznaczenie przy stanie
 // Lista produktów w panelu – jedno oznaczenie dla obu sposobów przedsprzedaży (2026-12-12):
 // „Przedsprzedaż N dni” + „w drodze: X szt.” zamiast „W magazynie” (czas wysyłki przy produkcie, stan = sztuki z dostawy)
