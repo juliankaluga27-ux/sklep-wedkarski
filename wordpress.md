@@ -2,6 +2,10 @@
 
 Rozmawiaj po polsku. Nie proś o wklejanie haseł do czatu – sekrety tylko w plikach .env na serwerze.
 
+ZASADA (właściciel 2026-12-12): po KAŻDEJ zmianie w sklepie sprawdzić punkt po punkcie, czy wszystko się zgadza – dane w bazie
+I to, co widzi klient na żywej stronie (karta, wybór wariantu, koszyk, feed) – zanim zgłosisz, że zrobione. Fakty i linki podawane
+właścicielowi też najpierw sprawdzić. To żywy sklep – błędy kosztują.
+
 ## Domena
 - pbfish.pl – domena sklepu (DNS w home.pl: A @ i www → 217.154.223.138). W panelu home.pl pole Host zostawiamy PUSTE dla domeny głównej
   (wpisanie 'pbfish.pl' tworzy pbfish.pl.pbfish.pl).
