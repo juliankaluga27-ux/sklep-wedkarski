@@ -236,6 +236,8 @@ właścicielowi też najpierw sprawdzić. To żywy sklep – błędy kosztują.
 - SEO (seo.php, blok „Audyt 2026-12-13”): krótkie opisy kategorii (Rank Math brał cały tekst kategorii ~1600 zn.), tytuły z frazami (Blachy „błystki podlodowe”,
   Cykady VIB, Kołowrotki i multiplikatory, Pudełka, Wędkarstwo podlodowe), opisy stron informacyjnych i Poradnika, krótsze tytuły (Akcesoria, 2 artykuły,
   zestaw uniwersalny). Strony WooCommerce: Koszyk / Zamówienie / Moje konto (adresy bez zmian). Larus i strona główna – tytuły bez zmian (porównanie GSC).
+- Paginacja (2026-12-13): strony /page/N/ indeksowane z własnym kanonicznym (zalecenie Google), tytuł „… – strona N | PB Fish”, opis „Strona N. …”,
+  długi tekst kategorii tylko na stronie 1 (pbfish.php).
 - H1 na stronach informacyjnych (filtr the_content) i na /poradnik/ (+ wstęp); /poradnik-kategoria/poradnik/ → 301 /poradnik/, mapa kategorii wpisów wyłączona.
 - Mapa strony: Rank Math nie odświeżał mapy po zapisie skryptem (brakowało 3 artykułów) – hook save_post czyści pamięć mapy (pbfish.php).
 

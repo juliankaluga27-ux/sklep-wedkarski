@@ -570,6 +570,7 @@ add_action( 'wp', function () {
 	remove_action( 'woocommerce_archive_description', 'woocommerce_taxonomy_archive_description', 10 );
 	remove_action( 'woocommerce_archive_description', 'wc_brands_archive_description', 10 ); // opis marki też pod produktami
 	add_action( 'woocommerce_after_shop_loop', function () {
+		if ( is_paged() ) return; // tekst kategorii tylko na stronie 1 (strona 2+ = same produkty, bez powielonej treści; 2026-12-13)
 		$t = get_queried_object();
 		if ( $t && trim( wp_strip_all_tags( $t->description ) ) !== '' && mb_strlen( wp_strip_all_tags( $t->description ) ) > 60 ) {
 			echo '<section class="pb-cat-opis">' . pbfish_linkuj_marki( wp_kses_post( wpautop( $t->description ) ) ) . '</section>';
@@ -1091,4 +1092,17 @@ add_action( 'wp_head', function () {
 // Kategoria wpisów /poradnik-kategoria/poradnik/ to kopia strony /poradnik/ – przekierowanie 301 (bez duplikatu w Google).
 add_action( 'template_redirect', function () {
 	if ( is_category( 'poradnik' ) && ! is_feed() ) { wp_safe_redirect( home_url( is_paged() ? '/poradnik/page/' . (int) get_query_var( 'paged' ) . '/' : '/poradnik/' ), 301 ); exit; }
+} );
+
+// Paginacja list (kategorie, marki, sklep, poradnik): strona 2+ ma własny tytuł i opis („– strona N”), indeksowana z własnym kanonicznym (2026-12-13).
+add_filter( 'rank_math/frontend/title', function ( $title ) {
+	$n = (int) get_query_var( 'paged' );
+	if ( $n < 2 || ! is_archive() && ! is_home() && ! ( function_exists( 'is_shop' ) && is_shop() ) ) return $title;
+	if ( false !== mb_stripos( $title, 'strona ' . $n ) ) return $title;
+	return preg_match( '/\s\|\s/u', $title ) ? preg_replace( '/\s\|\s(?!.*\s\|\s)/u', ' – strona ' . $n . ' | ', $title, 1 ) : $title . ' – strona ' . $n;
+} );
+add_filter( 'rank_math/frontend/description', function ( $d ) {
+	$n = (int) get_query_var( 'paged' );
+	if ( $n < 2 || '' === (string) $d || ! is_archive() && ! is_home() && ! ( function_exists( 'is_shop' ) && is_shop() ) ) return $d;
+	return 'Strona ' . $n . '. ' . $d;
 } );
