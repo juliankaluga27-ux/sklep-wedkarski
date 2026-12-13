@@ -32,6 +32,11 @@ właścicielowi też najpierw sprawdzić. To żywy sklep – błędy kosztują.
   klucz ~/.ssh/github_sklep = deploy key z zapisem w tym repo). Klucz ~/.ssh/github_deploy (host github.com) należy do molly-allegro – nie ruszać. Repozytorium molly-allegro (konto syna) służy TYLKO do Allegro.
 - Claude Remote Control: tmux „claude” w /opt/sklep (+ od 2026-12-08 tmux „june” w /opt/june – osobny projekt przenosin june.pl), start sam po restarcie serwera i strażnik co 5 min (crontab deploy →
   /home/deploy/claude-rc-start.sh, log ~/claude-rc.log; 2026-12-04). Logowanie w ~/.claude/.credentials.json – ponowne tylko gdy wygaśnie.
+- Tygodniowy audyt (2026-12-13): poniedziałek 6:07 (cron deploy → server/audyt.sh → audyt/audyt.py w kontenerze Playwright → setup/audyt-mail.php),
+  mail „PB Fish – audyt sklepu: OK / problemów: N” ZAWSZE, ze zrzutami (strona główna + karta produktu, telefon/komputer). Kontrole: adresy z mapy (200, tytuł ≤65,
+  opis ≤165, duplikaty, H1, noindex, kanoniczny), mapa vs llms.txt, feed Google ↔ strony (cena/dostępność/czas wysyłki), marka, zdjęcia, warianty, typ Allegro
+  „Blachy podlodowe”, zakazane słowa (inne ryby, rzeki/nurt/uciąg, „blacha”), robots.txt, czas odpowiedzi, wygląd (błędy JS, obrazki, szerokość, logo/menu/H1/
+  cena/przycisk koszyka zasłonięty, CLS). Świadome wyjątki: WYJATKI w audyt.py (z datą końca). Wynik lokalnie: /home/deploy/audyt/.
 - Przypomnienia dla właściciela (2026-12-06): mail „PB Fish – do zrobienia (N)” co 2 dni o 6:00 na Gmail właściciela, przez sklep (Brevo).
   Lista: /home/deploy/przypomnienia/lista.md (POZA repo; „# sekcja”, „- punkt”) – zmienia Claude na prośbę („dodaj do listy…”, „zrobione…”).
   Skrypt: server/przypomnienie.sh → setup/przypomnienie.php (cron 0 6 * * *, co 2 dni wg parzystości dnia; „test” = wyślij teraz).
