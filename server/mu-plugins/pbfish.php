@@ -454,7 +454,7 @@ jQuery(function($){
 </script>
 <?php } );
 
-// Przynęty (balansówki, blachy, VIB): bez filtra ceny - ceny 15-25 zł, filtr nic nie wnosi.
+// Przynęty (balansówki, blaszki, VIB): bez filtra ceny - ceny 15-25 zł, filtr nic nie wnosi.
 add_filter( 'sidebars_widgets', function ( $sb ) {
 	if ( is_admin() || empty( $sb['shop-sidebar'] ) || ! function_exists( 'is_product_category' ) ) return $sb;
 	if ( is_product_category( array( 'balansowki', 'blachy-podlodowe', 'przynety-vib' ) ) ) {
@@ -477,7 +477,7 @@ add_filter( 'posts_search', function ( $search, $q ) {
 	if ( ! $ids || ! $search ) return $search;
 	return preg_replace( '/^\s*AND\s*\(/', " AND ( {$wpdb->posts}.ID IN (" . implode( ',', array_map( 'intval', $ids ) ) . ') OR (', $search, 1 ) . ')';
 }, 10, 2 );
-// Podpowiedzi wyszukiwarki (Flatsome): kod produktu „zawiera” zamiast „równa się” (np. BL-SW07 → wszystkie blachy Swing).
+// Podpowiedzi wyszukiwarki (Flatsome): kod produktu „zawiera” zamiast „równa się” (np. BL-SW07 → wszystkie blaszki Swing).
 add_filter( 'flatsome_ajax_search_products_by_sku_search_meta_query_args', function ( $args ) {
 	$args['compare'] = 'LIKE';
 	return $args;
@@ -1082,7 +1082,7 @@ add_action( 'loop_start', function ( $q ) {
 	if ( $raz || ! $q->is_main_query() || ! is_home() || is_paged() ) return;
 	$raz = true;
 	echo '<header class="pb-poradnik-head"><h1 class="pb-page-h1">Poradnik: łowienie okoni spod lodu</h1>'
-		. '<p>Praktyczne porady PB Fish: gdzie szukać okoni zimą, jak łowić na balansówki, blachy i mormyszkę oraz jak dobrać wędkę podlodową. Bez lania wody – tylko to, co przydaje się na lodzie.</p></header>';
+		. '<p>Praktyczne porady PB Fish: gdzie szukać okoni zimą, jak łowić na balansówki, blaszki i mormyszkę oraz jak dobrać wędkę podlodową. Bez lania wody – tylko to, co przydaje się na lodzie.</p></header>';
 } );
 add_action( 'wp_head', function () {
 	if ( ! is_page() && ! is_home() ) return; ?>

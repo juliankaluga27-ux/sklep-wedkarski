@@ -33,7 +33,7 @@ $ZAMIANY = array(
 	' Doskonale sprawdzi się także przy sieji, pstrągu tęczowym i potokowym.' => '',
 	'sielawa, sieja, pstrąg'                                => 'okoń',
 	'do łowienia okoni i mniejszych szczupaków spod lodu.'  => 'do łowienia okoni spod lodu.',
-	'okoń, mniejszy szczupak, blachy, balansówki'           => 'okoń, blachy, balansówki',
+	'okoń, mniejszy szczupak, blaszki, balansówki'           => 'okoń, blaszki, balansówki',
 	'na głębsze miejsca, większe okonie oraz sandacza i szczupaka.' => 'na głębsze miejsca i większe okonie.',
 );
 

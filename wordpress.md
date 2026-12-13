@@ -104,6 +104,11 @@ właścicielowi też najpierw sprawdzić. To żywy sklep – błędy kosztują.
   (filtr term_link w pbfish.php; wersja /kategoria/akcesoria-wedkarskie/pudelka-wedkarskie/ → 301).
   Noże 130 mm lewe BF-S-130L (#853, opublikowane 2026-12-07): marka Fish2Fish (na blistrze – NIE oryginalne Akara; nazwa/opis: „pasują do Akara, Tonar
   i innych lewoskrętnych”, rozstaw 16 mm), EAN 4750701804761, zdjęcia z oferty Allegro 18343681465, GPSR: ostrzeżenie o ostrzach; producent Fish2Fish, 139 Wilbraham Road, M14 7DS Manchester, Wielka Brytania (dane od właściciela 2026-12-07, $PRODUCENCI w pbfish_gpsr).
+- NAZEWNICTWO (decyzja właściciela 2026-12-13): „blaszka / błystka podlodowa”, NIGDY „blacha” (fraza prawie niewyszukiwana; „blaszki podlodowe”,
+  „błystki podlodowe” – tak). Zmienione w całym sklepie: nazwy 28 produktów/wariantów, opisy, SEO, alty i tytuły zdjęć, kategoria „Blaszki podlodowe”,
+  artykuły, strony, skrypty setup, mu-pluginy. ADRESY BEZ ZMIAN (/kategoria/…/blachy-podlodowe/, /blachy-podlodowe-na-okonia/, /produkt/blacha-…).
+  Feed Allegro: product_type nadal „Wędkarstwo podlodowe > Blachy podlodowe” (zatwierdzony typ w narzędziu Allegro → kategoria Błystki; pbfish-feed.php).
+  Nowe teksty (GPT, opisy) – pisać „blaszka”. Nie ruszane: feed/*.py (stary generator CSV), pbfish-hurt.php (grupy cennika), setup/jednorazowe.
 - Decyzje 2026-11-30: „balansówki” zamiast „balansery” wszędzie; bez znaczników (tagów); bez opinii i zakładki Informacje dodatkowe;
   kategorie w menu pod nagłówkiem; tryb „Już wkrótce” WooCommerce włączony do startu (podgląd: link woo-share).
 

@@ -44,7 +44,7 @@ if ( defined( 'RANK_MATH_VERSION' ) ) {
 $front = (int) get_option( 'page_on_front' );
 if ( $front ) {
 	update_post_meta( $front, 'rank_math_title', 'PB Fish – przynęty i wędki podlodowe na okonia | Sklep wędkarski' );
-	update_post_meta( $front, 'rank_math_description', 'Sklep wędkarski PB Fish: balansówki, blachy podlodowe, cykady VIB i wędki podlodowe Iron Wolf na okonia. Wysyłka w 24 h, darmowa dostawa od 199 zł.' );
+	update_post_meta( $front, 'rank_math_description', 'Sklep wędkarski PB Fish: balansówki, blaszki podlodowe, cykady VIB i wędki podlodowe Iron Wolf na okonia. Wysyłka w 24 h, darmowa dostawa od 199 zł.' );
 	update_post_meta( $front, 'rank_math_focus_keyword', 'przynęty podlodowe' );
 	pbs2( 'strona główna: tytuł i opis SEO' );
 }
@@ -55,7 +55,7 @@ foreach ( array(
 		'Akcesoria podlodowe PB Fish: pudełka na przynęty, noże do świdrów 130 mm, torby EVA i zimowe rękawice. Wysyłka w 24 h, darmowa dostawa od 199 zł.' ),
 	// 2026-12-11 (analiza GSC): tytuły z frazą + marki; adresy bez zmian
 	'wedki-podlodowe'      => array( 'Wędki podlodowe na okonia – Larus i Iron Wolf | PB Fish',
-		'Wędki podlodowe na okonia litewskich marek Larus i Iron Wolf – do mormyszki, balansówek, blach i cykad. Wysyłka w 24 h, darmowa dostawa od 199 zł.' ),
+		'Wędki podlodowe na okonia litewskich marek Larus i Iron Wolf – do mormyszki, balansówek, blaszek i cykad. Wysyłka w 24 h, darmowa dostawa od 199 zł.' ),
 	'wedki-larus'          => array( 'Wędki podlodowe Larus – Snowflake, Ice Bee i Winter Catch | PB Fish',
 		'Litewskie wędki podlodowe Larus na okonia: Snowflake 70SUL i 70XUL, Ice Bee 60UL, Winter Catch 60UL. Czułe szczytówki, wysyłka w 24 h.' ),
 	'wedki-iron-wolf'      => array( 'Wędki podlodowe Iron Wolf na okonia | PB Fish',
@@ -63,18 +63,18 @@ foreach ( array(
 	'balansowki'           => array( 'Balansówki na okonia – przynęty podlodowe | PB Fish',
 		'Balansówki podlodowe na okonia Iron Wolf i Lucky John od 4 do 21 g – sprawdzone kolory na zimowe jeziora. Wysyłka w 24 h, darmowa dostawa od 199 zł.' ),
 	// 2026-12-13 (audyt): krótkie opisy zamiast całego tekstu kategorii (Google ucinał ok. 1600 zn.), frazy z podpowiedzi Google
-	'blachy-podlodowe'     => array( 'Blachy podlodowe na okonia – błystki podlodowe | PB Fish',
-		'Blachy podlodowe na okonia – błystki pionowe Iron Wolf i Lucky John w srebrze, złocie i miedzi. Wysyłka w 24 h, darmowa dostawa od 199 zł.' ),
+	'blachy-podlodowe'     => array( 'Blaszki podlodowe na okonia – błystki podlodowe | PB Fish',
+		'Blaszki podlodowe na okonia – błystki pionowe Iron Wolf i Lucky John w srebrze, złocie i miedzi. Wysyłka w 24 h, darmowa dostawa od 199 zł.' ),
 	'przynety-vib'         => array( 'Cykady VIB podlodowe na okonia | PB Fish',
 		'Cykady VIB podlodowe na okonia Iron Wolf 63 mm, 9,5 i 13 g – mocna wibracja na głębsze stoki. Wysyłka w 24 h, darmowa dostawa od 199 zł.' ),
 	'kolowrotki-podlodowe' => array( 'Kołowrotki podlodowe i multiplikatory na okonia | PB Fish',
 		'Kołowrotki podlodowe i multiplikatory na okonia: litewskie Iron Wolf (Ultra 800 – 109 g) i Lucky John. Lekkie, z płynnym hamulcem. Wysyłka w 24 h.' ),
 	'pudelka-wedkarskie'   => array( 'Pudełka wędkarskie na przynęty podlodowe | PB Fish',
-		'Pudełka wędkarskie na przynęty – dwustronne na balansówki, VIB-y i blachy oraz małe na drobne akcesoria. Od 14,90 zł, wysyłka w 24 h.' ),
+		'Pudełka wędkarskie na przynęty – dwustronne na balansówki, VIB-y i blaszki oraz małe na drobne akcesoria. Od 14,90 zł, wysyłka w 24 h.' ),
 	'wedkarstwo-podlodowe' => array( 'Wędkarstwo podlodowe – sklep i sprzęt na okonia | PB Fish',
-		'Wędkarstwo podlodowe – sprzęt na okonia: wędki, kołowrotki, balansówki, blachy, cykady VIB i zestawy. Wysyłka w 24 h, darmowa dostawa od 199 zł.' ),
+		'Wędkarstwo podlodowe – sprzęt na okonia: wędki, kołowrotki, balansówki, blaszki, cykady VIB i zestawy. Wysyłka w 24 h, darmowa dostawa od 199 zł.' ),
 	'zestawy-podlodowe'    => array( 'Zestawy podlodowe na okonia – wędka + przynęty | PB Fish',
-		'Gotowe zestawy podlodowe na okonia: wędka Iron Wolf lub Larus z balansówkami, blachami i cykadą. Taniej niż osobno, darmowa dostawa.' ),
+		'Gotowe zestawy podlodowe na okonia: wędka Iron Wolf lub Larus z balansówkami, blaszkami i cykadą. Taniej niż osobno, darmowa dostawa.' ),
 	'noze-do-swidrow'      => array( 'Noże do świdrów wędkarskich 130 mm – zapasowe ostrza | PB Fish',
 		'Zapasowe noże do świdrów wędkarskich 130 mm, pasujące do Akara, Tonar i innych. Stal 55–60 HRC, śruby w zestawie. Wysyłka w 24 h.' ),
 ) as $slug => $seo ) {
@@ -98,7 +98,7 @@ if ( $shop > 0 ) {
 		pbs2( 'strona sklepu: /shop/ → /sklep/' );
 	}
 	update_post_meta( $shop, 'rank_math_title', 'Sklep wędkarski PB Fish – przynęty i wędki podlodowe na okonia' );
-	update_post_meta( $shop, 'rank_math_description', 'Wszystkie produkty PB Fish: balansówki, blachy podlodowe, cykady VIB, wędki i kołowrotki podlodowe Iron Wolf i Larus. Wysyłka w 24 h, darmowa dostawa od 199 zł.' );
+	update_post_meta( $shop, 'rank_math_description', 'Wszystkie produkty PB Fish: balansówki, blaszki podlodowe, cykady VIB, wędki i kołowrotki podlodowe Iron Wolf i Larus. Wysyłka w 24 h, darmowa dostawa od 199 zł.' );
 	// przekierowanie 301 /shop/ → /sklep/: mu-plugins/pbfish.php (tabela przekierowań Rank Math nie istnieje)
 }
 
@@ -127,7 +127,7 @@ flush_rewrite_rules( false );
 
 // Audyt 2026-12-13: opisy stron informacyjnych, Poradnik, polskie tytuły stron sklepu, krótsze tytuły (≤60 zn.)
 foreach ( array(
-	'poradnik'             => array( 'Poradnik: łowienie okoni spod lodu | PB Fish', 'Poradnik PB Fish: jak łowić okonie spod lodu, gdzie ich szukać zimą, jakie balansówki, blachy, mormyszki i wędki wybrać. Praktyczne porady.' ),
+	'poradnik'             => array( 'Poradnik: łowienie okoni spod lodu | PB Fish', 'Poradnik PB Fish: jak łowić okonie spod lodu, gdzie ich szukać zimą, jakie balansówki, blaszki, mormyszki i wędki wybrać. Praktyczne porady.' ),
 	'regulamin'            => array( '', 'Regulamin sklepu PB Fish: zamówienia, ceny, płatności, dostawa InPost, odstąpienie od umowy w 14 dni i reklamacje.' ),
 	'polityka-prywatnosci' => array( '', 'Polityka prywatności PB Fish: kto przetwarza Twoje dane, w jakim celu, jak długo, pliki cookie i Twoje prawa (RODO).' ),
 	'zwroty-i-reklamacje'  => array( '', 'Zwroty i reklamacje w PB Fish: 14 dni na zwrot bez podawania przyczyny, adres do wysyłki, formularz i zasady reklamacji.' ),

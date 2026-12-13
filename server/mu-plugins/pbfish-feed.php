@@ -59,6 +59,9 @@ function pbfish_feed_xml( $google = false ) {
 		$grupa   = $model ? 'PBF-' . $model[0]->slug : 'PBF-' . $p->get_id(); // stałe: model (slug) albo ID produktu
 		$nazwa_r = preg_split( '/\s+[–-]\s+/u', $p->get_name(), 2 ); // nazwa bez dopisku „– na okonia”
 		$typ     = pbfish_feed_kategoria( $p->get_id() );
+		// Allegro: stały klucz typu w narzędziu Allegro (zatwierdzony typ „Wędkarstwo podlodowe > Blachy podlodowe” → kategoria Błystki).
+		// Kategoria w sklepie nazywa się „Blaszki podlodowe” (2026-12-13) – do Allegro idzie stara nazwa, żeby nie zgubić mapowania.
+		if ( ! $google ) $typ = strtr( $typ, array( 'Blaszki podlodowe' => 'Blachy podlodowe' ) );
 		// Oryginalne pliki JPG/PNG (sklep pokazuje WebP, ale feed dla Allegro/Google dostaje oryginał)
 		$galeria = array_map( 'wp_get_original_image_url', $p->get_gallery_image_ids() );
 

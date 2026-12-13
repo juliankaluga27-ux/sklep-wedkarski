@@ -37,7 +37,7 @@ function pbfish_llms_txt() {
 	$L = array();
 	$L[] = '# PB Fish – sklep z przynętami i wędkami podlodowymi na okonia';
 	$L[] = '';
-	$L[] = '> PB Fish (pbfish.pl) to polski sklep internetowy specjalizujący się w sprzęcie do łowienia okoni spod lodu na jeziorach: balansówki, blachy podlodowe, cykady VIB, wędki i kołowrotki podlodowe oraz akcesoria marek Iron Wolf, Larus (Litwa), Lucky John i Norfin. Prowadzi też poradnik o łowieniu okoni spod lodu.';
+	$L[] = '> PB Fish (pbfish.pl) to polski sklep internetowy specjalizujący się w sprzęcie do łowienia okoni spod lodu na jeziorach: balansówki, blaszki podlodowe, cykady VIB, wędki i kołowrotki podlodowe oraz akcesoria marek Iron Wolf, Larus (Litwa), Lucky John i Norfin. Prowadzi też poradnik o łowieniu okoni spod lodu.';
 	$L[] = '';
 	$L[] = '- Sprzedawca: Online Trade Services Kamil Kaluga, Rybical 139, 11-520 Ryn, Polska; NIP 8451866705';
 	$L[] = '- Kontakt: sklep@pbfish.pl, tel. +48 797 878 356';

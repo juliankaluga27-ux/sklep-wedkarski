@@ -18,13 +18,13 @@ $MARKI = array(
 		'nazwa' => 'Iron Wolf',
 		'opis'  => '<h2>Iron Wolf — sprzęt do wędkarstwa podlodowego</h2>'
 			. '<p>Iron Wolf to litewska marka sprzętu wędkarskiego, która oferuje szeroki wybór wyposażenia do łowienia spod lodu. W jej ofercie znajdziesz '
-			. $link_k( 'wedki-iron-wolf', 'wędki zimowe' ) . ', ' . $link_k( 'balansowki', 'balansówki' ) . ', ' . $link_k( 'blachy-podlodowe', 'blachy podlodowe' ) . ' i ' . $link_k( 'przynety-vib', 'przynęty VIB' )
+			. $link_k( 'wedki-iron-wolf', 'wędki zimowe' ) . ', ' . $link_k( 'balansowki', 'balansówki' ) . ', ' . $link_k( 'blachy-podlodowe', 'blaszki podlodowe' ) . ' i ' . $link_k( 'przynety-vib', 'przynęty VIB' )
 			. '. Różnorodność modeli pozwala dobrać zestaw zarówno do delikatnego prezentowania małych przynęt, jak i do aktywnego łowienia cięższymi wabikami.</p>'
 			. '<p>Wędka powinna pasować do wybranej metody i przynęty. Uniwersalny ' . $link_p( 'MEZ-MUL75H', 'Multi Ice' ) . ' współpracuje z blaszkami i balansówkami do 7 g, '
 			. $link_p( 'MEZ-SSPOT24MF', 'S-Spot' ) . ' sprawdzi się przy aktywnym łowieniu, a ' . $link_p( 'SWD-2627551', 'Ice Doctor' )
 			. ' jest przeznaczony do finezyjnych zestawów z mormyszką, żuczkiem, kozą czy wiedźmą. Dobierz do niej odpowiednią przynętę Iron Wolf i skompletuj zestaw na zimowe łowienie okoni spod lodu.</p>',
 		'title' => 'Iron Wolf – wędki, balansówki i przynęty podlodowe | PB Fish',
-		'desc'  => 'Sprzęt Iron Wolf do wędkarstwa podlodowego: wędki, balansówki, blachy i VIB-y. Dobierz zestaw do swojej metody łowienia.',
+		'desc'  => 'Sprzęt Iron Wolf do wędkarstwa podlodowego: wędki, balansówki, blaszki i VIB-y. Dobierz zestaw do swojej metody łowienia.',
 	),
 	'larus' => array(
 		'nazwa' => 'Larus',

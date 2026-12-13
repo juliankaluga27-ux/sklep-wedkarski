@@ -157,10 +157,10 @@ function pbfish_wideo_produktu( $product ) {
 			'nazwa' => 'Balansówki na okonia – jak łowić spod lodu? Poradnik w 77 sekund',
 			'opis' => 'Animowany poradnik: budowa balansówki, praca po łuku i ósemce, dobór lżejszej balansówki przy spadzie dna, prowadzenie szczytówką i sprawdzanie coraz wyższych partii wody.',
 			'artykul' => '/balansowki-na-okonia/', 'krotko' => 'Praca po łuku i ósemce, prowadzenie szczytówką.', 'link' => 'Cały poradnik: balansówki na okonia →' ),
-		'blachy-podlodowe' => array( 'id' => 'c3l66cfP5ls', 'tytul' => 'Jak łowić na blachę – film (70 s)', 'czas' => 'PT1M10S', 'data' => '2026-12-10',
-			'nazwa' => 'Blachy podlodowe na okonia – jak łowić spod lodu? Poradnik w 70 sekund',
-			'opis' => 'Animowany poradnik: różnica między blachą a balansówką, wpływ kształtu na opad, kolory srebro–złoto–miedź, prowadzenie podbicie–opad–pauza, branie i zacięcie, sprawdzanie wyższych partii wody.',
-			'artykul' => '/blachy-podlodowe-na-okonia/', 'krotko' => 'Kształt a opad, podbicie – opad – pauza, kiedy zacinać.', 'link' => 'Cały poradnik: blachy podlodowe na okonia →' ),
+		'blachy-podlodowe' => array( 'id' => 'c3l66cfP5ls', 'tytul' => 'Jak łowić na blaszkę – film (70 s)', 'czas' => 'PT1M10S', 'data' => '2026-12-10',
+			'nazwa' => 'Blaszki podlodowe na okonia – jak łowić spod lodu? Poradnik w 70 sekund',
+			'opis' => 'Animowany poradnik: różnica między blaszką a balansówką, wpływ kształtu na opad, kolory srebro–złoto–miedź, prowadzenie podbicie–opad–pauza, branie i zacięcie, sprawdzanie wyższych partii wody.',
+			'artykul' => '/blachy-podlodowe-na-okonia/', 'krotko' => 'Kształt a opad, podbicie – opad – pauza, kiedy zacinać.', 'link' => 'Cały poradnik: blaszki podlodowe na okonia →' ),
 	);
 	foreach ( $FILMY as $kat => $f ) if ( has_term( $kat, 'product_cat', $product->get_id() ) ) return $f;
 	return null;
@@ -216,7 +216,7 @@ function pbfish_por_autor() { return is_singular( 'post' ) && ! is_admin(); }
 add_filter( 'the_author', function ( $n ) { return pbfish_por_autor() ? 'PB Fish' : $n; } );
 add_filter( 'get_the_author_display_name', function ( $n ) { return pbfish_por_autor() ? 'PB Fish' : $n; } );
 add_filter( 'get_the_author_description', function ( $d ) {
-	return pbfish_por_autor() ? 'Sklep z przynętami i sprzętem do wędkarstwa podlodowego na okonia – balansówki, blachy, cykady VIB i wędki Iron Wolf oraz Larus. Piszemy o tym, czym sami łowimy spod lodu. <a href="' . esc_url( home_url( '/poradnik/' ) ) . '">Więcej poradników</a> · <a href="' . esc_url( home_url( '/sklep/' ) ) . '">Sklep</a><span class="pb-podpis">Autor: Kamil, PB Fish</span>' : $d;
+	return pbfish_por_autor() ? 'Sklep z przynętami i sprzętem do wędkarstwa podlodowego na okonia – balansówki, blaszki, cykady VIB i wędki Iron Wolf oraz Larus. Piszemy o tym, czym sami łowimy spod lodu. <a href="' . esc_url( home_url( '/poradnik/' ) ) . '">Więcej poradników</a> · <a href="' . esc_url( home_url( '/sklep/' ) ) . '">Sklep</a><span class="pb-podpis">Autor: Kamil, PB Fish</span>' : $d;
 } );
 add_filter( 'pre_get_avatar_data', function ( $a ) {
 	if ( pbfish_por_autor() ) { $a['url'] = home_url( '/favicon-192.png' ); $a['found_avatar'] = true; }
