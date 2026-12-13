@@ -768,6 +768,52 @@ add_action( 'wp_ajax_alsendo_connect', function () {
 
 // Dane strukturalne produktu (Search Console „Informacje o sprzedawcy”): koszt i czas dostawy, zasady zwrotu,
 // validFrom oraz logo sprzedawcy – dopisywane do oferty Rank Math. aggregateRating/review dodaje Rank Math sam, gdy są opinie.
+// Produkt z wariantami (wagi): osobna oferta dla każdego wariantu (sku, cena, dostępność z przedsprzedażą, adres wariantu) zamiast
+// zbiorczej AggregateOffer / jednej oferty – feed Google linkuje do wariantu, Merchant porównuje cenę i dostępność wariantu (2026-12-13).
+// Priorytet 98: koszty dostawy i zwroty (99) oraz przedsprzedaż (1000) dokładają się potem do każdej oferty.
+add_filter( 'rank_math/json_ld', function ( $data ) {
+	if ( ! is_singular( 'product' ) ) return $data;
+	$product = wc_get_product( get_queried_object_id() );
+	if ( ! $product || ! $product->is_type( 'variable' ) ) return $data;
+	foreach ( $data as $k => $e ) {
+		if ( ! is_array( $e ) || ( $e['@type'] ?? '' ) !== 'Product' || empty( $e['offers'] ) ) continue;
+		$baza = isset( $e['offers']['@type'] ) ? $e['offers'] : ( $e['offers'][0] ?? array() );
+		$nowe = array();
+		foreach ( $product->get_children() as $cid ) {
+			$v = wc_get_product( $cid );
+			if ( ! $v || 'publish' !== $v->get_status() || '' === $v->get_price() ) continue;
+			$cena = number_format( (float) wc_get_price_to_display( $v ), 2, '.', '' );
+			$dost = ! $v->is_in_stock() ? 'OutOfStock' : ( function_exists( 'pbfish_przed_dni' ) && pbfish_przed_dni( $v ) ? 'PreOrder' : 'InStock' );
+			$o = array( '@type' => 'Offer', 'sku' => $v->get_sku(), 'url' => $v->get_permalink(), 'price' => $cena, 'priceCurrency' => 'PLN',
+				'priceSpecification' => array( 'price' => $cena, 'priceCurrency' => 'PLN', 'valueAddedTaxIncluded' => 'true' ),
+				'availability' => 'https://schema.org/' . $dost, 'itemCondition' => 'https://schema.org/NewCondition' );
+			if ( ! empty( $baza['priceValidUntil'] ) ) $o['priceValidUntil'] = $baza['priceValidUntil'];
+			if ( ! empty( $baza['seller'] ) ) $o['seller'] = $baza['seller'];
+			$gtin = method_exists( $v, 'get_global_unique_id' ) ? (string) $v->get_global_unique_id() : '';
+			if ( strlen( $gtin ) >= 8 ) $o['gtin'] = $gtin;
+			$nowe[] = $o;
+		}
+		if ( $nowe ) $data[ $k ]['offers'] = $nowe;
+	}
+	return $data;
+}, 98 );
+// …i czas przygotowania wysyłki oferty wariantu w przedsprzedaży = dni przedsprzedaży tego wariantu (jak g:max_handling_time w feedzie).
+add_filter( 'rank_math/json_ld', function ( $data ) {
+	if ( ! is_singular( 'product' ) || ! function_exists( 'pbfish_przed_dni' ) ) return $data;
+	$product = wc_get_product( get_queried_object_id() );
+	if ( ! $product || ! $product->is_type( 'variable' ) ) return $data;
+	foreach ( $data as $k => $e ) {
+		if ( ! is_array( $e ) || ( $e['@type'] ?? '' ) !== 'Product' || empty( $e['offers'][0] ) ) continue;
+		foreach ( $e['offers'] as $n => $o ) {
+			if ( empty( $o['sku'] ) || false === strpos( (string) ( $o['availability'] ?? '' ), 'PreOrder' ) ) continue;
+			$v = wc_get_product( wc_get_product_id_by_sku( $o['sku'] ) );
+			$d = $v ? pbfish_przed_dni( $v ) : 0;
+			if ( $d && isset( $o['shippingDetails']['deliveryTime']['handlingTime'] ) ) $data[ $k ]['offers'][ $n ]['shippingDetails']['deliveryTime']['handlingTime']['maxValue'] = $d;
+		}
+	}
+	return $data;
+}, 1001 );
+
 add_filter( 'rank_math/json_ld', function ( $data ) {
 	if ( ! is_singular( 'product' ) ) return $data;
 	$product = wc_get_product( get_queried_object_id() );
@@ -986,3 +1032,10 @@ add_action( 'wp_footer', function () {
  new IntersectionObserver(function(e){ m.classList.toggle('pb-msg-ukryj', e[0].isIntersecting); },{rootMargin:'0px 0px -40px 0px'}).observe(f); })();
 </script>
 <?php }, 99 );
+
+// Mapa strony Rank Math: odśwież pamięć przy publikacji/zmianie wpisu lub produktu – także zapisanych skryptem (wp-cli),
+// bo wtedy Rank Math nie czyścił mapy i nowe artykuły nie trafiały do post-sitemap.xml (2026-12-13).
+add_action( 'save_post', function ( $id, $post ) {
+	if ( wp_is_post_revision( $id ) || ! in_array( $post->post_type, array( 'post', 'product' ), true ) || 'publish' !== $post->post_status ) return;
+	if ( class_exists( '\RankMath\Sitemap\Cache' ) ) \RankMath\Sitemap\Cache::invalidate_storage( $post->post_type );
+}, 20, 2 );

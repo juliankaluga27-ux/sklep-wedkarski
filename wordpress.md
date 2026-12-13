@@ -221,6 +221,12 @@ właścicielowi też najpierw sprawdzić. To żywy sklep – błędy kosztują.
   zestawy = suma składników (stała; przy zmianie kosztów składników przeliczyć). Skrypt i ceny POZA repo (scratchpad/cogs). Nowe produkty → wpisać koszt.
 - Kafelki: bez nazwy marki w tytule (marka jest nad nazwą), kolor przed wagą.
 
+## Audyt 2026-12-13 (Merchant, roboty, SEO) – poprawki
+- Dane strukturalne produktów z wagami: osobna oferta na wariant (sku, cena, dostępność z przedsprzedażą, url wariantu, handlingTime = dni przedsprzedaży),
+  zamiast AggregateOffer/jednej oferty rodzica (pbfish.php, rank_math/json_ld 98 + 1001). Test: 106/106 pozycji feedu Google zgodnych ze stroną.
+- Feed: zestawy dostają g:brand = marka najdroższego składnika (wędki); wariant bez _pb_waga bierze wagę z atrybutu wariantu; kiwok #1303 – _pb_waga/_pb_dlugosc.
+- Mapa strony: Rank Math nie odświeżał mapy po zapisie skryptem (brakowało 3 artykułów) – hook save_post czyści pamięć mapy (pbfish.php).
+
 ## Przegląd Lucky John (2026-12-11) – poprawki
 - Dane strukturalne: przedsprzedaż → offers.availability = PreOrder (zgodnie z feedem Google „preorder”; pbfish-przedsprzedaz.php).
   GTIN: Rank Math sam podaje „gtin” z pola GTIN/EAN; filtr w pbfish.php dopisuje gtin13 tylko gdy brak.

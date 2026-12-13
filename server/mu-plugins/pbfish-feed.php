@@ -71,8 +71,18 @@ function pbfish_feed_xml( $google = false ) {
 			if ( $wariant ) {
 				if ( $i->get_meta( '_pb_waga' ) )    $cechy['pa_waga']    = $i->get_meta( '_pb_waga' );
 				if ( $i->get_meta( '_pb_dlugosc' ) ) $cechy['pa_dlugosc'] = $i->get_meta( '_pb_dlugosc' );
+				// zabezpieczenie (2026-12-13): wariant bez _pb_waga – waga z atrybutu wariantu (inaczej tytuł/size = lista wszystkich wag rodzica)
+				if ( ! $i->get_meta( '_pb_waga' ) && ( $wv = $i->get_attribute( 'pa_waga' ) ) !== '' ) $cechy['pa_waga'] = $wv;
 			}
-			$tytul = $wariant ? trim( $nazwa_r[0] . ' ' . $cechy['pa_waga'] . ( ! empty( $cechy['pa_dlugosc'] ) ? ' / ' . $cechy['pa_dlugosc'] : '' ) ) : $nazwa_r[0];
+			// zestaw bez własnej marki: marka najdroższego składnika (wędki) – Google wymaga g:brand (2026-12-13)
+			if ( empty( $cechy['pa_marka'] ) && function_exists( 'pbfish_zestaw_skladniki' ) && get_post_meta( $p->get_id(), '_pb_zestaw', true ) ) {
+				$naj = 0;
+				foreach ( pbfish_zestaw_skladniki( $p ) as list( $s ) ) {
+					$sp = $s->get_parent_id() ? wc_get_product( $s->get_parent_id() ) : $s;
+					if ( (float) $s->get_price() > $naj && $sp && ( $m = $sp->get_attribute( 'pa_marka' ) ) !== '' ) { $naj = (float) $s->get_price(); $cechy['pa_marka'] = $m; }
+				}
+			}
+			$tytul = $wariant ? trim( $nazwa_r[0] . ' ' . ( $cechy['pa_waga'] ?? '' ) . ( ! empty( $cechy['pa_dlugosc'] ) ? ' / ' . $cechy['pa_dlugosc'] : '' ) ) : $nazwa_r[0];
 
 			$zdjecia = array();
 			if ( $i->get_image_id() ) $zdjecia[] = wp_get_original_image_url( $i->get_image_id() );
