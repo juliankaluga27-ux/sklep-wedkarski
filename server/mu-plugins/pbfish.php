@@ -1039,3 +1039,32 @@ add_action( 'save_post', function ( $id, $post ) {
 	if ( wp_is_post_revision( $id ) || ! in_array( $post->post_type, array( 'post', 'product' ), true ) || 'publish' !== $post->post_status ) return;
 	if ( class_exists( '\RankMath\Sitemap\Cache' ) ) \RankMath\Sitemap\Cache::invalidate_storage( $post->post_type );
 }, 20, 2 );
+
+// Szybkość (2026-12-13): tła banerów Flatsome (img.bg, rozmiar „original”) bez srcset – telefon pobierał pełne 2000–2560 px.
+// Dodajemy srcset z mniejszymi wersjami + sizes=100vw: telefon bierze ok. 768–1024 px, komputer nadal ostrą wersję.
+add_filter( 'wp_get_attachment_image_attributes', function ( $attr, $att ) {
+	if ( empty( $attr['class'] ) || false === strpos( $attr['class'], 'bg ' ) || ! empty( $attr['srcset'] ) ) return $attr;
+	$meta = wp_get_attachment_metadata( $att->ID );
+	if ( empty( $meta['width'] ) ) return $attr;
+	// Flatsome (flatsome_get_attachment_image_no_srcset) wyłącza wp_calculate_image_srcset – lista budowana ręcznie z istniejących rozmiarów
+	$baza = trailingslashit( dirname( wp_get_attachment_url( $att->ID ) ) ); $w = array();
+	foreach ( (array) ( $meta['sizes'] ?? array() ) as $s ) {
+		if ( empty( $s['file'] ) || empty( $s['width'] ) || $s['width'] < 600 || abs( $s['width'] / max( 1, $s['height'] ) - $meta['width'] / max( 1, $meta['height'] ) ) > 0.02 ) continue; // tylko te same proporcje
+		$w[ (int) $s['width'] ] = $baza . $s['file'];
+	}
+	$w[ (int) $meta['width'] ] = wp_get_attachment_url( $att->ID );
+	ksort( $w );
+	if ( count( $w ) > 1 ) { $attr['srcset'] = implode( ', ', array_map( function ( $u, $x ) { return esc_url( $u ) . ' ' . $x . 'w'; }, $w, array_keys( $w ) ) ); $attr['sizes'] = '100vw'; }
+	return $attr;
+}, 10, 2 );
+// Emotki WordPressa: zbędny skrypt i styl (przeglądarki same pokazują emoji).
+add_action( 'init', function () {
+	remove_action( 'wp_head', 'print_emoji_detection_script', 7 );
+	remove_action( 'wp_print_styles', 'print_emoji_styles' );
+	remove_action( 'admin_print_scripts', 'print_emoji_detection_script' );
+	remove_action( 'admin_print_styles', 'print_emoji_styles' );
+	remove_filter( 'the_content_feed', 'wp_staticize_emoji' );
+	remove_filter( 'comment_text_rss', 'wp_staticize_emoji' );
+	remove_filter( 'wp_mail', 'wp_staticize_emoji_for_email' );
+	add_filter( 'emoji_svg_url', '__return_false' );
+} );
