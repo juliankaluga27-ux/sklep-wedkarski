@@ -1068,3 +1068,27 @@ add_action( 'init', function () {
 	remove_filter( 'wp_mail', 'wp_staticize_emoji_for_email' );
 	add_filter( 'emoji_svg_url', '__return_false' );
 } );
+
+// Audyt SEO 2026-12-13: strony informacyjne (szablon domyślny) nie miały nagłówka H1 – dodajemy tytuł strony jako H1.
+add_filter( 'the_content', function ( $html ) {
+	if ( ! is_page() || is_front_page() || ! in_the_loop() || ! is_main_query() ) return $html;
+	if ( function_exists( 'is_cart' ) && ( is_cart() || is_checkout() || is_account_page() ) ) return $html;
+	if ( false !== stripos( $html, '<h1' ) ) return $html;
+	return '<h1 class="pb-page-h1">' . esc_html( get_the_title() ) . '</h1>' . $html;
+}, 5 );
+// Poradnik (/poradnik/ = strona wpisów): H1 + krótki wstęp nad listą artykułów.
+add_action( 'loop_start', function ( $q ) {
+	static $raz = false;
+	if ( $raz || ! $q->is_main_query() || ! is_home() || is_paged() ) return;
+	$raz = true;
+	echo '<header class="pb-poradnik-head"><h1 class="pb-page-h1">Poradnik: łowienie okoni spod lodu</h1>'
+		. '<p>Praktyczne porady PB Fish: gdzie szukać okoni zimą, jak łowić na balansówki, blachy i mormyszkę oraz jak dobrać wędkę podlodową. Bez lania wody – tylko to, co przydaje się na lodzie.</p></header>';
+} );
+add_action( 'wp_head', function () {
+	if ( ! is_page() && ! is_home() ) return; ?>
+<style>.pb-page-h1{font-size:2em;line-height:1.2;margin:.2em 0 .6em;color:#0b4f6c}.pb-poradnik-head{width:100%;max-width:1080px;margin:0 auto 1.2em;padding:0 15px}.pb-poradnik-head p{max-width:780px;color:#2b3a42}</style>
+<?php } );
+// Kategoria wpisów /poradnik-kategoria/poradnik/ to kopia strony /poradnik/ – przekierowanie 301 (bez duplikatu w Google).
+add_action( 'template_redirect', function () {
+	if ( is_category( 'poradnik' ) && ! is_feed() ) { wp_safe_redirect( home_url( is_paged() ? '/poradnik/page/' . (int) get_query_var( 'paged' ) . '/' : '/poradnik/' ), 301 ); exit; }
+} );

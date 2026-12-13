@@ -225,6 +225,13 @@ właścicielowi też najpierw sprawdzić. To żywy sklep – błędy kosztują.
 - Dane strukturalne produktów z wagami: osobna oferta na wariant (sku, cena, dostępność z przedsprzedażą, url wariantu, handlingTime = dni przedsprzedaży),
   zamiast AggregateOffer/jednej oferty rodzica (pbfish.php, rank_math/json_ld 98 + 1001). Test: 106/106 pozycji feedu Google zgodnych ze stroną.
 - Feed: zestawy dostają g:brand = marka najdroższego składnika (wędki); wariant bez _pb_waga bierze wagę z atrybutu wariantu; kiwok #1303 – _pb_waga/_pb_dlugosc.
+- Szybkość: tła banerów Flatsome dostają srcset (Flatsome celowo go wyłącza) – strona główna na telefonie 1,9 MB → 0,9 MB, LCP ok. 1,2 s; emotki WP wyłączone.
+- llms.txt (mu-plugins/pbfish-llms.php): /llms.txt generowany z bieżącej treści (firma, dostawa, płatności, kategorie, marki, artykuły, produkty z ceną i dostępnością),
+  pamięć 1 h, czyszczona przy zmianie wpisu/produktu/stanu.
+- SEO (seo.php, blok „Audyt 2026-12-13”): krótkie opisy kategorii (Rank Math brał cały tekst kategorii ~1600 zn.), tytuły z frazami (Blachy „błystki podlodowe”,
+  Cykady VIB, Kołowrotki i multiplikatory, Pudełka, Wędkarstwo podlodowe), opisy stron informacyjnych i Poradnika, krótsze tytuły (Akcesoria, 2 artykuły,
+  zestaw uniwersalny). Strony WooCommerce: Koszyk / Zamówienie / Moje konto (adresy bez zmian). Larus i strona główna – tytuły bez zmian (porównanie GSC).
+- H1 na stronach informacyjnych (filtr the_content) i na /poradnik/ (+ wstęp); /poradnik-kategoria/poradnik/ → 301 /poradnik/, mapa kategorii wpisów wyłączona.
 - Mapa strony: Rank Math nie odświeżał mapy po zapisie skryptem (brakowało 3 artykułów) – hook save_post czyści pamięć mapy (pbfish.php).
 
 ## Przegląd Lucky John (2026-12-11) – poprawki

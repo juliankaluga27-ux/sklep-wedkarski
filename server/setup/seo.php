@@ -35,7 +35,7 @@ if ( defined( 'RANK_MATH_VERSION' ) ) {
 
 	$s = get_option( 'rank-math-options-sitemap', array() );
 	$s['pt_product_sitemap'] = 'on'; $s['tax_product_cat_sitemap'] = 'on'; $s['tax_product_tag_sitemap'] = 'off';
-	$s['pt_attachment_sitemap'] = 'off'; $s['include_images'] = 'on';
+	$s['pt_attachment_sitemap'] = 'off'; $s['include_images'] = 'on'; $s['tax_category_sitemap'] = 'off';
 	update_option( 'rank-math-options-sitemap', $s );
 	pbs2( 'Rank Math: moduły, tytuły, mapa strony, marka produktu' );
 }
@@ -51,8 +51,8 @@ if ( $front ) {
 
 // Kategorie bez własnego opisu (2026-12-07): tytuł i opis w Google (domyślnie opis = opis kategorii, tu go brak)
 foreach ( array(
-	'akcesoria-wedkarskie' => array( 'Akcesoria do wędkowania podlodowego – pudełka, noże do świdrów | PB Fish',
-		'Akcesoria podlodowe PB Fish: pudełka na balansówki, blachy i mormyszki oraz noże do świdrów 130 mm. Wysyłka w 24 h, darmowa dostawa od 199 zł.' ),
+	'akcesoria-wedkarskie' => array( 'Akcesoria podlodowe – pudełka, noże do świdrów | PB Fish', // 2026-12-13: krócej (było 72 zn.)
+		'Akcesoria podlodowe PB Fish: pudełka na przynęty, noże do świdrów 130 mm, torby EVA i zimowe rękawice. Wysyłka w 24 h, darmowa dostawa od 199 zł.' ),
 	// 2026-12-11 (analiza GSC): tytuły z frazą + marki; adresy bez zmian
 	'wedki-podlodowe'      => array( 'Wędki podlodowe na okonia – Larus i Iron Wolf | PB Fish',
 		'Wędki podlodowe na okonia litewskich marek Larus i Iron Wolf – do mormyszki, balansówek, blach i cykad. Wysyłka w 24 h, darmowa dostawa od 199 zł.' ),
@@ -60,7 +60,19 @@ foreach ( array(
 		'Litewskie wędki podlodowe Larus na okonia: Snowflake 70SUL i 70XUL, Ice Bee 60UL, Winter Catch 60UL. Czułe szczytówki, wysyłka w 24 h.' ),
 	'wedki-iron-wolf'      => array( 'Wędki podlodowe Iron Wolf na okonia | PB Fish',
 		'Litewskie wędki podlodowe Iron Wolf na okonia: S-Spot, S2-Spot, Multi Ice, Muikko, Ice Doctor i inne. Do każdej przynęty, wysyłka w 24 h.' ),
-	'balansowki'           => array( 'Balansówki na okonia – przynęty podlodowe | PB Fish', '' ),
+	'balansowki'           => array( 'Balansówki na okonia – przynęty podlodowe | PB Fish',
+		'Balansówki podlodowe na okonia Iron Wolf i Lucky John od 4 do 21 g – sprawdzone kolory na zimowe jeziora. Wysyłka w 24 h, darmowa dostawa od 199 zł.' ),
+	// 2026-12-13 (audyt): krótkie opisy zamiast całego tekstu kategorii (Google ucinał ok. 1600 zn.), frazy z podpowiedzi Google
+	'blachy-podlodowe'     => array( 'Blachy podlodowe na okonia – błystki podlodowe | PB Fish',
+		'Blachy podlodowe na okonia – błystki pionowe Iron Wolf i Lucky John w srebrze, złocie i miedzi. Wysyłka w 24 h, darmowa dostawa od 199 zł.' ),
+	'przynety-vib'         => array( 'Cykady VIB podlodowe na okonia | PB Fish',
+		'Cykady VIB podlodowe na okonia Iron Wolf 63 mm, 9,5 i 13 g – mocna wibracja na głębsze stoki. Wysyłka w 24 h, darmowa dostawa od 199 zł.' ),
+	'kolowrotki-podlodowe' => array( 'Kołowrotki podlodowe i multiplikatory na okonia | PB Fish',
+		'Kołowrotki podlodowe i multiplikatory na okonia: litewskie Iron Wolf (Ultra 800 – 109 g) i Lucky John. Lekkie, z płynnym hamulcem. Wysyłka w 24 h.' ),
+	'pudelka-wedkarskie'   => array( 'Pudełka wędkarskie na przynęty podlodowe | PB Fish',
+		'Pudełka wędkarskie na przynęty – dwustronne na balansówki, VIB-y i blachy oraz małe na drobne akcesoria. Od 14,90 zł, wysyłka w 24 h.' ),
+	'wedkarstwo-podlodowe' => array( 'Wędkarstwo podlodowe – sklep i sprzęt na okonia | PB Fish',
+		'Wędkarstwo podlodowe – sprzęt na okonia: wędki, kołowrotki, balansówki, blachy, cykady VIB i zestawy. Wysyłka w 24 h, darmowa dostawa od 199 zł.' ),
 	'zestawy-podlodowe'    => array( 'Zestawy podlodowe na okonia – wędka + przynęty | PB Fish',
 		'Gotowe zestawy podlodowe na okonia: wędka Iron Wolf lub Larus z balansówkami, blachami i cykadą. Taniej niż osobno, darmowa dostawa.' ),
 	'noze-do-swidrow'      => array( 'Noże do świdrów wędkarskich 130 mm – zapasowe ostrza | PB Fish',
@@ -112,5 +124,30 @@ set_theme_mod( 'blog_layout', 'no-sidebar' );       // lista artykułów bez pus
 set_theme_mod( 'blog_post_layout', 'no-sidebar' );  // artykuł bez paska bocznego (tekst wyśrodkowany, mu-plugin)
 set_theme_mod( 'blog_style', 'normal' );
 flush_rewrite_rules( false );
+
+// Audyt 2026-12-13: opisy stron informacyjnych, Poradnik, polskie tytuły stron sklepu, krótsze tytuły (≤60 zn.)
+foreach ( array(
+	'poradnik'             => array( 'Poradnik: łowienie okoni spod lodu | PB Fish', 'Poradnik PB Fish: jak łowić okonie spod lodu, gdzie ich szukać zimą, jakie balansówki, blachy, mormyszki i wędki wybrać. Praktyczne porady.' ),
+	'regulamin'            => array( '', 'Regulamin sklepu PB Fish: zamówienia, ceny, płatności, dostawa InPost, odstąpienie od umowy w 14 dni i reklamacje.' ),
+	'polityka-prywatnosci' => array( '', 'Polityka prywatności PB Fish: kto przetwarza Twoje dane, w jakim celu, jak długo, pliki cookie i Twoje prawa (RODO).' ),
+	'zwroty-i-reklamacje'  => array( '', 'Zwroty i reklamacje w PB Fish: 14 dni na zwrot bez podawania przyczyny, adres do wysyłki, formularz i zasady reklamacji.' ),
+	'dostawa-i-platnosci'  => array( '', 'Dostawa PB Fish: InPost Paczkomat 15 zł, Kurier 17 zł, pobranie 20 zł, darmowa dostawa od 199 zł. Wysyłka w 24 h w dni robocze.' ),
+	'kontakt'              => array( '', 'Kontakt z PB Fish: e-mail sklep@pbfish.pl, telefon +48 797 878 356 (pon.–pt. 9–17). Doradzimy w doborze przynęt i wędek podlodowych.' ),
+	'o-nas'                => array( '', 'PB Fish – sklep z przynętami i wędkami podlodowymi na okonia. Kim jesteśmy, skąd sprowadzamy sprzęt (Litwa, Łotwa) i jak działamy.' ),
+) as $slug => $m ) {
+	$pg = get_page_by_path( $slug ); if ( ! $pg ) continue;
+	if ( $m[0] ) update_post_meta( $pg->ID, 'rank_math_title', $m[0] );
+	update_post_meta( $pg->ID, 'rank_math_description', $m[1] );
+}
+foreach ( array( 'cart' => 'Koszyk', 'checkout' => 'Zamówienie', 'myaccount' => 'Moje konto' ) as $k => $n ) { // tylko tytuł (adres bez zmian)
+	$pid = wc_get_page_id( $k );
+	if ( $pid > 0 && get_the_title( $pid ) !== $n ) wp_update_post( array( 'ID' => $pid, 'post_title' => $n ) );
+}
+foreach ( array( 'gdzie-szukac-okoni-zima' => 'Gdzie szukać okoni zimą? Górki, stoki i trzciny | PB Fish',
+	'przynety-podlodowe-na-okonia' => 'Przynęty podlodowe na okonia – rodzaj i gramatura | PB Fish' ) as $slug => $tt ) {
+	$pp = get_page_by_path( $slug, OBJECT, 'post' ); if ( $pp ) update_post_meta( $pp->ID, 'rank_math_title', $tt );
+}
+$zu = wc_get_product_id_by_sku( 'ZES-MULTI-01' ); if ( $zu ) update_post_meta( $zu, 'rank_math_title', 'Zestaw podlodowy uniwersalny – Multi Ice Hard | PB Fish' );
+pbs2( 'audyt SEO: opisy stron, tytuły, polskie strony sklepu' );
 
 WP_CLI::success( 'SEO i poradnik gotowe.' );
