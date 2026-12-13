@@ -48,7 +48,11 @@ def tekst_widoczny(h):
 
 
 def zakazane(zrodlo, tekst):
+    # rzeki/nurt/uciąg – tylko produkty (karty, kategorie, marki, feed); w poradniku dozwolone (właściciel 2026-12-13)
+    produktowe = zrodlo.startswith(('feed ', '/produkt/', '/kategoria/', '/marka/', '/sklep/')) or zrodlo == '/'
     for nazwa, wz in ZAKAZANE:
+        if nazwa == 'rzeki / uciąg' and not produktowe:
+            continue
         for m in re.finditer(wz, tekst, re.I if nazwa != '„blacha” zamiast „blaszka”' else 0):
             frag = re.sub(r'\s+', ' ', tekst[max(0, m.start() - 40):m.end() + 30]).strip()
             problemy['Treść: zakazane słowa'].append(f'{zrodlo}: {nazwa} – „…{frag}…”')
