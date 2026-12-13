@@ -177,6 +177,9 @@ właścicielowi też najpierw sprawdzić. To żywy sklep – błędy kosztują.
   (decyzja właściciela) – karty S-Spot mają link do artykułu w ramce „Z poradnika”.
 - Artykuły (2026-12-10): bez stopki „Ten wpis został opublikowany w…” (blog_single_footer_meta=0); ramka autora = „PB Fish” + favicon-192 + opis
   sklepu z linkami (filtry w pbfish-poradnik.php, bez Gravatara). Poradnik 5: „Blachy podlodowe na okonia” #1007 (/blachy-podlodowe-na-okonia/).
+- Poradnik 7 (2026-12-13): „Okonie na pierwszym lodzie” #1340 (/okonie-na-pierwszym-lodzie/, zlecenie 06, GPT; grubość lodu 10–12 cm sprawdzona na stronie
+  KM PSP Świnoujście). Obrazek #110 (Unsplash). Karty: Ice Loke #262, Swing BL-SW07CR, kiwok #1303, Ice Doctor 45. Ramka: balansówki, blachy, VIB
+  (bez wędek – żeby nie zabrać kartom S-Spot linku do porównania; produkt pokazuje 1 najnowszy artykuł).
 - Ramka „Z poradnika” na karcie produktu (2026-12-11, właściciel: strona za długa): NIE przy produktach z filmem (balansówki, blachy – film ma już
   link „Cały poradnik”), pozostałe produkty 1 artykuł (było 2). Kategorie/marki bez zmian (max 3).
 - Konwersja (2026-12-11, mu-plugins/pbfish-kontakt.php): „Zamów do 12:00 – wyślemy dziś (zostało X h Y min)” pod przyciskiem koszyka i w koszyku
