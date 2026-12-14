@@ -333,7 +333,7 @@ właścicielowi też najpierw sprawdzić. To żywy sklep – błędy kosztują.
 
 ## Lucky John / Norfin (2026-12-10, setup/jednorazowe/lucky-john-norfin-2026-12-10.php)
 - Proforma LJE260923 (Lucky John Europe, Ryga; ceny netto PLN, rabat 20 %, VAT 0 % – WNT). 34 SKU jako SZKICE (#1049–1209), przedsprzedaż 6 dni, stan z proformy.
-  Pominięta przez dostawcę: 61401-45H Baltic 10 g (3 szt.).
+  Pominięta przez dostawcę: 61401-45H Baltic 10 g (3 szt.) – niedostępna u dostawcy, sprawa zamknięta (2026-12-14).
 - Ceny (decyzja właściciela): RRP zaokrąglone W GÓRĘ do x4,90/x9,90; wszystkie balansówki 29,90; S-Z 29,90; Peip 34,90; Mebaru 59,90; Maiko 174,90;
   zestaw na balansówki 124,90; zestaw na mormyszkę 89,90; rękawice Aurora 99,90. Na Allegro właściciel podniesie ceny.
 - Balansówki LJ: podtytuł „Do połowu okoni. Bałtycka precyzja.” (NIE „Warstwa UV” – Lucky John bez UV). Kolory ze zdjęć (nazwa żeńska, atrybut „opis (KOD)”).
@@ -369,7 +369,6 @@ właścicielowi też najpierw sprawdzić. To żywy sklep – błędy kosztują.
 ## OTWARTE SPRAWY (stan 2026-12-11, z sesji katalogu hurtowego / Lucky John)
 Właściciel:
 - Lucky John/Norfin DOSZŁY (2026-12-14): 26 produktów przestawionych na 24 h (usunięte _pb_wysylka_dni); feed Google in stock, audyt 0 problemów.
-- Baltic 10 g 45H (61401-45H, 3 szt.) pominięty na proformie – zapytać SALMO o dosłanie.
 - Rock 4 g (#34, #32): na zdjęciach drugi bok z napisem „7g” – sprawdzić, czy to zdjęcia wersji 4 g.
 - Opinie z Allegro – właściciel dodaje w edycji produktów (ramka „Dodaj opinię klienta z Allegro”).
 - Merchant Center w trakcie weryfikacji („Wprowadzanie w błąd”, /home/deploy/merchant-problem.md): bez masowych zmian cen/dostępności; „Pobierz teraz” feedu (EAN LJ).
