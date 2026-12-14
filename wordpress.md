@@ -359,6 +359,7 @@ właścicielowi też najpierw sprawdzić. To żywy sklep – błędy kosztują.
   pytanie o kolor w FAQ i własny tytuł/opis Google (Opus: research doboru kolorów + zdjęcia). Wcześniej opisy były wspólne dla modelu –
   11 kart Nordic z jednym tytułem Google. ZASADA: każdy kolor = osobna treść i osobny tytuł Google. Poprawione nazwy kolorów (miniatury myliły):
   114 = fioletowo-żółta w czarne pręgi, 62 = czerwona w białe pręgi, 31RT = seledynowa z czarnym grzbietem (stare adresy → 301).
+  2026-12-14: także parametr pa_kolor (#244, #250, #263) ujednolicony z nazwami (wcześniej został stary opis koloru); slug bez zmian.
   Iron Wolf (2026-12-11, jednorazowe/iron-wolf-kolory-2026-12-11.php): to samo dla 28 kart (Ice Loke, Deep Luster, Swing, Salsa, Rock, Rumba,
   Tango, VIB 63) – research: salmo.lt (Litwa), klikk.no, źródła USA. Podobieństwo opisów kolorów modelu 92–98% → 73–80%; 0 powtórzonych tytułów/opisów Google w sklepie.
   Poprawione kolory (kolory.php): CG = miedziana w czerwone kropki (nie brokatowa; adres #49 bez zmian), SGR = czarno-złoty z czerwonym spodem.
