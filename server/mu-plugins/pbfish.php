@@ -1113,7 +1113,7 @@ add_filter( 'rank_math/frontend/description', function ( $d ) {
 function pbfish_odmiany_grupy() {
 	return array(
 		array( 'etykieta' => 'Długość', 'kody' => array( 'SWD-2627451' => '45 cm', 'SWD-2627551' => '55 cm' ),
-			'opis' => '45 cm – wygodniejsza na siedząco, tuż przy otworze; 55 cm – większy zakres ruchu przynętą, lepsza na stojąco.' ),
+			'opis' => '45 cm – wygodniejsza na siedząco, tuż przy otworze; 55 cm – większy zakres ruchu przynętą.' ),
 		array( 'etykieta' => 'Wersja', 'kody' => array( '2009000101739' => '70SUL', '2009000101746' => '70XUL' ), 'opis' => '' ),
 	);
 }
