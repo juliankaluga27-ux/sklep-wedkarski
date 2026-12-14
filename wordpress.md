@@ -368,7 +368,7 @@ właścicielowi też najpierw sprawdzić. To żywy sklep – błędy kosztują.
 
 ## OTWARTE SPRAWY (stan 2026-12-11, z sesji katalogu hurtowego / Lucky John)
 Właściciel:
-- ~16.12 przyjazd Lucky John/Norfin (proforma LJE260923): sprawdzić z proformą, przestawić „Czas wysyłki” na 24 h w 26 produktach (warianty – produkt główny).
+- Lucky John/Norfin DOSZŁY (2026-12-14): 26 produktów przestawionych na 24 h (usunięte _pb_wysylka_dni); feed Google in stock, audyt 0 problemów.
 - Baltic 10 g 45H (61401-45H, 3 szt.) pominięty na proformie – zapytać SALMO o dosłanie.
 - Rock 4 g (#34, #32): na zdjęciach drugi bok z napisem „7g” – sprawdzić, czy to zdjęcia wersji 4 g.
 - Opinie z Allegro – właściciel dodaje w edycji produktów (ramka „Dodaj opinię klienta z Allegro”).
