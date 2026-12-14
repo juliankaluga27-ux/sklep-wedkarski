@@ -1106,3 +1106,42 @@ add_filter( 'rank_math/frontend/description', function ( $d ) {
 	if ( $n < 2 || '' === (string) $d || ! is_archive() && ! is_home() && ! ( function_exists( 'is_shop' ) && is_shop() ) ) return $d;
 	return 'Strona ' . $n . '. ' . $d;
 } );
+
+// ===== Przełącznik „odmian” między osobnymi kartami (2026-12-14) =====
+// Wędki różniące się jednym parametrem mają osobne karty (adresy, historia w Google), a na każdej karcie pod ceną są przyciski
+// do przełączenia na drugą kartę. Nowa para: dopisz grupę (kody produktów => etykieta). Tylko wędki – nie zestawy.
+function pbfish_odmiany_grupy() {
+	return array(
+		array( 'etykieta' => 'Długość', 'kody' => array( 'SWD-2627451' => '45 cm', 'SWD-2627551' => '55 cm' ),
+			'opis' => '45 cm – wygodniejsza na siedząco, tuż przy otworze; 55 cm – większy zakres ruchu przynętą, lepsza na stojąco.' ),
+		array( 'etykieta' => 'Wersja', 'kody' => array( '2009000101739' => '70SUL', '2009000101746' => '70XUL' ), 'opis' => '' ),
+	);
+}
+add_action( 'woocommerce_single_product_summary', function () {
+	global $product;
+	if ( ! $product instanceof WC_Product || ! ( $sku = $product->get_sku() ) ) return;
+	foreach ( pbfish_odmiany_grupy() as $g ) {
+		if ( ! isset( $g['kody'][ $sku ] ) ) continue;
+		$h = '';
+		foreach ( $g['kody'] as $k => $et ) {
+			$k = (string) $k; // kody z samych cyfr (Larus) PHP zamienia w kluczach tablicy na liczby
+			$id = wc_get_product_id_by_sku( $k ); $p = $id ? wc_get_product( $id ) : null;
+			if ( ! $p || 'publish' !== $p->get_status() ) continue;
+			$cena = wp_strip_all_tags( wc_price( wc_get_price_to_display( $p ) ) ) . ( $p->is_in_stock() ? '' : ' · brak' );
+			$h .= $k === $sku
+				? '<span class="pb-odm-b on" aria-current="true"><b>' . esc_html( $et ) . '</b><small>' . esc_html( $cena ) . '</small></span>'
+				: '<a class="pb-odm-b" href="' . esc_url( get_permalink( $id ) ) . '"><b>' . esc_html( $et ) . '</b><small>' . esc_html( $cena ) . '</small></a>';
+		}
+		if ( substr_count( $h, 'pb-odm-b' ) < 2 ) return;
+		echo '<div class="pb-odm"><span class="pb-odm-l">' . esc_html( $g['etykieta'] ) . ':</span><div class="pb-odm-r">' . $h . '</div>'
+			. ( $g['opis'] ? '<p class="pb-odm-o">' . esc_html( $g['opis'] ) . '</p>' : '' ) . '</div>';
+		return;
+	}
+}, 12 );
+add_action( 'wp_head', function () {
+	if ( ! function_exists( 'is_product' ) || ! is_product() ) return; ?>
+<style>.pb-odm{margin:6px 0 12px}.pb-odm-l{display:block;font-size:13px;font-weight:600;color:#2b3a42;margin-bottom:6px}
+.pb-odm-r{display:flex;flex-wrap:wrap;gap:8px}.pb-odm-b{display:inline-flex;flex-direction:column;align-items:center;min-width:92px;padding:6px 14px;border:1.5px solid #c9d6de;border-radius:10px;color:#0b4f6c;text-decoration:none;line-height:1.25;background:#fff}
+.pb-odm-b b{font-size:15px}.pb-odm-b small{font-size:12px;color:#5d6f78}.pb-odm-b:hover{border-color:#0b4f6c}
+.pb-odm-b.on{border-color:#0b4f6c;box-shadow:0 0 0 1px #0b4f6c;background:#eef5f9}.pb-odm-o{font-size:13px;color:#5d6f78;margin:8px 0 0;line-height:1.45}</style>
+<?php } );

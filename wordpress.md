@@ -98,6 +98,9 @@ właścicielowi też najpierw sprawdzić. To żywy sklep – błędy kosztują.
   z tej samej kategorii (pbfish_wyprzedany_box). Strona główna: baner 1 „Dobierz przynętę na zimowe okonie”, przyciski Balansówki + Zestawy na start;
   sekcja „Zestawy na start – wędka + przynęty” (4 losowe, przed Wędkami). DO ZROBIENIA: baner w kategorii Wędki „Dobierz wędkę do przynęty”
   – gdy powstanie artykuł „Jaka wędka podlodowa” (plan poradnika, temat 4).
+- Przełącznik odmian między kartami (2026-12-14, pbfish.php pbfish_odmiany_grupy): wędki różniące się jednym parametrem zostają na osobnych kartach
+  (adresy, historia), pod ceną przyciski z ceną do przełączenia: Ice Doctor 45/55 cm (z linijką różnicy), Larus Snowflake 70SUL/70XUL. Tylko wędki, nie zestawy.
+  Nowa para = dopisać grupę (kody produktów => etykieta).
 - Strona główna (2026-12-06): kafelki kategorii – 6 stałych (Wędki, Balansówki, Blachy, VIB, Kołowrotki, Pudełka; {{KAT_KAFELKI}} w design.php),
   6 w rzędzie / 3+3 / 3+3; sekcje Wędki i kołowrotki / Balansówki / Blachy – po 8 produktów (losowo, bez brakujących na stanie),
   komputer i tablet 4 × 2, telefon 2 × 2 (CSS .pb-home-prod) + przycisk „Zobacz wszystkie …” tylko na telefonie.
