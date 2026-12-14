@@ -540,7 +540,8 @@ Czeka na innych:
   / „Nadanie: kurier odbiera” (gettext w pbfish-zamowienia.php, 2026-12-03).
   Paczki wędek (meta _pb_paczka, shipping.php $WEDKI_PACZKOMAT): Ice Doctor, Ice Compact, Multi Ice Hard = 50×8×8 (mieszczą się
   w Paczkomacie); pozostałe 80×8×8 – w koszyku bez Paczkomatu (skrytka max 64 cm), na karcie „tylko kurier”. Bałałajka, Larus Ice Bee
-  i Winter Catch mieszczą się w Paczkomacie (potwierdzone 2026-12-03) – 50×8×8. Apaczka: domyślnie nadanie POINT, punkt nadawczy ANY.
+  i Winter Catch mieszczą się w Paczkomacie (potwierdzone 2026-12-03) – 50×8×8. Ice Doctor 45 cm (SWD-2627451) też 50×8×8 – dopisany do $WEDKI_PACZKOMAT 2026-12-14
+  (wcześniej apply.sh ustawiał mu 80×8×8 → „tylko kurier”). Multi Ice Light 75 (MEZ-MUL75L) ma 80×8×8 – do potwierdzenia, czy mieści się jak Multi Ice Hard. Apaczka: domyślnie nadanie POINT, punkt nadawczy ANY.
   Domyślna paczka (przynęty): 20×10×10 cm (pre_option w mu-plugin); waga 1 kg – pole wagi Alsendo
   przyjmuje tylko pełne kg (0,5 blokowało zapis zamówienia w panelu, 2026-12-03). shipping.php przypisuje usługi: paczkomat = 41 InPost Paczkomat + mapa INPOST, kurier i pobranie
      = 42 InPost Kurier (kwota pobrania = suma zamówienia). Mapa działa w blokowym checkoucie (sprawdzone).
