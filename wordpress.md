@@ -272,6 +272,7 @@ właścicielowi też najpierw sprawdzić. To żywy sklep – błędy kosztują.
 - „W drodze” (2026-12-12, „najpierw z półki, potem z dostawy”): meta _pb_w_drodze (szt.) + _pb_w_drodze_dni (domyślnie 7) na produkcie prostym/wariancie,
   backorders = yes. Stan > 0: karta „Dostępny – 24 h (od ręki: N szt., kolejne w drodze)”, w koszyku „X od ręki, Y z dostawy – całość do N dni”;
   stan 0 = przedsprzedaż. Limit ilości = stan + w drodze (pole ilości, Store API, kontrola koszyka). Feed: Google preorder gdy stan 0, ilość = stan + w drodze.
+  Maile „brak na stanie / niski stan / zamówienie oczekujące” NIE idą, dopóki półka + w drodze > 0 (2026-12-15); „brak” dopiero przy wyczerpaniu dostawy.
   Przyjęcie dostawy: wp eval 'pbfish_w_drodze_przyjmij("SKU", ile);' (dodaje do stanu, kasuje meta, backorders = no). CENY i KOSZT (COGS) istniejących
   produktów przy dostawie NIE są zmieniane (decyzja właściciela 2026-12-12).
   PANEL (2026-12-12): Magazyn (produkt prosty) i Warianty → przy każdej wadze ramka „Towar w drodze”: W drodze (szt.), Dni wysyłki z dostawy (puste = 7),

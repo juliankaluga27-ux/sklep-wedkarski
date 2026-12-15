@@ -237,3 +237,20 @@ function pbfish_w_drodze_przyjmij( $sku, $ile = null ) {
 	$p = wc_get_product( $p->get_id() ); $p->delete_meta_data( '_pb_w_drodze' ); $p->delete_meta_data( '_pb_w_drodze_dni' ); $p->set_backorders( 'no' ); $p->save();
 	return $n;
 }
+
+// ---------- Maile o stanie a towar „w drodze” (2026-12-15) ----------
+// Sprzedaż z dostawy zbija stan do 0 / poniżej zera – WooCommerce wysyłał wtedy „Produktu brak na stanie” / „niski stan” / „zamówienie oczekujące”,
+// choć sztuki jadą. Mail idzie dopiero, gdy wyczerpie się półka + dostawa (prawdziwy brak), a „niski stan” – gdy półka + dostawa ≤ progu.
+function pbfish_w_drodze_wolne( $p ) { return $p instanceof WC_Product ? (int) $p->get_stock_quantity() + pbfish_w_drodze( $p ) : 0; }
+add_filter( 'woocommerce_should_send_no_stock_notification', function ( $wyslij, $id ) {
+	$p = wc_get_product( $id );
+	return ( $p && pbfish_w_drodze( $p ) && pbfish_w_drodze_wolne( $p ) > 0 ) ? false : $wyslij;
+}, 10, 2 );
+add_filter( 'woocommerce_should_send_low_stock_notification', function ( $wyslij, $id ) {
+	$p = wc_get_product( $id );
+	return ( $p && pbfish_w_drodze( $p ) && pbfish_w_drodze_wolne( $p ) > (int) get_option( 'woocommerce_notify_low_stock_amount', 2 ) ) ? false : $wyslij;
+}, 10, 2 );
+add_filter( 'woocommerce_email_recipient_backorder', function ( $do, $args ) {
+	$p = isset( $args['product'] ) && $args['product'] instanceof WC_Product ? $args['product'] : null;
+	return ( $p && pbfish_w_drodze( $p ) && pbfish_w_drodze_wolne( $p ) >= 0 ) ? '' : $do; // sprzedaż pokryta dostawą – bez maila
+}, 10, 2 );
