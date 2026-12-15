@@ -38,6 +38,19 @@ function pbfish_warianty_przed( $p ) {
 	$r['jakies'] = $pre > 0; $r['wszystkie'] = $n > 0 && $pre === $n;
 	return $c[ $id ] = $r;
 }
+/** Opis stanu do panelu: „półka: N · jedzie: W (S już sprzedane, F wolne)”. Stan ujemny = sprzedane z dostawy, która jeszcze nie dotarła. */
+function pbfish_stan_opis( $p, $krotko = false ) {
+	if ( ! $p instanceof WC_Product || ! $p->managing_stock() ) return 'stan —';
+	$st = (int) $p->get_stock_quantity(); $w = pbfish_w_drodze( $p );
+	$s = 'półka: <b>' . max( 0, $st ) . '</b>';
+	if ( $w ) {
+		$sprzed = max( 0, -$st ); $wolne = max( 0, $w + min( 0, $st ) );
+		$s .= ' · jedzie: <b>' . $w . '</b>' . ( $sprzed ? ' (' . $sprzed . ( $krotko ? ' sprzed.' : ' już sprzedane' ) . ', ' . $wolne . ' wolne)' : '' );
+	} elseif ( $st < 0 ) {
+		$s .= ' · <b style="color:#b11d1d">stan ' . $st . ' – sprzedano więcej niż było</b>';
+	}
+	return $s;
+}
 /** Ile sztuk jedzie w dostawie (dla SKU – produkt prosty albo wariant). */
 function pbfish_w_drodze( $p ) { return $p instanceof WC_Product ? max( 0, (int) $p->get_meta( '_pb_w_drodze' ) ) : 0; }
 function pbfish_w_drodze_dni( $p ) { $d = (int) $p->get_meta( '_pb_w_drodze_dni' ); return $d > 0 ? $d : 7; }
@@ -121,8 +134,15 @@ add_filter( 'woocommerce_admin_stock_html', function ( $html, $p ) {
 	foreach ( $el as $i ) { $w += pbfish_w_drodze( $i ); $st += max( 0, (int) $i->get_stock_quantity() ); }
 	$d = pbfish_przed_dni( $p );
 	$dr = function ( $x ) { return $x ? '<br><span style="color:#0b4f6c;font-weight:600">w drodze: ' . $x . ' szt.</span>' : ''; };
-	if ( $d ) return '<mark class="onbackorder" style="color:#e07a1f;font-weight:600;background:none">Przedsprzedaż ' . $d . ' dni</mark>' . $dr( $w ?: $st );
-	return $html . $dr( $w );
+	if ( $p->is_type( 'variable' ) && count( $el ) > 1 ) { // rozpiska wag: półka / jedzie (2026-12-15)
+		$r = '';
+		foreach ( $el as $i ) {
+			if ( 'publish' !== $i->get_status() ) continue;
+			$r .= '<br><span style="font-size:12px;white-space:nowrap">' . esc_html( $i->get_meta( '_pb_waga' ) ?: implode( ' ', $i->get_attributes() ) ) . ': ' . pbfish_stan_opis( $i, true ) . '</span>';
+		}
+	}
+	if ( $d ) return '<mark class="onbackorder" style="color:#e07a1f;font-weight:600;background:none">Przedsprzedaż ' . $d . ' dni</mark>' . $dr( $w ?: $st ) . ( $r ?? '' );
+	return $html . $dr( $w ) . ( $r ?? '' );
 }, 10, 2 );
 
 // ---------- Koszyk / zamówienie ----------
@@ -189,7 +209,7 @@ add_action( 'woocommerce_variation_header', function ( $variation ) {
 	echo '<span class="pb-war-info"><b>' . esc_html( $v->get_sku() ?: '—' ) . '</b> · cena ' . ( $cena ? wc_price( $cena ) : '—' )
 		. ' · koszt ' . ( $koszt ? wc_price( $koszt ) : '<span style="color:#b11d1d">brak</span>' )
 		. ( null !== $m ? ' · marża <b>' . $m . '%</b>' : '' )
-		. ' · stan <b>' . ( $v->managing_stock() ? (int) $v->get_stock_quantity() : '—' ) . '</b></span>';
+		. ' · ' . pbfish_stan_opis( $v ) . '</span>';
 } );
 add_action( 'admin_head', function () { echo '<style>.pb-war-info{display:inline-block;margin-left:14px;font-size:13px;color:#2b3a42;vertical-align:middle}.pb-war-info .amount{font-weight:600}</style>'; } );
 
