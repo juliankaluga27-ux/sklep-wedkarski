@@ -22,7 +22,7 @@ $C = array(
 	'CZAS_WYSYLKI'         => '24 h',
 	'DATA'                 => '1 grudnia 2026 r.',
 	// Przelewy24: true dopiero gdy płatność działa (czekamy na odpowiedź P24 w sprawie konta, 2026-12-01)
-	'P24'                  => false,
+	'P24'                  => true, // 2026-12-15: Przelewy24 przez interfejs Dotpay (pbfish-p24.php), test 1 zł OK
 );
 $p24 = ! empty( $C['P24'] );
 $C['PLATNOSC_Z_GORY'] = $p24 ? 'z góry (Przelewy24, przelew tradycyjny)' : 'z góry (przelew tradycyjny)';
@@ -358,14 +358,21 @@ $mods = array(
 foreach ( $mods as $k => $v ) set_theme_mod( $k, $v );
 // Kalkulator rat Przelewy24 (karta produktu, zamówienie) - razem z przełącznikiem P24
 foreach ( array( 'p24_installments_enabled', 'p24_installments_show_widget_on_product', 'p24_installments_show_widget_on_checkout', 'p24_installments_show_as_payment_method', 'p24_installments_show_simulator' ) as $opt ) {
-	if ( get_option( $opt, null ) !== null ) update_option( $opt, $p24 ? 'yes' : 'no' );
+	if ( get_option( $opt, null ) !== null ) update_option( $opt, 'no' ); // stara wtyczka woo-przelewy24 nie działa z kontem po Dotpay (401) – zawsze wyłączona
 }
-foreach ( array( 'woocommerce_p24-online-payments_settings', 'woocommerce_p24-card_settings' ) as $opt ) {
+foreach ( array( 'woocommerce_p24-online-payments_settings', 'woocommerce_p24-card_settings', 'woocommerce_p24-blik_settings', 'woocommerce_p24-google-pay_settings', 'woocommerce_p24-apple-pay_settings' ) as $opt ) {
 	$g = get_option( $opt );
 	if ( ! is_array( $g ) ) continue;
-	$g['enabled'] = $p24 ? 'yes' : 'no';
+	$g['enabled'] = 'no';
 	update_option( $opt, $g );
-	pb( "$opt: " . ( $p24 ? 'włączone' : 'wyłączone (przełącznik P24 w $C)' ) );
+}
+// Przelewy24 przez interfejs Dotpay (mu-plugins/pbfish-p24.php) – włączana przełącznikiem P24, tylko gdy w panelu jest ID i PIN
+$g = get_option( 'woocommerce_pbfish_p24_settings' );
+if ( is_array( $g ) ) {
+	$ma_dane = '' !== trim( (string) ( $g['dp_id'] ?? '' ) ) && '' !== trim( (string) ( $g['dp_pin'] ?? '' ) );
+	$g['enabled'] = ( $p24 && $ma_dane ) ? 'yes' : 'no';
+	update_option( 'woocommerce_pbfish_p24_settings', $g );
+	pb( 'Przelewy24 (Dotpay): ' . ( 'yes' === $g['enabled'] ? 'włączona' : 'wyłączona' ) );
 }
 pb( 'ustawiono ' . count( $mods ) . ' opcji' );
 

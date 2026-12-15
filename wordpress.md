@@ -577,7 +577,12 @@ Czeka na innych:
      potwierdzenie przez URLC https://pbfish.pl/?pbfish_p24=urlc (podpis sha256, ID konta, kwota = suma zamówienia → payment_complete), log WooCommerce „pbfish-p24”.
      ID i PIN wpisuje właściciel w panelu (WooCommerce → Płatności); bez nich bramka niewidoczna. Zamówienie „oczekuje na płatność”, stan zdjęty od razu.
      Stara wtyczka woo-przelewy24 (401) zostaje wyłączona. Po pierwszej udanej płatności testowej: przełącznik P24 w design.php (stopka, Dostawa i płatności)
-     – UWAGA: design.php przy P24=true włącza też bramki woo-przelewy24, trzeba to wtedy zmienić.
+     URUCHOMIONE 2026-12-15: konto Dotpay ID 159775 (to samo co molly.pl; w P24 167407), PIN wpisany w panelu, adres dproxy.przelewy24.pl/t2/ (jak molly).
+     Test 1 zł (#1424) zapłacony BLIK – URLC przyszło ~30 s po płatności (podpis OK; błąd: obsługa na 'init' 1 nie widziała zamówienia → przeniesione na wp_loaded).
+     Strona P24: „Online Trade Services Kamil Kaluga przypisane do: PB Fish (pbfish.pl)” (p_info), po płatności „odbiorca … (www.molly.pl)” – nazwy konta nie zmienimy.
+     Strona „dziękujemy”: odświeża się co 6 s (max 3 min) do potwierdzenia, potem „✓ Płatność otrzymana”. design.php: P24=true → stopka BLIK/Przelewy24/Karta,
+     Dostawa i płatności; stara wtyczka woo-przelewy24 zawsze wyłączona. Test zakupu przez kasę (#1426, 41,90 zł) → strona P24 z kwotą, anulowane, stan wrócił.
+     Osobne konto dla pbfish (169238) – gdy P24 poda jego ID Dotpay i PIN, zmienić w panelu.
    - E-mail: Google One (100 GB) NIE daje adresu we własnej domenie. Opcje: Google Workspace (płatny) albo darmowo:
      przekierowanie sklep@pbfish.pl → Gmail (np. ImprovMX, rekordy MX w home.pl) + wysyłka przez SMTP (np. Brevo) dla sklepu i Gmaila.
      Sklep NIE wysyła jeszcze maili (brak SMTP).

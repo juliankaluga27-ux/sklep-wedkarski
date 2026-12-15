@@ -114,7 +114,7 @@ function pbfish_p24_podpis_ok( array $d, $pin ) {
 }
 
 // ---------- Powiadomienie URLC (Przelewy24/Dotpay → sklep) ----------
-add_action( 'init', function () {
+add_action( 'wp_loaded', function () { // po pełnym starcie WooCommerce (na 'init' 1 wc_get_order zwracał false – test 15.12)
 	if ( ( $_GET['pbfish_p24'] ?? '' ) !== 'urlc' ) return;
 	nocache_headers();
 	header( 'Content-Type: text/plain; charset=utf-8' );
@@ -124,7 +124,7 @@ add_action( 'init', function () {
 	if ( 'POST' !== ( $_SERVER['REQUEST_METHOD'] ?? '' ) || '' === $c['pin'] ) { status_header( 400 ); echo 'ERR'; exit; }
 	// serwery powiadomień Przelewy24 (z ustawień molly.pl) – tylko do logu; bezpieczeństwo zapewnia podpis z PIN-em
 	$ip = trim( explode( ',', (string) ( $_SERVER['HTTP_X_FORWARDED_FOR'] ?? $_SERVER['REMOTE_ADDR'] ?? '' ) )[0] );
-	if ( ! in_array( $ip, array( '5.252.202.255', '5.252.202.254', '20.215.81.124' ), true ) ) $log( "URLC z nieznanego IP $ip" );
+	if ( ! in_array( $ip, array( '5.252.202.255', '5.252.202.254', '20.215.81.124', '193.178.213.118' ), true ) ) $log( "URLC z nieznanego IP $ip" );
 	if ( ! pbfish_p24_podpis_ok( $d, $c['pin'] ) || (string) ( $d['id'] ?? '' ) !== $c['id'] ) {
 		$log( 'URLC odrzucone (podpis/ID): ' . wp_json_encode( array_intersect_key( $d, array_flip( array( 'id', 'operation_number', 'operation_status', 'control' ) ) ) ) );
 		status_header( 400 ); echo 'ERR'; exit;
@@ -152,7 +152,7 @@ add_action( 'init', function () {
 		$order->add_order_note( "Przelewy24: zwrot " . ( $d['operation_amount'] ?? '' ) . ' ' . ( $d['operation_currency'] ?? '' ) . " (transakcja $nr)." );
 	}
 	echo 'OK'; exit;
-}, 1 );
+} );
 
 // ---------- Strona „dziękujemy” – płatność jeszcze niepotwierdzona ----------
 add_action( 'woocommerce_thankyou_' . PBFISH_P24_ID, function ( $order_id ) {
@@ -160,9 +160,17 @@ add_action( 'woocommerce_thankyou_' . PBFISH_P24_ID, function ( $order_id ) {
 	if ( ! $o || ! $o->needs_payment() ) return;
 	$fail = isset( $_GET['status'] ) && 'FAIL' === strtoupper( (string) $_GET['status'] );
 	echo '<div class="pb-p24-info" style="border:1px solid #e07a1f;border-radius:8px;padding:14px 16px;margin:0 0 20px;background:#fff7ef">'
-		. ( $fail ? '<strong>Płatność nie została zakończona.</strong> ' : '<strong>Czekamy na potwierdzenie płatności z Przelewy24</strong> – zwykle trwa to kilka sekund. ' )
+		. ( $fail ? '<strong>Płatność nie została zakończona.</strong> ' : '<strong>Czekamy na potwierdzenie płatności z Przelewy24</strong> – zwykle do minuty. Strona odświeży się sama. ' )
 		. '<a href="' . esc_url( $o->get_checkout_payment_url() ) . '">' . ( $fail ? 'Zapłać ponownie' : 'Jeśli płatność się nie udała – zapłać ponownie' ) . '</a>.</div>';
+	// automatyczne odświeżanie co 6 s (najwyżej 3 min), aż przyjdzie potwierdzenie URLC
+	if ( ! $fail ) echo "<script>(function(){var k='pbp24_'+" . (int) $order_id . ",n=+(sessionStorage.getItem(k)||0);if(n<30){sessionStorage.setItem(k,n+1);setTimeout(function(){location.reload();},6000);}})();</script>";
 } );
+
+add_action( 'woocommerce_thankyou_' . PBFISH_P24_ID, function ( $order_id ) {
+	$o = wc_get_order( $order_id );
+	if ( ! $o || $o->needs_payment() || ! $o->is_paid() ) return;
+	echo '<div class="pb-p24-ok" style="border:1px solid #2e7d32;border-radius:8px;padding:14px 16px;margin:0 0 20px;background:#f1f8f1"><strong>✓ Płatność otrzymana.</strong> Zamówienie przekazaliśmy do realizacji – potwierdzenie wysłaliśmy e-mailem.</div>';
+}, 9 );
 
 // ---------- Koszyk blokowy ----------
 add_action( 'woocommerce_blocks_loaded', function () {
