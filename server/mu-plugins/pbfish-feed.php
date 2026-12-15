@@ -67,6 +67,7 @@ function pbfish_feed_xml( $google = false ) {
 
 		foreach ( $pozycje as $i ) {
 			if ( ! $i->get_sku() ) continue;
+			if ( $google && $i->is_type( 'variation' ) && 'publish' !== $i->get_status() ) continue; // wyłączony wariant: nie do Google (na stronie go nie ma); Allegro dostaje stan 0
 			$wariant = $i->is_type( 'variation' );
 			// cechy: atrybuty produktu, w wariancie nadpisane wagą i długością wariantu
 			$cechy = array();

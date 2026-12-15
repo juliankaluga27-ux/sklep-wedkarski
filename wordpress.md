@@ -260,6 +260,8 @@ właścicielowi też najpierw sprawdzić. To żywy sklep – błędy kosztują.
 - Nadwyżka w paczce (poza fakturami – do wyjaśnienia ze Straideris): +5 BZ-4593TN (stan 20), 5 × BL-DL04TGX → #30 Deep Luster czarna
   z czerwoną głową zamieniona na produkt z wariantami 4 g (19,90, #1252) / 11 g (#1253), ADRES BEZ ZMIAN (jednorazowe/deep-luster-tgx-4g-2026-12-11.php).
   2026-12-14: naprawiony brak wyboru wagi (#30 – waga nie była „do wariantów”, warianty bez wagi; ten sam błąd co w warianty-dostawa). Audyt sprawdza teraz wybór wariantu na kartach.
+  2026-12-14 (właściciel): 11 g wprowadzone błędnie – wariant BL-DL11TGX wyłączony (prywatny, stan 0; w feedzie Allegro stan 0, w Google brak), nowy 7 g BL-DL07TGX
+  (#1401, 29,90 zł, 5 szt., 42 mm, koszt 9,46 jak DL07TG). Opis/parametry/SEO: 4 g i 7 g. Adres karty bez zmian (zawiera „11-g-50-mm”).
 - Usunięte wzmianki o uciągu/ruchu wody (zasada „jeziora”) z 9 opisów balansówek Iron Wolf, artykułów #851 i #1007 i z tresci.php.
 
 ## Przedsprzedaż (2026-12-07, server/mu-plugins/pbfish-przedsprzedaz.php)

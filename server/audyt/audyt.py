@@ -103,7 +103,7 @@ def audyt_stron():
             problemy['SEO: opisy'].append(f'{sciezka}: opis {len(d)} zn.')
         if h1 != 1:
             problemy['SEO: nagłówki H1'].append(f'{sciezka}: H1 = {h1}')
-        if 'variations_form' in h and 'name="attribute_' not in h:
+        if re.search(r'<form[^>]+class="[^"]*variations_form', h) and 'name="attribute_' not in h:
             problemy['Sklep: produkty z wariantami'].append(f'{sciezka}: brak wyboru wariantu (wagi/rozmiaru) – klient nie może kupić')
         tytuly[t].append(sciezka)
         if d:
