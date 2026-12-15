@@ -295,6 +295,9 @@ właścicielowi też najpierw sprawdzić. To żywy sklep – błędy kosztują.
   ($WEDKI_PACZKOMAT). Ceny ze wzoru ×2 (decyzja właściciela, mimo rynku: Spiritual 139 zł x-fish.pl, Platinum Spirit M ~18,90 € LT).
   SKU tymczasowe (brak kodów na proformie). Zdjęcia dealerów: Spiritual x-fish.pl; Platinum Spirit – zdjęcia wersji M 63 (zvejoklis.lt) dla UL i L.
   Opisy tylko z faktów dealerów. Przełącznik „Wersja 63 cm UL | 83 cm L” (pbfish_odmiany_grupy).
+  Opisy sklepu (2026-12-15): teksty GPT poprawione (jednorazowe/larus-vivafish-opisy-2026-12-15.json); poprzednie opisy z poprawkami właściciela
+  (Spiritual: blaszki i balansówki 7–15 g; 63 UL: małe blaszki i balansówki) → _pb_allegro_opis (oferty Allegro). Zdjęcia z katalogu larusfishing.eu mają
+  znak wodny Larus – NIE używać jako głównych.
 
 ## Dostawa z faktur STR 20262226 + STR 20262259 (2026-12-07, setup/jednorazowe/nowe-produkty-2026-12-07.php)
 - OPUBLIKOWANE 2026-12-07 (przedsprzedaż 6 dni, stan z faktury, ceny wg wzoru, cykady 39,90): #887 Multi Ice Light 75 (MEZ-MUL75L), #888 Ice Doctor Light 45 cm
