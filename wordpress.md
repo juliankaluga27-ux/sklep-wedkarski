@@ -389,7 +389,7 @@ Właściciel:
 - Lucky John/Norfin DOSZŁY (2026-12-14): 26 produktów przestawionych na 24 h (usunięte _pb_wysylka_dni); feed Google in stock, audyt 0 problemów.
 - Rock 4 g (#34, #32): na zdjęciach drugi bok z napisem „7g” – sprawdzić, czy to zdjęcia wersji 4 g.
 - Opinie z Allegro – właściciel dodaje w edycji produktów (ramka „Dodaj opinię klienta z Allegro”).
-- Merchant Center w trakcie weryfikacji („Wprowadzanie w błąd”, /home/deploy/merchant-problem.md): bez masowych zmian cen/dostępności; „Pobierz teraz” feedu (EAN LJ).
+- Merchant Center: weryfikacja „Wprowadzanie w błąd” ZAKOŃCZONA – produkty zatwierdzone 2026-12-15 (/home/deploy/merchant-problem.md).
 - Ceny Lucky John na Allegro – właściciel podnosi w narzędziu Allegro.
 Do decyzji:
 - Płatności online: P24 albo równolegle Tpay/PayU z BLIK (największy hamulec konwersji – teraz tylko przelew tradycyjny + pobranie).
