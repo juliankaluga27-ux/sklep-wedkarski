@@ -1115,6 +1115,7 @@ function pbfish_odmiany_grupy() {
 		array( 'etykieta' => 'Długość', 'kody' => array( 'SWD-2627451' => '45 cm', 'SWD-2627551' => '55 cm' ),
 			'opis' => '45 cm – wygodniejsza na siedząco, tuż przy otworze; 55 cm – większy zakres ruchu przynętą.' ),
 		array( 'etykieta' => 'Wersja', 'kody' => array( '2009000101739' => '70SUL', '2009000101746' => '70XUL' ), 'opis' => '' ),
+		array( 'etykieta' => 'Wersja', 'kody' => array( 'LAR-PS63UL' => '63 cm UL', 'LAR-PS83L' => '83 cm L' ), 'opis' => '' ), // 2026-12-15
 	);
 }
 add_action( 'woocommerce_single_product_summary', function () {

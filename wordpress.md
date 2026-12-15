@@ -288,6 +288,14 @@ właścicielowi też najpierw sprawdzić. To żywy sklep – błędy kosztują.
   (SR-ME12004/12007), SPRZEDAŻ NA SZTUKI 9,90 (paczka 10 szt. = 10 w drodze); główne zdjęcie = 1 kiwok, paczka w galerii z dopiskiem „przedmiotem sprzedaży jest 1 sztuka”.
   Ceny w zamówieniu wyższe niż COGS (np. Kolibri 15,70 vs 14,13 €) – NIE aktualizować kosztów: Straideris obniży ceny na proformie (właściciel 2026-12-12).
 
+## Larus z Viva Fish (2026-12-15, proforma 39/2026, jednorazowe/larus-vivafish-2026-12-15.php)
+- Dostawca: VIVA FISH sp. z o.o. (Kampinos), rabat 10 %. 3 wędki po 5 szt., OPUBLIKOWANE, „w drodze” 5 szt. / 6 dni (dostawa pt 18.12):
+  #1408 LAR-SPIR60M Spiritual 60 cm Medium 179,90 (koszt 86,04; paczka 80×8×8 – kurier, do sprawdzenia 18.12, czy 1- czy 2-częściowa),
+  #1410 LAR-PS63UL Platinum Spirit 63 cm UL 139,90 (66,86), #1413 LAR-PS83L Platinum Spirit 83 cm L 149,90 (72,39) – carbon, 2 części, Paczkomat
+  ($WEDKI_PACZKOMAT). Ceny ze wzoru ×2 (decyzja właściciela, mimo rynku: Spiritual 139 zł x-fish.pl, Platinum Spirit M ~18,90 € LT).
+  SKU tymczasowe (brak kodów na proformie). Zdjęcia dealerów: Spiritual x-fish.pl; Platinum Spirit – zdjęcia wersji M 63 (zvejoklis.lt) dla UL i L.
+  Opisy tylko z faktów dealerów. Przełącznik „Wersja 63 cm UL | 83 cm L” (pbfish_odmiany_grupy).
+
 ## Dostawa z faktur STR 20262226 + STR 20262259 (2026-12-07, setup/jednorazowe/nowe-produkty-2026-12-07.php)
 - OPUBLIKOWANE 2026-12-07 (przedsprzedaż 6 dni, stan z faktury, ceny wg wzoru, cykady 39,90): #887 Multi Ice Light 75 (MEZ-MUL75L), #888 Ice Doctor Light 45 cm
   (SWD-2627451, 50 szt., zdjęcia wspólne z #103), #889 Ice Pulse Hard 73 (MEZ-IWP29730H), #890 Ice VIB 64 (MEZ-VIB64), #891 Kolibri Ice 100 cm 1–11 g
