@@ -59,7 +59,9 @@ function pbfish_p24_wlaczone() {
 		$s = get_option( $opt );
 		if ( is_array( $s ) && 'yes' === ( $s['enabled'] ?? '' ) ) return true;
 	}
-	return false;
+	// Przelewy24 przez interfejs Dotpay (pbfish-p24.php) – gdy włączona i ma ID + PIN
+	$s = get_option( 'woocommerce_pbfish_p24_settings' );
+	return is_array( $s ) && 'yes' === ( $s['enabled'] ?? '' ) && function_exists( 'pbfish_p24_cfg' ) && '' !== pbfish_p24_cfg()['id'] && '' !== pbfish_p24_cfg()['pin'];
 }
 // zamówienie „wstrzymane” (przelew) też można opłacić przez P24 ze strony płatności
 add_filter( 'woocommerce_valid_order_statuses_for_payment', function ( $st ) {

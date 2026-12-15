@@ -572,6 +572,12 @@ Czeka na innych:
      Do czasu odpowiedzi: 'P24' => false w $C (design.php) wyłącza bramki P24 (online + karta), stopkę i opis na stronie
      Dostawa i płatności. Po naprawie: ustawić true i `bash server/apply.sh`. W koszyku: przelew tradycyjny + pobranie.
      W panelu P24: Moje konto → Konfiguracja API → adres IP serwera 217.154.223.138; Merchant ID, klucz CRC i API wpisuje właściciel.
+   - Przelewy24 przez interfejs Dotpay (2026-12-15, mu-plugins/pbfish-p24.php + pbfish-p24/blocks.js): konto P24 przejęte z Dotpay – jak molly.pl/june.pl.
+     ssl.dotpay.pl/t2/ przekierowuje na go.przelewy24.pl (sprawdzone). Bramka „pbfish_p24”: płatność GET z chk (sha256 PIN + pola w kolejności Dotpay),
+     potwierdzenie przez URLC https://pbfish.pl/?pbfish_p24=urlc (podpis sha256, ID konta, kwota = suma zamówienia → payment_complete), log WooCommerce „pbfish-p24”.
+     ID i PIN wpisuje właściciel w panelu (WooCommerce → Płatności); bez nich bramka niewidoczna. Zamówienie „oczekuje na płatność”, stan zdjęty od razu.
+     Stara wtyczka woo-przelewy24 (401) zostaje wyłączona. Po pierwszej udanej płatności testowej: przełącznik P24 w design.php (stopka, Dostawa i płatności)
+     – UWAGA: design.php przy P24=true włącza też bramki woo-przelewy24, trzeba to wtedy zmienić.
    - E-mail: Google One (100 GB) NIE daje adresu we własnej domenie. Opcje: Google Workspace (płatny) albo darmowo:
      przekierowanie sklep@pbfish.pl → Gmail (np. ImprovMX, rekordy MX w home.pl) + wysyłka przez SMTP (np. Brevo) dla sklepu i Gmaila.
      Sklep NIE wysyła jeszcze maili (brak SMTP).
