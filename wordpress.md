@@ -277,6 +277,8 @@ właścicielowi też najpierw sprawdzić. To żywy sklep – błędy kosztują.
   produktów przy dostawie NIE są zmieniane (decyzja właściciela 2026-12-12).
   PANEL (2026-12-12): Magazyn (produkt prosty) i Warianty → przy każdej wadze ramka „Towar w drodze”: W drodze (szt.), Dni wysyłki z dostawy (puste = 7),
   „Towar dojechał” (dodaje sztuki do stanu, czyści, backorders = no). Wpisanie „W drodze” włącza sprzedaż ponad stan. Przetestowane na kopiach w panelu.
+  Korekta stanu +/− (2026-12-15, ta sama ramka): „+1” = anulowanie/zwrot (np. Allegro po zapłacie – narzędzie Allegro oddaje sztukę TYLKO przy anulowaniu
+  przed zapłatą), „−1” = sprzedaż poza sklepem i Allegro; dodaje się do stanu z formularza, historia (meta _pb_korekty, ostatnie 20, 3 widoczne).
   Lista produktów w panelu: oba sposoby (czas wysyłki przy produkcie – Lucky John; „w drodze” – Iron Wolf) = „Przedsprzedaż N dni · w drodze: X szt.”.
   Zamówienie Iron Wolf (przyjazd ok. 18.12): SWD-275010X 10, RIT-UL080 10, BZ-4492NA/BL-DL04TG/BL-RC04SG/BL-RC04CS/BL-SW07CG 5, VIB-042C 3,
   BZ-4492TX/BL-RU07SC/MEZ-IWC2460ML 5 (stan 1), MEZ-IWP29730H 3, MEZ-S2SPOT28 3; nowe wagi jako warianty (jednorazowe/warianty-dostawa-2026-12-12.php):

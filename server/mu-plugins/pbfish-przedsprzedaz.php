@@ -95,12 +95,32 @@ function pbfish_w_drodze_pola_html( $p, $sfx = '', $wariant = false ) {
 	echo $f( '_pb_w_drodze', 'W drodze (szt.)', $w ?: '', 'Ile sztuk jedzie w dostawie. Puste/0 = nic nie jedzie.' );
 	echo $f( '_pb_w_drodze_dni', 'Dni wysyłki z dostawy', $d ?: '', 'Gdy półka pusta: „Przedsprzedaż – wysyłka do N dni”. Puste = 7.' );
 	if ( $w ) echo '<p class="' . ( $wariant ? 'form-row form-row-full' : 'form-field' ) . '"><label><input type="checkbox" name="_pb_w_drodze_przyjmij' . $sfx . '" value="1"> <b>Towar dojechał</b> – dodaj ' . $w . ' szt. do stanu i wyczyść „W drodze”</label></p>';
+	// Korekta stanu +/- (2026-12-15): anulowanie/zwrot na Allegro po zapłacie (+1), sprzedaż poza sklepem i Allegro (-1) – bez liczenia stanu docelowego
+	$kl = $wariant ? 'form-row form-row-full' : 'form-field';
+	echo '<p class="' . $kl . ' _pb_korekta_field"><label for="_pb_korekta' . $sfx . '"' . ( $wariant ? ' style="display:block"' : '' ) . '>Korekta stanu (szt.)</label>'
+		. '<input type="number" step="1" style="width:80px" name="_pb_korekta' . $sfx . '" id="_pb_korekta' . $sfx . '" placeholder="np. +1" value=""> '
+		. '<input type="text" style="width:220px" name="_pb_korekta_powod' . $sfx . '" placeholder="powód, np. anulowanie Allegro" value="">'
+		. ' <span class="description" style="display:block;color:#646970">+1 = oddaj sztukę (anulowanie / zwrot), −1 = zdejmij (sprzedaż poza sklepem i Allegro). Dodaje się do stanu po zapisaniu.</span></p>';
+	$hist = $p ? $p->get_meta( '_pb_korekty' ) : array();
+	$hist = is_array( $hist ) ? array_values( array_filter( $hist, 'is_array' ) ) : array(); // puste pole = brak historii (nie [""])
+	if ( $hist ) {
+		echo '<p class="' . $kl . '" style="font-size:12px;color:#646970;margin-top:0">Ostatnie korekty: ';
+		foreach ( array_slice( array_reverse( $hist ), 0, 3 ) as $h ) echo esc_html( $h['d'] . ' ' . ( $h['n'] > 0 ? '+' : '' ) . $h['n'] . ' (' . $h['s1'] . '→' . $h['s2'] . ( $h['p'] ? ', ' . $h['p'] : '' ) . ')' ) . '; ';
+		echo '</p>';
+	}
 	echo '<div style="clear:both"></div></div>';
 }
 /** Zapis pól z formularza; $sfx = '' (produkt) lub '[N]' (wariant). Zwraca true, gdy coś zmieniono. */
 function pbfish_w_drodze_zapisz( $p, $i = null ) {
 	$get = function ( $k ) use ( $i ) { if ( null === $i ) return isset( $_POST[ $k ] ) ? wp_unslash( $_POST[ $k ] ) : null; return isset( $_POST[ $k ][ $i ] ) ? wp_unslash( $_POST[ $k ][ $i ] ) : null; };
 	$w = $get( '_pb_w_drodze' ); if ( null === $w ) return; // pola nie było w formularzu – nic nie ruszamy
+	$kor = (int) $get( '_pb_korekta' );
+	if ( $kor && $p->managing_stock() ) { // korekta +/- do stanu z formularza, z historią (ostatnie 20)
+		$s1 = (int) $p->get_stock_quantity(); $p->set_stock_quantity( $s1 + $kor );
+		$hist = $p->get_meta( '_pb_korekty' ); $hist = is_array( $hist ) ? array_values( array_filter( $hist, 'is_array' ) ) : array();
+		$hist[] = array( 'd' => wp_date( 'Y-m-d H:i' ), 'n' => $kor, 's1' => $s1, 's2' => $s1 + $kor, 'p' => sanitize_text_field( (string) $get( '_pb_korekta_powod' ) ), 'u' => get_current_user_id() );
+		$p->update_meta_data( '_pb_korekty', array_slice( $hist, -20 ) );
+	}
 	$w = max( 0, (int) $w ); $d = max( 0, (int) $get( '_pb_w_drodze_dni' ) ); $stare = pbfish_w_drodze( $p );
 	if ( $get( '_pb_w_drodze_przyjmij' ) && $stare ) { // towar dojechał: stan z formularza + dostawa
 		$p->set_stock_quantity( (int) $p->get_stock_quantity() + $stare );
