@@ -58,7 +58,7 @@ function pbfish_p24_cfg() {
 	return array(
 		'id'   => preg_replace( '/\D/', '', (string) ( $s['dp_id'] ?? '' ) ),
 		'pin'  => trim( (string) ( $s['dp_pin'] ?? '' ) ),
-		'host' => ( 'yes' === ( $s['testowa'] ?? 'no' ) ) ? 'https://ssl.dotpay.pl/test_payment/' : 'https://ssl.dotpay.pl/t2/',
+		'host' => ( 'yes' === ( $s['testowa'] ?? 'no' ) ) ? 'https://ssl.dotpay.pl/test_payment/' : 'https://dproxy.przelewy24.pl/t2/', // adres jak w molly.pl (ssl.dotpay.pl/t2/ też działa)
 	);
 }
 function pbfish_p24_urlc() { return home_url( '/?pbfish_p24=urlc' ); }
@@ -87,6 +87,8 @@ function pbfish_p24_url( WC_Order $order ) {
 		'firstname'   => $order->get_billing_first_name(),
 		'lastname'    => $order->get_billing_last_name(),
 		'email'       => $order->get_billing_email(),
+		'p_info'      => 'PB Fish (pbfish.pl)',   // na stronie P24: „Online Trade Services Kamil Kaluga przypisane do: PB Fish (pbfish.pl)”
+		'p_email'     => 'sklep@pbfish.pl',
 	);
 	$p['chk'] = hash( 'sha256', $c['pin'] . implode( '', array_values( $p ) ) );
 	return $c['host'] . '?' . http_build_query( $p, '', '&', PHP_QUERY_RFC3986 );
@@ -120,6 +122,9 @@ add_action( 'init', function () {
 	$c = pbfish_p24_cfg();
 	$log = function ( $m ) { if ( function_exists( 'wc_get_logger' ) ) wc_get_logger()->info( $m, array( 'source' => 'pbfish-p24' ) ); };
 	if ( 'POST' !== ( $_SERVER['REQUEST_METHOD'] ?? '' ) || '' === $c['pin'] ) { status_header( 400 ); echo 'ERR'; exit; }
+	// serwery powiadomień Przelewy24 (z ustawień molly.pl) – tylko do logu; bezpieczeństwo zapewnia podpis z PIN-em
+	$ip = trim( explode( ',', (string) ( $_SERVER['HTTP_X_FORWARDED_FOR'] ?? $_SERVER['REMOTE_ADDR'] ?? '' ) )[0] );
+	if ( ! in_array( $ip, array( '5.252.202.255', '5.252.202.254', '20.215.81.124' ), true ) ) $log( "URLC z nieznanego IP $ip" );
 	if ( ! pbfish_p24_podpis_ok( $d, $c['pin'] ) || (string) ( $d['id'] ?? '' ) !== $c['id'] ) {
 		$log( 'URLC odrzucone (podpis/ID): ' . wp_json_encode( array_intersect_key( $d, array_flip( array( 'id', 'operation_number', 'operation_status', 'control' ) ) ) ) );
 		status_header( 400 ); echo 'ERR'; exit;
