@@ -196,3 +196,47 @@ add_action( 'woocommerce_blocks_loaded', function () {
 	}
 	add_action( 'woocommerce_blocks_payment_method_type_registration', function ( $reg ) { $reg->register( new Pbfish_P24_Blocks() ); } );
 } );
+
+// ---------- Narzędzie: sprawdzenie innego konta Dotpay (ID + PIN) bez zapisywania (2026-12-16) ----------
+// WooCommerce → Sprawdź konto Dotpay. Tworzy testową płatność 1 zł (bez płacenia) i patrzy, czy Przelewy24 pokazuje stronę
+// płatności (trnRequest = ID i PIN poprawne) czy błąd (trnError). PIN nie jest nigdzie zapisywany ani logowany.
+add_action( 'admin_menu', function () {
+	add_submenu_page( 'woocommerce', 'Sprawdź konto Dotpay', 'Sprawdź konto Dotpay', 'manage_woocommerce', 'pbfish-dotpay-test', 'pbfish_dotpay_test_strona' );
+}, 99 );
+function pbfish_dotpay_sprawdz( $id, $pin ) {
+	$p = array( 'api_version' => 'dev', 'lang' => 'pl', 'id' => $id, 'amount' => '1.00', 'currency' => 'PLN', 'description' => 'Test konta', 'control' => 'test-' . time(), 'url' => home_url( '/' ), 'type' => '0' );
+	$p['chk'] = hash( 'sha256', $pin . implode( '', $p ) );
+	$url = 'https://dproxy.przelewy24.pl/t2/?' . http_build_query( $p, '', '&', PHP_QUERY_RFC3986 );
+	for ( $i = 0; $i < 6; $i++ ) {
+		$r = wp_remote_get( $url, array( 'redirection' => 0, 'timeout' => 20 ) );
+		if ( is_wp_error( $r ) ) return 'blad';
+		$l = wp_remote_retrieve_header( $r, 'location' );
+		if ( ! $l ) break;
+		$url = $l;
+	}
+	if ( false !== strpos( $url, '/trnRequest/' ) ) return 'ok';
+	if ( false !== strpos( $url, '/trnError/' ) ) return 'zle';
+	return 'blad';
+}
+function pbfish_dotpay_test_strona() {
+	if ( ! current_user_can( 'manage_woocommerce' ) ) return;
+	$wynik = ''; $id = '';
+	if ( isset( $_POST['pb_dt_id'] ) && check_admin_referer( 'pb_dotpay_test' ) ) {
+		$id  = preg_replace( '/\D/', '', (string) wp_unslash( $_POST['pb_dt_id'] ) );
+		$pin = trim( (string) wp_unslash( $_POST['pb_dt_pin'] ?? '' ) );
+		$w   = ( $id && $pin ) ? pbfish_dotpay_sprawdz( $id, $pin ) : 'puste';
+		$M = array(
+			'ok'    => array( '#2e7d32', '✓ Działa: Przelewy24 przyjął ID ' . $id . ' i PIN (pokazał stronę płatności). Tych danych można użyć w nowym sklepie.' ),
+			'zle'   => array( '#b91c1c', '✗ Nie działa: Przelewy24 odrzucił ID ' . $id . ' albo PIN (strona błędu). Sprawdź PIN – bez spacji na początku i końcu.' ),
+			'blad'  => array( '#b45309', 'Nie udało się połączyć z Przelewy24 – spróbuj za chwilę.' ),
+			'puste' => array( '#b45309', 'Wpisz ID i PIN.' ),
+		);
+		$wynik = '<div style="border:2px solid ' . $M[ $w ][0] . ';padding:12px 14px;margin:14px 0;background:#fff;font-size:15px;color:' . $M[ $w ][0] . '"><strong>' . esc_html( $M[ $w ][1] ) . '</strong></div>';
+	}
+	echo '<div class="wrap"><h1>Sprawdź konto Dotpay / Przelewy24</h1><p>Sprawdza, czy ID i PIN konta (interfejs Dotpay) działają – np. konto june.pl przed przenosinami. '
+		. 'Nic nie jest płacone ani zapisywane (PIN znika po sprawdzeniu). Nie zmienia płatności pbfish.</p>' . $wynik
+		. '<form method="post" autocomplete="off">' . wp_nonce_field( 'pb_dotpay_test', '_wpnonce', true, false )
+		. '<table class="form-table"><tr><th><label for="pb_dt_id">ID konta</label></th><td><input name="pb_dt_id" id="pb_dt_id" type="text" inputmode="numeric" value="' . esc_attr( $id ) . '" class="regular-text"></td></tr>'
+		. '<tr><th><label for="pb_dt_pin">PIN</label></th><td><input name="pb_dt_pin" id="pb_dt_pin" type="password" autocomplete="new-password" class="regular-text"></td></tr></table>'
+		. '<p><button class="button button-primary">Sprawdź</button></p></form></div>';
+}
