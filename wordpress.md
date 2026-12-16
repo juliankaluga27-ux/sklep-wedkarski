@@ -298,7 +298,7 @@ właścicielowi też najpierw sprawdzić. To żywy sklep – błędy kosztują.
   Opisy sklepu (2026-12-15): teksty GPT poprawione (jednorazowe/larus-vivafish-opisy-2026-12-15.json); poprzednie opisy z poprawkami właściciela
   (Spiritual: blaszki i balansówki 7–15 g; 63 UL: małe blaszki i balansówki) → _pb_allegro_opis (oferty Allegro).
   ZGODA LARUS (właściciel 2026-12-15): wolno usuwać znak wodny ze zdjęć katalogu larusfishing.eu. Platinum Spirit: główne = zdjęcia katalogu 63 / 83 cm
-  bez znaku (#1421 63 UL, #1422 83 L) + wspólne „szczytówka i rękojeść” #1423 (znak usuwany TYLKO w pikselach znaku – mapa znaku z kilku zdjęć, bez krawędzi wędki; reszta zdjęcia nietknięta); dawne zdjęcie dealera M 63 (#1411) zdjęte z kart, rękojeść #1412 w galerii.
+  bez znaku (#1421 63 UL, #1422 83 L); galeria (2026-12-16, zdjęcia od dystrybutora): złożona #1449 + dwie części #1448 (zamiast #1423 i dealera #1412). Spiritual: główne od dystrybutora #1447, szczytówka właściciela #1417 zostaje (znak usuwany TYLKO w pikselach znaku – mapa znaku z kilku zdjęć, bez krawędzi wędki; reszta zdjęcia nietknięta); dawne zdjęcie dealera M 63 (#1411) zdjęte z kart, rękojeść #1412 w galerii.
 
 ## Dostawa z faktur STR 20262226 + STR 20262259 (2026-12-07, setup/jednorazowe/nowe-produkty-2026-12-07.php)
 - OPUBLIKOWANE 2026-12-07 (przedsprzedaż 6 dni, stan z faktury, ceny wg wzoru, cykady 39,90): #887 Multi Ice Light 75 (MEZ-MUL75L), #888 Ice Doctor Light 45 cm
