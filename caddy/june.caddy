@@ -1,7 +1,9 @@
 # Sklep june.pl – wersja testowa (kontenery w /opt/june, repo sklep-june). Hasło: /opt/june/server/.env (TEST_PASSWORD), login: june
 june.pbfish.pl {
 	encode zstd gzip
-	basic_auth {
+	# Potwierdzenia Przelewy24 (URLC) bez hasła – bramka june_p24 sprawdza podpis
+	@haslo not query june_p24=urlc
+	basic_auth @haslo {
 		june $2a$14$qPV7uP/BwJDI4fRlQknKr.BzVdms2mxTrjXhAX9bQbQGIyEm/SIMy
 	}
 	header X-Robots-Tag "noindex, nofollow"
