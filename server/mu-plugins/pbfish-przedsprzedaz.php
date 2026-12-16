@@ -274,3 +274,32 @@ add_filter( 'woocommerce_email_recipient_backorder', function ( $do, $args ) {
 	$p = isset( $args['product'] ) && $args['product'] instanceof WC_Product ? $args['product'] : null;
 	return ( $p && pbfish_w_drodze( $p ) && pbfish_w_drodze_wolne( $p ) >= 0 ) ? '' : $do; // sprzedaż pokryta dostawą – bez maila
 }, 10, 2 );
+
+// ---------- Lista zamówień: 🚚 Przedsprzedaż przy statusie (2026-12-16) ----------
+// Pokazuje się, dopóki KTÓRYŚ towar z zamówienia nadal czeka na dostawę (stan liczony na bieżąco): produkt w przedsprzedaży
+// (czas wysyłki > 24 h) albo pozycja sprzedana „z dostawy”, a dostawa jeszcze nie przyjęta (w drodze > 0 i stan < 0).
+// Po „Towar dojechał” / ustawieniu 24 h oznaczenie znika samo – pracownik widzi, że paczkę można nadać.
+function pbfish_zamowienie_czeka( $o ) {
+	if ( ! $o instanceof WC_Order || ! $o->has_status( array( 'pending', 'on-hold', 'processing' ) ) ) return array();
+	$czeka = array();
+	foreach ( $o->get_items() as $it ) {
+		$p = $it->get_product();
+		if ( ! $p ) continue;
+		$dni = (int) pbfish_przed_dni( $p );
+		$z_dostawy = $it->get_meta( '_pb_wysylka_dni' ) && pbfish_w_drodze( $p ) > 0 && (int) $p->get_stock_quantity() < 0;
+		if ( $dni > 0 || $z_dostawy ) $czeka[] = $it->get_name() . ' ×' . $it->get_quantity();
+	}
+	return $czeka;
+}
+function pbfish_lista_przedsprzedaz( $column, $order ) {
+	if ( 'order_status' !== $column ) return;
+	$o = $order instanceof WC_Order ? $order : wc_get_order( $order );
+	$czeka = pbfish_zamowienie_czeka( $o );
+	if ( ! $czeka ) return;
+	echo '<div class="pb-l-przed" title="' . esc_attr( "Czeka na dostawę:\n" . implode( "\n", $czeka ) ) . '">🚚 Przedsprzedaż</div>';
+}
+add_action( 'manage_woocommerce_page_wc-orders_custom_column', 'pbfish_lista_przedsprzedaz', 20, 2 );
+add_action( 'manage_shop_order_posts_custom_column', 'pbfish_lista_przedsprzedaz', 20, 2 );
+add_action( 'admin_head', function () {
+	echo '<style>.pb-l-przed{display:inline-block;margin-top:5px;padding:2px 8px;border-radius:4px;background:#fff3e0;color:#b45309;border:1px solid #e07a1f;font-weight:600;font-size:12px;white-space:nowrap;cursor:help}</style>';
+} );
