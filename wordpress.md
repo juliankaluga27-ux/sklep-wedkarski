@@ -193,6 +193,8 @@ właścicielowi też najpierw sprawdzić. To żywy sklep – błędy kosztują.
 - Poradnik 7 (2026-12-13): „Okonie na pierwszym lodzie” #1340 (/okonie-na-pierwszym-lodzie/, zlecenie 06, GPT; grubość lodu 10–12 cm sprawdzona na stronie
   KM PSP Świnoujście). Obrazek #110 (Unsplash). Karty: Ice Loke #262, Swing BL-SW07CR, kiwok #1303, Ice Doctor 45. Ramka: balansówki, blachy, VIB
   (bez wędek – żeby nie zabrać kartom S-Spot linku do porównania; produkt pokazuje 1 najnowszy artykuł).
+- Poradnik 8 (2026-12-17): „Jaki kołowrotek podlodowy” #1456 (/jaki-kolowrotek-podlodowy/, zlecenie 09, GPT). Obrazek #321 (Ultra 800). Karty: Ultra 800, FREE BRAKE,
+  INLINE-X, Bałałajka. Ramka: tylko kołowrotki. Źródła z markami (Rapala, Shimano) usunięte; link do artykułu o żyłce dopisać po publikacji zlecenia 08.
 - Ramka „Z poradnika” na karcie produktu (2026-12-11, właściciel: strona za długa): NIE przy produktach z filmem (balansówki, blachy – film ma już
   link „Cały poradnik”), pozostałe produkty 1 artykuł (było 2). Kategorie/marki bez zmian (max 3).
 - Konwersja (2026-12-11, mu-plugins/pbfish-kontakt.php): „Zamów do 12:00 – wyślemy dziś (zostało X h Y min)” pod przyciskiem koszyka i w koszyku
