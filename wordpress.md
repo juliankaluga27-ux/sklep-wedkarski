@@ -287,7 +287,7 @@ właścicielowi też najpierw sprawdzić. To żywy sklep – błędy kosztują.
   PRZYJĘTE 2026-12-16 (dotarło wcześniej): 20 pozycji pbfish_w_drodze_przyjmij – stany = półka + dostawa, wysyłka 24 h, feed Google in stock; Larus (Viva Fish) nadal w drodze.
   Zamówienie Iron Wolf (przyjazd ok. 18.12): SWD-275010X 10, RIT-UL080 10, BZ-4492NA/BL-DL04TG/BL-RC04SG/BL-RC04CS/BL-SW07CG 5, VIB-042C 3,
   BZ-4492TX/BL-RU07SC/MEZ-IWC2460ML 5 (stan 1), MEZ-IWP29730H 3, MEZ-S2SPOT28 3; nowe wagi jako warianty (jednorazowe/warianty-dostawa-2026-12-12.php):
-  Rock SG #34 4/7 g (BL-RC07SG 5), Deep Luster PMW #778 4/7/11 g (4 i 7 g po 5, 11 g 3). BZ-4492TX vs TB – przypomnienie 17.12.
+  Rock SG #34 4/7 g (BL-RC07SG 5), Deep Luster PMW #778 4/7/11 g (4 i 7 g po 5, 11 g 3). BZ-4492TX – potwierdzone 17.12: przyszedł TX (zielono-żółty, jak dotychczasowy), stany bez zmian.
   Nowe (SZKICE 2026-12-12, jednorazowe/nowe-iron-wolf-2026-12-12.php + .json, opisy GPT): #1290 multiplikator INLINE-X 70 mm RT-IN070 269,90 (w drodze 2),
   #1296 FREE BRAKE 70 mm RT-FB070 229,90 (2) – kategoria Kołowrotki; #1303 kiwok MAGNESIUM 120 mm – Akcesoria, warianty 0,4/0,7 g
   (SR-ME12004/12007), SPRZEDAŻ NA SZTUKI 9,90 (paczka 10 szt. = 10 w drodze); główne zdjęcie = 1 kiwok, paczka w galerii z dopiskiem „przedmiotem sprzedaży jest 1 sztuka”.
