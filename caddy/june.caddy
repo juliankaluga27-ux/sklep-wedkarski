@@ -11,3 +11,14 @@ june.pbfish.pl {
 	respond @ukryte 404
 	reverse_proxy june-wp:80
 }
+
+# Sklep june.pl – produkcja (start 2026-12-17, prośba sesji „Przenosiny june.pl”)
+june.pl {
+	encode zstd gzip
+	@ukryte path /readme.html /license.txt /wp-config-sample.php /wp-admin/install.php
+	respond @ukryte 404
+	reverse_proxy june-wp:80
+}
+www.june.pl {
+	redir https://june.pl{uri} permanent
+}
