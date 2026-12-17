@@ -186,6 +186,8 @@ właścicielowi też najpierw sprawdzić. To żywy sklep – błędy kosztują.
   ($FILMY 'blachy-podlodowe'; pola krotko/link per film).
   Ten sam film na kartach WSZYSTKICH balansówek (próba 2026-12-07, $FILMY w pbfish_wideo_produktu): zwarta ramka pod opisem przed „Pasuje…”,
   miniatura + ▶, iframe dopiero po kliknięciu (szybkość), VideoObject na karcie. Do cofnięcia, jeśli się nie sprawdzi.
+- S-Spot-C (2026-12-17, decyzja właściciela po opiniach z Allegro): przynęty 8–20 g (było 5–12 g) – nazwa „… Hi-Carbon 8–20 g”, opis, podtytuł, SEO,
+  artykuł #1278 (plik + baza); adres bez zmian. Opinia 5★ z Allegro (m...1, 2.11.2026) dodana bez zmian (wzmianka o szczupaku – cytat klienta, zgoda właściciela).
 - Film 3 (2026-12-12): Shorts v2rxAkSBf74 „3 wędki podlodowe Iron Wolf” w artykule S-Spot #1278 (po tabeli porównania). Na kartach wędek BEZ filmu
   (decyzja właściciela) – karty S-Spot mają link do artykułu w ramce „Z poradnika”.
 - Artykuły (2026-12-10): bez stopki „Ten wpis został opublikowany w…” (blog_single_footer_meta=0); ramka autora = „PB Fish” + favicon-192 + opis
