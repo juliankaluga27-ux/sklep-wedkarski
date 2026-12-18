@@ -492,6 +492,9 @@ Czeka na innych:
   – blokuje też zdarzenia z serwera); kategoria Marketing w banerze (uses_ad_cookies, zgody.php). Sprawdzone: przed zgodą 0 zapytań do Meta,
   po zgodzie fbevents + PageView/ViewContent; mapa Paczkomatów działa. Blokada skryptów Complianz nadal wyłączona.
   Uwaga: przeglądarka testowa (headless) nie wysyła zdarzeń /tr – weryfikacja w Menedżerze zdarzeń → Testuj zdarzenia.
+- Licznik wejść z FB/IG (2026-12-18, pbfish-meta.php): anonimowy, bez ciasteczek i IP, opcja pbfish_licznik_fb (dzień → reklama / fb_link / strony / kampanie, 120 dni);
+  „reklama” = utm_source fb|ig + utm_medium paid. Ramka w Kokpicie WP. Statystyki kampanii Meta: odczyt przez token wtyczki Facebook for WooCommerce
+  (konto reklamowe act_1783096659429802, tylko GET – reklam nie zmieniamy bez zgody właściciela).
 - Domena pbfish.pl potwierdzona w Meta 2026-12-05 (TXT facebook-domain-verification w home.pl – NIE usuwać; obok SPF, Google, Brevo).
 - wp-cli: php-uploads.ini (memory_limit 256M) podpięty też do kontenera cli (z wtyczką Meta 128M nie wystarczało).
 
