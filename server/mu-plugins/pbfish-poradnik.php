@@ -113,10 +113,16 @@ add_action( 'wp_head', function () {
 // [pb_wideo id="ID_YT" tytul="…" opis="…" data="RRRR-MM-DD" czas="PT1M17S"]podpis HTML[/pb_wideo]
 // Pionowy odtwarzacz 9:16 (max 360 px) + dane VideoObject dla Google (filtr rank_math/json_ld, z treści wpisu).
 function pbfish_wideo_atrybuty( $a ) {
-	return shortcode_atts( array( 'id' => '', 'tytul' => '', 'opis' => '', 'data' => '', 'czas' => '' ), $a );
+	return shortcode_atts( array( 'id' => '', 'plik' => '', 'obraz' => '', 'tytul' => '', 'opis' => '', 'data' => '', 'czas' => '' ), $a );
 }
 add_shortcode( 'pb_wideo', function ( $a, $podpis = '' ) {
 	$a = pbfish_wideo_atrybuty( $a );
+	// Film z własnego serwera (2026-12-18): [pb_wideo plik="https://pbfish.pl/…mp4" obraz="…jpg" …] – bez YouTube
+	if ( $a['plik'] && 0 === strpos( $a['plik'], home_url( '/' ) ) ) {
+		return '<figure class="pb-wideo"><div class="pb-wideo-r"><video src="' . esc_url( $a['plik'] ) . '"' . ( $a['obraz'] ? ' poster="' . esc_url( $a['obraz'] ) . '"' : '' )
+			. ' controls playsinline preload="none" title="' . esc_attr( $a['tytul'] ) . '"></video></div>'
+			. ( $podpis ? '<figcaption>' . wp_kses_post( do_shortcode( $podpis ) ) . '</figcaption>' : '' ) . '</figure>';
+	}
 	if ( ! preg_match( '/^[\w-]{6,20}$/', $a['id'] ) ) return '';
 	return '<figure class="pb-wideo"><div class="pb-wideo-r"><iframe src="https://www.youtube.com/embed/' . esc_attr( $a['id'] ) . '" title="' . esc_attr( $a['tytul'] ) . '" loading="lazy"'
 		. ' allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>'
@@ -128,6 +134,12 @@ add_filter( 'rank_math/json_ld', function ( $data ) {
 	if ( ! preg_match_all( '/\[pb_wideo\s([^\]]*)\]/', $tresc, $m ) ) return $data;
 	foreach ( $m[1] as $n => $atr ) {
 		$a = pbfish_wideo_atrybuty( shortcode_parse_atts( $atr ) );
+		if ( $a['plik'] ) {
+			$data[ 'pbWideo' . $n ] = array_filter( array( '@type' => 'VideoObject', '@id' => get_permalink() . '#wideo-' . $n, 'name' => $a['tytul'], 'description' => $a['opis'] ?: $a['tytul'],
+				'thumbnailUrl' => $a['obraz'] ? array( $a['obraz'] ) : null, 'uploadDate' => $a['data'] ? $a['data'] . 'T12:00:00+01:00' : get_the_date( 'c' ),
+				'contentUrl' => $a['plik'], 'duration' => $a['czas'] ?: null, 'inLanguage' => 'pl-PL', 'isPartOf' => array( '@id' => get_permalink() . '#webpage' ) ) );
+			continue;
+		}
 		if ( ! $a['id'] ) continue;
 		$v = array( '@type' => 'VideoObject', '@id' => get_permalink() . '#wideo-' . $a['id'], 'name' => $a['tytul'], 'description' => $a['opis'] ?: $a['tytul'],
 			'thumbnailUrl' => array( 'https://i.ytimg.com/vi/' . $a['id'] . '/hqdefault.jpg' ), 'uploadDate' => $a['data'] ? $a['data'] . 'T12:00:00+01:00' : get_the_date( 'c' ),
@@ -143,7 +155,7 @@ add_action( 'wp_head', function () {
 <style>
 .pb-wideo { max-width:360px; margin:22px auto 28px; text-align:center; }
 .pb-wideo-r { position:relative; width:100%; aspect-ratio:9/16; border-radius:12px; overflow:hidden; background:#0b4f6c; }
-.pb-wideo-r iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+.pb-wideo-r iframe, .pb-wideo-r video { position:absolute; inset:0; width:100%; height:100%; border:0; object-fit:cover; }
 .pb-wideo figcaption { font-size:14px; line-height:1.5; color:#5d6f78; margin-top:10px; }
 .pb-wideo figcaption a { color:#0b4f6c; font-weight:600; }
 </style>
