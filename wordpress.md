@@ -484,6 +484,9 @@ Czeka na innych:
 - Baner (2026-12-10): „Akceptuję wszystkie” pierwszy, pełna szerokość na telefonie, pomarańczowy; „Odrzuć” i „Ustawienia” obok (RODO – pierwsza warstwa);
   tekst z korzyścią i wzmianką o Meta. Powód: Pixel liczy tylko osoby ze zgodą (Meta 25 LPV przy ~1380 osobach z FB w logach serwera).
 
+- Baner (2026-12-18, właściciel: zasłaniał 42% ekranu telefonu): bez nagłówka (✕ w rogu), tekst 2 linie „Używamy cookies do statystyk i dopasowania reklam (Google, Meta)…”,
+  przyciski Akceptuję / Odrzuć / Ustawienia w jednym rzędzie; komputer: pasek na dole (position bottom). Telefon ok. 18–25% ekranu, komputer ok. 11%. zgody.php + CSS w pbfish.php.
+
 ## Meta / Facebook (2026-12-05)
 - Wtyczka Facebook for WooCommerce 3.7.9 (katalog + Pixel + Conversions API). Połączenie z kontem Meta (portfolio firmowe, strona
   PB Fish, konto reklamowe, Pixel, katalog) robi właściciel: WooCommerce → Facebook → Połącz (OAuth).

@@ -9,9 +9,9 @@ $adm = get_users( array( 'role' => 'administrator', 'number' => 1 ) ); if ( $adm
 if ( function_exists( 'cmplz_update_option' ) ) cmplz_update_option( 'uses_ad_cookies', 'yes' ); // kategoria Marketing (Meta Pixel, 2026-12-05)
 $b = new CMPLZ_COOKIEBANNER( 1 );
 $b->title = 'Baner PB Fish';
-$b->header = array( 'text' => 'Dopasujemy sklep do Ciebie 🎣', 'show' => 1 );
-$b->message_optin = 'Używamy plików cookie, żeby sklep działał poprawnie, a za Twoją zgodą także do statystyk (Google Analytics) i dopasowania reklam (Meta). Dzięki temu pokazujemy Ci przynęty i sprzęt, które Cię interesują, zamiast przypadkowych ofert. Zgodę możesz zmienić w każdej chwili.';
-$b->accept = 'Akceptuję wszystkie';
+$b->header = array( 'text' => '', 'show' => 0 ); // 2026-12-18: bez nagłówka – mniejszy baner
+$b->message_optin = 'Używamy cookies do statystyk i dopasowania reklam (Google, Meta). Zgodę możesz zmienić w każdej chwili.';
+$b->accept = 'Akceptuję';
 $b->dismiss = array( 'text' => 'Odrzuć', 'show' => 1 );
 $b->view_preferences = 'Ustawienia';
 $b->save_preferences = 'Zapisz wybór';
@@ -25,7 +25,7 @@ $b->preferences_text = array( 'text' => 'Zapamiętują Twoje ustawienia na stron
 $b->statistics_text = array( 'text' => 'Anonimowe statystyki odwiedzin (Google Analytics) – pomagają nam ulepszać sklep.', 'show' => 1 );
 $b->statistics_text_anonymous = array( 'text' => 'Anonimowe statystyki odwiedzin – pomagają nam ulepszać sklep.', 'show' => 1 );
 $b->marketing_text = array( 'text' => 'Pozwalają dopasować reklamy do Twoich zainteresowań.', 'show' => 1 );
-$b->position = 'bottom-left';
+$b->position = 'bottom'; // 2026-12-18: na komputerze wąski pasek na dole (było: okno w lewym rogu)
 $b->banner_width = 380;
 $b->font_size = 12;
 $b->colorpalette_background = array( 'color' => '#ffffff', 'border' => '#e3e9ee' );
