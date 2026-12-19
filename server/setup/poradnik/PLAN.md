@@ -15,7 +15,7 @@ unikalność), dodaje linki, zdjęcie, SEO i publikuje. Status: do zrobienia / z
 | 5 | mormyszka na okonia | jaka mormyszka na okonia, mormyszka jak łowić, mormyszka podlodowa, mormyszka bez ochotki | poradnik | wędki (Muikko, Bałałajka, Snowflake) | zlecone 2026-12-13 (zlecenia/07) |
 | 6 | jaka żyłka na okonie spod lodu | żyłka podlodowa, plecionka spod lodu, fluorocarbon | poradnik | wędki, przynęty | zlecone 2026-12-15 (zlecenia/08) |
 | 7 | kołowrotek podlodowy | jaki kołowrotek podlodowy, najlepszy kołowrotek podlodowy, kołowrotek podlodowy z ruchomą szpulą | zakupowy | kołowrotek, wędki | opublikowane 2026-12-17 /jaki-kolowrotek-podlodowy/ (#1456) |
-| 8 | wędka podlodowa z kiwokiem | kiwok, wędka podlodowa na kiwok, płaska szczytówka | poradnik | wędki | do zrobienia |
+| 8 | wędka podlodowa z kiwokiem | kiwok do wędki podlodowej, kiwok podlodowy, kiwok do mormyszki, kiwok boczny, jak zamontować kiwok | poradnik | kiwok #1303, wędki | zlecone 2026-12-19 (zlecenia/10) |
 | 9 | cykada podlodowa | cykada podlodowa na okonia, VIB spod lodu, jak łowić na cykadę | poradnik | przynęty VIB | do zrobienia |
 | 10 | wędkarstwo podlodowe sprzęt | sprzęt podlodowy dla początkujących, co zabrać na ryby pod lód | zakupowy (lista) | wszystko, pudełka | do zrobienia |
 | 11 | mormyszka czy blaszka | czym łowić okonie spod lodu, beznasadki, żuczki, diabełki | porównanie | przynęty, wędki | do zrobienia |
