@@ -1036,6 +1036,26 @@ add_filter( 'rank_math/json_ld', function ( $data ) {
 	return $data;
 }, 1001 );
 
+// ===== Zestawy: marka w danych strukturalnych (2026-12-19, GSC „Nie podano identyfikatora globalnego”) =====
+// Zestaw nie ma własnej pa_marka – jak w feedzie Google: marka najdroższego składnika (wędki).
+add_filter( 'rank_math/json_ld', function ( $data ) {
+	if ( ! function_exists( 'is_product' ) || ! is_product() || ! function_exists( 'pbfish_zestaw_skladniki' ) ) return $data;
+	$p = wc_get_product( get_the_ID() );
+	if ( ! $p || ! get_post_meta( $p->get_id(), '_pb_zestaw', true ) || $p->get_attribute( 'pa_marka' ) !== '' ) return $data;
+	$marka = ''; $naj = 0;
+	foreach ( pbfish_zestaw_skladniki( $p ) as list( $s ) ) {
+		$sp = $s->get_parent_id() ? wc_get_product( $s->get_parent_id() ) : $s;
+		if ( (float) $s->get_price() > $naj && $sp && ( $m = $sp->get_attribute( 'pa_marka' ) ) !== '' ) { $naj = (float) $s->get_price(); $marka = $m; }
+	}
+	if ( $marka === '' ) return $data;
+	foreach ( $data as $k => $n ) {
+		if ( is_array( $n ) && isset( $n['@type'] ) && 'Product' === $n['@type'] && empty( $n['brand'] ) ) {
+			$data[ $k ]['brand'] = array( '@type' => 'Brand', 'name' => $marka );
+		}
+	}
+	return $data;
+}, 1002 );
+
 // ===== Telefon: pływający przycisk Messengera chowa się, gdy na ekranie jest przycisk „Dodaj do koszyka” (2026-12-11) =====
 add_action( 'wp_footer', function () {
 	if ( ! function_exists( 'is_product' ) || ! is_product() ) return; ?>
