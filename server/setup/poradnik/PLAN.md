@@ -16,7 +16,7 @@ unikalność), dodaje linki, zdjęcie, SEO i publikuje. Status: do zrobienia / z
 | 6 | jaka żyłka na okonie spod lodu | żyłka podlodowa, plecionka spod lodu, fluorocarbon | poradnik | wędki, przynęty | zlecone 2026-12-15 (zlecenia/08) |
 | 7 | kołowrotek podlodowy | jaki kołowrotek podlodowy, najlepszy kołowrotek podlodowy, kołowrotek podlodowy z ruchomą szpulą | zakupowy | kołowrotek, wędki | opublikowane 2026-12-17 /jaki-kolowrotek-podlodowy/ (#1456) |
 | 8 | wędka podlodowa z kiwokiem | kiwok do wędki podlodowej, kiwok podlodowy, kiwok do mormyszki, kiwok boczny, jak zamontować kiwok | poradnik | kiwok #1303, wędki | opublikowane 2026-12-19 /kiwok-do-wedki-podlodowej/ (#1466) |
-| 9 | cykada podlodowa | cykada podlodowa na okonia, VIB spod lodu, jak łowić na cykadę | poradnik | przynęty VIB | do zrobienia |
+| 9 | cykada podlodowa | cykada na okonia, cykada podlodowa, jaka cykada na okonia, jak prowadzić cykadę na okonia, cykada przynęta | poradnik | przynęty VIB, wędki Ice VIB / Ice Pulse | zlecone 2026-12-21 (zlecenia/11) |
 | 10 | wędkarstwo podlodowe sprzęt | sprzęt podlodowy dla początkujących, co zabrać na ryby pod lód | zakupowy (lista) | wszystko, pudełka | do zrobienia |
 | 11 | mormyszka czy blaszka | czym łowić okonie spod lodu, beznasadki, żuczki, diabełki | porównanie | przynęty, wędki | do zrobienia |
 | 12 | duże okonie spod lodu | garbusy spod lodu, jak złowić dużego okonia zimą | poradnik | balansówki, VIB | do zrobienia |
