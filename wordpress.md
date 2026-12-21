@@ -16,6 +16,9 @@ właścicielowi też najpierw sprawdzić. To żywy sklep – błędy kosztują.
 - Po zmianie pliku .caddy: `cd /opt/sklep && git pull` i przeładowanie (zły plik jest odrzucany, Caddy działa dalej na starym):
   `docker exec $(docker ps -q --filter label=com.docker.compose.service=caddy) caddy reload --config /etc/caddy/Caddyfile`
 - Sieć sklep_proxy bez zmian (sklep-wp w niej).
+- zielonelawki.pl (2026-12-21, osobny projekt, przeniesione z Grand Media/cyberFolks): /opt/zielonelawki (zielonelawki-db + zielonelawki-wp w sklep_proxy),
+  caddy/zielonelawki.caddy (www → bez www). DNS w Cloudflare (DNS only); poczta zostaje na starym hostingu (MX mail.zielonelawki.pl → 94.152.153.4 – nie ruszać).
+  Maile strony: WP Mail SMTP → Gmail API (zielonelawki@gmail.com). Flatsome zarejestrowany na domenę.
 
 ## Szablon
 - Flatsome 3.20.13 (druga licencja, kupiona 2026-11-30; pierwsza jest na zielonelawki.pl) + motyw potomny flatsome-child (aktywny).

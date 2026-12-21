@@ -1,0 +1,12 @@
+# zielonelawki.pl – WordPress w kontenerze zielonelawki-wp (/opt/zielonelawki), przeniesione z Grand Media/cyberFolks 2026-12-21.
+# Certyfikat Let's Encrypt pobiera i odnawia Caddy sam; http → https też automatycznie.
+# Poczta zostaje na starym hostingu (MX mail.zielonelawki.pl → 94.152.153.4) – tutaj tylko WWW.
+zielonelawki.pl {
+	encode zstd gzip
+	@ukryte path /readme.html /license.txt /wp-config-sample.php /wp-admin/install.php
+	respond @ukryte 404
+	reverse_proxy zielonelawki-wp:80
+}
+www.zielonelawki.pl {
+	redir https://zielonelawki.pl{uri} permanent
+}
