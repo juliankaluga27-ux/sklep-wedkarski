@@ -238,7 +238,7 @@ właścicielowi też najpierw sprawdzić. To żywy sklep – błędy kosztują.
 ## Koszt zakupu (2026-12-11) – WooCommerce „Koszt towarów” (COGS)
 - Włączone (option woocommerce_feature_cost_of_goods_sold_enabled). Pole „Koszt” w edycji produktu/wariantu (tylko admin) = koszt zakupu BRUTTO PLN.
   Uzupełnione wszystkie 99 SKU: Straideris EUR×4,5×1,23 (faktury N-STR 20262163, STR 20262226/20262259), Larus – oferta 30.11 (brutto),
-  Lucky John/Norfin – proforma LJE260923 (netto po rabacie 20 % ×1,23), noże Fish2Fish 28 zł, BL-DL04TGX jak DL04TG (nadwyżka – do wyjaśnienia),
+  Lucky John/Norfin – proforma LJE260923 (netto po rabacie 20 % ×1,23), noże Fish2Fish 28 zł, BL-DL04TGX jak DL04TG,
   zestawy = suma składników (stała; przy zmianie kosztów składników przeliczyć). Skrypt i ceny POZA repo (scratchpad/cogs). Nowe produkty → wpisać koszt.
 - Kafelki: bez nazwy marki w tytule (marka jest nad nazwą), kolor przed wagą.
 
@@ -266,7 +266,7 @@ właścicielowi też najpierw sprawdzić. To żywy sklep – błędy kosztują.
 
 ## Dostawa Straideris przyjęta (2026-12-11)
 - Bez braków; Ice Doctor 45 cm × 50. Przedsprzedaż wyłączona (24 h) dla całej dostawy: #887–897, Muikko, Ultra 800 (stan 0 – sprzedane), Microlite.
-- Nadwyżka w paczce (poza fakturami – do wyjaśnienia ze Straideris): +5 BZ-4593TN (stan 20), 5 × BL-DL04TGX → #30 Deep Luster czarna
+- Nadwyżka w paczce (poza fakturami; zamknięte przez właściciela 2026-12-21): +5 BZ-4593TN (stan 20), 5 × BL-DL04TGX → #30 Deep Luster czarna
   z czerwoną głową zamieniona na produkt z wariantami 4 g (19,90, #1252) / 11 g (#1253), ADRES BEZ ZMIAN (jednorazowe/deep-luster-tgx-4g-2026-12-11.php).
   2026-12-14: naprawiony brak wyboru wagi (#30 – waga nie była „do wariantów”, warianty bez wagi; ten sam błąd co w warianty-dostawa). Audyt sprawdza teraz wybór wariantu na kartach.
   2026-12-14 (właściciel): 11 g wprowadzone błędnie – wariant BL-DL11TGX wyłączony (prywatny, stan 0; w feedzie Allegro stan 0, w Google brak), nowy 7 g BL-DL07TGX
@@ -298,7 +298,7 @@ właścicielowi też najpierw sprawdzić. To żywy sklep – błędy kosztują.
   Nowe (SZKICE 2026-12-12, jednorazowe/nowe-iron-wolf-2026-12-12.php + .json, opisy GPT): #1290 multiplikator INLINE-X 70 mm RT-IN070 269,90 (w drodze 2),
   #1296 FREE BRAKE 70 mm RT-FB070 229,90 (2) – kategoria Kołowrotki; #1303 kiwok MAGNESIUM 120 mm – Akcesoria, warianty 0,4/0,7 g
   (SR-ME12004/12007), SPRZEDAŻ NA SZTUKI 9,90 (paczka 10 szt. = 10 w drodze); główne zdjęcie = 1 kiwok, paczka w galerii z dopiskiem „przedmiotem sprzedaży jest 1 sztuka”.
-  Ceny w zamówieniu wyższe niż COGS (np. Kolibri 15,70 vs 14,13 €) – NIE aktualizować kosztów: Straideris obniży ceny na proformie (właściciel 2026-12-12).
+  Ceny w zamówieniu wyższe niż COGS (np. Kolibri 15,70 vs 14,13 €) – NIE aktualizować kosztów (sprawa proformy zamknięta przez właściciela 2026-12-21).
 
 ## Larus z Viva Fish (2026-12-15, proforma 39/2026, jednorazowe/larus-vivafish-2026-12-15.php)
 - Dostawca: VIVA FISH sp. z o.o. (Kampinos), rabat 10 %. PRZYJĘTE 2026-12-17 (3 modele × 5 szt., wysyłka 24 h). 3 wędki po 5 szt., OPUBLIKOWANE, „w drodze” 5 szt. / 6 dni (dostawa pt 18.12):
@@ -396,25 +396,18 @@ właścicielowi też najpierw sprawdzić. To żywy sklep – błędy kosztują.
   Iron Wolf (2026-12-11, jednorazowe/iron-wolf-kolory-2026-12-11.php): to samo dla 28 kart (Ice Loke, Deep Luster, Swing, Salsa, Rock, Rumba,
   Tango, VIB 63) – research: salmo.lt (Litwa), klikk.no, źródła USA. Podobieństwo opisów kolorów modelu 92–98% → 73–80%; 0 powtórzonych tytułów/opisów Google w sklepie.
   Poprawione kolory (kolory.php): CG = miedziana w czerwone kropki (nie brokatowa; adres #49 bez zmian), SGR = czarno-złoty z czerwonym spodem.
-  Do sprawdzenia: zdjęcia Rock 4 g (#34, #32) – na drugim boku napis „7g” (zdjęcia wersji 7 g?).
+  Zdjęcia Rock 4 g (#34, #32) z napisem „7g” – sprawa zamknięta przez właściciela 2026-12-21.
 - warianty.php (2026-12-10): NOWY rodzic przejmuje z pierwszego produktu _pb_wysylka_dni, _pb_podtytul, _pb_paczka i własne SEO (≤ 60 zn.;
   meta _pb_seo_wlasne = SEO nie jest nadpisywane nazwą). Wcześniej rodzic tracił przedsprzedaż, a tresci.php wpisywał „Warstwa UV”.
 
-## OTWARTE SPRAWY (stan 2026-12-11, z sesji katalogu hurtowego / Lucky John)
+## OTWARTE SPRAWY (stan 2026-12-21; zamknięte przez właściciela 2026-12-21: Rock 4 g, opinie i ceny LJ na Allegro, zip LJ/Norfin, Straideris nadwyżka/proforma, ceny konkurencji Allegro – załatwione z GPT)
 Właściciel:
 - Lucky John/Norfin DOSZŁY (2026-12-14): 26 produktów przestawionych na 24 h (usunięte _pb_wysylka_dni); feed Google in stock, audyt 0 problemów.
-- Rock 4 g (#34, #32): na zdjęciach drugi bok z napisem „7g” – sprawdzić, czy to zdjęcia wersji 4 g.
-- Opinie z Allegro – właściciel dodaje w edycji produktów (ramka „Dodaj opinię klienta z Allegro”).
 - Merchant Center: weryfikacja „Wprowadzanie w błąd” ZAKOŃCZONA – produkty zatwierdzone 2026-12-15 (/home/deploy/merchant-problem.md).
-- Ceny Lucky John na Allegro – właściciel podnosi w narzędziu Allegro.
 Do decyzji:
-- Płatności online: P24 albo równolegle Tpay/PayU z BLIK (największy hamulec konwersji – teraz tylko przelew tradycyjny + pobranie).
-- Porzucone koszyki: własny kod (zgoda RODO przy e-mailu, 1 mail po ~2 h przez Brevo) – dopiero po uruchomieniu płatności online.
+- Porzucone koszyki: własny kod (zgoda RODO przy e-mailu, 1 mail po ~2 h przez Brevo) – płatności online (P24) działają od 2026-12-15, więc można robić.
 - Analiza lejka GA4 (produkt → koszyk → kasa) przed kolejnymi zmianami.
 - „Wyślemy dziś”: pon–pt do 12:00 (PBFISH_WYSYLKA_DO) – potwierdzić soboty / godzinę.
-- Zip zdjęć LJ/Norfin: wp-content/uploads/pbfish-hurt-min/zdjecia-lucky-john-norfin-*.zip – usunąć, gdy właściciel pobierze.
-Czeka na innych:
-- Ceny konkurencji z Allegro w katalogu hurtowym: API /offers/listing = 403 (aplikacja niezweryfikowana; prośba wysłana, skrypt /home/deploy/hurt.py w sesji Allegro).
 
 ## Zamówienie w sklepie (2026-12-03)
 - Checkout blokowy: większa czcionka (CSS w mu-plugin), telefon obowiązkowy (woocommerce_checkout_phone_field=required, design.php).
@@ -550,7 +543,7 @@ Czeka na innych:
    stopka z danymi firmy, regulamin/polityka/zwroty/dostawa/kontakt, balansówki, bez znaczników/opinii, miniatury bez ucinania).
 5. Następne kroki:
    - Zrobione 2026-12-01: Claude Code działa na serwerze; kopie zapasowe (server/backup.sh, cron 3:45 → /home/deploy/sklep-backup,
-     14 dni); kafelki kategorii czytelne (podpis pod zdjęciem). TODO: kopia poza serwerem (np. Google Drive) – teraz tylko na VPS.
+     14 dni); kafelki kategorii czytelne (podpis pod zdjęciem). Kopia poza serwerem: Dropbox (cron 4:15, /opt/june/tools/kopie/kopia.sh → dropbox:serwer-kopie/pbfish: bazy 45 dni + najnowszy wp-content; log ~/kopie-offsite.log).
    - Zrobione 2026-12-01: wysyłka (server/setup/shipping.php, strefa Polska): InPost Paczkomat 15 zł, Kurier InPost 17 zł,
      Kurier za pobraniem 20 zł (koszty netto w WooCommerce, klient widzi brutto); pobranie tylko z tym kurierem i wtedy tylko COD
      (mu-plugin). Sprzedaż tylko PL. Przelew tradycyjny włączony (Alior, $KONTO w shipping.php).
