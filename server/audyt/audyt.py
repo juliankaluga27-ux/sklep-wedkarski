@@ -44,6 +44,8 @@ def pobierz(url, metoda='GET'):
 
 def tekst_widoczny(h):
     h = re.sub(r'<(script|style|noscript)[^>]*>.*?</\1>', ' ', h, flags=re.S | re.I)
+    # treść opinii klientów = cytat (np. „szczupak” w opinii S-Spot-C) – nie nasz opis, nie sprawdzamy (właściciel 2026-12-21)
+    h = re.sub(r'<div class="pb-op-t">.*?</div>', ' ', h, flags=re.S)
     return html.unescape(re.sub(r'<[^>]+>', ' ', h))
 
 
