@@ -215,6 +215,16 @@ właścicielowi też najpierw sprawdzić. To żywy sklep – błędy kosztują.
   liczona PO rabacie (decyzja właściciela). Baner 1 na stronie głównej „Prezent dla wędkarza” (IMG_BANER6, Commons PD, jasny gradient .pb-baner-jasny)
   w [pb_kupon_aktywny kod="SWIETA10"] – widoczny tylko, gdy kupon aktywny: skrócenie/kosz kuponu w panelu chowa baner. Przetestowane w koszyku.
 
+## Porzucone koszyki (2026-12-21, server/mu-plugins/pbfish-koszyki.php, wzór: june.pl)
+- Koszyk zapisuje się (tabela wp_pbfish_koszyki), gdy klient wpisze e-mail w kasie (Store API update-customer) lub jest zalogowany.
+  Mail 1 (przypomnienie) po 1 h bez zamówienia, mail 2 po 5 dniach od maila 1 z kodem PBFISH-XXXXXX: −10%, jednorazowy, tylko dla tego e-maila,
+  ważny 7 dni, BEZ zestawów (jak SWIETA10; koszyk z samymi zestawami – mail 2 pomijany). Link w mailu przywraca koszyk (+ kod). „Nie wysyłaj więcej”
+  (opcja pbfish_koszyki_wypisani). Bez spamu: mail 1 max raz/dobę na adres, kod max raz/30 dni. Zamówienie (także z innego urządzenia – cron po e-mailu)
+  zatrzymuje maile; status „odzyskany” = kupił po mailu. Cron WP co 5 min (pbfish_koszyki_cron).
+- Decyzja właściciela 2026-12-21: BEZ osobnej zgody w kasie (jak june.pl), z linkiem wypisania.
+- Panel: WooCommerce → Porzucone koszyki – komu i kiedy poszły maile, zawartość koszyka (nazwa, SKU, ilość), wartość, kod (+ czy użyty), status, zamówienie.
+- Test 2026-12-21: Store API → wiersz, mail 1 i 2 wysłane (FluentSMTP sent), link z kodem → koszyk 279,80 zł, rabat −27,98 zł; dane testowe usunięte.
+
 ## Darmowa dostawa – zachęta (2026-12-07, server/mu-plugins/pbfish-koszyk.php)
 - Pasek „Dorzuć jeszcze X zł, a dostawa będzie gratis” / „✓ Masz darmową dostawę – Paczkomat i Kurier za 0 zł”: koszyk (nad produktami),
   zamówienie (nad podsumowaniem), mini-koszyk w nagłówku. NA KARCIE PRODUKTU BEZ komunikatu (usunięty 2026-12-07 – mógł zniechęcać).
@@ -405,8 +415,8 @@ Właściciel:
 - Lucky John/Norfin DOSZŁY (2026-12-14): 26 produktów przestawionych na 24 h (usunięte _pb_wysylka_dni); feed Google in stock, audyt 0 problemów.
 - Merchant Center: weryfikacja „Wprowadzanie w błąd” ZAKOŃCZONA – produkty zatwierdzone 2026-12-15 (/home/deploy/merchant-problem.md).
 Do decyzji:
-- Porzucone koszyki: własny kod (zgoda RODO przy e-mailu, 1 mail po ~2 h przez Brevo) – płatności online (P24) działają od 2026-12-15, więc można robić.
-- Analiza lejka GA4 (produkt → koszyk → kasa) przed kolejnymi zmianami.
+- Lejek (produkt → koszyk → kasa → zakup) jako strona w panelu: Site Kit nie ma uprawnienia analytics.readonly (403 missing_required_scopes) – właściciel musi nadać
+  w Site Kit; GA4 wykrywa tylko add_to_cart i purchase (brak view_item / begin_checkout). Alternatywa: własny licznik bez ciasteczek.
 - „Wyślemy dziś”: pon–pt do 12:00 (PBFISH_WYSYLKA_DO) – potwierdzić soboty / godzinę.
 
 ## Zamówienie w sklepie (2026-12-03)
