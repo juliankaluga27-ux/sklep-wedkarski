@@ -168,6 +168,8 @@ właścicielowi też najpierw sprawdzić. To żywy sklep – błędy kosztują.
 - Ramka „Z poradnika” (2026-12-05, mu-plugins/pbfish-poradnik.php): artykuł tylko przy kategoriach zaznaczonych w jego edycji
   (ramka „Pokaż przy kategoriach produktów”, meta _pb_kategorie_produktow); produkt max 2, kategoria/marka max 3, pod opisem.
   Przypisane: „Przynęty podlodowe” → balansówki/blachy/VIB; „Gdzie szukać okoni” → przynęty + wędki.
+- Pingbacki wyłączone (2026-12-22, pbfish.php): sklep wysyłał je sam do siebie przy linkach między artykułami („Pingback: …” pod wpisami, maile o komentarzu);
+  20 usuniętych, ping_status closed, pre_ping czyści listę, metody pingback w xmlrpc usunięte.
 - Kanały RSS (2026-12-07, pbfish.php): kanały kategorii/autora/komentarzy → 301 na główną, główny /feed/ z X-Robots-Tag noindex; strona autora
   (/author/admin/, ?author=1) → 301 (login ukryty), /wp-json/wp/v2/users tylko po zalogowaniu. Indeksowane: /sklep/, strony /page/N/.
 - Przegląd adresów (2026-12-07): ?pa_* → noindex (pbfish_url_filtra), /embed/ → X-Robots noindex, strona główna /page/N/ → 301 na /,

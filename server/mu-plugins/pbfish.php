@@ -14,6 +14,13 @@ add_filter( 'woocommerce_product_tabs', function ( $tabs ) {
 
 // Opinie: tylko przez osobisty link z e-maila (mu-plugins/pbfish-opinie.php) – zwykły formularz komentarzy zamknięty (spam).
 add_filter( 'comments_open', fn( $open, $post_id ) => get_post_type( $post_id ) === 'product' ? false : $open, 10, 2 );
+// 2026-12-22: bez pingbacków/trackbacków – sklep sam sobie je wysyłał przy linkach między artykułami („Pingback: …” pod wpisami, maile o komentarzu)
+add_filter( 'pings_open', '__return_false' );
+add_filter( 'pre_option_default_pingback_flag', fn() => '0' );
+add_filter( 'pre_option_default_ping_status', fn() => 'closed' );
+add_action( 'pre_ping', function ( &$links ) { $links = array(); } );
+add_filter( 'xmlrpc_methods', function ( $m ) { unset( $m['pingback.ping'], $m['pingback.extensions.getPingbacks'] ); return $m; } );
+add_filter( 'wp_headers', function ( $h ) { unset( $h['X-Pingback'] ); return $h; } );
 
 // Znaczniki produktów nie są używane - nie pokazujemy ich i nie tworzymy stron /tag/.
 add_action( 'template_redirect', function () {
