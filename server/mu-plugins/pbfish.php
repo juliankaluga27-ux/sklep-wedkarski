@@ -14,6 +14,9 @@ add_filter( 'woocommerce_product_tabs', function ( $tabs ) {
 
 // Opinie: tylko przez osobisty link z e-maila (mu-plugins/pbfish-opinie.php) – zwykły formularz komentarzy zamknięty (spam).
 add_filter( 'comments_open', fn( $open, $post_id ) => get_post_type( $post_id ) === 'product' ? false : $open, 10, 2 );
+// 2026-12-22 (decyzja właściciela): bez komentarzy także pod artykułami i stronami (nikt nie komentował, ryzyko spamu) – pytania przez Messenger/telefon/e-mail
+add_filter( 'comments_open', fn( $open, $post_id ) => in_array( get_post_type( $post_id ), array( 'post', 'page' ), true ) ? false : $open, 11, 2 );
+add_filter( 'pre_option_default_comment_status', fn() => 'closed' );
 // 2026-12-22: bez pingbacków/trackbacków – sklep sam sobie je wysyłał przy linkach między artykułami („Pingback: …” pod wpisami, maile o komentarzu)
 add_filter( 'pings_open', '__return_false' );
 add_filter( 'pre_option_default_pingback_flag', fn() => '0' );

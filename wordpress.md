@@ -170,6 +170,7 @@ właścicielowi też najpierw sprawdzić. To żywy sklep – błędy kosztują.
   Przypisane: „Przynęty podlodowe” → balansówki/blachy/VIB; „Gdzie szukać okoni” → przynęty + wędki.
 - Pingbacki wyłączone (2026-12-22, pbfish.php): sklep wysyłał je sam do siebie przy linkach między artykułami („Pingback: …” pod wpisami, maile o komentarzu);
   20 usuniętych, ping_status closed, pre_ping czyści listę, metody pingback w xmlrpc usunięte.
+- Komentarze pod artykułami i stronami wyłączone (2026-12-22, decyzja właściciela; pbfish.php comments_open + default_comment_status closed). Opinie produktów bez zmian (link z maila).
 - Kanały RSS (2026-12-07, pbfish.php): kanały kategorii/autora/komentarzy → 301 na główną, główny /feed/ z X-Robots-Tag noindex; strona autora
   (/author/admin/, ?author=1) → 301 (login ukryty), /wp-json/wp/v2/users tylko po zalogowaniu. Indeksowane: /sklep/, strony /page/N/.
 - Przegląd adresów (2026-12-07): ?pa_* → noindex (pbfish_url_filtra), /embed/ → X-Robots noindex, strona główna /page/N/ → 301 na /,
