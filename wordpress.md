@@ -201,7 +201,7 @@ właścicielowi też najpierw sprawdzić. To żywy sklep – błędy kosztują.
   KM PSP Świnoujście). Obrazek #110 (Unsplash). Karty: Ice Loke #262, Swing BL-SW07CR, kiwok #1303, Ice Doctor 45. Ramka: balansówki, blachy, VIB
   (bez wędek – żeby nie zabrać kartom S-Spot linku do porównania; produkt pokazuje 1 najnowszy artykuł).
 - Poradnik 8 (2026-12-17): „Jaki kołowrotek podlodowy” #1456 (/jaki-kolowrotek-podlodowy/, zlecenie 09, GPT). Obrazek #321 (Ultra 800). Karty: Ultra 800, FREE BRAKE,
-  INLINE-X, Bałałajka. Ramka: tylko kołowrotki. Źródła z markami (Rapala, Shimano) usunięte; link do artykułu o żyłce dopisać po publikacji zlecenia 08.
+  INLINE-X, Bałałajka. Ramka: tylko kołowrotki. Źródła z markami (Rapala, Shimano) usunięte; link do artykułu o żyłce dopisany 2026-12-22.
 - Poradnik 9 (2026-12-19): „Kiwok do wędki podlodowej” #1466 (/kiwok-do-wedki-podlodowej/, zlecenie 10, GPT). Obrazek #1467 (Commons, domena publiczna, BLM Alaska). Karty: kiwok #1303,
   Bałałajka, Muikko, Snowflake 70SUL. Ramka: Akcesoria (kiwok; też rękawice i torba). Link do artykułu o mormyszce dopisać po publikacji zlecenia 07.
 - Poradnik 10 (2026-12-22): „Cykada na okonia spod lodu” #1474 (/cykada-na-okonia/, zlecenie 11, GPT). Obrazek #912 (zdjęcie cykady ze sklepu). Karty: VIB-042AA, Deep Master VIB-063H,
@@ -209,6 +209,8 @@ właścicielowi też najpierw sprawdzić. To żywy sklep – błędy kosztują.
 - Poradnik 11 (2026-12-22): „Wędka podlodowa na okonia” #1475 (/wedka-podlodowa-na-okonia/, zlecenie 04, GPT). Obrazek #1449 (Larus Platinum Spirit złożona). Karty: Ice VIB 64, Larus Ice Bee 60UL,
   Bałałajka, Ultra 800. Źródła ze sklepami (salmo.lt, eumer.fi, e-kalastus.ee) usunięte. Ramka: wędki (+ Iron Wolf, Larus). Ramka na karcie produktu (pbfish-poradnik.php)
   najpierw pokazuje artykuł, który opisuje ten produkt ([pb_produkt] lub link) – karty S-Spot dalej mają porównanie S-Spot, pozostałe wędki ten artykuł.
+- Poradnik 12 (2026-12-22): „Jaka żyłka na okonia spod lodu” #1476 (/jaka-zylka-na-okonia-spod-lodu/, zlecenie 08, GPT). Obrazek #902 (Microlite 800). Karty: Bałałajka, S2-Spot, Ice VIB 64.
+  „Multiplikator podlodowy” → artykuł o kołowrotku. Źródła sklepów i strony rosyjskie usunięte. Ramka: kołowrotki. Link z artykułu o kołowrotku #1456 dopisany.
 - Ramka „Z poradnika” na karcie produktu (2026-12-11, właściciel: strona za długa): NIE przy produktach z filmem (balansówki, blachy – film ma już
   link „Cały poradnik”), pozostałe produkty 1 artykuł (było 2). Kategorie/marki bez zmian (max 3).
 - Konwersja (2026-12-11, mu-plugins/pbfish-kontakt.php): „Zamów do 12:00 – wyślemy dziś (zostało X h Y min)” pod przyciskiem koszyka i w koszyku

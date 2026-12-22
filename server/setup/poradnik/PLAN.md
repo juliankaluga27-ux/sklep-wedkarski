@@ -13,7 +13,7 @@ unikalność), dodaje linki, zdjęcie, SEO i publikuje. Status: do zrobienia / z
 | 3 | blachy podlodowe na okonia | błystka podlodowa na okonia, błystka podlodowa, jak łowić na blachę spod lodu | poradnik + zakupowy | blachy, wędki | opublikowane 2026-12-10 /blachy-podlodowe-na-okonia/ |
 | 4 | jaka wędka podlodowa | wędka podlodowa na okonia, wędka podlodowa jaka długość, wędka podlodowa na blaszkę / do błystki / na mormyszkę | zakupowy | wędki, marki | opublikowane 2026-12-22 /wedka-podlodowa-na-okonia/ (#1475) |
 | 5 | mormyszka na okonia | jaka mormyszka na okonia, mormyszka jak łowić, mormyszka podlodowa, mormyszka bez ochotki | poradnik | wędki (Muikko, Bałałajka, Snowflake) | zlecone 2026-12-13 (zlecenia/07) |
-| 6 | jaka żyłka na okonie spod lodu | żyłka podlodowa, plecionka spod lodu, fluorocarbon | poradnik | wędki, przynęty | zlecone 2026-12-15 (zlecenia/08) |
+| 6 | jaka żyłka na okonie spod lodu | żyłka podlodowa, plecionka spod lodu, fluorocarbon | poradnik | wędki, przynęty | opublikowane 2026-12-22 /jaka-zylka-na-okonia-spod-lodu/ (#1476) |
 | 7 | kołowrotek podlodowy | jaki kołowrotek podlodowy, najlepszy kołowrotek podlodowy, kołowrotek podlodowy z ruchomą szpulą | zakupowy | kołowrotek, wędki | opublikowane 2026-12-17 /jaki-kolowrotek-podlodowy/ (#1456) |
 | 8 | wędka podlodowa z kiwokiem | kiwok do wędki podlodowej, kiwok podlodowy, kiwok do mormyszki, kiwok boczny, jak zamontować kiwok | poradnik | kiwok #1303, wędki | opublikowane 2026-12-19 /kiwok-do-wedki-podlodowej/ (#1466) |
 | 9 | cykada podlodowa | cykada na okonia, cykada podlodowa, jaka cykada na okonia, jak prowadzić cykadę na okonia, cykada przynęta | poradnik | przynęty VIB, wędki Ice VIB / Ice Pulse | opublikowane 2026-12-22 /cykada-na-okonia/ (#1474) |
