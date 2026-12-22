@@ -33,7 +33,7 @@ Wędkarz z Polski, który chce łowić okonie spod lodu na mormyszkę (często g
 ## Linki wewnętrzne
 Wstaw w tekście znaczniki w miejscach, gdzie pasuje odnośnik (sklep sam podmieni je na linki):
 - [LINK: przynęty podlodowe na okonia] – przy porównaniu z innymi przynętami (osobny artykuł)
-- [LINK: kiwok podlodowy] – przy kiwoku
+- [LINK: kiwok podlodowy] – przy kiwoku (osobny artykuł o kiwoku)
 - [LINK: wędki podlodowe] – przy wyborze wędki
 - [LINK: zestaw na mormyszkę] – przy kompletowaniu sprzętu (gotowy zestaw: wędka typu bałałajka, żyłka, kiwok i mormyszki)
 - [LINK: jak łowić okonie spod lodu] – w podsumowaniu (przewodnik)
@@ -41,6 +41,7 @@ Każdy znacznik tylko raz.
 
 ## Zasady (ważne)
 - Tylko okoń. Nie wspominaj o innych rybach (sandacz, szczupak, leszcz, płoć, sieja, sielawa itp.) – także w przykładach i FAQ.
+- Pisz „blaszka” / „błystka”, nigdy „blacha”.
 - Łowimy w JEZIORACH – nic o rzekach, prądzie, uciągu wody.
 - Nie podawaj nazw innych marek, sklepów ani konkretnych modeli. Marki sklepu (Iron Wolf, Larus, Lucky John) możesz wymienić najwyżej 1–2 razy, bez reklamowania.
 - Nie wymyślaj liczb ani „badań”. Masy mormyszek, głębokości i średnice żyłki podawaj jako orientacyjne.
