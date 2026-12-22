@@ -22,3 +22,12 @@ june.pl {
 www.june.pl {
 	redir https://june.pl{uri} permanent
 }
+
+# molly.pl → june.pl (połączenie sklepów). DOPISAĆ na końcu /opt/sklep/caddy/june.caddy (repo sklep-wedkarski – commit tam),
+# DOPIERO gdy rekordy A molly.pl i www.molly.pl wskazują 179.198.198.241 (inaczej Caddy nie dostanie certyfikatu).
+# Przekierowania 301 strona po stronie robi WordPress june (mu-plugins/june-molly.php, mapa w opcji june_molly_mapa).
+# Subdomen allegro.molly.pl i pokiju.molly.pl NIE ruszać (Allegro – osobne bloki).
+molly.pl, www.molly.pl {
+	encode zstd gzip
+	reverse_proxy june-wp:80
+}
