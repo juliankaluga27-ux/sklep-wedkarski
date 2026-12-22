@@ -204,6 +204,8 @@ właścicielowi też najpierw sprawdzić. To żywy sklep – błędy kosztują.
   INLINE-X, Bałałajka. Ramka: tylko kołowrotki. Źródła z markami (Rapala, Shimano) usunięte; link do artykułu o żyłce dopisać po publikacji zlecenia 08.
 - Poradnik 9 (2026-12-19): „Kiwok do wędki podlodowej” #1466 (/kiwok-do-wedki-podlodowej/, zlecenie 10, GPT). Obrazek #1467 (Commons, domena publiczna, BLM Alaska). Karty: kiwok #1303,
   Bałałajka, Muikko, Snowflake 70SUL. Ramka: Akcesoria (kiwok; też rękawice i torba). Link do artykułu o mormyszce dopisać po publikacji zlecenia 07.
+- Poradnik 10 (2026-12-22): „Cykada na okonia spod lodu” #1474 (/cykada-na-okonia/, zlecenie 11, GPT). Obrazek #912 (zdjęcie cykady ze sklepu). Karty: VIB-042AA, Deep Master VIB-063H,
+  VIB-042CC, wędka Ice VIB 64. „Wędki do cykad” = kategoria Wędki z filtrem ?filter_metoda=na-cykady-vib. Ramka: tylko Przynęty VIB (karty S-Spot zachowują artykuł porównawczy).
 - Ramka „Z poradnika” na karcie produktu (2026-12-11, właściciel: strona za długa): NIE przy produktach z filmem (balansówki, blachy – film ma już
   link „Cały poradnik”), pozostałe produkty 1 artykuł (było 2). Kategorie/marki bez zmian (max 3).
 - Konwersja (2026-12-11, mu-plugins/pbfish-kontakt.php): „Zamów do 12:00 – wyślemy dziś (zostało X h Y min)” pod przyciskiem koszyka i w koszyku
