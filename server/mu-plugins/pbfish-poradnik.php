@@ -30,16 +30,25 @@ add_action( 'save_post_post', function ( $id ) {
 } );
 
 // ---------- Wybór artykułów dla zestawu kategorii ----------
-function pbfish_poradnik_dla( array $kat_ids, $ile ) {
+function pbfish_poradnik_dla( array $kat_ids, $ile, $produkt = null ) {
 	$kat_ids = array_values( array_unique( array_filter( array_map( 'intval', $kat_ids ) ) ) );
 	if ( ! $kat_ids ) return array();
 	$wynik = array();
 	foreach ( get_posts( array( 'post_type' => 'post', 'post_status' => 'publish', 'numberposts' => 30, 'meta_key' => PBFISH_PORADNIK_META, 'meta_compare' => 'EXISTS' ) ) as $p ) {
 		$k = array_map( 'intval', (array) get_post_meta( $p->ID, PBFISH_PORADNIK_META, true ) );
 		if ( array_intersect( $k, $kat_ids ) ) $wynik[] = $p;
-		if ( count( $wynik ) >= $ile ) break;
 	}
-	return $wynik;
+	// 2026-12-22: na karcie produktu najpierw artykuły, które opisują TEN produkt (karta [pb_produkt] lub link),
+	// potem najnowsze (np. karty S-Spot zachowują porównanie S-Spot mimo nowszego ogólnego artykułu o wędkach)
+	if ( $produkt instanceof WC_Product ) {
+		$id = $produkt->get_id(); $sku = $produkt->get_sku(); $url = get_permalink( $id );
+		$o_nim = function ( $p ) use ( $id, $sku, $url ) {
+			$c = $p->post_content;
+			return false !== strpos( $c, 'id="' . $id . '"' ) || ( $sku && false !== strpos( $c, 'sku="' . $sku . '"' ) ) || ( $url && false !== strpos( $c, $url ) );
+		};
+		$wynik = array_merge( array_filter( $wynik, $o_nim ), array_filter( $wynik, function ( $p ) use ( $o_nim ) { return ! $o_nim( $p ); } ) );
+	}
+	return array_slice( array_values( $wynik ), 0, $ile );
 }
 function pbfish_poradnik_html( array $posty ) {
 	if ( ! $posty ) return '';
@@ -58,7 +67,7 @@ add_filter( 'the_content', function ( $html ) {
 	if ( ! $product instanceof WC_Product ) return $html;
 	// 2026-12-11 (właściciel: strona za długa): produkt z filmem ma już link „Cały poradnik” – bez ramki; bez filmu – 1 artykuł
 	if ( function_exists( 'pbfish_wideo_produktu' ) && pbfish_wideo_produktu( $product ) ) return $html;
-	return $html . pbfish_poradnik_html( pbfish_poradnik_dla( $product->get_category_ids(), 1 ) );
+	return $html . pbfish_poradnik_html( pbfish_poradnik_dla( $product->get_category_ids(), 1, $product ) );
 }, 30 );
 
 // Kategoria / marka: nad opisem kategorii (pod produktami), max 3

@@ -100,7 +100,7 @@ właścicielowi też najpierw sprawdzić. To żywy sklep – błędy kosztują.
   plakietka „Brak w magazynie” mała w rogu + przyciemnione zdjęcie; karta wyprzedanego: ramka „Zapytaj o dostawę” (tel, mail z tematem) + 3 dostępne
   z tej samej kategorii (pbfish_wyprzedany_box). Strona główna: baner 1 „Dobierz przynętę na zimowe okonie”, przyciski Balansówki + Zestawy na start;
   sekcja „Zestawy na start – wędka + przynęty” (4 losowe, przed Wędkami). DO ZROBIENIA: baner w kategorii Wędki „Dobierz wędkę do przynęty”
-  – gdy powstanie artykuł „Jaka wędka podlodowa” (plan poradnika, temat 4).
+  – artykuł jest od 2026-12-22 (/wedka-podlodowa-na-okonia/), baner czeka na decyzję właściciela.
 - Przełącznik odmian między kartami (2026-12-14, pbfish.php pbfish_odmiany_grupy): wędki różniące się jednym parametrem zostają na osobnych kartach
   (adresy, historia), pod ceną przyciski z ceną do przełączenia: Ice Doctor 45/55 cm (z linijką różnicy), Larus Snowflake 70SUL/70XUL. Tylko wędki, nie zestawy.
   Nowa para = dopisać grupę (kody produktów => etykieta).
@@ -206,6 +206,9 @@ właścicielowi też najpierw sprawdzić. To żywy sklep – błędy kosztują.
   Bałałajka, Muikko, Snowflake 70SUL. Ramka: Akcesoria (kiwok; też rękawice i torba). Link do artykułu o mormyszce dopisać po publikacji zlecenia 07.
 - Poradnik 10 (2026-12-22): „Cykada na okonia spod lodu” #1474 (/cykada-na-okonia/, zlecenie 11, GPT). Obrazek #912 (zdjęcie cykady ze sklepu). Karty: VIB-042AA, Deep Master VIB-063H,
   VIB-042CC, wędka Ice VIB 64. „Wędki do cykad” = kategoria Wędki z filtrem ?filter_metoda=na-cykady-vib. Ramka: tylko Przynęty VIB (karty S-Spot zachowują artykuł porównawczy).
+- Poradnik 11 (2026-12-22): „Wędka podlodowa na okonia” #1475 (/wedka-podlodowa-na-okonia/, zlecenie 04, GPT). Obrazek #1449 (Larus Platinum Spirit złożona). Karty: Ice VIB 64, Larus Ice Bee 60UL,
+  Bałałajka, Ultra 800. Źródła ze sklepami (salmo.lt, eumer.fi, e-kalastus.ee) usunięte. Ramka: wędki (+ Iron Wolf, Larus). Ramka na karcie produktu (pbfish-poradnik.php)
+  najpierw pokazuje artykuł, który opisuje ten produkt ([pb_produkt] lub link) – karty S-Spot dalej mają porównanie S-Spot, pozostałe wędki ten artykuł.
 - Ramka „Z poradnika” na karcie produktu (2026-12-11, właściciel: strona za długa): NIE przy produktach z filmem (balansówki, blachy – film ma już
   link „Cały poradnik”), pozostałe produkty 1 artykuł (było 2). Kategorie/marki bez zmian (max 3).
 - Konwersja (2026-12-11, mu-plugins/pbfish-kontakt.php): „Zamów do 12:00 – wyślemy dziś (zostało X h Y min)” pod przyciskiem koszyka i w koszyku
