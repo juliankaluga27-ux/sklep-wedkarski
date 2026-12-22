@@ -258,7 +258,7 @@ $m_kat = pb_menu( 'Kategorie', array(
 
 	array( 'cat', 'balansowki' ), array( 'cat', 'blachy-podlodowe' ), array( 'cat', 'przynety-vib', 'Cykady VIB' ),
 	array( 'cat', 'kolowrotki-podlodowe' ),
-	array( 'cat', 'zestawy-podlodowe', 'Zestawy' ),
+	// Zestawy zdjęte z menu 2026-12-22 (brak sprzedaży; kategoria i karty zostają): array( 'cat', 'zestawy-podlodowe', 'Zestawy' ),
 	array( 'cat', 'akcesoria-wedkarskie', null, array( array( 'cat', 'pudelka-wedkarskie' ), array( 'cat', 'noze-do-swidrow' ), array( 'cat', 'torby-wedkarskie' ), array( 'cat', 'rekawice-wedkarskie' ) ) ), // podmenu (2026-12-07; rękawice 2026-12-10)
 ) );
 if ( wp_count_posts()->publish && ( $pp = get_page_by_path( 'poradnik' ) ) ) { // Poradnik w menu, gdy są artykuły

@@ -364,6 +364,8 @@ właścicielowi też najpierw sprawdzić. To żywy sklep – błędy kosztują.
 - #972 ZES-SNOW-01: Larus Snowflake 70SUL + Ice Loke 7 g TB + Deep Luster 7 g TG + Salsa 6 g SRY = 199 zł
   (osobno 214,60), kategoria „Zestawy na okonia” (zestawy-podlodowe), paczka 80×8×8. Pod reklamę FB (próg darmowej dostawy).
 - Ceny (2026-12-10, decyzja właściciela: oszczędność ok. 15 zł): SNOW 199,00; SPOTC 204,90; XUL 214,90; ICEBEE 204,90; MULTI 224,90 (wszystkie ≥199 → darmowa dostawa).
+- 2026-12-22 (właściciel: zero sprzedaży od 10.12): zestawy ZDJĘTE ze strony głównej (sekcja + przycisk na banerze) i z menu; kategoria i karty
+  zostają (Google, FB). ZES-SPOTC-01 niedostępny (składnik BL-DL11TGX wycofany) – celowo bez naprawy.
 - Kolejne szkice (setup/jednorazowe/zestawy-2026-12-10.php), pierwotnie po 199 zł: #976 S-Spot-C + Ice Loke 12 TN + Deep Luster 11 TGX (219,70);
   #977 Snowflake 70XUL + 4 blachy (229,50); #978 Ice Bee 60UL + Swing/Salsa 6 g SB (219,70, Paczkomat); #979 Multi Ice Hard + VIB-063H + Ice Loke 12 NA (239,70, Paczkomat).
 
