@@ -17,7 +17,7 @@ unikalność), dodaje linki, zdjęcie, SEO i publikuje. Status: do zrobienia / z
 | 7 | kołowrotek podlodowy | jaki kołowrotek podlodowy, najlepszy kołowrotek podlodowy, kołowrotek podlodowy z ruchomą szpulą | zakupowy | kołowrotek, wędki | opublikowane 2026-12-17 /jaki-kolowrotek-podlodowy/ (#1456) |
 | 8 | wędka podlodowa z kiwokiem | kiwok do wędki podlodowej, kiwok podlodowy, kiwok do mormyszki, kiwok boczny, jak zamontować kiwok | poradnik | kiwok #1303, wędki | opublikowane 2026-12-19 /kiwok-do-wedki-podlodowej/ (#1466) |
 | 9 | cykada podlodowa | cykada na okonia, cykada podlodowa, jaka cykada na okonia, jak prowadzić cykadę na okonia, cykada przynęta | poradnik | przynęty VIB, wędki Ice VIB / Ice Pulse | opublikowane 2026-12-22 /cykada-na-okonia/ (#1474) |
-| 10 | wędkarstwo podlodowe sprzęt | sprzęt podlodowy dla początkujących, co zabrać na ryby pod lód | zakupowy (lista) | wszystko, pudełka | do zrobienia |
+| 10 | wędkarstwo podlodowe sprzęt | sprzęt podlodowy dla początkujących, co zabrać na ryby pod lód | zakupowy (lista) | wszystko, pudełka | zlecone 2026-12-23 (zlecenia/12-sprzet-podlodowy.md) |
 | 11 | mormyszka czy blaszka | czym łowić okonie spod lodu, beznasadki, żuczki, diabełki | porównanie | przynęty, wędki | do zrobienia |
 | 12 | duże okonie spod lodu | garbusy spod lodu, jak złowić dużego okonia zimą | poradnik | balansówki, VIB | do zrobienia |
 | 13 | okonie na pierwszym lodzie | jak łowić okonie w grudniu, pierwszy lód okonie | sezonowy | przynęty | opublikowane 2026-12-13 /okonie-na-pierwszym-lodzie/ (#1340) |
