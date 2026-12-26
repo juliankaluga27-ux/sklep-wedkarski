@@ -23,8 +23,12 @@ $C = array(
 	'DATA'                 => '1 grudnia 2026 r.',
 	// Przelewy24: true dopiero gdy płatność działa (czekamy na odpowiedź P24 w sprawie konta, 2026-12-01)
 	'P24'                  => true, // 2026-12-15: Przelewy24 przez interfejs Dotpay (pbfish-p24.php), test 1 zł OK
+	// 2026-12-26: własne konto P24 pbfish (440812, wtyczka woo-przelewy24; IP serwera 179.198.198.241 w panelu P24) zamiast Dotpay (konto 167407 wspólne z molly.pl).
+	// false = powrót do Dotpay (pbfish-p24.php zostaje – obsługuje też potwierdzenia starszych zamówień).
+	'P24_WLASNE'           => true,
 );
 $p24 = ! empty( $C['P24'] );
+$p24_wlasne = $p24 && ! empty( $C['P24_WLASNE'] ) && get_option( 'p24_merchant_id' ) && get_option( 'p24_crc_key' ) && get_option( 'p24_reports_key' );
 $C['PLATNOSC_Z_GORY'] = $p24 ? 'z góry (Przelewy24, przelew tradycyjny)' : 'z góry (przelew tradycyjny)';
 $C['P24_POZYCJA']     = $p24 ? '<li><strong>Przelewy24</strong> – BLIK, szybki przelew, karta płatnicza. Wysyłamy od razu po opłaceniu.</li>' : '';
 $C['P24']             = $p24 ? '1' : '';
@@ -358,19 +362,28 @@ $mods = array(
 foreach ( $mods as $k => $v ) set_theme_mod( $k, $v );
 // Kalkulator rat Przelewy24 (karta produktu, zamówienie) - razem z przełącznikiem P24
 foreach ( array( 'p24_installments_enabled', 'p24_installments_show_widget_on_product', 'p24_installments_show_widget_on_checkout', 'p24_installments_show_as_payment_method', 'p24_installments_show_simulator' ) as $opt ) {
-	if ( get_option( $opt, null ) !== null ) update_option( $opt, 'no' ); // stara wtyczka woo-przelewy24 nie działa z kontem po Dotpay (401) – zawsze wyłączona
+	if ( get_option( $opt, null ) !== null ) update_option( $opt, 'no' ); // kalkulator rat wtyczki woo-przelewy24 – wyłączony
 }
 foreach ( array( 'woocommerce_p24-online-payments_settings', 'woocommerce_p24-card_settings', 'woocommerce_p24-blik_settings', 'woocommerce_p24-google-pay_settings', 'woocommerce_p24-apple-pay_settings' ) as $opt ) {
 	$g = get_option( $opt );
 	if ( ! is_array( $g ) ) continue;
 	$g['enabled'] = 'no';
+	if ( 'woocommerce_p24-online-payments_settings' === $opt && $p24_wlasne ) { // jedna pozycja w kasie, wybór BLIK/przelew/karta na stronie P24 (jak dotąd przy Dotpay)
+		$g['enabled']                = 'yes';
+		$g['title']                  = 'Przelewy24 – BLIK, szybki przelew, karta';
+		$g['description']            = 'Po złożeniu zamówienia przejdziesz do Przelewy24 i zapłacisz BLIK-iem, szybkim przelewem lub kartą. Wysyłamy od razu po opłaceniu.';
+		$g['show_available_methods'] = 'no';
+		$g['feature_as_gateway']     = 'no';
+		$g['fee_enabled']            = 'no';
+	}
 	update_option( $opt, $g );
 }
+pb( 'Przelewy24 (własne konto ' . get_option( 'p24_merchant_id' ) . '): ' . ( $p24_wlasne ? 'włączona' : 'wyłączona' ) );
 // Przelewy24 przez interfejs Dotpay (mu-plugins/pbfish-p24.php) – włączana przełącznikiem P24, tylko gdy w panelu jest ID i PIN
 $g = get_option( 'woocommerce_pbfish_p24_settings' );
 if ( is_array( $g ) ) {
 	$ma_dane = '' !== trim( (string) ( $g['dp_id'] ?? '' ) ) && '' !== trim( (string) ( $g['dp_pin'] ?? '' ) );
-	$g['enabled'] = ( $p24 && $ma_dane ) ? 'yes' : 'no';
+	$g['enabled'] = ( $p24 && $ma_dane && ! $p24_wlasne ) ? 'yes' : 'no'; // przy własnym koncie P24 Dotpay wyłączony
 	update_option( 'woocommerce_pbfish_p24_settings', $g );
 	pb( 'Przelewy24 (Dotpay): ' . ( 'yes' === $g['enabled'] ? 'włączona' : 'wyłączona' ) );
 }
