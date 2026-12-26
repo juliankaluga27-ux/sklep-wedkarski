@@ -217,6 +217,8 @@ właścicielowi też najpierw sprawdzić. To żywy sklep – błędy kosztują.
 - Poradnik 13 (2026-12-22): „Mormyszka na okonia” #1478 (/mormyszka-na-okonia/, zlecenie 07, GPT). Obrazek #1200 (zestaw LJ na mormyszkę). Karty: Bałałajka, Muikko, LJ122SET.
   Przepis o wiedźmach (max 2 haczyki pod lodem, § 2 ust. 4 rozp. DU 2023/1373) sprawdzony w tekście aktu. Źródła: sklep i strony rosyjskie usunięte.
   Ramka: bez kategorii (przy wędkach wyparłaby ogólny artykuł o wędce). Link z artykułu o kiwoku #1466 dopisany.
+- Poradnik 14 (2026-12-26): „Na co łowić okonie zimą” #1519 (/na-co-lowic-okonie-zima/, zlecenie 13, GPT). Obrazek #494 (Swing). Karty: LJ122SET, Swing BL-SW07CR, Ice Loke #262, cykada #895.
+  Źródła: usunięte fiński PDF (404) i DNR Minnesota (nie do sprawdzenia). Ramka: balansówki + blaszki (bez VIB – karty cykad zostają przy artykule o cykadzie).
 - Ramka „Z poradnika” na karcie produktu (2026-12-11, właściciel: strona za długa): NIE przy produktach z filmem (balansówki, blachy – film ma już
   link „Cały poradnik”), pozostałe produkty 1 artykuł (było 2). Kategorie/marki bez zmian (max 3).
 - Konwersja (2026-12-11, mu-plugins/pbfish-kontakt.php): „Zamów do 12:00 – wyślemy dziś (zostało X h Y min)” pod przyciskiem koszyka i w koszyku
