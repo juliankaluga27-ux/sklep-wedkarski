@@ -142,6 +142,12 @@ WP_CLI::log( '== WooCommerce' );
 update_option( 'woocommerce_enable_reviews', 'yes' ); // opinie tylko od kupujących (mu-plugins/pbfish-opinie.php)
 update_option( 'woocommerce_stock_format', 'no_amount' ); // bez liczby sztuk na karcie produktu (decyzja 2026-12-01)
 update_option( 'woocommerce_checkout_phone_field', 'required' ); // telefon obowiązkowy (kurier/Paczkomat potrzebują numeru)
+// Konto klienta DOBROWOLNE (decyzja właściciela 2026-12-26, Baymard: wymuszanie konta = ok. 19–24% porzuceń): zakup jako gość zostaje,
+// konto: jednym kliknięciem na stronie „Dziękujemy” (własna ramka, mu-plugins/pbfish-konto.php – blokowe delayed account creation nie działa na stronie Flatsome) albo rejestracja w okienku logowania / Moje konto (hasło ustawia klient z linku w mailu).
+foreach ( array( 'woocommerce_enable_guest_checkout' => 'yes', 'woocommerce_enable_myaccount_registration' => 'yes', 'woocommerce_enable_delayed_account_creation' => 'no',
+	'woocommerce_enable_signup_and_login_from_checkout' => 'no', 'woocommerce_registration_generate_password' => 'yes', 'woocommerce_registration_generate_username' => 'yes' ) as $k => $v ) {
+	update_option( $k, $v );
+}
 update_option( 'woocommerce_email_from_name', 'PB Fish' );  // nadawca maili sklepu (Brevo przez FluentSMTP)
 update_option( 'woocommerce_email_from_address', $C['EMAIL'] );
 // Wygląd maili do klientów (2026-12-04): logo PNG (nie WebP – nie każda skrzynka je pokazuje), kolory sklepu, stopka z danymi

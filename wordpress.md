@@ -440,6 +440,10 @@ Do decyzji:
 - „Wyślemy dziś”: pon–pt do 12:00 (PBFISH_WYSYLKA_DO) – potwierdzić soboty / godzinę.
 
 ## Zamówienie w sklepie (2026-12-03)
+- Konto klienta DOBROWOLNE (2026-12-26, decyzja właściciela; Baymard: wymuszanie konta ≈ 19–24% porzuceń; Fishing-Mart ma to samo): zakup jako gość zostaje,
+  rejestracja w okienku „Logowanie” (nagłówek; na telefonie menu boczne) i na /my-account/ (sam e-mail, hasło z linku w mailu „Twoje konto zostało utworzone”),
+  strona „Dziękujemy”: ramka „Załóż konto jednym kliknięciem” (mu-plugins/pbfish-konto.php – blokowe delayed account creation nie działa na stronie Flatsome),
+  bez automatycznego logowania; zamówienia z tym e-mailem przypisane do konta. Opcje w design.php. Przetestowane: komputer/tablet/telefon.
 - Checkout blokowy: większa czcionka (CSS w mu-plugin), telefon obowiązkowy (woocommerce_checkout_phone_field=required, design.php).
 - Paragon domyślnie; pole „Chcę fakturę VAT zamiast paragonu” (additional checkout fields pbfish/faktura) odsłania Nazwa firmy + NIP
   (wymagane, NIP 10 cyfr) i opcjonalny adres firmy; meta _wc_other/pbfish/…; ramka „Do kasy” pokazuje Paragon / Faktura + NIP.
