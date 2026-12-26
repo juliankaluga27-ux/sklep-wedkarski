@@ -626,6 +626,9 @@ Do decyzji:
    - 2026-12-26: PRZEŁĄCZONE na własne konto P24 pbfish 440812 (wtyczka woo-przelewy24 1.2.1, bramka p24-online-payments, jedna pozycja w kasie; przełącznik
      'P24_WLASNE' w design.php, false = powrót do Dotpay). Przyczyna 401 od 1.12: w panelu P24 był stary IP serwera (217.154.223.138) – wpisany 179.198.198.241.
      testAccess 200, transaction/register 200. Strona P24: „Online Trade Services Kamil Kaluga, 440812” (bez molly). pbfish-p24.php (Dotpay) zostaje – potwierdza starsze zamówienia.
+     Zamówienia z płatnością online (mu-plugins/pbfish-czeka-na-platnosc.php, decyzja właściciela 2026-12-26): mail do sklepu OD RAZU po złożeniu
+     („Zamówienie nr X czeka na płatność (Przelewy24)”), po zapłacie zwykły „Nowe zamówienie”; stan zdjęty od razu; BEZ automatycznego anulowania po 60 min
+     (właściciel kontaktuje się z klientem, anuluje ręcznie – stan wraca). Przetestowane na #1539 (mail, stan, symulacja zapłaty, anulowanie).
      Na koncie 440812 w dniu przełączenia: przelew online, BLIK, PayPo – BEZ karty/Google Pay/Apple Pay (do włączenia w panelu P24, zakładka Formy płatności).
      Osobne konto dla pbfish (169238) – gdy P24 poda jego ID Dotpay i PIN, zmienić w panelu.
    - E-mail: Google One (100 GB) NIE daje adresu we własnej domenie. Opcje: Google Workspace (płatny) albo darmowo:
