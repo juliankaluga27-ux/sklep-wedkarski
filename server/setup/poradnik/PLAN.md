@@ -19,7 +19,7 @@ unikalność), dodaje linki, zdjęcie, SEO i publikuje. Status: do zrobienia / z
 | 9 | cykada podlodowa | cykada na okonia, cykada podlodowa, jaka cykada na okonia, jak prowadzić cykadę na okonia, cykada przynęta | poradnik | przynęty VIB, wędki Ice VIB / Ice Pulse | opublikowane 2026-12-22 /cykada-na-okonia/ (#1474) |
 | 10 | wędkarstwo podlodowe sprzęt | sprzęt podlodowy dla początkujących, co zabrać na ryby pod lód | zakupowy (lista) | wszystko, pudełka | zlecone 2026-12-23 (zlecenia/12-sprzet-podlodowy.md) |
 | 11 | na co łowić okonie zimą (dawniej: mormyszka czy blaszka) | na co łowić okonie pod lodem / w grudniu / w marcu, czy okonie biorą zimą, mormyszka czy blaszka, diabełek na okonia, mormyszka bez ochotki | porównanie | przynęty, wędki | opublikowane 2026-12-26 /na-co-lowic-okonie-zima/ (#1519) |
-| 12 | duże okonie spod lodu | garbusy spod lodu, jak złowić dużego okonia zimą | poradnik | balansówki, VIB | do zrobienia |
+| 12 | duże okonie spod lodu | jak złowić dużego okonia, jak łowić duże okonie, przynęty na duże okonie, garbus okoń | poradnik | balansówki, VIB | zlecone 2026-12-27 (zlecenia/14-duze-okonie-spod-lodu.md) |
 | 13 | okonie na pierwszym lodzie | jak łowić okonie w grudniu, pierwszy lód okonie | sezonowy | przynęty | opublikowane 2026-12-13 /okonie-na-pierwszym-lodzie/ (#1340) |
 | 14 | bezpieczeństwo na lodzie dla wędkarza | grubość lodu, kolce asekuracyjne, jak wejść na lód | zaufanie | – | do zrobienia |
 | 15 | okonie na ostatnim lodzie | okonie w marcu spod lodu, ostatni lód | sezonowy | przynęty | do zrobienia |
