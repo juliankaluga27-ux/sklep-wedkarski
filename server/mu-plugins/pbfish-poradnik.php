@@ -46,7 +46,16 @@ function pbfish_poradnik_dla( array $kat_ids, $ile, $produkt = null ) {
 			$c = $p->post_content;
 			return false !== strpos( $c, 'id="' . $id . '"' ) || ( $sku && false !== strpos( $c, 'sku="' . $sku . '"' ) ) || ( $url && false !== strpos( $c, $url ) );
 		};
-		$wynik = array_merge( array_filter( $wynik, $o_nim ), array_filter( $wynik, function ( $p ) use ( $o_nim ) { return ! $o_nim( $p ); } ) );
+		// 2026-12-27: wśród opisujących najpierw artykuł, którego fraza główna zaczyna się od słowa z nazwy produktu
+		// (kiwok → „Kiwok do wędki podlodowej”, a nie ogólny „Sprzęt podlodowy”, który też ma kartę kiwoka)
+		$nazwa = mb_strtolower( $produkt->get_name() );
+		$temat = function ( $p ) use ( $nazwa ) {
+			$w = strtok( mb_strtolower( (string) get_post_meta( $p->ID, 'rank_math_focus_keyword', true ) ), ' ,' );
+			return $w && mb_strlen( $w ) > 3 && false !== mb_strpos( $nazwa, $w );
+		};
+		$opis = array_values( array_filter( $wynik, $o_nim ) );
+		usort( $opis, function ( $a, $b ) use ( $temat ) { return (int) $temat( $b ) - (int) $temat( $a ); } ); // usort w PHP 8 jest stabilny
+		$wynik = array_merge( $opis, array_filter( $wynik, function ( $p ) use ( $o_nim ) { return ! $o_nim( $p ); } ) );
 	}
 	return array_slice( array_values( $wynik ), 0, $ile );
 }
