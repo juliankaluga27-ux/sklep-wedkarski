@@ -288,6 +288,10 @@ właścicielowi też najpierw sprawdzić. To żywy sklep – błędy kosztują.
 - Paginacja (2026-12-13): strony /page/N/ indeksowane z własnym kanonicznym (zalecenie Google), tytuł „… – strona N | PB Fish”, opis „Strona N. …”,
   długi tekst kategorii tylko na stronie 1 (pbfish.php).
 - H1 na stronach informacyjnych (filtr the_content) i na /poradnik/ (+ wstęp); /poradnik-kategoria/poradnik/ → 301 /poradnik/, mapa kategorii wpisów wyłączona.
+- IndexNow (2026-12-27, prośba właściciela, wzór June): server/setup/indexnow.php zgłasza do Binga (api.indexnow.org) TYLKO nowe/zmienione adresy (produkty: nazwa,
+  opis, cena, dostępność, zdjęcie; strony, wpisy, kategorie, marki; bez noindex i koszyka/kasy/konta). Stan w opcji pbfish_indexnow_stan, klucz pbfish_indexnow_klucz
+  (publiczny, plik /<klucz>.txt – mu-plugins/pbfish-indexnow.php). Cron co 3 h (server/indexnow.sh, log ~/indexnow.log; „test” = bez wysyłki). Start: 133 adresy, odpowiedź 202.
+  Moduł Instant Indexing w Rank Math WYŁĄCZONY (nie włączać – podwójne zgłoszenia). Google nie korzysta z IndexNow.
 - Mapa strony: Rank Math nie odświeżał mapy po zapisie skryptem (brakowało 3 artykułów) – hook save_post czyści pamięć mapy (pbfish.php).
 
 ## Przegląd Lucky John (2026-12-11) – poprawki
