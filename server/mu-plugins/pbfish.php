@@ -1191,5 +1191,6 @@ add_action( 'wp_head', function () {
 
 // Strona po zamówieniu (2026-12-27, właściciel): krok „Zamówienie gotowe” → „Dziękujemy za zamówienie” (tylko na tej stronie).
 add_filter( 'gettext_flatsome', function ( $t, $text ) {
-	return ( $text === 'Order Complete' && function_exists( 'is_order_received_page' ) && is_order_received_page() ) ? 'Dziękujemy za zamówienie' : $t;
+	if ( $text !== 'Order Complete' || is_admin() || ! did_action( 'wp' ) || ! function_exists( 'is_order_received_page' ) ) return $t;
+	return is_order_received_page() ? 'Dziękujemy za zamówienie' : $t;
 }, 10, 2 );
