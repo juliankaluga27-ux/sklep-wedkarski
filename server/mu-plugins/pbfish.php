@@ -1188,3 +1188,8 @@ add_action( 'wp_head', function () {
 .pb-odm-b b{font-size:15px}.pb-odm-b small{font-size:12px;color:#5d6f78}.pb-odm-b:hover{border-color:#0b4f6c}
 .pb-odm-b.on{border-color:#0b4f6c;box-shadow:0 0 0 1px #0b4f6c;background:#eef5f9}.pb-odm-o{font-size:13px;color:#5d6f78;margin:8px 0 0;line-height:1.45}</style>
 <?php } );
+
+// Strona po zamówieniu (2026-12-27, właściciel): krok „Zamówienie gotowe” → „Dziękujemy za zamówienie” (tylko na tej stronie).
+add_filter( 'gettext_flatsome', function ( $t, $text ) {
+	return ( $text === 'Order Complete' && function_exists( 'is_order_received_page' ) && is_order_received_page() ) ? 'Dziękujemy za zamówienie' : $t;
+}, 10, 2 );

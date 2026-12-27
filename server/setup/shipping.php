@@ -14,7 +14,7 @@ $WYSYLKA = array(
 );
 // Przelew tradycyjny: pusty numer konta = metoda wyłączona.
 $KONTO = array(
-	'account_name'   => 'Molly.pl, K. Wallenroda 10 lok. 01/24, 11-520 Ryn',
+	'account_name'   => 'PB Fish – Online Trade Services Kamil Kaluga',
 	'bank_name'      => 'Alior Bank',
 	'account_number' => '74 2490 0005 0000 4500 7946 0961',
 );
