@@ -556,7 +556,11 @@ function pbfish_gpsr( $product ) {
 		}
 	}
 	$marki = array_values( array_unique( $marki ) );
+	// 2026-12-28: produkt bez marki (np. waga SVA-HP40) – podmiot odpowiedzialny i dodatkowe ostrzeżenie z meta produktu
+	$gp = (string) $product->get_meta( '_pb_gpsr_producent' ); $go = (string) $product->get_meta( '_pb_gpsr_ostrzezenie' );
+	if ( $go !== '' ) array_unshift( $ostrz, $go );
 	$h  = '<table class="pb-gpsr"><tbody>';
+	if ( $gp !== '' ) $h .= '<tr><th>Producent / podmiot odpowiedzialny</th><td>' . esc_html( $gp ) . '</td></tr>';
 	if ( $marki ) $h .= '<tr><th>Marka</th><td>' . esc_html( implode( ', ', $marki ) ) . '</td></tr>';
 	foreach ( $marki as $m ) if ( isset( $PRODUCENCI[ $m ] ) ) $h .= '<tr><th>Producent' . ( count( $marki ) > 1 ? ' (' . esc_html( $m ) . ')' : '' ) . '</th><td>' . esc_html( $PRODUCENCI[ $m ] ) . '</td></tr>';
 	$h .= '<tr><th>Sprzedawca i kontakt w sprawach bezpieczeństwa</th><td>Online Trade Services Kamil Kaluga, Rybical 139, 11-520 Ryn, Polska<br>'

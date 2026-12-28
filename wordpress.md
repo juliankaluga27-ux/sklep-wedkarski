@@ -336,6 +336,14 @@ właścicielowi też najpierw sprawdzić. To żywy sklep – błędy kosztują.
   (SR-ME12004/12007), SPRZEDAŻ NA SZTUKI 9,90 (paczka 10 szt. = 10 w drodze); główne zdjęcie = 1 kiwok, paczka w galerii z dopiskiem „przedmiotem sprzedaży jest 1 sztuka”.
   Ceny w zamówieniu wyższe niż COGS (np. Kolibri 15,70 vs 14,13 €) – NIE aktualizować kosztów (sprawa proformy zamknięta przez właściciela 2026-12-21).
 
+## Dostawa Straideris STR 20262338 (2026-12-28, od razu na stanie – bez przedsprzedaży)
+- Stany +17 SKU (wpis „dostawa Straideris STR 20262338” w historii korekt). Ceny i COGS istniejących bez zmian.
+- Nowe wagi jako warianty (adres bez zmian; jednorazowe/dostawa-str-20262338-2026-12-28.php): Ice Loke srebrno-pomarańczowa #73 (12 g) + 7 g BZ-4492NK 29,90 (5 szt.);
+  Deep Luster zielono-żółta w cętki #25 (11 g, 24,90, stan 0) + 4 g BL-DL04PMY 19,90 (10) i 7 g BL-DL07PMY 24,90 (5) – 7 g po cenie 11 g z tej karty (inne kolory 7 g: 29,90) – do decyzji właściciela.
+- Nowe: #1567 DEZ-043-O pudełko z uszczelką 27,5×18,5×5 cm, Iron Wolf, 34,90 (3), opublikowane; #1569 SVA-HP40 waga elektroniczna 40 kg 34,90 (3) – SZKIC (sprzęt elektryczny
+  sprowadzony z Litwy = wprowadzenie na rynek PL → BDO/zużyty sprzęt; decyzja właściciela). Wg strony Straideris udźwig 50 kg, faktura: 40 kg – sprawdzić na wadze.
+  GPSR bez marki: meta _pb_gpsr_producent / _pb_gpsr_ostrzezenie (pbfish.php). Opisy Allegro (_pb_allegro_*) dla #73, #25, #1567, #1569. Zdjęcia: Straideris (poza repo ~/sklep-dostawy/).
+
 ## Larus z Viva Fish (2026-12-15, proforma 39/2026, jednorazowe/larus-vivafish-2026-12-15.php)
 - Dostawca: VIVA FISH sp. z o.o. (Kampinos), rabat 10 %. PRZYJĘTE 2026-12-17 (3 modele × 5 szt., wysyłka 24 h). 3 wędki po 5 szt., OPUBLIKOWANE, „w drodze” 5 szt. / 6 dni (dostawa pt 18.12):
   #1408 LAR-SPIR60M Spiritual 60 cm Medium 179,90 (koszt 86,04; paczka 80×8×8 – kurier, do sprawdzenia 18.12, czy 1- czy 2-częściowa),
