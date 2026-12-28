@@ -339,8 +339,8 @@ właścicielowi też najpierw sprawdzić. To żywy sklep – błędy kosztują.
 ## Dostawa Straideris STR 20262338 (2026-12-28, od razu na stanie – bez przedsprzedaży)
 - Stany +17 SKU (wpis „dostawa Straideris STR 20262338” w historii korekt). Ceny i COGS istniejących bez zmian.
 - Nowe wagi jako warianty (adres bez zmian; jednorazowe/dostawa-str-20262338-2026-12-28.php): Ice Loke srebrno-pomarańczowa #73 (12 g) + 7 g BZ-4492NK 29,90 (5 szt.);
-  Deep Luster zielono-żółta w cętki #25 (11 g, 24,90, stan 0) + 4 g BL-DL04PMY 19,90 (10) i 7 g BL-DL07PMY 24,90 (5) – 7 g po cenie 11 g z tej karty (inne kolory 7 g: 29,90) – do decyzji właściciela.
-- Nowe: #1567 DEZ-043-O pudełko z uszczelką 27,5×18,5×5 cm, Iron Wolf, 34,90 (3), opublikowane; #1569 SVA-HP40 waga elektroniczna 40 kg 34,90 (3) – SZKIC (sprzęt elektryczny
+  Deep Luster zielono-żółta w cętki #25 (11 g, 24,90, stan 0) + 4 g BL-DL04PMY 19,90 (10) i 7 g BL-DL07PMY (5); 7 g i 11 g = 29,90 (decyzja właściciela 2026-12-28, jak inne kolory 7 g).
+- Nowe: #1567 DEZ-043-O pudełko z uszczelką 27,5×18,5×5 cm, Iron Wolf, 34,90 (3), opublikowane; #1569 SVA-HP40 waga elektroniczna – W KOSZU (właściciel 2026-12-28: nie sprzedajemy, brak wpisu BDO na sprzęt elektryczny).
   sprowadzony z Litwy = wprowadzenie na rynek PL → BDO/zużyty sprzęt; decyzja właściciela). Wg strony Straideris udźwig 50 kg, faktura: 40 kg – sprawdzić na wadze.
   GPSR bez marki: meta _pb_gpsr_producent / _pb_gpsr_ostrzezenie (pbfish.php). Opisy Allegro (_pb_allegro_*) dla #73, #25, #1567, #1569. Zdjęcia: Straideris (poza repo ~/sklep-dostawy/).
 
