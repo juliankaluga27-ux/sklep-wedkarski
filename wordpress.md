@@ -221,6 +221,7 @@ właścicielowi też najpierw sprawdzić. To żywy sklep – błędy kosztują.
   Ramka: bez kategorii (przy wędkach wyparłaby ogólny artykuł o wędce). Link z artykułu o kiwoku #1466 dopisany.
 - Poradnik 14 (2026-12-26): „Na co łowić okonie zimą” #1519 (/na-co-lowic-okonie-zima/, zlecenie 13, GPT). Obrazek #494 (Swing). Karty: LJ122SET, Swing BL-SW07CR, Ice Loke #262, cykada #895.
   Źródła: usunięte fiński PDF (404) i DNR Minnesota (nie do sprawdzenia). Ramka: balansówki + blaszki (bez VIB – karty cykad zostają przy artykule o cykadzie).
+  Film 5 (2026-12-28): Shorts 8BG4jyZ3c5Y (revid, kanał SoFish) po wstępie – [pb_wideo id=…], VideoObject; bez filmu na kartach produktów.
 - Poradnik 15 (2026-12-27): „Sprzęt podlodowy na okonia” #1561 (/sprzet-podlodowy-na-okonia/, zlecenie 12, GPT). Obrazek #111 (wędkarz na lodzie). Karty: Bałałajka, kiwok #1303,
   noże BF-S-130L, torba EVA. Otwory do 20 cm i 1 m odstępu – sprawdzone w zasadach OM PZW 2026. Źródła: usunięte DNR Minnesota (403); PSP Włoszczowa → PSP Szczecin.
   Ramka: akcesoria (pudełka, noże, torby, rękawice). Reguła ramki: wśród artykułów opisujących produkt wygrywa ten, którego fraza główna zaczyna się słowem z nazwy
