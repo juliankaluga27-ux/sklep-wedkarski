@@ -34,7 +34,9 @@ właścicielowi też najpierw sprawdzić. To żywy sklep – błędy kosztują.
 - Kod sklepu: github.com/juliankaluga27-ux/sklep-wedkarski. Na serwerze: pull przez HTTPS, push przez SSH (alias `github-sklep`,
   klucz ~/.ssh/github_sklep = deploy key z zapisem w tym repo). Klucz ~/.ssh/github_deploy (host github.com) należy do molly-allegro – nie ruszać. Repozytorium molly-allegro (konto syna) służy TYLKO do Allegro.
 - Claude Remote Control: tmux „claude” w /opt/sklep (+ od 2026-12-08 tmux „june” w /opt/june – osobny projekt przenosin june.pl), start sam po restarcie serwera i strażnik co 5 min (crontab deploy →
-  /home/deploy/claude-rc-start.sh, log ~/claude-rc.log; 2026-12-04). Logowanie w ~/.claude/.credentials.json – ponowne tylko gdy wygaśnie.
+  /home/deploy/claude-rc-start.sh, log ~/claude-rc.log; 2026-12-04).
+  Strażnik logowania (2026-12-28, po wylogowaniu 28.12 12:21 – Anthropic odrzucił odświeżenie tokenu): ten sam skrypt sprawdza `claude auth status` i NOWE komunikaty
+  „Failed to refresh / Please use /login” w oknach tmux (stare w ~/.claude-auth-widziane) → mail „PB Fish – Claude na serwerze wylogowany” na Gmail (przez sklep, max raz/3 h). Logowanie w ~/.claude/.credentials.json – ponowne tylko gdy wygaśnie.
 - Tygodniowy audyt (2026-12-13): poniedziałek 6:07 (cron deploy → server/audyt.sh → audyt/audyt.py w kontenerze Playwright → setup/audyt-mail.php),
   mail „PB Fish – audyt sklepu: OK / problemów: N” ZAWSZE, ze zrzutami (strona główna + karta produktu, telefon/komputer). Kontrole: adresy z mapy (200, tytuł ≤65,
   opis ≤165, duplikaty, H1, noindex, kanoniczny), mapa vs llms.txt, feed Google ↔ strony (cena/dostępność/czas wysyłki), marka, zdjęcia, warianty, typ Allegro
