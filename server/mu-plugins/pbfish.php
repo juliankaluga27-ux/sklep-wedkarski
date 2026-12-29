@@ -874,6 +874,8 @@ add_filter( 'rank_math/json_ld', function ( $data ) {
 		$o['shippingDetails'] = $wysylka;
 		$o['hasMerchantReturnPolicy'] = $zwrot;
 		if ( $od && empty( $o['validFrom'] ) ) $o['validFrom'] = $od;
+		// GSC 2026-12-29 „Należy określić validThrough lub priceValidUntil”: oferty wariantów (filtr 98) nie dostawały daty – jak Rank Math: 31.12 przyszłego roku
+		if ( empty( $o['priceValidUntil'] ) && empty( $o['validThrough'] ) ) $o['priceValidUntil'] = ( (int) wp_date( 'Y' ) + 1 ) . '-12-31';
 		if ( $logo && isset( $o['seller'] ) && is_array( $o['seller'] ) && empty( $o['seller']['logo'] ) ) $o['seller']['logo'] = $logo;
 		return $o;
 	};

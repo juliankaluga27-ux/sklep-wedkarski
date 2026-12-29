@@ -280,6 +280,8 @@ właścicielowi też najpierw sprawdzić. To żywy sklep – błędy kosztują.
 ## Audyt 2026-12-13 (Merchant, roboty, SEO) – poprawki
 - Dane strukturalne produktów z wagami: osobna oferta na wariant (sku, cena, dostępność z przedsprzedażą, url wariantu, handlingTime = dni przedsprzedaży),
   zamiast AggregateOffer/jednej oferty rodzica (pbfish.php, rank_math/json_ld 98 + 1001). Test: 106/106 pozycji feedu Google zgodnych ze stroną.
+- GSC 2026-12-29 „Należy określić validThrough lub priceValidUntil” (Informacje o sprzedawcy): 4 karty z wariantami (Deep Luster PMW/TG/TGX/PMY) nie miały daty w ofertach wariantów –
+  pbfish.php ($popraw, json_ld 99) dopisuje priceValidUntil = 31.12 przyszłego roku (jak Rank Math), gdy brak. 92/92 kart z datą.
 - GSC 2026-12-19 „Nie podano identyfikatora globalnego (GTIN/marka)”: 5 zestawów nie miało brand w danych strukturalnych – filtr rank_math/json_ld (1002, pbfish.php) dodaje markę najdroższego składnika, jak feed. 91/91 kart z marką.
 - Feed: zestawy dostają g:brand = marka najdroższego składnika (wędki); wariant bez _pb_waga bierze wagę z atrybutu wariantu; kiwok #1303 – _pb_waga/_pb_dlugosc.
 - Szybkość: tła banerów Flatsome dostają srcset (Flatsome celowo go wyłącza) – strona główna na telefonie 1,9 MB → 0,9 MB, LCP ok. 1,2 s; emotki WP wyłączone.
