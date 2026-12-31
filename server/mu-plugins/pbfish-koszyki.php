@@ -260,7 +260,13 @@ function pbfish_koszyki_przetworz( $test = false ) {
 		$okres = $nr === 1 ? DAY_IN_SECONDS : 30 * DAY_IN_SECONDS;
 		$byl   = $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM $t WHERE email=%s AND id<>%d AND $kol >= %s",
 			$r->email, $r->id, wp_date( 'Y-m-d H:i:s', $teraz - $okres ) ) );
+		// (2026-12-31) mail 1 nie po mailu z rabatem: dopóki kod z maila 2 (inny koszyk tego adresu) jest ważny, zwykłe przypomnienie nie idzie
+		if ( ! $byl && $nr === 1 ) $byl = $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM $t WHERE email=%s AND id<>%d AND mail2 >= %s",
+			$r->email, $r->id, wp_date( 'Y-m-d H:i:s', $teraz - PBFISH_KOSZ_KUPON_DNI * DAY_IN_SECONDS ) ) );
 		if ( $byl ) { $wpdb->update( $t, array( 'status' => 'pominiety', 'uwagi' => "mail $nr: niedawno był już wysłany" ), array( 'id' => $r->id ) ); continue; }
+		// i odwrotnie: mail z rabatem czeka, gdy w ostatniej dobie poszło przypomnienie z innego koszyka tego adresu (bez dwóch maili tego samego dnia)
+		if ( $nr === 2 && $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM $t WHERE email=%s AND id<>%d AND mail1 >= %s",
+			$r->email, $r->id, wp_date( 'Y-m-d H:i:s', $teraz - DAY_IN_SECONDS ) ) ) ) continue;
 		if ( $test ) { $log[] = "#{$r->id} mail $nr (test – nie wysłano)"; continue; }
 		$w = pbfish_kosz_wyslij( $r, $nr );
 		if ( is_array( $w ) ) {

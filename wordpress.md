@@ -247,6 +247,8 @@ właścicielowi też najpierw sprawdzić. To żywy sklep – błędy kosztują.
   (opcja pbfish_koszyki_wypisani). Bez spamu: mail 1 max raz/dobę na adres, kod max raz/30 dni. Zamówienie (także z innego urządzenia – cron po e-mailu)
   zatrzymuje maile; status „odzyskany” = kupił po mailu. Cron WP co 5 min (pbfish_koszyki_cron).
 - Decyzja właściciela 2026-12-21: BEZ osobnej zgody w kasie (jak june.pl), z linkiem wypisania.
+- 2026-12-31 (właściciel: najpierw rabat, 2 h później przypomnienie bez rabatu – dwa koszyki tego samego adresu): mail 1 nie idzie, dopóki ważny kod z maila 2
+  innego koszyka tego adresu (7 dni); mail 2 czeka, gdy w ostatniej dobie poszło przypomnienie z innego koszyka. Test 3 scenariuszy (bez wysyłki).
 - Panel: WooCommerce → Porzucone koszyki – komu i kiedy poszły maile, zawartość koszyka (nazwa, SKU, ilość), wartość, kod (+ czy użyty), status, zamówienie.
 - Test 2026-12-21: Store API → wiersz, mail 1 i 2 wysłane (FluentSMTP sent), link z kodem → koszyk 279,80 zł, rabat −27,98 zł; dane testowe usunięte.
 
