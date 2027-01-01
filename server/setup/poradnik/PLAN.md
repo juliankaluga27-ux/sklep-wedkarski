@@ -24,3 +24,10 @@ unikalność), dodaje linki, zdjęcie, SEO i publikuje. Status: do zrobienia / z
 | 14 | bezpieczeństwo na lodzie | jaka grubość lodu jest bezpieczna dla człowieka / do chodzenia, grubość lodu na jeziorach, grubość lodu a temperatura, kolce asekuracyjne, załamanie lodu i pomoc osobom tonącym | zaufanie | – | zlecone 2026-12-29 (zlecenia/15-bezpieczenstwo-na-lodzie.md) |
 | 15 | okonie w marcu (ostatni lód) | jak łowić okonie w marcu, czy okonie biorą w marcu, czy można łowić okonie w marcu, na co łowić okonie w marcu, okonie w lutym, czy okonie biorą w lutym | sezonowy | przynęty | zlecone 2026-12-31 (zlecenia/16-okonie-w-marcu-ostatni-lod.md) |
 | 16 | Iron Wolf S-Spot-C 60, S-Spot 61 czy S2-Spot 71 – którą wybrać | wędka podlodowa iron wolf, iron wolf s-spot, s2-spot | porównanie (GSC: karty S-Spot z kliknięciami) | wędki Iron Wolf | opublikowane 2026-12-11 /wedka-podlodowa-iron-wolf-s-spot/ (+ film) |
+| 17 | okonie w styczniu | czy okonie biorą w styczniu, jak łowić okonie w styczniu, czy można łowić okonie w styczniu | sezonowy (PRIORYTET – styczeń) | przynęty, mormyszka | do zrobienia |
+| 18 | jaki świder do lodu | jaki najlepszy świder do lodu, świder do lodu na wkrętarkę, świder do lodu wędkarski, jak naostrzyć świder do lodu | zakupowy (poradnik) | noże do świdrów, sprzęt podlodowy | do zrobienia |
+| 19 | noże do świdra do lodu | jak naostrzyć noże do świdra, jak założyć noże do świdra, noże do świdra 130 mm, noże do świdra podlodowego | poradnik (produkt BF-S-130L) | noże do świdrów | do zrobienia |
+| 20 | ochotka na okonia | mormyszka z ochotką, sztuczna ochotka na okonia, ochotka haczykowa, ochotka wędkarska | poradnik | mormyszka, wędki (Bałałajka, Muikko), zestaw LJ122SET | do zrobienia |
+| 21 | pudełko na przynęty | pudełko na przynęty okoniowe, pudełko na przynęty dwustronne, pudełko na przynęty wędkarskie | zakupowy | pudełka wędkarskie, torby | do zrobienia |
+
+Research 2027-01-01 (frazy.py): tematy 17–21. Odrzucone: echosonda podlodowa (podpowiedzi z markami, nie sprzedajemy), namiot/skrzynka podlodowa (podpowiedzi z markami), zanęta podlodowa (1 podpowiedź), okonie w nocy / ubranie zimą (brak podpowiedzi).
